@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Ödeme - Kurumsal Tedarikçi</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=2">
 
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -739,17 +739,20 @@
         }
 
         #qrImage {
-            width: 120px;
-            height: 120px;
-            border-radius: 8px;
-            padding: 5px;
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            object-position: center 60%;
+            border-radius: 12px;
             background: white;
-            border: 1px solid #eee;
+            border: 2px solid #e2e8f0;
+            display: block;
+            margin: 0 auto;
         }
 
-        .qr-text { flex: 1; }
-        .qr-text h4 { font-size: 14px; color: #1e293b; margin-bottom: 5px; }
-        .qr-text p { font-size: 12px; color: #64748b; }
+        .qr-text { text-align: center; margin-top: 8px; }
+        .qr-text h4 { font-size: 13px; color: #1e293b; margin-bottom: 4px; }
+        .qr-text p { font-size: 11px; color: #64748b; }
 
         .bank-detail {
             background: white;
@@ -882,6 +885,18 @@
         }
     </style>
     <link rel="stylesheet" href="css/mobile.css">
+
+    <!-- SEO & Social Meta Tags -->
+    <meta name="keywords" content="e-fatura, e-imza, mali mühür, e-defter, kep, e-dönüşüm, kurumsal tedarikçi">
+    <meta name="author" content="Kurumsal Tedarikçi">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Kurumsal Tedarikçi - Dijital Dönüşümde Güvenilir Çözüm Ortağınız">
+    <meta property="og:description" content="E-Fatura, E-İmza, Mali Mühür ve kurumsal IT çözümleriyle işletmenizi geleceğe taşıyoruz.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.tedarikci.org.tr">
+    <meta property="og:image" content="https://www.tedarikci.org.tr/kurumsal-tedarikci-logo.jpeg">
+    <meta name="twitter:card" content="summary_large_image">
+
 </head>
 <body>
 
@@ -1122,11 +1137,11 @@
                             </div>
                         </div>
 
-                        <div class="qr-section">
-                            <img id="qrImage" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=HizliHavale" alt="Hızlı Havale QR">
+                        <div class="qr-section" style="flex-direction:column; align-items:center; gap:10px; border:none; background:transparent;">
+                            <img id="qrImage" src="images/tombank_hadi_qr.png" alt="Banka Havalesi QR">
                             <div class="qr-text">
-                                <h4>Mobil Bankacılıktan Taratın</h4>
-                                <p>Bankanızın uygulamasından "QR ile Öde" diyerek taratın, tutar ve açıklama otomatik gelsin.</p>
+                                <h4>📱 Uygulamanızdan Bu QR'ı Taratın</h4>
+                                <p>Bankanın kendi QR kodu — doğrudan taratın, ödeme otomatik tanınır.</p>
                             </div>
                         </div>
 
@@ -1741,16 +1756,18 @@ document.addEventListener("DOMContentLoaded", async () => {
             el.classList.add('active');
             document.getElementById('selectedBankName').innerText = name;
             document.getElementById('selectedIBAN').innerText = iban;
-            updateQR();
+            updateQR(name);
         }
 
-        function updateQR() {
-            const total = document.getElementById('total').textContent.replace('₺', '').trim();
-            const iban = document.getElementById('selectedIBAN').innerText.replace(/\s/g, '');
-            // Sample QR data format for FAST/EFT (simplified)
-            const qrData = `IBAN:${iban};Amount:${total};Desc:Siparis`;
-            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(qrData)}`;
-            document.getElementById('qrImage').src = qrUrl;
+        function updateQR(bankName) {
+            const name = bankName || document.getElementById('selectedBankName').innerText;
+            // Bankanın kendi uygulamasından alınan orijinal QR görseli kullanılıyor
+            // Bu QR'lar bankanın kendi formatında üretildiği için uygulamalar tarafından doğru tanınır
+            if (name === 'KUVEYT TÜRK') {
+                document.getElementById('qrImage').src = 'images/kuveytturk_qr.png';
+            } else {
+                document.getElementById('qrImage').src = 'images/tombank_hadi_qr.png';
+            }
         }
 
         function copyIBAN() {

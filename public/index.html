@@ -6,574 +6,25 @@
     <title>Kurumsal Tedarikçi - Dijital Dönüşümde Güvenilir Çözüm Ortağınız</title>
     <meta name="description" content="E-Fatura, E-İmza, Mali Mühür ve kurumsal IT çözümleriyle işletmenizi geleceğe taşıyoruz. Profesyonel dijital dönüşüm hizmetleri.">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-    <link href="css/style.css" rel="stylesheet"/>
+    <link href="css/style.css?v=2" rel="stylesheet"/>
     <link href="css/mobile.css" rel="stylesheet"/>
+
+
+    <!-- SEO & Social Meta Tags -->
+    <meta name="keywords" content="e-fatura, e-imza, mali mühür, e-defter, kep, e-dönüşüm, kurumsal tedarikçi">
+    <meta name="author" content="Kurumsal Tedarikçi">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Kurumsal Tedarikçi - Dijital Dönüşümde Güvenilir Çözüm Ortağınız">
+    <meta property="og:description" content="E-Fatura, E-İmza, Mali Mühür ve kurumsal IT çözümleriyle işletmenizi geleceğe taşıyoruz.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.tedarikci.org.tr">
+    <meta property="og:image" content="https://www.tedarikci.org.tr/kurumsal-tedarikci-logo.jpeg">
+    <meta name="twitter:card" content="summary_large_image">
 
 </head>
 <body class="home">
 
-<!-- ===== TANITIM INTRO OVERLAY ===== -->
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap');
 
-#intro-overlay {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    z-index: 99999;
-    background: rgba(8, 12, 20, 0.95);
-    backdrop-filter: blur(8px);
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    transition: opacity 0.8s ease, visibility 0.8s ease;
-    padding: 20px;
-    font-family: 'Outfit', sans-serif;
-    --primary: #8b5cf6;
-    --secondary: #06b6d4;
-    --text: #f3f4f6;
-    --text-muted: #9ca3af;
-    --card-bg: rgba(30, 41, 59, 0.5);
-    --glow-purple: 0 0 30px rgba(139, 92, 246, 0.4);
-    --glow-cyan: 0 0 30px rgba(6, 182, 212, 0.4);
-}
-
-#intro-overlay * {
-    box-sizing: border-box;
-}
-
-#intro-overlay .ambient-glow-1 {
-    position: absolute; width: 500px; height: 500px;
-    background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(0,0,0,0) 70%);
-    top: -100px; left: -100px; pointer-events: none; z-index: 1;
-}
-
-#intro-overlay .ambient-glow-2 {
-    position: absolute; width: 600px; height: 600px;
-    background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, rgba(0,0,0,0) 70%);
-    bottom: -100px; right: -100px; pointer-events: none; z-index: 1;
-}
-
-#intro-overlay .video-player {
-    width: 100%;
-    max-width: 1024px;
-    aspect-ratio: 16/9;
-    background-color: #0b0f19;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), var(--glow-purple);
-    position: relative;
-    overflow: hidden;
-    z-index: 10;
-}
-
-#intro-overlay .progress-container {
-    position: absolute; top: 15px; left: 5%; width: 90%;
-    display: flex; gap: 8px; z-index: 100;
-}
-
-#intro-overlay .progress-bar-wrapper {
-    flex: 1; height: 4px; background-color: rgba(255, 255, 255, 0.2);
-    border-radius: 2px; overflow: hidden;
-}
-
-#intro-overlay .progress-bar-fill {
-    height: 100%; width: 0%;
-    background: linear-gradient(90deg, var(--primary), var(--secondary));
-    transition: width 0.1s linear;
-}
-
-#intro-overlay .slide {
-    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-    display: flex; opacity: 0; visibility: hidden;
-    transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
-    padding: 40px 60px; align-items: center; justify-content: space-between;
-}
-
-#intro-overlay .slide.active {
-    opacity: 1; visibility: visible;
-}
-
-#intro-overlay .slide-content {
-    width: 55%; display: flex; flex-direction: column; justify-content: center;
-}
-
-#intro-overlay .slide-badge {
-    align-self: flex-start;
-    background: rgba(139, 92, 246, 0.15);
-    border: 1px solid var(--primary);
-    color: #c084fc; padding: 6px 12px; border-radius: 20px;
-    font-size: 0.85rem; font-weight: 600; margin-bottom: 20px;
-    text-transform: uppercase; letter-spacing: 1px;
-    box-shadow: var(--glow-purple);
-}
-
-#intro-overlay .slide-content h2 {
-    font-size: clamp(2rem, 3vw, 2.5rem); font-weight: 850; line-height: 1.2;
-    margin-bottom: 20px; color: var(--text);
-}
-
-#intro-overlay .gradient-text {
-    background: linear-gradient(135deg, #c084fc 0%, #22d3ee 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-}
-
-#intro-overlay .slide-content p {
-    font-size: 1.1rem; color: var(--text-muted); line-height: 1.6;
-}
-
-#intro-overlay .slide-visual {
-    width: 40%; height: 100%; display: flex; align-items: center;
-    justify-content: center; position: relative;
-}
-
-#intro-overlay .glowing-globe {
-    width: 180px; height: 180px; border-radius: 50%;
-    background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
-    position: relative; animation: intro-pulse-soft 3s infinite alternate;
-    box-shadow: var(--glow-purple);
-}
-
-#intro-overlay .glowing-globe::after {
-    content: ''; position: absolute; top: -10px; left: -10px; right: -10px; bottom: -10px;
-    border: 2px dashed var(--secondary); border-radius: 50%;
-    animation: intro-rotate 20s linear infinite;
-}
-
-#intro-overlay .main-icon-large {
-    font-size: 5rem; color: #ffffff; position: absolute;
-    top: 50%; left: 50%; transform: translate(-50%, -50%);
-    filter: drop-shadow(0 0 20px var(--secondary));
-}
-
-#intro-overlay .e-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; width: 100%;
-}
-
-#intro-overlay .e-card {
-    background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 12px; padding: 20px; text-align: center;
-    transition: all 0.3s ease; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-}
-
-#intro-overlay .e-card i {
-    font-size: 2rem; margin-bottom: 10px;
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-}
-
-#intro-overlay .e-card span {
-    display: block; font-size: 0.9rem; font-weight: 700; color: #fff;
-}
-
-#intro-overlay .market-sync {
-    width: 200px; height: 200px; position: relative;
-}
-
-#intro-overlay .market-center {
-    width: 70px; height: 70px; background: var(--card-bg);
-    border: 2px solid var(--secondary); border-radius: 50%;
-    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    display: flex; align-items: center; justify-content: center;
-    z-index: 5; box-shadow: var(--glow-cyan);
-}
-
-#intro-overlay .market-center i {
-    font-size: 1.8rem; color: var(--secondary);
-}
-
-#intro-overlay .logo-bubble {
-    width: 45px; height: 45px; background: #ffffff; border-radius: 50%;
-    position: absolute; display: flex; align-items: center; justify-content: center;
-    padding: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-    animation: intro-float 4s infinite ease-in-out;
-}
-
-#intro-overlay .logo-bubble img { width: 100%; height: 100%; object-fit: contain; }
-#intro-overlay .bubble-1 { top: 10px; left: 10px; animation-delay: 0s; }
-#intro-overlay .bubble-2 { top: 10px; right: 10px; animation-delay: 1s; }
-#intro-overlay .bubble-3 { bottom: 10px; left: 10px; animation-delay: 2s; }
-#intro-overlay .bubble-4 { bottom: 10px; right: 10px; animation-delay: 3s; }
-
-#intro-overlay .ai-brain-container {
-    position: relative; width: 100%; height: 100%; display: flex;
-    align-items: center; justify-content: center;
-}
-
-#intro-overlay .ai-brain-container i {
-    font-size: 8rem; color: var(--primary);
-    filter: drop-shadow(0 0 30px rgba(139, 92, 246, 0.6));
-    animation: intro-pulse-soft 2s infinite alternate;
-}
-
-#intro-overlay .final-badge-wrap {
-    display: flex; flex-direction: column; align-items: center; gap: 15px;
-}
-
-#intro-overlay .final-logo {
-    font-size: 2.2rem; font-weight: 800; color: #ffffff;
-}
-
-#intro-overlay .final-logo span { color: var(--secondary); }
-
-#intro-overlay .etbis-badge {
-    background: rgba(16, 185, 129, 0.1); border: 1px solid #10b981; color: #34d399;
-    padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 700;
-    display: flex; align-items: center; gap: 8px;
-}
-
-#intro-overlay .player-controls {
-    margin-top: 30px; display: flex; gap: 25px; align-items: center; justify-content: center;
-    z-index: 100;
-}
-
-#intro-overlay .control-btn {
-    background: linear-gradient(135deg, var(--primary), #7c3aed);
-    border: none; color: #ffffff; padding: 12px 24px; border-radius: 30px;
-    font-size: 1rem; font-weight: 700; cursor: pointer; display: flex;
-    align-items: center; gap: 8px; box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3);
-    transition: all 0.3s ease; font-family: 'Outfit', sans-serif;
-}
-
-#intro-overlay .control-btn:hover {
-    transform: translateY(-2px); box-shadow: 0 15px 25px rgba(139, 92, 246, 0.5);
-}
-
-#intro-overlay .control-btn.secondary-btn {
-    background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: none;
-}
-
-#intro-overlay .control-btn.secondary-btn:hover {
-    background: rgba(255, 255, 255, 0.15); box-shadow: none;
-}
-
-@keyframes intro-pulse-soft {
-    0% { transform: scale(0.98); opacity: 0.85; }
-    100% { transform: scale(1.02); opacity: 1; }
-}
-@keyframes intro-rotate {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-@keyframes intro-float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-}
-
-@media (max-width: 768px) {
-    /* Video kutusu: aspect-ratio kaldır, ekranı iyi kullansın */
-    #intro-overlay .video-player {
-        aspect-ratio: unset !important;
-        height: auto;
-        min-height: 60vh;
-        max-height: 70vh;
-        border-radius: 12px;
-        overflow-y: auto;
-    }
-
-    /* Slide: dikey yığın */
-    #intro-overlay .slide {
-        flex-direction: column;
-        padding: 50px 16px 16px;
-        text-align: center;
-        align-items: center;
-        justify-content: flex-start;
-        height: auto;
-        min-height: 60vh;
-        gap: 12px;
-    }
-
-    /* Yazı alanı tam genişlik */
-    #intro-overlay .slide-content {
-        width: 100%;
-        align-items: center;
-        text-align: center;
-    }
-
-    /* Başlık */
-    #intro-overlay .slide-content h2 {
-        font-size: 1.4rem !important;
-        margin-bottom: 8px;
-        line-height: 1.25;
-    }
-
-    /* Paragraf */
-    #intro-overlay .slide-content p {
-        font-size: 0.85rem !important;
-        line-height: 1.5;
-        margin-bottom: 0;
-    }
-
-    /* Badge */
-    #intro-overlay .slide-badge {
-        font-size: 0.65rem;
-        padding: 4px 10px;
-        margin-bottom: 10px;
-        align-self: center;
-    }
-
-    /* Görsel — küçültülmüş ama görünür */
-    #intro-overlay .slide-visual {
-        display: flex !important;
-        width: 100%;
-        height: 130px;
-        justify-content: center;
-        align-items: center;
-        position: static;
-    }
-
-    #intro-overlay .glowing-globe { width: 90px; height: 90px; }
-    #intro-overlay .main-icon-large { font-size: 2.2rem; }
-    #intro-overlay .e-grid { grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
-    #intro-overlay .e-card { padding: 8px; }
-    #intro-overlay .e-card i { font-size: 1.2rem; margin-bottom: 4px; }
-    #intro-overlay .e-card span { font-size: 0.75rem; }
-    #intro-overlay .market-sync { width: 110px; height: 110px; }
-    #intro-overlay .market-center { width: 42px; height: 42px; }
-    #intro-overlay .market-center i { font-size: 1rem; }
-    #intro-overlay .logo-bubble { width: 28px; height: 28px; padding: 5px; }
-    #intro-overlay .ai-brain-container i { font-size: 4rem; }
-    #intro-overlay .final-logo { font-size: 1.3rem; }
-    #intro-overlay .final-badge-wrap { gap: 10px; }
-
-    /* İlerleme çubukları */
-    #intro-overlay .progress-container {
-        top: 10px;
-        left: 3%;
-        width: 94%;
-    }
-
-    /* Butonlar alt alta, tam genişlik */
-    #intro-overlay .player-controls {
-        flex-direction: column;
-        width: 100%;
-        max-width: 100%;
-        gap: 10px;
-        margin-top: 14px;
-        padding: 0 8px;
-    }
-    #intro-overlay .control-btn {
-        width: 100%;
-        justify-content: center;
-        padding: 13px 20px;
-        font-size: 0.95rem;
-        border-radius: 12px;
-    }
-}
-
-/* Kapat butonu - Sağ üstte dışarıda veya player içinde sağ üstte */
-#intro-overlay .close-overlay-btn {
-    position: absolute; top: 15px; right: 15px;
-    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
-    color: #fff; padding: 6px 14px; border-radius: 20px;
-    font-size: 0.85rem; font-weight: 600; cursor: pointer; z-index: 1000;
-    transition: all 0.2s; display: flex; align-items: center; gap: 6px;
-}
-#intro-overlay .close-overlay-btn:hover { background: rgba(255,255,255,0.2); }
-</style>
-
-<div id="intro-overlay">
-    <div class="ambient-glow-1"></div>
-    <div class="ambient-glow-2"></div>
-
-    <div class="video-player">
-        <button class="close-overlay-btn" onclick="closeIntroOverlay()">
-            Geç <i class="fas fa-forward"></i>
-        </button>
-
-        <div class="progress-container">
-            <div class="progress-bar-wrapper"><div class="progress-bar-fill" id="fill-0"></div></div>
-            <div class="progress-bar-wrapper"><div class="progress-bar-fill" id="fill-1"></div></div>
-            <div class="progress-bar-wrapper"><div class="progress-bar-fill" id="fill-2"></div></div>
-            <div class="progress-bar-wrapper"><div class="progress-bar-fill" id="fill-3"></div></div>
-            <div class="progress-bar-wrapper"><div class="progress-bar-fill" id="fill-4"></div></div>
-        </div>
-
-        <!-- Slide 1: Giriş -->
-        <div class="slide active" id="slide-0">
-            <div class="slide-content">
-                <span class="slide-badge">✓ Dijital Çözüm Ortağınız</span>
-                <h2>Dijital Dünyada <span class="gradient-text">Sınırları Kaldırın</span></h2>
-                <p>E-Dönüşüm ürünlerinden pazaryeri entegrasyonlarına, ERP hizmetlerinden yapay zeka destekli kurumsal iş çözümlerine kadar işletmenizin tüm teknolojik altyapısını tek bir çatı altında birleştiriyoruz.</p>
-            </div>
-            <div class="slide-visual">
-                <div class="glowing-globe"></div>
-                <i class="fas fa-microchip main-icon-large"></i>
-            </div>
-        </div>
-
-        <!-- Slide 2: E-Dönüşüm -->
-        <div class="slide" id="slide-1">
-            <div class="slide-content">
-                <span class="slide-badge">Yasal e-Uyum Çözümleri</span>
-                <h2>Hızlı ve Güvenli <span class="gradient-text">e-Dönüşüm</span></h2>
-                <p>E-Fatura, E-Arşiv, E-İmza, KEP ve Mali Mühür başvurularınızı dakikalar içinde tamamlıyoruz. Kağıtsız ofis konforuna geçerek operasyonel hızınızı maksimuma çıkarın.</p>
-            </div>
-            <div class="slide-visual">
-                <div class="e-grid">
-                    <div class="e-card"><i class="fas fa-file-invoice"></i><span>E-Fatura</span></div>
-                    <div class="e-card"><i class="fas fa-pen-fancy"></i><span>E-İmza</span></div>
-                    <div class="e-card"><i class="fas fa-shield-halved"></i><span>Mali Mühür</span></div>
-                    <div class="e-card"><i class="fas fa-envelope-open-text"></i><span>KEP</span></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Slide 3: Pazaryeri -->
-        <div class="slide" id="slide-2">
-            <div class="slide-content">
-                <span class="slide-badge">Çoklu Kanal Satış Gücü</span>
-                <h2>Gelişmiş <span class="gradient-text">Pazaryeri Entegrasyonu</span></h2>
-                <p>Trendyol, Hepsiburada, Amazon, N11 ve diğer tüm popüler pazaryerlerindeki sipariş, stok ve fiyatlarınızı tek bir panelden yönetin. Çift satışları engelleyin, stok hatasını sıfıra indirin.</p>
-            </div>
-            <div class="slide-visual">
-                <div class="market-sync">
-                    <div class="market-center"><i class="fas fa-sync-alt fa-spin"></i></div>
-                    <div class="logo-bubble bubble-1"><img src="images/marketplaces/trendyol.png" alt="Trendyol"></div>
-                    <div class="logo-bubble bubble-2"><img src="images/marketplaces/hepsiburada.webp" alt="Hepsiburada"></div>
-                    <div class="logo-bubble bubble-3"><img src="images/marketplaces/amazon.svg" alt="Amazon"></div>
-                    <div class="logo-bubble bubble-4"><img src="images/marketplaces/n11.jpg" alt="N11"></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Slide 4: AI Çözümler -->
-        <div class="slide" id="slide-3">
-            <div class="slide-content">
-                <span class="slide-badge">Yapay Zeka Teknolojisi</span>
-                <h2>Yapay Zeka Destekli <span class="gradient-text">İş Çözümleri</span></h2>
-                <p>İşletmenizi sadece dijitalleştirmiyoruz, aynı zamanda akıllandırıyoruz. Akıllı stok tahminleri, otomatik veri analizleri ve yapay zeka entegrasyonlarımızla verimliliğinizi artırın.</p>
-            </div>
-            <div class="slide-visual">
-                <div class="ai-brain-container">
-                    <i class="fas fa-brain"></i>
-                </div>
-            </div>
-        </div>
-
-        <!-- Slide 5: Kapanış -->
-        <div class="slide" id="slide-4">
-            <div class="slide-content">
-                <span class="slide-badge">Hemen Bugün Başlayın</span>
-                <h2>Geleceğe <span class="gradient-text">Adım Atın</span></h2>
-                <p>Güvenli altyapımız, 7/24 teknik desteğimiz ve kurumsal çözümlerimizle işinizi büyütmeye odaklanın. Kurumsal IT ve e-Dönüşümde doğru adres.</p>
-            </div>
-            <div class="slide-visual">
-                <div class="final-badge-wrap">
-                    <div class="final-logo">Kurumsal<span>Tedarikçi</span></div>
-                    <div class="etbis-badge"><i class="fas fa-shield-halved"></i> ETBİS KAYITLI</div>
-                    <div style="font-size: 1.1rem; font-weight: bold; color: var(--secondary);">www.tedarikci.org.tr</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Controls -->
-    <div class="player-controls">
-        <button class="control-btn" id="introPlayBtn"><i class="fas fa-play"></i> Tanıtımı Başlat</button>
-        <button class="control-btn secondary-btn" onclick="closeIntroOverlay()"><i class="fas fa-times"></i> Siteye Geç</button>
-    </div>
-</div>
-
-<script>
-(function() {
-    if (sessionStorage.getItem('introShown')) {
-        const overlay = document.getElementById('intro-overlay');
-        if(overlay) overlay.style.display = 'none';
-        return;
-    }
-
-    const audioFiles = ['audio/ses1.mp3','audio/ses2.mp3','audio/ses3.mp3','audio/ses4.mp3','audio/ses5.mp3'];
-    let currentSlide = 0;
-    let isPlaying = false;
-    let currentAudio = null;
-    const playBtn = document.getElementById('introPlayBtn');
-
-    function playAudioForSlide(index) {
-        if (currentAudio) {
-            currentAudio.pause();
-            currentAudio.currentTime = 0;
-        }
-
-        currentAudio = new Audio(audioFiles[index]);
-        
-        currentAudio.addEventListener('ended', () => {
-            setTimeout(nextSlide, 800);
-        });
-
-        currentAudio.addEventListener('timeupdate', () => {
-            if (!isPlaying) return;
-            const percent = (currentAudio.currentTime / currentAudio.duration) * 100;
-            const fillBar = document.getElementById(`fill-${index}`);
-            if (fillBar) fillBar.style.width = `${percent}%`;
-        });
-
-        if (isPlaying) {
-            currentAudio.play().catch(e => {
-                isPlaying = false;
-                if(playBtn) playBtn.innerHTML = '<i class="fas fa-play"></i> Tanıtımı Başlat';
-            });
-        }
-    }
-
-    function showSlide(index) {
-        document.querySelectorAll('#intro-overlay .slide').forEach(s => s.classList.remove('active'));
-        const currentElement = document.getElementById(`slide-${index}`);
-        if(currentElement) currentElement.classList.add('active');
-        
-        for (let i = 0; i < 5; i++) {
-            const fill = document.getElementById(`fill-${i}`);
-            if(fill) {
-                if (i < index) fill.style.width = '100%';
-                if (i >= index) fill.style.width = '0%';
-            }
-        }
-        playAudioForSlide(index);
-    }
-
-    function nextSlide() {
-        if (!isPlaying) return;
-        currentSlide++;
-        if (currentSlide >= 5) {
-            closeIntroOverlay();
-            return;
-        }
-        showSlide(currentSlide);
-    }
-
-    window.closeIntroOverlay = function() {
-        sessionStorage.setItem('introShown', '1');
-        isPlaying = false;
-        if (currentAudio) currentAudio.pause();
-        const overlay = document.getElementById('intro-overlay');
-        if(overlay) {
-            overlay.style.opacity = '0';
-            overlay.style.visibility = 'hidden';
-            setTimeout(() => { overlay.style.display = 'none'; }, 800);
-        }
-    };
-
-    if(playBtn) {
-        playBtn.addEventListener('click', () => {
-            if (isPlaying) {
-                isPlaying = false;
-                playBtn.innerHTML = '<i class="fas fa-play"></i> Tanıtıma Devam Et';
-                if (currentAudio) currentAudio.pause();
-            } else {
-                isPlaying = true;
-                playBtn.innerHTML = '<i class="fas fa-pause"></i> Tanıtımı Duraklat';
-                if (currentAudio && currentAudio.currentTime > 0) {
-                    currentAudio.play().catch(e => console.log(e));
-                } else {
-                    showSlide(currentSlide);
-                }
-            }
-        });
-    }
-
-    // İlk slaytı hazırla
-    showSlide(0);
-})();
-</script>
-<!-- ===== /TANITIM INTRO OVERLAY ===== -->
 
 
 
@@ -637,9 +88,17 @@
 <section class="hero">
     <div class="container hero-container">
         <div class="hero-content animate-up">
-            <span class="badge">✓ Kurumsal Tedarikçi & Dijital Çözüm Ortağınız</span>
-            <h1>Dijital Dünyada <br><span class="gradient-text">Sınırları Ortadan Kaldırın</span></h1>
-            <p>E-Dönüşüm ürünlerinden pazaryeri entegrasyonlarına, ERP hizmetlerinden yapay zeka destekli iş çözümlerine kadar işletmenizin tüm teknolojik ihtiyaçlarını tek bir çatı altında birleştiriyoruz.</p>
+            <span class="badge" style="background: rgba(37, 99, 235, 0.1); color: #2563eb; border-color: #2563eb;">✓ Kurumsal Tedarikçi & Dijital Çözüm Ortağınız</span>
+            <h1>Dijital Dünyada <br><span style="color: #2563eb;">Sınırları Ortadan Kaldırın</span></h1>
+            <p>İşletmenizi sadece dijitalleştirmiyoruz, aynı zamanda akıllandırıyoruz. Firmanızın tüm ihtiyaçlarını tek çatı altında topluyoruz:</p>
+            <ul style="list-style: none; padding: 0; color: #475569; margin-bottom: 25px; text-align: left; font-size: 0.95rem; line-height: 1.6;">
+                <li style="margin-bottom: 8px;"><i class="fas fa-check-circle" style="color: #2563eb; margin-right: 8px;"></i> <strong>Yapay Zeka Sekreteri:</strong> Gelen çağrıları karşılayan sanal asistan.</li>
+                <li style="margin-bottom: 8px;"><i class="fas fa-check-circle" style="color: #2563eb; margin-right: 8px;"></i> <strong>Fatura Entegrasyonu:</strong> E-Fatura ve E-Arşiv sistemlerine tam uyum.</li>
+                <li style="margin-bottom: 8px;"><i class="fas fa-check-circle" style="color: #2563eb; margin-right: 8px;"></i> <strong>Sanal POS Entegrasyonu:</strong> Kredi kartı ile hızlı ve güvenli tahsilat.</li>
+                <li style="margin-bottom: 8px;"><i class="fas fa-check-circle" style="color: #2563eb; margin-right: 8px;"></i> <strong>WhatsApp Otomasyonu:</strong> Otomatik bildirimler ve akıllı mesajlar.</li>
+                <li style="margin-bottom: 8px;"><i class="fas fa-check-circle" style="color: #2563eb; margin-right: 8px;"></i> <strong>Google İşletme:</strong> Haritalar SEO'su ve kurumsal itibar yönetimi.</li>
+                <li style="margin-bottom: 8px;"><i class="fas fa-check-circle" style="color: #2563eb; margin-right: 8px;"></i> <strong>Kurumsal Web & E-Posta:</strong> Size özel tasarımlar ve mail adresleri.</li>
+            </ul>
             
             <div class="hero-buttons">
                 <a class="btn btn-primary" href="urunler.html">Ürünleri İnceleyin <i class="fas fa-arrow-right"></i></a>
@@ -753,18 +212,22 @@
 <section class="ai-section">
     <div class="container ai-container">
         <div class="ai-content animate-up">
-            <span class="ai-badge">Yeni Nesil Teknoloji</span>
-            <h2>Yapay Zeka Destekli İş Çözümleri</h2>
-            <p>İşletmenizi sadece dijitalleştirmiyoruz, aynı zamanda akıllandırıyoruz. Veri analitiği ve yapay zeka entegrasyonlarımızla satış tahminleri yapabilir, müşteri davranışlarını analiz edebilir ve operasyonel verimliliğinizi %40'a kadar artırabilirsiniz.</p>
+            <span class="ai-badge">Yeni Nesil Teknoloji & Dijital Dönüşüm</span>
+            <h2>Yapay Zeka Destekli İş Çözümleri & Entegrasyonlar</h2>
+            <p>İşletmenizi sadece dijitalleştirmiyoruz, aynı zamanda akıllandırıyoruz. Firmanızın tüm ihtiyaçlarını tek çatı altında topluyoruz.</p>
             <ul style="list-style: none; padding: 0; color: rgba(255,255,255,0.7); margin-bottom: 30px;">
-                <li style="margin-bottom: 10px;"><i class="fas fa-check-circle" style="color: #818cf8; margin-right: 10px;"></i> Akıllı Stok Yönetimi</li>
-                <li style="margin-bottom: 10px;"><i class="fas fa-check-circle" style="color: #818cf8; margin-right: 10px;"></i> Otomatik Müşteri Destek Sistemleri</li>
-                <li style="margin-bottom: 10px;"><i class="fas fa-check-circle" style="color: #818cf8; margin-right: 10px;"></i> Veri Odaklı Karar Destek Mekanizmaları</li>
+                <li style="margin-bottom: 10px;"><i class="fas fa-robot" style="color: #818cf8; margin-right: 10px;"></i> <strong>Yapay Zeka Sekreteri:</strong> Gelen çağrıları karşılayan sanal asistan.</li>
+                <li style="margin-bottom: 10px;"><i class="fas fa-file-invoice-dollar" style="color: #818cf8; margin-right: 10px;"></i> <strong>Fatura Entegrasyonu:</strong> E-Fatura ve E-Arşiv sistemlerine tam uyum.</li>
+                <li style="margin-bottom: 10px;"><i class="fas fa-credit-card" style="color: #818cf8; margin-right: 10px;"></i> <strong>Sanal POS Entegrasyonu:</strong> Kredi kartı ile hızlı ve güvenli tahsilat altyapısı.</li>
+                <li style="margin-bottom: 10px;"><i class="fab fa-whatsapp" style="color: #818cf8; margin-right: 10px;"></i> <strong>WhatsApp Otomasyonu & İçerik:</strong> Otomatik bildirimler ve satış artırıcı akıllı mesaj içerikleri.</li>
+                <li style="margin-bottom: 10px;"><i class="fab fa-google" style="color: #818cf8; margin-right: 10px;"></i> <strong>Google İşletme Yönetimi:</strong> Haritalar SEO'su ve kurumsal itibar (yorum) yönetimi.</li>
+                <li style="margin-bottom: 10px;"><i class="fas fa-globe" style="color: #818cf8; margin-right: 10px;"></i> <strong>Kurumsal Web Sitesi:</strong> Size özel, SEO uyumlu ve modern tasarımlar.</li>
+                <li style="margin-bottom: 10px;"><i class="fas fa-envelope" style="color: #818cf8; margin-right: 10px;"></i> <strong>Kurumsal E-Posta:</strong> Şirket adınıza özel profesyonel mail adresleri.</li>
             </ul>
-            <a class="btn btn-primary" href="teklif.html" style="background: #ffffff; color: var(--primary);">AI Çözümleri İçin Teklif Al</a>
+            <a class="btn btn-primary" href="teklif.html" style="background: #ffffff; color: var(--primary);">Bu Çözümler İçin Teklif Al</a>
         </div>
         <div class="ai-visual animate-right delay-2" style="text-align: center;">
-            <i class="fas fa-brain" style="font-size: 15rem; color: #818cf8; filter: drop-shadow(0 0 30px rgba(129, 140, 248, 0.5)); animation: pulse-soft 3s infinite;"></i>
+            <i class="fas fa-microchip" style="font-size: 15rem; color: #818cf8; filter: drop-shadow(0 0 30px rgba(129, 140, 248, 0.5)); animation: pulse-soft 3s infinite;"></i>
         </div>
     </div>
 </section>

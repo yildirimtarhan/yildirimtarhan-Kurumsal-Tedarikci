@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Siparişlerim - Kurumsal Tedarikçi</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=2">
     <link rel="stylesheet" href="css/mobile.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -560,6 +560,18 @@
             }
         }
     </style>
+
+    <!-- SEO & Social Meta Tags -->
+    <meta name="keywords" content="e-fatura, e-imza, mali mühür, e-defter, kep, e-dönüşüm, kurumsal tedarikçi">
+    <meta name="author" content="Kurumsal Tedarikçi">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Kurumsal Tedarikçi - Dijital Dönüşümde Güvenilir Çözüm Ortağınız">
+    <meta property="og:description" content="E-Fatura, E-İmza, Mali Mühür ve kurumsal IT çözümleriyle işletmenizi geleceğe taşıyoruz.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.tedarikci.org.tr">
+    <meta property="og:image" content="https://www.tedarikci.org.tr/kurumsal-tedarikci-logo.jpeg">
+    <meta name="twitter:card" content="summary_large_image">
+
 </head>
 <body>
 
@@ -843,6 +855,9 @@
                                             <p>Adet: ${item.adet || item.quantity || 1}</p>
                                         </div>
                                         <div class="item-price">₺${((item.fiyat || item.price || 0) * (item.adet || item.quantity || 1)).toLocaleString('tr-TR')}</div>
+                                        <div class="item-actions" style="margin-left: auto; padding-left: 15px;">
+                                            <button onclick="openReturnModal('${order._id}', '${item.ad || item.name}')" class="btn-return" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: bold;"><i class="fas fa-undo"></i> İade/İptal Et</button>
+                                        </div>
                                     </div>
                                 `).join('')}
                             </div>
@@ -991,5 +1006,67 @@
 <script src="js/corp-info.js"></script>
 <script src="js/cookie-consent.js"></script>
 <script src="js/main.js"></script>
+
+<!-- RETURN MODAL -->
+<div id="returnModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 10000; align-items: center; justify-content: center;">
+    <div style="background: white; padding: 25px; border-radius: 12px; max-width: 400px; width: 90%;">
+        <h3 style="margin-top: 0;">İade / İptal Talebi Oluştur</h3>
+        <p id="returnProductName" style="color: #64748b; font-size: 14px;"></p>
+        <div style="margin-top: 15px;">
+            <label style="display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px;">Talep Türü:</label>
+            <select id="returnType" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                <option value="return">Ürün İadesi</option>
+                <option value="cancellation">Sipariş İptali</option>
+            </select>
+        </div>
+        <div style="margin-top: 15px;">
+            <label style="display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px;">Açıklama / Neden:</label>
+            <textarea id="returnReason" rows="3" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; resize: vertical;" placeholder="Lütfen nedenini kısaca belirtin..."></textarea>
+        </div>
+        <input type="hidden" id="returnOrderId">
+        <div style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px;">
+            <button onclick="closeReturnModal()" style="padding: 10px 15px; border-radius: 8px; border: 1px solid #e2e8f0; background: white; cursor: pointer;">Vazgeç</button>
+            <button onclick="submitReturnRequest()" style="padding: 10px 15px; border-radius: 8px; border: none; background: #ef4444; color: white; cursor: pointer; font-weight: bold;">Talebi Gönder</button>
+        </div>
+    </div>
+</div>
+<script>
+function openReturnModal(orderId, productName) {
+    document.getElementById('returnOrderId').value = orderId;
+    document.getElementById('returnProductName').textContent = "Ürün: " + productName;
+    document.getElementById('returnModal').style.display = 'flex';
+}
+function closeReturnModal() {
+    document.getElementById('returnModal').style.display = 'none';
+    document.getElementById('returnReason').value = '';
+}
+async function submitReturnRequest() {
+    const orderId = document.getElementById('returnOrderId').value;
+    const requestType = document.getElementById('returnType').value;
+    const reason = document.getElementById('returnReason').value;
+
+    if(!reason) { alert("Lütfen açıklama giriniz."); return; }
+
+    const token = localStorage.getItem("token") || sessionStorage.getItem("token");
+    try {
+        const res = await fetch("/api/returns", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+            body: JSON.stringify({ orderId, requestType, reason })
+        });
+        const data = await res.json();
+        if(data.success) {
+            alert("Talebiniz başarıyla alındı.");
+            closeReturnModal();
+        } else {
+            alert(data.message || "Hata oluştu.");
+        }
+    } catch(err) {
+        console.error(err);
+        alert("Bir hata oluştu.");
+    }
+}
+</script>
+
 </body>
 </html>

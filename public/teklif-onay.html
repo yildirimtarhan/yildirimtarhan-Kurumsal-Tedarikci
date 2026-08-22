@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teklif İnceleme & Onay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- SEO & Social Meta Tags -->
+    <meta name="keywords" content="e-fatura, e-imza, mali mühür, e-defter, kep, e-dönüşüm, kurumsal tedarikçi">
+    <meta name="author" content="Kurumsal Tedarikçi">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Kurumsal Tedarikçi - Dijital Dönüşümde Güvenilir Çözüm Ortağınız">
+    <meta property="og:description" content="E-Fatura, E-İmza, Mali Mühür ve kurumsal IT çözümleriyle işletmenizi geleceğe taşıyoruz.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.tedarikci.org.tr">
+    <meta property="og:image" content="https://www.tedarikci.org.tr/kurumsal-tedarikci-logo.jpeg">
+    <meta name="twitter:card" content="summary_large_image">
+
+</head>
+<body class="bg-slate-100 font-sans min-h-screen py-10">
+    
+    <div class="max-w-4xl mx-auto px-4" id="mainContainer">
+        <!-- Yükleniyor -->
+        <div id="loader" class="text-center py-20">
+            <i class="fas fa-circle-notch fa-spin text-4xl text-blue-600 mb-4"></i>
+            <p class="text-slate-600 font-medium">Teklif bilgileriniz yükleniyor...</p>
+        </div>
+
+        <!-- Teklif Kartı -->
+        <div id="teklifCard" class="bg-white rounded-2xl shadow-xl overflow-hidden hidden">
+            
+            <!-- Üst Başlık / Durum -->
+            <div class="bg-slate-900 text-white p-6 md:p-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <h1 class="text-2xl font-bold">FİYAT TEKLİFİ</h1>
+                    <p class="text-slate-400 mt-1" id="lblTeklifNo">Teklif No: Yükleniyor...</p>
+                </div>
+                <div class="text-center md:text-right">
+                    <p class="text-sm text-slate-400">Tarih</p>
+                    <p class="font-semibold" id="lblTarih">-</p>
+                </div>
+                <div id="durumBadgeContainer"></div>
+            </div>
+
+            <div class="p-6 md:p-8">
+                <!-- Firma ve Müşteri -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 border-b border-slate-200 pb-8 mb-8">
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-2">Gönderen</h3>
+                        <p class="font-bold text-lg text-slate-800">Kurumsal Tedarikçi A.Ş.</p>
+                        <p class="text-slate-600 text-sm mt-1">Kozyatağı Mah. Kaya Sok. No:1<br>Kadıköy / İstanbul</p>
+                        <p class="text-slate-600 text-sm mt-1">info@kurumsal.com</p>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-2">Sayın İlgili / Firma</h3>
+                        <p class="font-bold text-lg text-slate-800" id="lblAliciUnvan">-</p>
+                        <p class="text-slate-600 text-sm mt-1" id="lblAliciAdres">-</p>
+                    </div>
+                </div>
+
+                <!-- Tablo -->
+                <div class="overflow-x-auto mb-8">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-600 text-sm border-b border-slate-200">
+                                <th class="p-3 font-semibold">Ürün / Hizmet Açıklaması</th>
+                                <th class="p-3 font-semibold text-center">Miktar</th>
+                                <th class="p-3 font-semibold text-right">Birim Fiyat</th>
+                                <th class="p-3 font-semibold text-right">KDV</th>
+                                <th class="p-3 font-semibold text-right">Tutar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="kalemlerBody" class="text-sm text-slate-800 divide-y divide-slate-100">
+                            <!-- JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Alt Toplamlar ve Şartlar -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">Şartlar ve Açıklamalar</h3>
+                        <div class="text-slate-600 text-sm bg-slate-50 p-4 rounded-lg border border-slate-200 whitespace-pre-line" id="lblSartlar">
+                            -
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-6 border border-slate-200">
+                        <div class="flex justify-between pb-2 mb-2">
+                            <span class="text-slate-600 font-medium">Ara Toplam</span>
+                            <span class="text-slate-800 font-bold" id="lblMatrah">0,00</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-200 pb-3 mb-3">
+                            <span class="text-slate-600 font-medium">KDV Toplamı</span>
+                            <span class="text-slate-800 font-bold" id="lblKdv">0,00</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-800 font-bold text-lg">Genel Toplam</span>
+                            <span class="text-blue-600 font-black text-2xl" id="lblToplam">0,00</span>
+                        </div>
+                        <p class="text-xs text-right text-slate-500 mt-2" id="lblKurBilgisi"></p>
+                    </div>
+                </div>
+
+                <!-- Onay / Red İşlemleri -->
+                <div id="aksiyonAlani" class="mt-10 border-t border-slate-200 pt-8 hidden">
+                    <h3 class="text-center text-lg font-bold text-slate-800 mb-6">Teklifi Nasıl Değerlendiriyorsunuz?</h3>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4 max-w-md mx-auto">
+                        <button onclick="yanitVer('onay')" class="flex-1 bg-green-500 hover:bg-green-600 text-white py-3 rounded-lg font-bold text-lg transition-colors shadow-md flex items-center justify-center gap-2">
+                            <i class="fas fa-check-circle"></i> Onaylıyorum
+                        </button>
+                        <button onclick="document.getElementById('redModal').classList.remove('hidden')" class="flex-1 bg-red-500 hover:bg-red-600 text-white py-3 rounded-lg font-bold text-lg transition-colors shadow-md flex items-center justify-center gap-2">
+                            <i class="fas fa-times-circle"></i> Reddediyorum
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Geçersiz Link Hatası -->
+        <div id="errorCard" class="bg-red-50 border border-red-200 text-red-600 p-8 rounded-2xl text-center hidden mt-10">
+            <i class="fas fa-exclamation-triangle text-5xl mb-4"></i>
+            <h2 class="text-2xl font-bold mb-2">Bağlantı Geçersiz</h2>
+            <p>Bu teklif silinmiş veya bağlantı hatalı kopyalanmış olabilir.</p>
+        </div>
+    </div>
+
+    <!-- Red Notu Modalı -->
+    <div id="redModal" class="fixed inset-0 bg-slate-900 bg-opacity-50 z-50 hidden flex items-center justify-center px-4">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-md p-6">
+            <h3 class="text-xl font-bold text-slate-800 mb-2">Teklifi Reddet</h3>
+            <p class="text-slate-600 text-sm mb-4">Size daha iyi hizmet verebilmemiz için (isteğe bağlı olarak) reddetme sebebinizi veya revize talebinizi belirtebilirsiniz:</p>
+            <textarea id="txtRedNotu" rows="4" class="w-full border border-slate-300 rounded-lg p-3 outline-none focus:border-red-500 mb-4" placeholder="Fiyat yüksek, miktar yanlış vb..."></textarea>
+            <div class="flex justify-end gap-3">
+                <button onclick="document.getElementById('redModal').classList.add('hidden')" class="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg font-semibold">İptal</button>
+                <button onclick="yanitVer('red')" class="px-4 py-2 bg-red-600 text-white rounded-lg font-bold hover:bg-red-700">Reddi Onayla</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const token = urlParams.get('token');
+        let currentTeklif = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if(!token) {
+                showError();
+                return;
+            }
+            fetchTeklif();
+        });
+
+        async function fetchTeklif() {
+            try {
+                const res = await fetch(`/api/teklif/public/${token}`);
+                const json = await res.json();
+                
+                if(json.success) {
+                    currentTeklif = json.data;
+                    renderTeklif(currentTeklif);
+                } else {
+                    showError();
+                }
+            } catch(e) {
+                showError();
+            }
+        }
+
+        function formatMoney(amount, currency) {
+            return new Intl.NumberFormat('tr-TR', { style: 'currency', currency: currency }).format(amount);
+        }
+
+        function renderTeklif(t) {
+            document.getElementById('loader').classList.add('hidden');
+            document.getElementById('teklifCard').classList.remove('hidden');
+
+            document.getElementById('lblTeklifNo').innerText = `Teklif No: ${t.teklifNo}`;
+            document.getElementById('lblTarih').innerText = new Date(t.teklifTarihi).toLocaleDateString('tr-TR');
+            document.getElementById('lblAliciUnvan').innerText = t.aliciUnvan;
+            document.getElementById('lblAliciAdres').innerText = t.aliciAdres || '-';
+            document.getElementById('lblSartlar').innerText = t.sartlarVeAciklamalar || 'Özel bir şart belirtilmemiştir.';
+
+            // Durum Badge
+            let badge = '';
+            if(t.durum === 'BEKLİYOR') badge = '<span class="bg-blue-500 text-white px-4 py-2 rounded-full font-bold text-sm tracking-widest shadow-inner shadow-blue-700">BEKLİYOR</span>';
+            else if(t.durum === 'ONAYLANDI') badge = '<span class="bg-green-500 text-white px-4 py-2 rounded-full font-bold text-sm tracking-widest shadow-inner shadow-green-700"><i class="fas fa-check"></i> ONAYLANDI</span>';
+            else if(t.durum === 'REDDEDİLDİ') badge = '<span class="bg-red-500 text-white px-4 py-2 rounded-full font-bold text-sm tracking-widest shadow-inner shadow-red-700"><i class="fas fa-times"></i> REDDEDİLDİ</span>';
+            else badge = `<span class="bg-slate-500 text-white px-4 py-2 rounded-full font-bold text-sm tracking-widest">${t.durum}</span>`;
+            
+            document.getElementById('durumBadgeContainer').innerHTML = badge;
+
+            // Aksiyon Alanı Gizle/Göster
+            if(t.durum === 'BEKLİYOR') {
+                document.getElementById('aksiyonAlani').classList.remove('hidden');
+            } else {
+                document.getElementById('aksiyonAlani').classList.add('hidden');
+                // Eğer red edildiyse notu göster
+                if(t.durum === 'REDDEDİLDİ' && t.musteriNotu) {
+                    document.getElementById('aksiyonAlani').classList.remove('hidden');
+                    document.getElementById('aksiyonAlani').innerHTML = `
+                        <div class="bg-red-50 border border-red-200 rounded-lg p-4 max-w-lg mx-auto">
+                            <p class="text-red-800 font-bold mb-1"><i class="fas fa-comment-dots"></i> İletilen Red Notu / Revize Talebi:</p>
+                            <p class="text-red-600 text-sm">${t.musteriNotu}</p>
+                        </div>
+                    `;
+                }
+            }
+
+            // Kalemler
+            const tbody = document.getElementById('kalemlerBody');
+            tbody.innerHTML = '';
+            t.kalemler.forEach(k => {
+                let iskontoMetni = k.iskontoOrani > 0 ? `<br><span class="text-xs text-red-500">%${k.iskontoOrani} İndirim</span>` : '';
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="p-4">${k.malHizmet}</td>
+                        <td class="p-4 text-center font-semibold">${k.miktar} ${k.birim}</td>
+                        <td class="p-4 text-right">${formatMoney(k.birimFiyat, t.paraBirimi)} ${iskontoMetni}</td>
+                        <td class="p-4 text-right text-slate-500">%${k.kdvOrani}</td>
+                        <td class="p-4 text-right font-bold text-slate-800">${formatMoney(k.tutar, t.paraBirimi)}</td>
+                    </tr>
+                `;
+            });
+
+            // Toplamlar
+            document.getElementById('lblMatrah').innerText = formatMoney(t.matrah, t.paraBirimi);
+            document.getElementById('lblKdv').innerText = formatMoney(t.kdvTutari, t.paraBirimi);
+            document.getElementById('lblToplam').innerText = formatMoney(t.toplamTutar, t.paraBirimi);
+
+            if(t.paraBirimi !== 'TRY') {
+                document.getElementById('lblKurBilgisi').innerText = `1 ${t.paraBirimi} = ${t.kur} TRY üzerinden hesaplanmıştır. Toplam: ${formatMoney(t.toplamTutar * t.kur, 'TRY')}`;
+            }
+        }
+
+        async function yanitVer(tip) {
+            const not = document.getElementById('txtRedNotu').value;
+            try {
+                // UI feedback
+                document.getElementById('aksiyonAlani').style.opacity = '0.5';
+
+                const res = await fetch(`/api/teklif/public/${token}/yanit`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ yanit: tip, not: not })
+                });
+                
+                const json = await res.json();
+                if(json.success) {
+                    document.getElementById('redModal').classList.add('hidden');
+                    alert("Yanıtınız başarıyla iletildi. Teşekkür ederiz.");
+                    fetchTeklif(); // Sayfayı ve badge'i güncelle
+                } else {
+                    alert('Hata: ' + (json.message || json.error));
+                    document.getElementById('aksiyonAlani').style.opacity = '1';
+                }
+            } catch(e) {
+                alert('Sistemsel bir hata oluştu.');
+                document.getElementById('aksiyonAlani').style.opacity = '1';
+            }
+        }
+
+        function showError() {
+            document.getElementById('loader').classList.add('hidden');
+            document.getElementById('errorCard').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

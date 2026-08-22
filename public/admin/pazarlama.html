@@ -393,7 +393,7 @@
     </div>
 
     <script src="../js/api-config.js"></script>
-    <script src="admin-menu.js"></script>
+    <script src="admin-menu.js?v=4"></script>
     <script>
         const API_URL = window.KT_API_URL;
         const token = localStorage.getItem("adminToken");
@@ -659,7 +659,7 @@
             }
             
             feed.innerHTML = plans.map(plan => `
-                <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm space-y-4 animate-in fade-in slide-in-from-bottom-4">
+                <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm space-y-4 ai-card animate-in fade-in slide-in-from-bottom-4">
                     <div class="flex justify-between items-start">
                         <div class="flex items-center gap-3">
                             <div class="w-10 h-10 ${getPlatformColor(plan.platform)} rounded-lg flex items-center justify-center text-white">
@@ -700,8 +700,58 @@
                             </div>
                         </div>
                     ` : ''}
+
+                    <!-- Ayrshare Entegrasyon Butonu -->
+                    <div class="mt-4 pt-4 border-t border-slate-100 flex justify-between items-center">
+                        <span class="text-xs font-semibold ${plan.durum === 'paylasildi' ? 'text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-lg' : 'text-slate-500 bg-slate-50 px-2.5 py-1 rounded-lg'}">
+                            Durum: ${plan.durum === 'paylasildi' ? 'Paylaşıldı' : 'Taslak'}
+                        </span>
+                        ${plan.durum !== 'paylasildi' ? `
+                            <button onclick="publishSocialPlan('${plan._id}', '${plan.platform}')" class="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold shadow-md shadow-indigo-500/10 flex items-center gap-1.5 hover:bg-indigo-700 transition-all">
+                                <i class="fas fa-share-nodes"></i> Ayrshare İle Paylaş
+                            </button>
+                        ` : `
+                            <span class="text-xs text-slate-400 font-medium italic"><i class="fas fa-check-double text-emerald-500 mr-1"></i> Yayınlandı (${new Date(plan.paylasimTarihi).toLocaleDateString('tr-TR')})</span>
+                        `}
+                    </div>
                 </div>
             `).join('');
+        }
+
+        async function publishSocialPlan(id, originalPlatform) {
+            const defaultPlatforms = ['facebook', 'instagram'];
+            const selectedPlatformsStr = prompt('Paylaşmak istediğiniz platformları virgülle ayırarak yazın (Örn: facebook, instagram):', originalPlatform || 'instagram, facebook') || '';
+            if (!selectedPlatformsStr) return;
+
+            const platforms = selectedPlatformsStr.split(',').map(p => p.trim().toLowerCase());
+            
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Yayınlanıyor...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch(`${API_URL}/marketing/social/${id}/publish`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ platforms })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert('Harika! Gönderi Ayrshare üzerinden başarıyla paylaşıldı.');
+                    fetchSocialPlans();
+                } else {
+                    alert('Hata: ' + data.message);
+                }
+            } catch (err) {
+                alert('Paylaşım hatası: ' + err.message);
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
         }
 
         function getPlatformColor(p) {

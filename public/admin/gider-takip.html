@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gider Takibi (AI) - Kurumsal Tedarikçi ERP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .sidebar { transition: all 0.3s; }
+        .content-area { transition: margin-left 0.3s; }
+        .ai-pulse { animation: pulseGlow 2s infinite; }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(168, 85, 247, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans">
+    
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar fixed left-0 top-0 h-full w-[260px] bg-slate-900 text-white z-50 overflow-y-auto">
+        <div class="p-4 flex items-center justify-between border-b border-slate-700">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-building-columns text-2xl text-blue-400"></i>
+                <span class="font-bold text-lg">Kurumsal ERP</span>
+            </div>
+        </div>
+        <nav class="mt-2 px-2 pb-10"></nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-area ml-[260px] p-8">
+        
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-slate-800">Gider Takibi (AI)</h1>
+                <p class="text-slate-500 mt-1">İşletme giderlerini, fişleri ve faturaları kaydedip raporlayın</p>
+            </div>
+            <div class="flex gap-3">
+                <button onclick="alert('Yapay Zeka Fiş Okuma modülü yakında aktif edilecektir!')" class="bg-purple-600 hover:bg-purple-700 text-white px-5 py-2.5 rounded-lg font-medium transition-colors shadow-sm flex items-center gap-2 ai-pulse">
+                    <i class="fas fa-robot"></i> AI Fiş Oku
+                </button>
+                <button onclick="document.getElementById('giderModal').classList.remove('hidden')" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-medium transition-colors shadow-sm flex items-center gap-2">
+                    <i class="fas fa-plus"></i> Manuel Gider Ekle
+                </button>
+            </div>
+        </div>
+
+        <!-- Özet Kartlar -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex items-center">
+                <div class="bg-red-100 text-red-600 p-4 rounded-xl mr-4"><i class="fas fa-arrow-down text-2xl"></i></div>
+                <div>
+                    <p class="text-sm text-slate-500 font-semibold mb-1">Bu Ay Toplam Gider</p>
+                    <h2 class="text-2xl font-bold text-slate-800" id="aylikGider">0,00 ₺</h2>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex items-center">
+                <div class="bg-orange-100 text-orange-600 p-4 rounded-xl mr-4"><i class="fas fa-percentage text-2xl"></i></div>
+                <div>
+                    <p class="text-sm text-slate-500 font-semibold mb-1">Ödenecek KDV & Stopaj</p>
+                    <h2 class="text-2xl font-bold text-slate-800" id="aylikVergi">0,00 ₺</h2>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex items-center">
+                <div class="bg-blue-100 text-blue-600 p-4 rounded-xl mr-4"><i class="fas fa-file-invoice text-2xl"></i></div>
+                <div>
+                    <p class="text-sm text-slate-500 font-semibold mb-1">Kayıtlı Gider Fişi</p>
+                    <h2 class="text-2xl font-bold text-slate-800" id="fisAdedi">0 Adet</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tablo -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="p-4 border-b border-slate-200 bg-slate-50 font-semibold text-slate-700">
+                Son Eklenen Giderler
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-600 text-sm">
+                            <th class="p-4 font-semibold border-b">Tarih</th>
+                            <th class="p-4 font-semibold border-b">Açıklama</th>
+                            <th class="p-4 font-semibold border-b">Kategori</th>
+                            <th class="p-4 font-semibold border-b">Firma / Kişi</th>
+                            <th class="p-4 font-semibold border-b text-right">Matrah (KDV Hariç)</th>
+                            <th class="p-4 font-semibold border-b text-right">KDV</th>
+                            <th class="p-4 font-semibold border-b text-right">Toplam (₺)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="giderListesi" class="divide-y divide-slate-100 text-sm text-slate-700">
+                        <tr><td colspan="7" class="p-8 text-center text-slate-500">Yükleniyor...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Gider Ekleme Modal -->
+    <div id="giderModal" class="fixed inset-0 bg-black bg-opacity-50 z-[60] hidden flex items-center justify-center">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-lg p-6">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h3 class="text-xl font-bold text-slate-800">Yeni Gider Fişi Ekle</h3>
+                <button onclick="document.getElementById('giderModal').classList.add('hidden')" class="text-slate-400 hover:text-red-500 text-xl"><i class="fas fa-times"></i></button>
+            </div>
+            <form onsubmit="saveGider(event)" class="space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Tarih *</label>
+                        <input type="date" id="g_tarih" required class="w-full border border-slate-300 rounded-lg p-2.5 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Kategori *</label>
+                        <select id="g_kategori" required class="w-full border border-slate-300 rounded-lg p-2.5 outline-none">
+                            <option value="Kargo">Kargo Gideri</option>
+                            <option value="Kira">Kira</option>
+                            <option value="Ofis Gideri">Ofis Gideri</option>
+                            <option value="Hizmet Alımı">Hizmet Alımı (Fatura)</option>
+                            <option value="Vergi/SGK">Vergi & SGK</option>
+                            <option value="Yemek/İkram">Yemek & İkram</option>
+                            <option value="Akaryakıt">Akaryakıt / Ulaşım</option>
+                            <option value="Diğer">Diğer Gider</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Harcama Açıklaması *</label>
+                    <input type="text" id="g_aciklama" required placeholder="Örn: 2026 Mayıs Kargo Faturası" class="w-full border border-slate-300 rounded-lg p-2.5 outline-none">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Kime / Hangi Firmaya Ödendi?</label>
+                    <input type="text" id="g_firma" placeholder="Örn: Aras Kargo" class="w-full border border-slate-300 rounded-lg p-2.5 outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">KDV Hariç Tutar (₺) *</label>
+                        <input type="number" id="g_matrah" required min="0" step="0.01" class="w-full border border-slate-300 rounded-lg p-2.5 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">KDV Oranı (%)</label>
+                        <select id="g_kdvOrani" class="w-full border border-slate-300 rounded-lg p-2.5 outline-none">
+                            <option value="20">%20</option>
+                            <option value="10">%10</option>
+                            <option value="1">%1</option>
+                            <option value="0">%0</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Ödeme Yapılan Kasa/Banka</label>
+                    <select id="g_kasa" class="w-full border border-slate-300 rounded-lg p-2.5 outline-none">
+                        <option value="">-- Kasa İşlenmesin (Sadece Defter Kaydı) --</option>
+                    </select>
+                </div>
+
+                <div class="mt-6 flex justify-end gap-3">
+                    <button type="button" onclick="document.getElementById('giderModal').classList.add('hidden')" class="px-5 py-2.5 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200">İptal</button>
+                    <button type="submit" class="px-5 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-bold"><i class="fas fa-save"></i> Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Menü Yükleyici -->
+    <script src="admin-menu.js?v=4"></script>
+
+    <script>
+        const API_URL = '/api/muhasebe/defter';
+        const KASA_API = '/api/kasa';
+        const token = localStorage.getItem('adminToken') || localStorage.getItem('token');
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!token) window.location.href = "login.html";
+            document.getElementById('g_tarih').valueAsDate = new Date();
+            loadGiderler();
+            loadKasalar();
+        });
+
+        function formatMoney(amount) {
+            return new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' }).format(amount);
+        }
+
+        function formatDate(dateStr) {
+            const d = new Date(dateStr);
+            return d.toLocaleDateString('tr-TR');
+        }
+
+        async function loadKasalar() {
+            try {
+                const res = await fetch(`${KASA_API}/list`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const json = await res.json();
+                if (json.success) {
+                    const select = document.getElementById('g_kasa');
+                    json.data.forEach(k => {
+                        select.innerHTML += `<option value="${k._id}">${k.hesapAdi} (${formatMoney(k.bakiye)})</option>`;
+                    });
+                }
+            } catch (e) {}
+        }
+
+        async function loadGiderler() {
+            try {
+                // Get current month's expenses
+                const date = new Date();
+                const firstDay = new Date(date.getFullYear(), date.getMonth(), 1).toISOString();
+                const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0).toISOString();
+
+                const res = await fetch(`${API_URL}?tip=gider&startDate=${firstDay}&endDate=${lastDay}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const json = await res.json();
+                
+                const tbody = document.getElementById('giderListesi');
+                tbody.innerHTML = '';
+                
+                if (json.success) {
+                    document.getElementById('aylikGider').innerText = formatMoney(json.ozet.gider.toplamKdvDahil);
+                    document.getElementById('aylikVergi').innerText = formatMoney(json.ozet.gider.toplamKdv);
+                    document.getElementById('fisAdedi').innerText = json.ozet.gider.adet + ' Adet';
+
+                    if (json.kayitlar.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="7" class="p-8 text-center text-slate-500">Bu ay hiç gider kaydedilmedi.</td></tr>';
+                        return;
+                    }
+                    
+                    json.kayitlar.forEach(item => {
+                        tbody.innerHTML += `
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-4 border-b whitespace-nowrap">${formatDate(item.tarih)}</td>
+                                <td class="p-4 border-b font-medium">${item.aciklama}</td>
+                                <td class="p-4 border-b"><span class="bg-slate-200 text-slate-700 px-2 py-1 rounded text-xs font-bold">${item.kategori}</span></td>
+                                <td class="p-4 border-b">${item.karsiTaraf || '-'}</td>
+                                <td class="p-4 border-b text-right">${formatMoney(item.kdvHaricTutar)}</td>
+                                <td class="p-4 border-b text-right text-slate-500">${formatMoney(item.kdvTutari)}</td>
+                                <td class="p-4 border-b text-right font-bold text-red-600">${formatMoney(item.kdvDahilTutar)}</td>
+                            </tr>
+                        `;
+                    });
+                }
+            } catch (error) {
+                document.getElementById('giderListesi').innerHTML = '<tr><td colspan="7" class="p-8 text-center text-red-500">Bağlantı hatası oluştu.</td></tr>';
+            }
+        }
+
+        async function saveGider(e) {
+            e.preventDefault();
+            
+            const payload = {
+                tip: 'gider',
+                tarih: document.getElementById('g_tarih').value,
+                kategori: document.getElementById('g_kategori').value,
+                aciklama: document.getElementById('g_aciklama').value,
+                karsiTaraf: document.getElementById('g_firma').value,
+                kdvHaricTutar: parseFloat(document.getElementById('g_matrah').value),
+                kdvOrani: parseFloat(document.getElementById('g_kdvOrani').value),
+                kasaId: document.getElementById('g_kasa').value
+            };
+
+            try {
+                const btn = e.target.querySelector('button[type="submit"]');
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> İşleniyor...';
+
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const json = await res.json();
+                
+                if (json.success) {
+                    alert('Gider başarıyla kaydedildi!');
+                    document.getElementById('giderModal').classList.add('hidden');
+                    e.target.reset();
+                    document.getElementById('g_tarih').valueAsDate = new Date();
+                    loadGiderler();
+                } else {
+                    alert('Hata: ' + (json.message || json.error));
+                }
+                
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-save"></i> Kaydet';
+            } catch (error) {
+                alert("Sistemsel bir hata oluştu.");
+                e.target.querySelector('button[type="submit"]').disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İade ve İptal Taleplerim | Kurumsal Tedarikçi</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <style>
+    .container { max-width: 800px; margin: 40px auto; padding: 20px; }
+    .request-card { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+    .status-badge { display: inline-block; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: bold; }
+    .status-pending { background: #fef3c7; color: #d97706; }
+    .status-approved { background: #d1fae5; color: #059669; }
+    .status-rejected { background: #fee2e2; color: #dc2626; }
+  </style>
+
+    <!-- SEO & Social Meta Tags -->
+    <meta name="keywords" content="e-fatura, e-imza, mali mühür, e-defter, kep, e-dönüşüm, kurumsal tedarikçi">
+    <meta name="author" content="Kurumsal Tedarikçi">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Kurumsal Tedarikçi - Dijital Dönüşümde Güvenilir Çözüm Ortağınız">
+    <meta property="og:description" content="E-Fatura, E-İmza, Mali Mühür ve kurumsal IT çözümleriyle işletmenizi geleceğe taşıyoruz.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.tedarikci.org.tr">
+    <meta property="og:image" content="https://www.tedarikci.org.tr/kurumsal-tedarikci-logo.jpeg">
+    <meta name="twitter:card" content="summary_large_image">
+
+</head>
+<body style="background: #f8fafc;">
+  
+<nav class="navbar">
+    <a class="logo" href="index.html">Kurumsal<span>Tedarikçi</span></a>
+    <ul class="nav-links">
+        <li><a href="profil.html">Profilim</a></li>
+        <li><a href="siparisler.html">Siparişlerim</a></li>
+        <li><a href="faturalarim.html">Faturalarım</a></li>
+        <li><a href="iade-taleplerim.html" class="active">İadelerim</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <h2 style="margin-bottom: 25px;"><i class="fas fa-undo"></i> İade ve İptal Taleplerim</h2>
+    
+    <div id="requestsList">
+        <p style="text-align: center; color: #64748b;">Yükleniyor...</p>
+    </div>
+</div>
+
+<script>
+async function loadRequests() {
+    const token = localStorage.getItem("token") || sessionStorage.getItem("token");
+    if(!token) { window.location.href = "giris.html"; return; }
+
+    try {
+        const res = await fetch("/api/returns/my-requests", {
+            headers: { "Authorization": "Bearer " + token }
+        });
+        const data = await res.json();
+        const container = document.getElementById('requestsList');
+        
+        if(!data.requests || data.requests.length === 0) {
+            container.innerHTML = `<div style="text-align: center; padding: 40px; background: white; border-radius: 12px; border: 1px solid #e2e8f0;">
+                <i class="fas fa-box-open" style="font-size: 40px; color: #cbd5e1; margin-bottom: 15px;"></i>
+                <p style="color: #64748b;">Henüz bir iade veya iptal talebiniz bulunmuyor.</p>
+                <a href="siparisler.html" class="btn btn-primary" style="display: inline-block; margin-top: 15px;">Siparişlerime Git</a>
+            </div>`;
+            return;
+        }
+
+        const getStatusClass = (status) => {
+            if(status === 'approved' || status === 'completed') return 'status-approved';
+            if(status === 'rejected') return 'status-rejected';
+            return 'status-pending';
+        };
+
+        const getStatusText = (status) => {
+            if(status === 'approved') return 'Onaylandı';
+            if(status === 'completed') return 'İade Tamamlandı';
+            if(status === 'rejected') return 'Reddedildi';
+            if(status === 'in_review') return 'İnceleniyor';
+            return 'Bekliyor';
+        };
+
+        container.innerHTML = data.requests.map(req => `
+            <div class="request-card">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+                    <div>
+                        <h3 style="margin: 0 0 5px 0; font-size: 16px;">Sipariş #${req.orderId?._id?.slice(-6).toUpperCase() || 'Bilinmiyor'}</h3>
+                        <p style="margin: 0; color: #64748b; font-size: 13px;">${new Date(req.createdAt).toLocaleDateString('tr-TR')}</p>
+                    </div>
+                    <span class="status-badge ${getStatusClass(req.status)}">${getStatusText(req.status)}</span>
+                </div>
+                
+                <div style="background: #f1f5f9; padding: 15px; border-radius: 8px; margin-bottom: 10px;">
+                    <strong>Tür:</strong> ${req.requestType === 'return' ? 'İade' : 'İptal'}<br>
+                    <strong style="display: block; margin-top: 8px;">Neden:</strong>
+                    <span style="color: #475569; font-size: 14px;">${req.reason}</span>
+                </div>
+
+                ${req.adminNote ? `
+                <div style="background: #eef2ff; border: 1px solid #c7d2fe; padding: 15px; border-radius: 8px; margin-top: 10px;">
+                    <strong style="color: #4338ca;"><i class="fas fa-headset"></i> Müşteri Temsilcisi Notu:</strong>
+                    <p style="margin: 5px 0 0; color: #3730a3; font-size: 14px;">${req.adminNote}</p>
+                </div>
+                ` : ''}
+            </div>
+        `).join('');
+    } catch(err) {
+        document.getElementById('requestsList').innerHTML = `<p style="color: red; text-align: center;">Talepler yüklenirken hata oluştu.</p>`;
+    }
+}
+loadRequests();
+</script>
+</body>
+</html>

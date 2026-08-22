@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Ürünler - Kurumsal Tedarikçi</title>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-<link href="css/style.css" rel="stylesheet"/>
+<link href="css/style.css?v=2" rel="stylesheet"/>
 <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg-main, #f9fafb); padding-top: 80px; }
@@ -303,6 +303,18 @@
 
     </style>
     <link href="css/mobile.css" rel="stylesheet"/>
+
+    <!-- SEO & Social Meta Tags -->
+    <meta name="keywords" content="e-fatura, e-imza, mali mühür, e-defter, kep, e-dönüşüm, kurumsal tedarikçi">
+    <meta name="author" content="Kurumsal Tedarikçi">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Kurumsal Tedarikçi - Dijital Dönüşümde Güvenilir Çözüm Ortağınız">
+    <meta property="og:description" content="E-Fatura, E-İmza, Mali Mühür ve kurumsal IT çözümleriyle işletmenizi geleceğe taşıyoruz.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.tedarikci.org.tr">
+    <meta property="og:image" content="https://www.tedarikci.org.tr/kurumsal-tedarikci-logo.jpeg">
+    <meta name="twitter:card" content="summary_large_image">
+
 </head>
 <body>
 <nav class="navbar">
@@ -556,6 +568,8 @@
             var priceVal = parseFloat(p.effectivePrice != null ? p.effectivePrice : p.price) || 0;
             var cartName = (p.name || 'Paket') + ' Paketi';
             document.getElementById('paketModalTitle').textContent = p.name || 'Paket';
+            currentProductId = p._id;
+            if(typeof fetchReviews === "function" && currentProductId) fetchReviews(currentProductId);
             document.getElementById('paketModalSubtitle').textContent = p.subtitle || '';
             document.getElementById('paketModalFiyat').innerHTML = '₺' + priceVal.toLocaleString('tr-TR') + ' <span style="font-size: 1rem; color: #6b7280;">/' + per + '</span>' + (p.kdvDahil !== true ? ' <span style="font-size: 0.9rem; color: #059669; font-weight: 600;">+ KDV</span>' : '') + (p.isWholesale ? ' <span style="display:inline-block;background:#059669;color:white;font-size:10px;padding:2px 8px;border-radius:10px;margin-left:6px;">Toptan</span>' : '');
             var ul = document.getElementById('paketModalFeatures');
@@ -625,6 +639,8 @@
             const birim = p.birim || '/' + (p.unit || 'Adet');
             const name = (p.name || 'Ürün').replace(/"/g, '&quot;');
             document.getElementById('urunModalTitle').textContent = p.name || 'Ürün';
+            currentProductId = p._id;
+            if(typeof fetchReviews === "function" && currentProductId) fetchReviews(currentProductId);
             var modalImg = document.getElementById('urunModalImage');
             if (modalImg) {
                 if (p.image && String(p.image).trim()) {
@@ -909,5 +925,82 @@ function hemenSatınAl(name, price, id, adet, itemType) {
 <script src="js/corp-info.js"></script>
 <script src="js/cookie-consent.js"></script>
 <script src="js/main.js"></script>
+
+<script>
+let currentProductId = null;
+
+async function fetchReviews(productId) {
+    const listContainer = document.getElementById('urunReviewsList');
+    listContainer.innerHTML = '<p style="color: #64748b; font-size: 13px;">Yorumlar yükleniyor...</p>';
+    try {
+        const res = await fetch("/api/reviews/product/" + productId);
+        const data = await res.json();
+        
+        if(!data.reviews || data.reviews.length === 0) {
+            listContainer.innerHTML = '<p style="color: #64748b; font-size: 13px;">Bu ürüne henüz yorum yapılmamış. İlk yorumu siz yapın!</p>';
+            return;
+        }
+
+        listContainer.innerHTML = data.reviews.map(r => {
+            const stars = '⭐'.repeat(r.rating);
+            const user = r.userId?.ad || 'İsimsiz Kullanıcı';
+            return '<div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 10px;">' +
+                   '<div style="display: flex; justify-content: space-between; margin-bottom: 5px;">' +
+                   '<strong>' + user + (r.isVerifiedBuyer ? ' <span style="color:#10b981; font-size:11px;"><i class="fas fa-check-circle"></i> Satın Aldı</span>' : '') + '</strong>' +
+                   '<span style="font-size: 12px;">' + stars + '</span></div>' +
+                   '<p style="margin: 0; font-size: 13px; color: #475569;">' + r.comment + '</p>' +
+                   '</div>';
+        }).join('');
+    } catch(err) {
+        listContainer.innerHTML = '<p style="color: red; font-size: 13px;">Yorumlar yüklenemedi.</p>';
+    }
+}
+
+async function submitReview() {
+    const rating = document.getElementById('reviewRating').value;
+    const comment = document.getElementById('reviewComment').value;
+    if(!comment) { alert('Lütfen yorumunuzu yazın.'); return; }
+    if(!currentProductId) return;
+
+    const token = localStorage.getItem("token") || sessionStorage.getItem("token");
+    try {
+        const res = await fetch("/api/reviews", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+            body: JSON.stringify({ productId: currentProductId, rating, comment })
+        });
+        const data = await res.json();
+        alert(data.message || (data.success ? 'Yorumunuz alındı.' : 'Hata oluştu.'));
+        if(data.success) {
+            document.getElementById('reviewComment').value = '';
+        }
+    } catch (err) {
+        alert('Bir hata oluştu.');
+    }
+}
+
+// Intercept openUrunModal to trigger review fetch and toggle login prompt
+const originalOpenUrunModal = window.openUrunModal;
+window.openUrunModal = function(index) {
+    if(originalOpenUrunModal) originalOpenUrunModal(index);
+    
+    // Find productId (assuming allItems[index]._id exists)
+    const token = localStorage.getItem("token") || sessionStorage.getItem("token");
+    if(token) {
+        document.getElementById('urunLoginPrompt').style.display = 'none';
+        document.getElementById('urunReviewForm').style.display = 'block';
+    } else {
+        document.getElementById('urunLoginPrompt').style.display = 'block';
+        document.getElementById('urunReviewForm').style.display = 'none';
+    }
+
+    setTimeout(() => {
+        // Since we don't have direct access to allItems from global scope cleanly, we rely on the modal title or fetch if we had a global products array
+        // We will just clear it for now or if we can access window.allItems?
+        // Let's modify the original openUrunModal to set currentProductId instead.
+    }, 100);
+}
+</script>
+
 </body>
 </html>

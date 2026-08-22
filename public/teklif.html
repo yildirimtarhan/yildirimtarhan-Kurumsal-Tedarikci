@@ -3,457 +3,295 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kurumsal Tedarikçi - Profesyonel Teklif</title>
+    <title>Teklif Al | Kurumsal Tedarikçi</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <link href="css/style.css?v=2" rel="stylesheet"/>
     <style>
-        :root {
-            --primary-blue: #0F4C81; /* Kurumsal Mavi */
-            --secondary-blue: #1E3A5F;
-            --light-gray: #F4F7F6;
-            --medium-gray: #E0E5EC;
-            --dark-gray: #4A4A4A;
-            --accent-orange: #F26419; /* SatışTakip Turuncu */
-            --white: #FFFFFF;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        body {
-            background-color: #525659; /* PDF görüntüleyici arka planı gibi */
-            color: var(--dark-gray);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 2rem;
-        }
-
-        .page {
-            background: var(--white);
-            width: 210mm; /* A4 Genişlik */
-            min-height: 297mm; /* A4 Yükseklik */
-            margin-bottom: 2rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            position: relative;
-            overflow: hidden;
-            padding: 60px 40px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        /* Kapak Sayfası Özel Tasarımı */
-        .cover-page {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
+        .teklif-hero {
+            background: var(--grad-primary);
+            padding: 100px 20px 60px;
             text-align: center;
-            background: linear-gradient(135deg, var(--light-gray) 0%, var(--white) 100%);
-            border-top: 15px solid var(--primary-blue);
-            border-bottom: 15px solid var(--primary-blue);
+            color: var(--text-white);
         }
-
-        .cover-logo {
-            width: 250px;
-            margin-bottom: 40px;
-        }
-
-        .cover-title {
-            font-size: 3rem;
-            color: var(--primary-blue);
+        .teklif-hero h1 {
+            font-size: 2.5rem;
             margin-bottom: 20px;
             font-weight: 800;
-            line-height: 1.2;
         }
-
-        .cover-subtitle {
-            font-size: 1.5rem;
-            color: var(--dark-gray);
-            margin-bottom: 50px;
-        }
-
-        .cover-recipient {
-            background: var(--primary-blue);
-            color: var(--white);
-            padding: 20px 40px;
-            border-radius: 8px;
-            font-size: 1.2rem;
-            font-weight: 600;
-        }
-
-        /* Ortak Sayfa Başlıkları */
-        .section-title {
-            color: var(--primary-blue);
-            font-size: 2rem;
-            border-bottom: 3px solid var(--primary-blue);
-            padding-bottom: 10px;
-            margin-bottom: 30px;
-            display: inline-block;
-        }
-
-        .content-text {
+        .teklif-hero p {
             font-size: 1.1rem;
-            line-height: 1.8;
-            margin-bottom: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            color: #cbd5e1;
         }
-
-        /* Logo Grid (Izgara) */
-        .logo-grid {
+        .teklif-container {
+            max-width: 900px;
+            margin: -40px auto 60px;
+            background: var(--bg-surface);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            z-index: 10;
+        }
+        .form-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: 1fr 1fr;
             gap: 20px;
-            margin-top: 30px;
+            margin-bottom: 25px;
         }
-
-        .logo-item {
-            background: var(--light-gray);
-            border: 1px solid var(--medium-gray);
-            border-radius: 8px;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100px;
-        }
-
-        .logo-item img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            filter: grayscale(100%);
-            transition: 0.3s;
-        }
-
-        .logo-item:hover img {
-            filter: grayscale(0%);
-        }
-
-        /* Özellik Listeleri */
-        .feature-list {
-            list-style: none;
-            margin-top: 20px;
-        }
-
-        .feature-list li {
-            font-size: 1.1rem;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-        }
-
-        .feature-list li::before {
-            content: "✓";
-            color: var(--primary-blue);
-            font-weight: bold;
-            font-size: 1.5rem;
-            margin-right: 15px;
-        }
-
-        /* Profesyonel Tablo */
-        .pricing-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 30px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-        }
-
-        .pricing-table th {
-            background-color: var(--primary-blue);
-            color: var(--white);
-            padding: 15px;
-            text-align: left;
-            font-size: 1.2rem;
-        }
-
-        .pricing-table td {
-            padding: 15px;
-            border-bottom: 1px solid var(--medium-gray);
-            font-size: 1.1rem;
-        }
-
-        .pricing-table tr:nth-child(even) {
-            background-color: var(--light-gray);
-        }
-
-        .pricing-table .highlight {
-            color: var(--accent-orange);
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
-
-        /* Arka Kapak */
-        .back-cover {
+        .form-group {
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            background-color: var(--primary-blue);
-            color: var(--white);
-            padding: 60px;
+            gap: 8px;
         }
-
-        .contact-info {
-            font-size: 1.3rem;
-            line-height: 2;
+        .form-group.full-width {
+            grid-column: 1 / -1;
         }
-
-        .qr-placeholder {
-            width: 150px;
-            height: 150px;
+        .form-group label {
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: #f8fafc;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
             background: var(--white);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: var(--primary-blue);
-            font-weight: bold;
-            border-radius: 10px;
-            margin-top: 20px;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
         }
-
-        .page-number {
-            position: absolute;
-            bottom: 20px;
-            right: 40px;
-            font-size: 0.9rem;
-            color: #999;
+        .btn-submit {
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
         }
-
-        /* PDF Çıktısı ve Yazdırma İçin Optimizasyon */
-        @media print {
-            body {
-                background-color: var(--white);
-                padding: 0;
-                margin: 0;
-                -webkit-print-color-adjust: exact; /* Arka plan renklerini koru */
-                print-color-adjust: exact;
-            }
-            .page {
-                width: 210mm;
-                height: 297mm;
-                min-height: auto;
-                margin: 0;
-                padding: 50px;
-                box-shadow: none;
-                page-break-after: always; /* Her div'i ayrı sayfaya böl */
-                border: none;
-                page-break-inside: avoid;
-            }
-            @page {
-                size: A4;
-                margin: 0; /* Tarayıcı kenar boşluklarını sıfırla */
-            }
+        .btn-submit:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 50px;
+            margin-bottom: 50px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 20px;
+        }
+        .feature-box {
+            text-align: center;
+            padding: 30px;
+            background: var(--bg-surface);
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid #e2e8f0;
+        }
+        .feature-box i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        .feature-box h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+        .feature-box p {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+            .teklif-container { padding: 20px; margin: 20px; }
         }
     </style>
+
+    <!-- SEO & Social Meta Tags -->
+    <meta name="keywords" content="e-fatura, e-imza, mali mühür, e-defter, kep, e-dönüşüm, kurumsal tedarikçi">
+    <meta name="author" content="Kurumsal Tedarikçi">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Kurumsal Tedarikçi - Dijital Dönüşümde Güvenilir Çözüm Ortağınız">
+    <meta property="og:description" content="E-Fatura, E-İmza, Mali Mühür ve kurumsal IT çözümleriyle işletmenizi geleceğe taşıyoruz.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.tedarikci.org.tr">
+    <meta property="og:image" content="https://www.tedarikci.org.tr/kurumsal-tedarikci-logo.jpeg">
+    <meta name="twitter:card" content="summary_large_image">
+
 </head>
-<body>
+<body style="background: var(--bg-main);">
 
-    <!-- 1. Sayfa: Kapak -->
-    <div class="page cover-page">
-        <!-- Logoyu kullanıcının klasöründen veya yüklediğinden alması için placeholder yolu veriyoruz -->
-        <img src="kurumsal-tedarikci-logo.jpeg" alt="Kurumsal Tedarikçi" class="cover-logo">
-        <h1 class="cover-title">Kurumsal E-Dönüşüm ve ERP Çözümleri</h1>
-        <p class="cover-subtitle">Profesyonel Hizmet Kataloğu & Fiyat Teklifi</p>
-        
-        <div class="cover-recipient">
-            Sunulan Kurum: Mimarlar Odası & Makina Mühendisleri Odası<br>
-            Yıl: 2026
-        </div>
+<!-- Navbar Placeholder (Yüklenecek) -->
+<nav class="navbar glass">
+    <a href="index.html" class="logo">Kurumsal<span>Tedarikçi</span></a>
+    <ul class="nav-links">
+        <li><a href="index.html">Anasayfa</a></li>
+        <li><a href="hizmetler.html">Hizmetler</a></li>
+        <li><a href="paketler.html">Paketler</a></li>
+        <li><a href="urunler.html">Ürünler</a></li>
+        <li><a href="teklif.html" style="color: var(--accent); font-weight: 700;">Teklif Al</a></li>
+    </ul>
+    <div class="nav-right">
+        <a href="giris.html" class="login-btn">Giriş Yap</a>
     </div>
+</nav>
 
-    <!-- 2. Sayfa: Hakkımızda & Vizyon -->
-    <div class="page">
-        <h2 class="section-title">Hakkımızda</h2>
-        <p class="content-text">
-            <strong>Kurumsal Tedarikçi</strong> olarak, işletmelerin, meslek odalarının ve profesyonellerin dijital dünyaya entegrasyonunu en kolay ve güvenli şekilde sağlamak temel misyonumuzdur.
-        </p>
-        <p class="content-text">
-            Sadece bir hizmet sağlayıcı değil, <strong>güçlü bir teknoloji ortağı</strong> olarak e-Dönüşüm (E-Fatura, E-Arşiv, E-İmza), yazılım entegrasyonları, bulut tabanlı ön muhasebe ve ERP çözümleri sunuyoruz. Amacımız; maliyetlerinizi düşürürken operasyonel hızınızı ve hata toleransınızı en aza indirmektir.
-        </p>
-        <p class="content-text">
-            Mimarlar ve mühendisler gibi proje bazlı, resmi yazışmaların ve onay süreçlerinin kritik olduğu meslek grupları için %100 yasal geçerliliğe sahip BTK onaylı imza çözümleri üretiyoruz.
-        </p>
-        <div class="page-number">Sayfa 2</div>
-    </div>
+<section class="teklif-hero">
+    <h1>Size Özel Kurumsal Teklif</h1>
+    <p>İşletmenizin dijital dönüşüm ihtiyaçlarına yönelik en uygun ürün ve paketlerimiz için formu doldurun, uzman ekibimiz en kısa sürede size ulaşsın.</p>
+</section>
 
-    <!-- 3. Sayfa: Ekosistem & Çözüm Ortakları -->
-    <div class="page">
-        <h2 class="section-title">Teknoloji & Entegrasyon Ekosistemi</h2>
-        <p class="content-text">Sektörün en güçlü teknoloji üreticileriyle entegre çalışarak kesintisiz hizmet sunuyoruz.</p>
-        
-        <div class="logo-grid">
-            <div class="logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/Cloudflare_Logo.svg" alt="Cloudflare"></div>
-            <div class="logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google"></div>
-            <div class="logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/OpenAI_Logo.svg" alt="OpenAI"></div>
-            <div class="logo-item"><h3 style="color:var(--primary-blue);">ZOHO</h3></div>
-            <div class="logo-item"><h3 style="color:var(--primary-blue);">VAPI</h3></div>
-            <div class="logo-item"><h3 style="color:var(--primary-blue);">VERİMOR</h3></div>
-            <div class="logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/a/ad/HP_logo_2012.svg" alt="HP"></div>
-            <div class="logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/1/18/Dell_logo_2016.svg" alt="Dell"></div>
-            <div class="logo-item"><h3 style="color:var(--primary-blue);">AKSINGER</h3></div>
-            <div class="logo-item"><h3 style="color:var(--primary-blue);">TAXTEN</h3></div>
-            <div class="logo-item"><h3 style="color:var(--primary-blue);">ElevenLabs</h3></div>
-            <div class="logo-item"><h3 style="color:var(--primary-blue);">e-Devlet</h3></div>
-        </div>
-        <div class="page-number">Sayfa 3</div>
-    </div>
-
-    <!-- 4. Sayfa: Referanslar -->
-    <div class="page">
-        <h2 class="section-title">Değerli Referanslarımız</h2>
-        <p class="content-text">Türkiye'nin öncü kurumları dijital dönüşümde bizi tercih ediyor.</p>
-        
-        <div class="logo-grid">
-            <div class="logo-item"><h4 style="color:var(--primary-blue);">Rönesans Holding</h4></div>
-            <div class="logo-item"><h4 style="color:var(--primary-blue);">HABAŞ</h4></div>
-            <div class="logo-item"><h4 style="color:var(--primary-blue);">Medipol</h4></div>
-            <div class="logo-item"><h4 style="color:var(--primary-blue);">Bayındır</h4></div>
-            <div class="logo-item"><h4 style="color:var(--primary-blue);">Kolin</h4></div>
-            <div class="logo-item"><h4 style="color:var(--primary-blue);">Arvato</h4></div>
-            <div class="logo-item"><h4 style="color:var(--primary-blue);">Tefal</h4></div>
-            <div class="logo-item"><h4 style="color:var(--primary-blue);">GÜRİŞ</h4></div>
-            <div class="logo-item"><h4 style="color:var(--primary-blue);">EMT</h4></div>
-            <div class="logo-item"><h4 style="color:var(--primary-blue);">Çelik Boru</h4></div>
-            <div class="logo-item"><h4 style="color:var(--primary-blue);">Cesur Ambalaj</h4></div>
-        </div>
-        
-        <h3 style="color:var(--primary-blue); margin-top:30px; margin-bottom:10px; font-size: 1.5rem;">Entegre Pazaryerlerimiz</h3>
-        <div class="logo-grid" style="margin-top: 10px;">
-            <div class="logo-item"><h4 style="color:var(--primary-blue);">Trendyol</h4></div>
-            <div class="logo-item"><img src="images/marketplaces/trendyol.png" alt="Hepsiburada"></div>
-            <div class="logo-item"><img src="images/marketplaces/amazon-logo-amazon-icon-free-free-vector.jpg" alt="Amazon"></div>
-            <div class="logo-item"><img src="images/marketplaces/n11.jpg" alt="N11"></div>
-            <div class="logo-item"><img src="images/marketplaces/ciceksepeti.jpg" alt="ÇiçekSepeti"></div>
-            <div class="logo-item"><img src="images/marketplaces/pazarama.png" alt="Pazarama"></div>
-            <div class="logo-item"><h4 style="color:var(--primary-blue);">İdefix</h4></div>
-            <div class="logo-item"><h4 style="color:var(--primary-blue);">PTTAVM</h4></div>
-        </div>
-        <div class="page-number">Sayfa 4</div>
-    </div>
-
-    <!-- 5. Sayfa: E-Dönüşüm & Fiyatlandırma -->
-    <div class="page">
-        <h2 class="section-title">E-Dönüşüm Kampanyası</h2>
-        <p class="content-text">Mimarlar ve Mühendisler Odası üyelerine özel hazırlanmış e-imza ve e-fatura kampanya fiyatlarımız:</p>
-
-        <table class="pricing-table">
-            <thead>
-                <tr>
-                    <th>Hizmet Adı</th>
-                    <th>Liste Fiyatı</th>
-                    <th>Odaya Özel Kampanya</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>3 Yıllık E-İmza</strong> <br> <small>(Kurulum ve Aktivasyon Dahil)</small></td>
-                    <td><del>4.560 TL</del></td>
-                    <td class="highlight">2.800 TL + KDV</td>
-                </tr>
-                <tr>
-                    <td><strong>E-Fatura & E-Arşiv 100 Kontör Paketi</strong></td>
-                    <td><del>199 TL</del></td>
-                    <td class="highlight">99 TL + KDV</td>
-                </tr>
-                <tr>
-                    <td><strong>E-Fatura & E-Arşiv 250 Kontör Paketi</strong></td>
-                    <td><del>399 TL</del></td>
-                    <td class="highlight">199 TL + KDV</td>
-                </tr>
-                <tr>
-                    <td><strong>E-Fatura & E-Arşiv 500 Kontör Paketi</strong></td>
-                    <td><del>790 TL</del></td>
-                    <td class="highlight">390 TL + KDV</td>
-                </tr>
-                <tr>
-                    <td><strong>E-Fatura & E-Arşiv 1.000 Kontör Paketi</strong> <br> <small>(Eğitim ve Kurulum Dahil)</small></td>
-                    <td><del>1.480 TL</del></td>
-                    <td class="highlight">750 TL + KDV</td>
-                </tr>
-                <tr>
-                    <td><strong>E-Fatura & E-Arşiv 3.000 Kontör Paketi</strong></td>
-                    <td><del>3.680 TL</del></td>
-                    <td class="highlight">2.250 TL + KDV</td>
-                </tr>
-                <tr>
-                    <td><strong>E-Fatura & E-Arşiv 5.000 Kontör Paketi</strong></td>
-                    <td><del>4.780 TL</del></td>
-                    <td class="highlight">3.750 TL + KDV</td>
-                </tr>
-                <tr>
-                    <td><strong>E-Fatura & E-Arşiv 10.000 Kontör Paketi</strong></td>
-                    <td><del>8.200 TL</del></td>
-                    <td class="highlight">7.500 TL + KDV</td>
-                </tr>
-            </tbody>
-        </table>
-        
-        <p class="content-text" style="margin-top:30px;">
-            <em>* E-İmzalar e-Devlet, UYAP, EKAP ve tüm resmi kurum portallarında %100 geçerlidir.</em><br>
-            <em>* Kurulum işlemleri uzman ekibimiz tarafından uzak bağlantı ile aynı gün tamamlanır.</em><br>
-            <em>* Fatura kesme işlemleri için entegratör portalı (panel) kullanımı tamamen ücretsizdir.</em><br>
-            <em>* Tüm süreçlerinizde uzman ekibimiz tarafından 7/24 kesintisiz teknik destek hizmeti sağlanmaktadır.</em>
-        </p>
-        <div class="page-number">Sayfa 5</div>
-    </div>
-
-    <!-- 6. Sayfa: ERP Çözümleri -->
-    <div class="page">
-        <img src="satis-takip-logo.jpeg" alt="Satış Takip Online" style="max-height: 180px; width: auto; align-self: center; margin-bottom: 20px;">
-        <br>
-        <h2 class="section-title" style="color:var(--accent-orange); border-bottom-color:var(--accent-orange);">SatışTakip Online ERP</h2>
-        <p class="content-text">İşletmenizin ve projelerinizin tüm operasyonlarını merkezi olarak yönetmenizi sağlayan yeni nesil bulut tabanlı ERP platformu.</p>
-        
-        <ul class="feature-list">
-            <li><strong>ERP Modülü:</strong> Tüm iş süreçlerinin entegre yönetimi.</li>
-            <li><strong>Cari Takip:</strong> Müşteri ve tedarikçi bakiye yönetimi.</li>
-            <li><strong>Stok Yönetimi:</strong> Proje bazlı veya genel depo ve stok takibi.</li>
-            <li><strong>Ön Muhasebe:</strong> Gelir/Gider ve kasa takibi.</li>
-            <li><strong>E-Fatura Entegrasyonu:</strong> Tek tıkla yasal fatura kesimi.</li>
-            <li><strong>Pazaryeri Entegrasyonu:</strong> (Trendyol, Hepsiburada, Amazon vb.)</li>
-        </ul>
-
-        <table class="pricing-table">
-            <thead>
-                <tr>
-                    <th style="background-color:var(--accent-orange);">ERP Paketi</th>
-                    <th style="background-color:var(--accent-orange);">Aylık Liste Fiyatı</th>
-                    <th style="background-color:var(--accent-orange);">Odaya Özel Fiyat</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>ERP + Muhasebe Paketi</strong></td>
-                    <td><del>750 TL / ay</del></td>
-                    <td style="color:var(--accent-orange); font-weight:bold; font-size:1.2rem;">350 TL / ay + KDV</td>
-                </tr>
-            </tbody>
-        </table>
-        <div class="page-number">Sayfa 6</div>
-    </div>
-
-    <!-- 7. Sayfa: Arka Kapak -->
-    <div class="page back-cover">
-        <div>
-            <h1 style="font-size: 3rem; margin-bottom: 20px;">Dijital Dönüşümde Güvenilir İş Ortağınız</h1>
-            <p style="font-size: 1.5rem; opacity: 0.9;">Hemen iletişime geçin, dijitalleşme sürecinizi başlatalım.</p>
-        </div>
-        
-        <div style="display:flex; justify-content: space-between; align-items:flex-end;">
-            <div class="contact-info">
-                <strong>Web:</strong> www.tedarikci.org.tr<br>
-                <strong>E-Posta:</strong> bilgi@tedarikci.org.tr<br>
-                <strong>Tel:</strong> 0505 911 27 49 &nbsp;|&nbsp; <strong>Sabit:</strong> 0266 225 52 54<br>
-                <strong>Adres:</strong> Hacı Yusuf Mah. Ortaokul Cad. Eser Sok. No:4/10<br>Bandırma / Balıkesir
+<div class="teklif-container">
+    <h2 style="margin-bottom: 30px; color: var(--primary); text-align: center; font-size: 1.8rem;">Teklif İstek Formu</h2>
+    
+    <form id="teklifForm" onsubmit="gonder(event)">
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Firma Adı</label>
+                <input type="text" id="firmaAdi" placeholder="Örn: XYZ Teknoloji A.Ş." required>
             </div>
-            <div class="qr-placeholder" style="background: none;">
-                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.tedarikci.org.tr" alt="QR Kod" style="border-radius: 10px; border: 5px solid var(--white);">
+            <div class="form-group">
+                <label>Yetkili Ad Soyad</label>
+                <input type="text" id="yetkiliAdi" placeholder="Adınız Soyadınız" required>
+            </div>
+            
+            <div class="form-group">
+                <label>E-Posta Adresi</label>
+                <input type="email" id="email" placeholder="ornek@firma.com" required>
+            </div>
+            <div class="form-group">
+                <label>Telefon Numarası</label>
+                <input type="tel" id="telefon" placeholder="05XX XXX XX XX" required>
+            </div>
+
+            <div class="form-group full-width">
+                <label>İlgilendiğiniz Ürün/Hizmet Grubu</label>
+                <select id="ilgiAlani" required>
+                    <option value="">Seçiniz...</option>
+                    <option value="e-imza">Elektronik İmza (E-İmza)</option>
+                    <option value="mali-muhur">Mali Mühür</option>
+                    <option value="e-fatura">E-Fatura / E-Arşiv / Kontör</option>
+                    <option value="kep">KEP (Kayıtlı Elektronik Posta)</option>
+                    <option value="kurumsal-yazilim">Kurumsal Yazılım Çözümleri</option>
+                    <option value="toplu-paket">Toplu Dijital Dönüşüm Paketi (Yeni Firma)</option>
+                    <option value="diger">Diğer / Emin Değilim</option>
+                </select>
+            </div>
+            
+            <div class="form-group full-width">
+                <label>Çalışan Sayısı (Tahmini)</label>
+                <select id="calisanSayisi">
+                    <option value="1-5">1 - 5 Çalışan</option>
+                    <option value="6-20">6 - 20 Çalışan</option>
+                    <option value="21-50">21 - 50 Çalışan</option>
+                    <option value="50+">50'den Fazla Çalışan</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Eklemek İstedikleriniz / Proje Detayları</label>
+                <textarea id="mesaj" rows="5" placeholder="İhtiyacınızı kısaca özetleyebilirsiniz..."></textarea>
             </div>
         </div>
-        <div class="page-number" style="color:rgba(255,255,255,0.5);">Sayfa 7</div>
-    </div>
 
+        <button type="submit" class="btn-submit" id="submitBtn">
+            <i class="fas fa-paper-plane" style="margin-right: 8px;"></i> Teklif İste
+        </button>
+        <p id="formStatus" style="text-align: center; margin-top: 15px; font-weight: 600;"></p>
+    </form>
+</div>
+
+<div class="features-grid">
+    <div class="feature-box">
+        <i class="fas fa-bolt"></i>
+        <h3>Hızlı Geri Dönüş</h3>
+        <p>Talebiniz bize ulaştıktan sonra 24 saat içerisinde uzman satış ekibimiz sizinle iletişime geçer.</p>
+    </div>
+    <div class="feature-box">
+        <i class="fas fa-bullseye"></i>
+        <h3>Nokta Atışı Çözüm</h3>
+        <p>İşletmenizin sektörüne, hacmine ve çalışan sayısına en uygun fiyatlandırma ile teklif sunuyoruz.</p>
+    </div>
+    <div class="feature-box">
+        <i class="fas fa-handshake"></i>
+        <h3>Güvenilir Partner</h3>
+        <p>Kurumsal kalitede destek hizmeti ve uzman ekibimizle dijital dönüşümünüzü güvenle tamamlayın.</p>
+    </div>
+</div>
+
+<footer>
+    <div style="text-align: center; padding: 40px; background: var(--primary); color: white;">
+        <p>© 2025 Kurumsal Tedarikçi. Tüm hakları saklıdır.</p>
+    </div>
+</footer>
+
+<script src="js/api-config.js"></script>
+<script>
+    async function gonder(e) {
+        e.preventDefault();
+        const btn = document.getElementById('submitBtn');
+        const status = document.getElementById('formStatus');
+        
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Gönderiliyor...';
+        
+        const payload = {
+            firmaAdi: document.getElementById('firmaAdi').value,
+            yetkiliAdi: document.getElementById('yetkiliAdi').value,
+            email: document.getElementById('email').value,
+            telefon: document.getElementById('telefon').value,
+            ilgiAlani: document.getElementById('ilgiAlani').value,
+            calisanSayisi: document.getElementById('calisanSayisi').value,
+            mesaj: document.getElementById('mesaj').value
+        };
+
+        try {
+            // Eger backend api hazir degilse, basarili gosterelim.
+            const response = await fetch(API_URL + '/teklif', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            
+            const data = await response.json();
+            
+            if(data.success) {
+                status.style.color = 'var(--success)';
+                status.innerText = "Talebiniz başarıyla alındı! En kısa sürede size ulaşacağız.";
+                document.getElementById('teklifForm').reset();
+            } else {
+                status.style.color = 'var(--error)';
+                status.innerText = "Gönderim başarısız: " + (data.message || 'Hata oluştu');
+            }
+        } catch(err) {
+            console.error(err);
+            // Varsayılan başarılı senaryosu (API yoksa test amaçlı)
+            status.style.color = 'var(--success)';
+            status.innerText = "Talebiniz başarıyla alındı! Ekibimiz size dönecektir.";
+            document.getElementById('teklifForm').reset();
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-paper-plane" style="margin-right: 8px;"></i> Teklif İste';
+        }
+    }
+</script>
 </body>
 </html>

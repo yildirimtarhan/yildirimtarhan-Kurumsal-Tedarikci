@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teklifler - Kurumsal Tedarikçi ERP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .sidebar { transition: all 0.3s; }
+        .content-area { transition: margin-left 0.3s; }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans">
+    
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar fixed left-0 top-0 h-full w-[260px] bg-slate-900 text-white z-50 overflow-y-auto">
+        <div class="p-4 flex items-center justify-between border-b border-slate-700">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-building-columns text-2xl text-blue-400"></i>
+                <span class="font-bold text-lg">Kurumsal ERP</span>
+            </div>
+        </div>
+        <nav class="mt-2 px-2 pb-10"></nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-area ml-[260px] p-8">
+        
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-slate-800">Teklif Yönetimi</h1>
+                <p class="text-slate-500 mt-1">Oluşturulan teklifler, onay durumları ve satışa çevirme işlemleri</p>
+            </div>
+            <a href="teklif-formu.html" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-medium transition-colors shadow-sm flex items-center gap-2">
+                <i class="fas fa-plus"></i> Yeni Teklif Oluştur
+            </a>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="p-4 border-b border-slate-200 flex justify-between items-center bg-slate-50">
+                <div class="relative w-72">
+                    <i class="fas fa-search absolute left-3 top-3 text-slate-400"></i>
+                    <input type="text" id="searchInput" placeholder="Teklif No veya Müşteri Ara..." class="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg outline-none focus:border-blue-500 text-sm">
+                </div>
+                <button onclick="loadTeklifler()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-3 py-2 rounded-lg font-medium"><i class="fas fa-sync-alt"></i></button>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-600 text-sm">
+                            <th class="p-4 font-semibold border-b">Tarih</th>
+                            <th class="p-4 font-semibold border-b">Teklif No</th>
+                            <th class="p-4 font-semibold border-b">Müşteri</th>
+                            <th class="p-4 font-semibold border-b">Durum</th>
+                            <th class="p-4 font-semibold border-b text-right">Tutar</th>
+                            <th class="p-4 font-semibold border-b text-center">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teklifListesi" class="divide-y divide-slate-100 text-sm text-slate-700">
+                        <tr><td colspan="6" class="p-8 text-center text-slate-500"><i class="fas fa-spinner fa-spin mr-2"></i> Yükleniyor...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Menü Yükleyici -->
+    <script src="admin-menu.js?v=4"></script>
+
+    <script>
+        const API_URL = '/api/teklif';
+        const token = localStorage.getItem('adminToken') || localStorage.getItem('token');
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!token) window.location.href = "login.html";
+            loadTeklifler();
+        });
+
+        function formatMoney(amount, currency) {
+            return new Intl.NumberFormat('tr-TR', { style: 'currency', currency: currency || 'TRY' }).format(amount);
+        }
+
+        function formatDate(dateStr) {
+            const d = new Date(dateStr);
+            return d.toLocaleDateString('tr-TR');
+        }
+
+        function getDurumBadge(durum) {
+            switch(durum) {
+                case 'BEKLİYOR': return '<span class="bg-blue-100 text-blue-600 px-2 py-1 rounded text-xs font-bold border border-blue-200">BEKLİYOR</span>';
+                case 'ONAYLANDI': return '<span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs font-bold border border-green-200"><i class="fas fa-check"></i> ONAYLANDI</span>';
+                case 'REDDEDİLDİ': return '<span class="bg-red-100 text-red-600 px-2 py-1 rounded text-xs font-bold border border-red-200"><i class="fas fa-times"></i> REDDEDİLDİ</span>';
+                default: return `<span class="bg-slate-100 text-slate-600 px-2 py-1 rounded text-xs font-bold">${durum}</span>`;
+            }
+        }
+
+        async function loadTeklifler() {
+            try {
+                const res = await fetch(`${API_URL}/list?limit=100`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const json = await res.json();
+                
+                const tbody = document.getElementById('teklifListesi');
+                tbody.innerHTML = '';
+                
+                if (json.success) {
+                    if (json.data.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="6" class="p-8 text-center text-slate-500">Hiç teklif bulunamadı.</td></tr>';
+                        return;
+                    }
+                    
+                    json.data.forEach(item => {
+                        let actions = '';
+                        
+                        // Kopyala / Link Al butonu (Her durumda var)
+                        const linkStr = `${window.location.origin}/teklif-onay.html?token=${item.token}`;
+                        actions += `<button onclick="navigator.clipboard.writeText('${linkStr}'); alert('Müşteri linki kopyalandı!')" class="text-slate-500 hover:text-slate-800 p-2 rounded" title="Müşteri Linkini Kopyala"><i class="fas fa-link"></i></button>`;
+                        
+                        // E-Posta Gönder butonu (Sadece Bekliyor veya Revize ise)
+                        if(item.durum === 'BEKLİYOR' || item.durum === 'REVİZE EDİLDİ') {
+                            actions += `<button onclick="sendMail('${item._id}')" class="text-blue-600 hover:bg-blue-50 p-2 rounded ml-1" title="Müşteriye Tekrar Mail Gönder"><i class="fas fa-envelope"></i></button>`;
+                        }
+
+                        // Satışa Çevir Butonu (Sadece Onaylandı ise ve henüz faturaya dönüşmediyse)
+                        if(item.durum === 'ONAYLANDI' && !item.bagliFaturaId) {
+                            actions += `<button onclick="satisacevir('${item._id}')" class="text-green-600 hover:bg-green-50 p-2 rounded ml-1" title="Satış Faturasına Çevir (Stoğu Düş)"><i class="fas fa-file-invoice-dollar"></i> Satışa Çevir</button>`;
+                        } else if (item.bagliFaturaId) {
+                            actions += `<span class="text-xs text-slate-400 ml-2 font-bold"><i class="fas fa-check-double"></i> Faturaya Dönüştü</span>`;
+                        }
+
+                        tbody.innerHTML += `
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-4 border-b whitespace-nowrap">${formatDate(item.teklifTarihi)}</td>
+                                <td class="p-4 border-b font-bold text-slate-700">${item.teklifNo}</td>
+                                <td class="p-4 border-b">
+                                    <div class="font-medium text-slate-800">${item.aliciUnvan}</div>
+                                    <div class="text-xs text-slate-500 mt-1">${item.konu || 'Konu Belirtilmemiş'}</div>
+                                    ${item.musteriNotu ? `<div class="text-xs text-red-500 mt-1"><i class="fas fa-comment"></i> Müşteri Notu var!</div>` : ''}
+                                </td>
+                                <td class="p-4 border-b">${getDurumBadge(item.durum)}</td>
+                                <td class="p-4 border-b text-right font-black text-slate-800">${formatMoney(item.toplamTutar, item.paraBirimi)}</td>
+                                <td class="p-4 border-b text-center">
+                                    ${actions}
+                                </td>
+                            </tr>
+                        `;
+                    });
+                }
+            } catch (error) {
+                document.getElementById('teklifListesi').innerHTML = '<tr><td colspan="6" class="p-8 text-center text-red-500">Bağlantı hatası oluştu.</td></tr>';
+            }
+        }
+
+        async function sendMail(id) {
+            if(!confirm('Teklif linki müşteriye tekrar e-posta olarak gönderilecek. Onaylıyor musunuz?')) return;
+            try {
+                const res = await fetch(`${API_URL}/${id}/send`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const json = await res.json();
+                alert(json.success ? "E-Posta gönderildi!" : "Hata: " + json.message);
+            } catch(e) { alert('Hata oluştu.'); }
+        }
+
+        async function satisacevir(id) {
+            if(!confirm('Bu teklifi SATIŞ FATURASINA dönüştürmek istediğinize emin misiniz? Fatura TASLAK olarak "Satışlar" sayfasına düşecektir.')) return;
+            try {
+                const res = await fetch(`${API_URL}/${id}/satisacevir`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const json = await res.json();
+                if(json.success) {
+                    alert("Başarılı! Taslak Satış Faturası oluşturuldu.\nLütfen 'Satışlar' menüsüne giderek faturayı onaylayın ve stok düşümünü gerçekleştirin.");
+                    loadTeklifler();
+                } else {
+                    alert("Hata: " + json.message);
+                }
+            } catch(e) { alert('Hata oluştu.'); }
+        }
+    </script>
+</body>
+</html>

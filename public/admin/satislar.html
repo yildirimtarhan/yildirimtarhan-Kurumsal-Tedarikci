@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satışlar ve Faturalar - Kurumsal Tedarikçi ERP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .sidebar { transition: all 0.3s; }
+        .content-area { transition: margin-left 0.3s; }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans">
+    
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar fixed left-0 top-0 h-full w-[260px] bg-slate-900 text-white z-50 overflow-y-auto">
+        <div class="p-4 flex items-center justify-between border-b border-slate-700">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-building-columns text-2xl text-blue-400"></i>
+                <span class="font-bold text-lg">Kurumsal ERP</span>
+            </div>
+        </div>
+        <nav class="mt-2 px-2 pb-10"></nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-area ml-[260px] p-8">
+        
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-slate-800">Satış Faturaları</h1>
+                <p class="text-slate-500 mt-1">Müşterilere kesilen E-Fatura ve E-Arşiv faturaları</p>
+            </div>
+            <a href="orders.html" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-medium transition-colors shadow-sm flex items-center gap-2">
+                <i class="fas fa-shopping-cart"></i> Yeni Satış (Sipariş)
+            </a>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="p-4 border-b border-slate-200 flex justify-between items-center bg-slate-50">
+                <div class="relative w-64">
+                    <i class="fas fa-search absolute left-3 top-3 text-slate-400"></i>
+                    <input type="text" id="searchInput" placeholder="Fatura No veya Müşteri Ara..." class="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg outline-none focus:border-blue-500 text-sm">
+                </div>
+                <div class="flex gap-2">
+                    <select id="durumFiltre" class="border border-slate-300 rounded-lg p-2 outline-none text-sm" onchange="loadSatislar()">
+                        <option value="">Tüm Durumlar</option>
+                        <option value="TASLAK">Taslak</option>
+                        <option value="1300-BAŞARILI">Onaylı (E-Fatura)</option>
+                        <option value="İPTAL">İptal / İade</option>
+                    </select>
+                    <button onclick="loadSatislar()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-3 py-2 rounded-lg font-medium"><i class="fas fa-sync-alt"></i></button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-600 text-sm">
+                            <th class="p-4 font-semibold border-b">Tarih</th>
+                            <th class="p-4 font-semibold border-b">Fatura No</th>
+                            <th class="p-4 font-semibold border-b">Müşteri</th>
+                            <th class="p-4 font-semibold border-b">Durum</th>
+                            <th class="p-4 font-semibold border-b text-right">Tutar</th>
+                            <th class="p-4 font-semibold border-b text-center">İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody id="satisListesi" class="divide-y divide-slate-100 text-sm text-slate-700">
+                        <tr><td colspan="6" class="p-8 text-center text-slate-500"><i class="fas fa-spinner fa-spin mr-2"></i> Yükleniyor...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Menü Yükleyici -->
+    <script src="admin-menu.js?v=4"></script>
+
+    <script>
+        const API_URL = '/api/fatura';
+        const token = localStorage.getItem('adminToken') || localStorage.getItem('token');
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!token) window.location.href = "login.html";
+            loadSatislar();
+
+            document.getElementById('searchInput').addEventListener('keyup', (e) => {
+                if (e.key === 'Enter') loadSatislar();
+            });
+        });
+
+        function formatMoney(amount, currency) {
+            return new Intl.NumberFormat('tr-TR', { style: 'currency', currency: currency || 'TRY' }).format(amount);
+        }
+
+        function formatDate(dateStr) {
+            const d = new Date(dateStr);
+            return d.toLocaleDateString('tr-TR') + ' ' + d.toLocaleTimeString('tr-TR', {hour: '2-digit', minute:'2-digit'});
+        }
+
+        function getDurumBadge(durum) {
+            switch(durum) {
+                case 'TASLAK': return '<span class="bg-slate-100 text-slate-600 px-2 py-1 rounded text-xs font-bold">TASLAK</span>';
+                case 'BEKLİYOR': return '<span class="bg-orange-100 text-orange-600 px-2 py-1 rounded text-xs font-bold">BEKLİYOR</span>';
+                case '1300-BAŞARILI': return '<span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs font-bold">ONAYLI / GÖNDERİLDİ</span>';
+                case 'İPTAL': return '<span class="bg-red-100 text-red-600 px-2 py-1 rounded text-xs font-bold">İPTAL</span>';
+                default: return `<span class="bg-blue-100 text-blue-600 px-2 py-1 rounded text-xs font-bold">${durum}</span>`;
+            }
+        }
+
+        async function loadSatislar() {
+            const search = document.getElementById('searchInput').value;
+            const durum = document.getElementById('durumFiltre').value;
+            
+            let url = `${API_URL}/list?tipo=SATIŞ&search=${search}&limit=50`;
+            if(durum) url += `&durum=${durum}`;
+
+            try {
+                const res = await fetch(url, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const json = await res.json();
+                
+                const tbody = document.getElementById('satisListesi');
+                tbody.innerHTML = '';
+                
+                if (json.success) {
+                    if (json.data.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="6" class="p-8 text-center text-slate-500">Satış faturası bulunamadı.</td></tr>';
+                        return;
+                    }
+                    
+                    json.data.forEach(item => {
+                        const cariIsim = item.cariHesapId ? item.cariHesapId.firmaUnvan : item.aliciUnvan;
+                        
+                        let eFaturaGonderBtn = '';
+                        if(item.durum === 'TASLAK') {
+                            eFaturaGonderBtn = `<button onclick="kesEFatura('${item._id}')" class="text-green-600 hover:bg-green-50 p-2 rounded ml-1" title="E-Fatura / E-Arşiv Gönder"><i class="fas fa-paper-plane"></i></button>`;
+                        }
+
+                        tbody.innerHTML += `
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-4 border-b whitespace-nowrap">${formatDate(item.faturaTarihi || item.createdAt)}</td>
+                                <td class="p-4 border-b font-medium text-slate-900">${item.faturaNo || '-'}</td>
+                                <td class="p-4 border-b">${cariIsim}</td>
+                                <td class="p-4 border-b">${getDurumBadge(item.durum)}</td>
+                                <td class="p-4 border-b text-right font-bold text-blue-600">${formatMoney(item.toplamTutar, item.paraBirimi)}</td>
+                                <td class="p-4 border-b text-center">
+                                    <button onclick="viewDetay('${item._id}')" class="text-blue-600 hover:bg-blue-50 p-2 rounded" title="İncele"><i class="fas fa-file-pdf"></i></button>
+                                    ${eFaturaGonderBtn}
+                                </td>
+                            </tr>
+                        `;
+                    });
+                } else {
+                    tbody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-red-500">Hata: ${json.message || json.error}</td></tr>`;
+                }
+            } catch (error) {
+                console.error("Yükleme hatası", error);
+                document.getElementById('satisListesi').innerHTML = '<tr><td colspan="6" class="p-8 text-center text-red-500">Bağlantı hatası oluştu.</td></tr>';
+            }
+        }
+
+        async function kesEFatura(id) {
+            if(!confirm('Bu faturayı resmileştirip E-Fatura/E-Arşiv olarak göndermek istediğinize emin misiniz?')) return;
+            
+            try {
+                // Taxten entegrasyonuna gönder (/send endpoint'i backend'de var)
+                const res = await fetch(`${API_URL}/${id}/send`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const json = await res.json();
+                
+                if (json.success) {
+                    alert('Fatura başarıyla e-belge olarak gönderildi!');
+                    loadSatislar();
+                } else {
+                    alert('Hata: ' + (json.message || json.error));
+                }
+            } catch(e) {
+                alert('Sistemsel hata oluştu.');
+            }
+        }
+
+        function viewDetay(id) {
+            alert('PDF Görüntüleme (fatura ID: ' + id + ') yakında aktif edilecek.');
+        }
+    </script>
+</body>
+</html>

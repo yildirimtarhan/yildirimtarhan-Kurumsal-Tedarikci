@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürün Alışı (Fatura Girişi) - Kurumsal Tedarikçi ERP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .sidebar { transition: all 0.3s; }
+        .content-area { transition: margin-left 0.3s; }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans">
+    
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar fixed left-0 top-0 h-full w-[260px] bg-slate-900 text-white z-50 overflow-y-auto">
+        <div class="p-4 flex items-center justify-between border-b border-slate-700">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-building-columns text-2xl text-blue-400"></i>
+                <span class="font-bold text-lg">Kurumsal ERP</span>
+            </div>
+        </div>
+        <nav class="mt-2 px-2 pb-10"></nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-area ml-[260px] p-8">
+        
+        <!-- Header -->
+        <div class="mb-8 flex justify-between items-center">
+            <div>
+                <h1 class="text-3xl font-bold text-slate-800">Ürün Alışı (Mal Kabul)</h1>
+                <p class="text-slate-500 mt-1">Tedarikçi faturalarını girin ve stokları otomatik güncelleyin</p>
+            </div>
+            <a href="alis-listesi.html" class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-5 py-2.5 rounded-lg font-medium transition-colors">
+                <i class="fas fa-list"></i> Geçmiş Alışlar
+            </a>
+        </div>
+
+        <form id="alisForm" onsubmit="submitFatura(event)" class="space-y-6">
+            <!-- Fatura Üst Bilgileri -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2"><i class="fas fa-file-invoice text-blue-500 mr-2"></i> Fatura & Tedarikçi Bilgileri</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Tedarikçi (Cari Seçin) *</label>
+                        <select id="cariId" required class="w-full border border-slate-300 rounded-lg p-2.5 outline-none focus:border-blue-500">
+                            <option value="">-- Yükleniyor --</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Fatura Tarihi *</label>
+                        <input type="date" id="faturaTarihi" required class="w-full border border-slate-300 rounded-lg p-2.5 outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Fatura No (İsteğe Bağlı)</label>
+                        <input type="text" id="faturaNo" placeholder="Seri/Sıra No" class="w-full border border-slate-300 rounded-lg p-2.5 outline-none focus:border-blue-500">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Para Birimi & Döviz Kuru</label>
+                        <div class="flex gap-2">
+                            <select id="paraBirimi" onchange="dovizSecildi()" class="w-1/3 border border-slate-300 rounded-lg p-2.5 outline-none focus:border-blue-500 bg-slate-50 font-bold">
+                                <option value="TRY">TRY (TL)</option>
+                                <option value="USD">USD ($)</option>
+                                <option value="EUR">EUR (€)</option>
+                                <option value="GBP">GBP (£)</option>
+                            </select>
+                            <input type="number" step="0.0001" id="guncelKur" value="1" class="w-2/3 border border-slate-300 rounded-lg p-2.5 outline-none focus:border-blue-500 text-right font-bold text-slate-800" onchange="hesapla()">
+                        </div>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Açıklama</label>
+                        <input type="text" id="aciklama" placeholder="Örn: 2026 Mayıs Alımları" class="w-full border border-slate-300 rounded-lg p-2.5 outline-none focus:border-blue-500">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Ödeme Yöntemi</label>
+                        <select id="odemeSekli" class="w-full border border-slate-300 rounded-lg p-2.5 outline-none focus:border-blue-500 bg-slate-50 font-bold">
+                            <option value="AÇIK">AÇIK HESAP (Borçlandır)</option>
+                            <option value="NAKİT">NAKİT (Kasa/Elden)</option>
+                            <option value="KREDİ_KARTI">KREDİ KARTI</option>
+                            <option value="HAVALE_EFT">BANKA / HAVALE</option>
+                            <option value="ÇEK">ÇEK</option>
+                            <option value="SENET">SENET</option>
+                        </select>
+                        <p class="text-xs text-slate-500 mt-1">Not: Açık hesap seçerseniz faturayı sonradan Tahsilatlar menüsünden ödeyebilirsiniz.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kalemler -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <div class="flex justify-between items-center mb-4 border-b pb-2">
+                    <h3 class="text-lg font-bold text-slate-800"><i class="fas fa-boxes text-blue-500 mr-2"></i> Fatura Kalemleri (Ürünler)</h3>
+                    <button type="button" onclick="addKalem()" class="bg-green-100 hover:bg-green-200 text-green-700 px-3 py-1 rounded-lg text-sm font-semibold">
+                        <i class="fas fa-plus"></i> Kalem Ekle
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-600 text-sm">
+                                <th class="p-3 font-semibold w-1/3">Ürün (Mal / Hizmet)</th>
+                                <th class="p-3 font-semibold">Miktar</th>
+                                <th class="p-3 font-semibold">B.Fiyat</th>
+                                <th class="p-3 font-semibold">KDV (%)</th>
+                                <th class="p-3 font-semibold text-right">Tutar</th>
+                                <th class="p-3 font-semibold text-center"><i class="fas fa-trash text-red-400"></i></th>
+                            </tr>
+                        </thead>
+                        <tbody id="kalemlerBody">
+                            <!-- JS ile kalem eklenecek -->
+                        </tbody>
+                        <tfoot class="bg-slate-50 border-t">
+                            <tr>
+                                <td colspan="4" class="p-3 text-right font-bold text-slate-600">Ara Toplam:</td>
+                                <td class="p-3 text-right font-bold text-slate-800" id="araToplam">0.00</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="p-3 text-right font-bold text-slate-600">KDV Toplamı:</td>
+                                <td class="p-3 text-right font-bold text-slate-800" id="kdvToplam">0.00</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="p-3 text-right font-bold text-lg text-slate-800">GENEL TOPLAM:</td>
+                                <td class="p-3 text-right font-bold text-2xl text-blue-600" id="genelToplam">0.00</td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Kaydet Butonu -->
+            <div class="flex justify-end">
+                <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-bold shadow-lg flex items-center gap-2">
+                    <i class="fas fa-save"></i> Faturayı İşle ve Stokları Güncelle
+                </button>
+            </div>
+        </form>
+
+    </div>
+
+    <!-- Menü Yükleyici -->
+    <script src="admin-menu.js?v=4"></script>
+
+    <script>
+        const API_URL = '/api/fatura';
+        const CARI_API = '/api/cari';
+        const DOVIZ_API = '/api/doviz';
+        const token = localStorage.getItem('adminToken') || localStorage.getItem('token');
+        
+        let kalemSayisi = 0;
+        let tcmbKurlar = {};
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!token) window.location.href = "login.html";
+            document.getElementById('faturaTarihi').valueAsDate = new Date();
+            loadCariler();
+            tcmbGetir();
+            addKalem(); // İlk kalemi otomatik ekle
+        });
+
+        async function loadCariler() {
+            try {
+                const res = await fetch(`${CARI_API}/list?limit=1000`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const json = await res.json();
+                if (json.success) {
+                    const select = document.getElementById('cariId');
+                    select.innerHTML = '<option value="">-- Lütfen Tedarikçi Seçin --</option>';
+                    json.data.forEach(c => {
+                        select.innerHTML += `<option value="${c._id}">${c.firmaUnvan} (${c.vknTckn})</option>`;
+                    });
+                }
+            } catch (error) {
+                console.error("Cari yükleme hatası", error);
+            }
+        }
+
+        async function tcmbGetir() {
+            try {
+                const res = await fetch(`${DOVIZ_API}/tcmb`);
+                const json = await res.json();
+                if(json.success) {
+                    tcmbKurlar = json.data;
+                }
+            } catch(e) { console.error("Kur çekilemedi"); }
+        }
+
+        function dovizSecildi() {
+            const pb = document.getElementById('paraBirimi').value;
+            const guncelKurInp = document.getElementById('guncelKur');
+            if (pb === 'TRY') {
+                guncelKurInp.value = 1;
+                guncelKurInp.disabled = true;
+                guncelKurInp.classList.add('bg-slate-100');
+            } else {
+                guncelKurInp.disabled = false;
+                guncelKurInp.classList.remove('bg-slate-100');
+                if (tcmbKurlar[pb]) {
+                    guncelKurInp.value = tcmbKurlar[pb].alis; // Alış Faturası = Döviz Alış
+                }
+            }
+            hesapla();
+        }
+
+        function addKalem() {
+            kalemSayisi++;
+            const id = Date.now();
+            const tr = document.createElement('tr');
+            tr.id = `kalem_${id}`;
+            tr.className = "border-b border-slate-100 hover:bg-slate-50 transition-colors";
+            
+            tr.innerHTML = `
+                <td class="p-2"><input type="text" required class="malHizmet w-full border border-slate-300 rounded p-2 text-sm" placeholder="Örn: 500ml Su"></td>
+                <td class="p-2"><input type="number" required min="1" step="1" value="1" class="miktar w-20 border border-slate-300 rounded p-2 text-sm text-center" onchange="hesapla()"></td>
+                <td class="p-2"><input type="number" required min="0" step="0.01" value="0" class="birimFiyat w-24 border border-slate-300 rounded p-2 text-sm text-right" onchange="hesapla()"></td>
+                <td class="p-2">
+                    <select class="kdvOrani w-20 border border-slate-300 rounded p-2 text-sm" onchange="hesapla()">
+                        <option value="20">%20</option>
+                        <option value="10">%10</option>
+                        <option value="1">%1</option>
+                        <option value="0">%0</option>
+                    </select>
+                </td>
+                <td class="p-2 text-right font-bold text-slate-700 satirtutar">0.00</td>
+                <td class="p-2 text-center">
+                    <button type="button" onclick="removeKalem('${id}')" class="text-red-500 hover:bg-red-50 p-2 rounded"><i class="fas fa-trash"></i></button>
+                </td>
+            `;
+            document.getElementById('kalemlerBody').appendChild(tr);
+        }
+
+        function removeKalem(id) {
+            document.getElementById(`kalem_${id}`).remove();
+            hesapla();
+        }
+
+        function hesapla() {
+            let matrah = 0;
+            let kdvToplami = 0;
+            const pb = document.getElementById('paraBirimi').value;
+
+            const trs = document.getElementById('kalemlerBody').querySelectorAll('tr');
+            trs.forEach(tr => {
+                const miktar = parseFloat(tr.querySelector('.miktar').value) || 0;
+                const bfiyat = parseFloat(tr.querySelector('.birimFiyat').value) || 0;
+                const kdvO = parseFloat(tr.querySelector('.kdvOrani').value) || 0;
+
+                const tutar = miktar * bfiyat;
+                const kdv = tutar * (kdvO / 100);
+                
+                tr.querySelector('.satirtutar').innerText = (tutar + kdv).toFixed(2) + ' ' + pb;
+
+                matrah += tutar;
+                kdvToplami += kdv;
+            });
+
+            const genelToplam = matrah + kdvToplami;
+
+            document.getElementById('araToplam').innerText = matrah.toFixed(2) + ' ' + pb;
+            document.getElementById('kdvToplam').innerText = kdvToplami.toFixed(2) + ' ' + pb;
+            document.getElementById('genelToplam').innerText = genelToplam.toFixed(2) + ' ' + pb;
+        }
+
+        async function submitFatura(e) {
+            e.preventDefault();
+            
+            const cariHesapId = document.getElementById('cariId').value;
+            const aciklama = document.getElementById('aciklama').value;
+            const paraBirimi = document.getElementById('paraBirimi').value;
+            const kur = parseFloat(document.getElementById('guncelKur').value) || 1;
+            const odemeSekli = document.getElementById('odemeSekli').value;
+            
+            if(!cariHesapId) { alert("Cari seçmediniz."); return; }
+            
+            const kalemler = [];
+            const trs = document.getElementById('kalemlerBody').querySelectorAll('tr');
+            if (trs.length === 0) { alert("En az 1 kalem eklemelisiniz."); return; }
+
+            trs.forEach(tr => {
+                kalemler.push({
+                    malHizmet: tr.querySelector('.malHizmet').value,
+                    miktar: parseFloat(tr.querySelector('.miktar').value),
+                    birimFiyat: parseFloat(tr.querySelector('.birimFiyat').value),
+                    kdvOrani: parseFloat(tr.querySelector('.kdvOrani').value)
+                });
+            });
+
+            const payload = {
+                faturaTipi: 'ALIŞ', 
+                durum: 'BEKLİYOR', 
+                cariHesapId,
+                aciklama,
+                paraBirimi,
+                kur,
+                kalemler,
+                odemeSekli: odemeSekli, 
+            };
+
+            try {
+                const btn = e.target.querySelector('button[type="submit"]');
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> İşleniyor...';
+
+                const res = await fetch(`${API_URL}/create`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify(payload)
+                });
+
+                const json = await res.json();
+                
+                if (json.success) {
+                    // Onaylama işlemi (Stok artırıp cari bakiyeyi güncelle)
+                    await fetch(`${API_URL}/${json.data._id}/onayla`, {
+                        method: 'POST',
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+
+                    alert('Alış faturası işlendi! Stoklar ve cari bakiyeler başarıyla güncellendi.');
+                    window.location.href = 'alis-listesi.html';
+                } else {
+                    alert('Hata: ' + (json.message || json.error));
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-save"></i> Faturayı İşle ve Stokları Güncelle';
+                }
+            } catch (error) {
+                alert("Sistemsel bir hata oluştu.");
+                e.target.querySelector('button[type="submit"]').disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

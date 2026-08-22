@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mali Müşavir Aktarımı - Kurumsal Tedarikçi ERP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .sidebar { transition: all 0.3s; }
+        .content-area { transition: margin-left 0.3s; }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans">
+    
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar fixed left-0 top-0 h-full w-[260px] bg-slate-900 text-white z-50 overflow-y-auto">
+        <div class="p-4 flex items-center justify-between border-b border-slate-700">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-building-columns text-2xl text-blue-400"></i>
+                <span class="font-bold text-lg">Kurumsal ERP</span>
+            </div>
+        </div>
+        <nav class="mt-2 px-2 pb-10"></nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-area ml-[260px] p-8">
+        
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-slate-800">Mali Müşavir Aktarım Sistemi</h1>
+            <p class="text-slate-500 mt-1">Muhasebeciniz için aylık alış, satış ve gider verilerini dışa aktarın (Zirve, Luca, Logo veya Excel uyumlu)</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <!-- Aktarım Filtreleri -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                <h2 class="text-xl font-bold text-slate-800 mb-6 border-b pb-2"><i class="fas fa-file-export text-blue-500 mr-2"></i> Aktarım Parametreleri</h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Aktarılacak Dönem (Ay / Yıl)</label>
+                        <input type="month" id="donem" class="w-full border border-slate-300 rounded-lg p-2.5 outline-none focus:border-blue-500">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Aktarılacak Veri Tipleri</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="tip_satis" checked class="w-4 h-4 text-blue-600 rounded">
+                                <span class="text-slate-700">Satış Faturaları (Kesilen)</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="tip_alis" checked class="w-4 h-4 text-blue-600 rounded">
+                                <span class="text-slate-700">Alış Faturaları (Tedarikçi)</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="tip_gider" checked class="w-4 h-4 text-blue-600 rounded">
+                                <span class="text-slate-700">İşletme Giderleri (Fişler / Masraflar)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Çıktı Formatı</label>
+                        <select id="format" class="w-full border border-slate-300 rounded-lg p-2.5 outline-none focus:border-blue-500">
+                            <option value="excel">Standart Excel (.xlsx)</option>
+                            <option value="zirve">Zirve Yazılım Uyumlu XML</option>
+                            <option value="luca">Luca Uyumlu Excel</option>
+                            <option value="logo">Logo / Mikro Uyumlu (TXT)</option>
+                        </select>
+                    </div>
+
+                    <button onclick="exportMuhasebe()" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-bold mt-4 shadow-md transition-colors flex items-center justify-center gap-2">
+                        <i class="fas fa-download"></i> Dışa Aktar ve İndir
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bilgilendirme -->
+            <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl shadow-sm border border-slate-700 p-6 text-white flex flex-col justify-center">
+                <div class="bg-white/10 p-4 rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                    <i class="fas fa-magic text-3xl text-blue-400"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">Kolay Muhasebe Entegrasyonu</h3>
+                <p class="text-slate-300 leading-relaxed mb-6">
+                    Mali müşaviriniz sizden her ay fatura ve fişleri ister. Bu sistem sayesinde ilgili ayın tüm **Alış, Satış ve Gider** hareketlerini saniyeler içinde Zirve, Luca veya Logo muhasebe programlarına direkt yüklenebilecek formatta verebilirsiniz. 
+                </p>
+                <div class="bg-blue-500/20 border border-blue-500/30 p-4 rounded-lg flex items-start gap-3">
+                    <i class="fas fa-info-circle text-blue-300 mt-1"></i>
+                    <p class="text-sm text-blue-100">
+                        Taxten ve İşnet E-Fatura servisleri tam entegre edildiğinde, sistem otomatik olarak onaylı faturaların UBL (XML) dosyalarını da ZIP paketi halinde müşavirinize sunacaktır.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Menü Yükleyici -->
+    <script src="admin-menu.js?v=4"></script>
+    <script>
+        const token = localStorage.getItem('adminToken') || localStorage.getItem('token');
+        if (!token) window.location.href = "login.html";
+        
+        // Varsayılan olarak geçen ayı seç
+        document.addEventListener('DOMContentLoaded', () => {
+            const date = new Date();
+            date.setMonth(date.getMonth() - 1);
+            const m = (date.getMonth() + 1).toString().padStart(2, '0');
+            const y = date.getFullYear();
+            document.getElementById('donem').value = `${y}-${m}`;
+        });
+
+        function exportMuhasebe() {
+            const donem = document.getElementById('donem').value;
+            const format = document.getElementById('format').value;
+            const satis = document.getElementById('tip_satis').checked;
+            const alis = document.getElementById('tip_alis').checked;
+            const gider = document.getElementById('tip_gider').checked;
+
+            if(!donem) {
+                alert("Lütfen bir dönem seçin.");
+                return;
+            }
+            if(!satis && !alis && !gider) {
+                alert("En az bir veri tipi seçmelisiniz.");
+                return;
+            }
+
+            // Burada backend API'si çağrılacak. Şimdilik simüle ediyoruz.
+            // Örnek: window.open(`/api/muhasebe/export?donem=${donem}&format=${format}&satis=${satis}&alis=${alis}&gider=${gider}&token=${token}`, '_blank');
+            
+            alert(`Harika! ${donem} dönemi için ${format.toUpperCase()} formatında aktarım paketi hazırlanıyor. (Taxten/İşnet entegrasyonu sağlandığında doğrudan indirebileceksiniz)`);
+        }
+    </script>
+</body>
+</html>
