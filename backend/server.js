@@ -7,7 +7,7 @@ process.on('unhandledRejection', (reason, promise) => {
 });
 
 process.on('uncaughtException', (err) => {
-  console.error('🚨 [Uncaught Exception] Hata:', err.message);
+  console.error('🚨 [Uncaught Exception] Hata:', err.stack);
   // NOT: Kritik bir hata değilse sunucuyu açık tutmaya çalışıyoruz.
 });
 
@@ -62,9 +62,6 @@ const mongoose = require("mongoose");
 const path = require("path");
 const { JWT_SECRET } = require("./config/jwt");
 
-// ... gerisi aynı kalacak
-// ✅ ERP Service Import
-const { createCariInERP, createSaleInERP } = require('./services/erpService');
 // Modeller
 const User = require("./models/User");
 const Order = require("./models/Order");
@@ -215,6 +212,11 @@ const voiceRoutes = require('./routes/voice');
 const aiAgentRoutes = require('./routes/aiAgent');
 const publicInfoRoutes = require('./routes/publicInfo');
 const externalVoiceApiRoutes = require('./routes/externalVoiceApi');
+const vapiRoutes = require('./routes/vapi');
+const dovizRoutes = require('./routes/doviz');
+const teklifRoutes = require('./routes/teklif');
+const reviewsRoutes = require('./routes/reviews');
+const returnsRoutes = require('./routes/returns');
 
 // Route Kullanımları
 app.use("/api/auth", authRoutes);
@@ -226,6 +228,8 @@ app.use("/api/packages", packageRoutes);
 app.use('/api/cari', cariRoutes);
 app.use('/api/fatura', faturaRoutes);
 app.use('/api/faturalar', faturaRoutes);
+app.use('/api/doviz', dovizRoutes);
+app.use('/api/teklif', teklifRoutes);
 app.use('/api/tahsilat', tahsilatRoutes);
 app.use('/api/adres', adresRoutes);
 app.use('/api/support', supportRoutes);
@@ -240,6 +244,9 @@ app.use('/api/voice', voiceRoutes);
 app.use('/api/ai-agent', aiAgentRoutes);
 app.use('/api/public', publicInfoRoutes);
 app.use('/api/external', externalVoiceApiRoutes);
+app.use('/api/vapi', vapiRoutes);
+app.use('/api/reviews', reviewsRoutes);
+app.use('/api/returns', returnsRoutes);
 
 
 /* ======================================================
@@ -314,24 +321,30 @@ function authenticateToken(req, res, next) {
 }
 
 /* ======================================================
-   ✅ Public Static Dosyalar
+   ✅ Public Static Dosyalar & 301 SEO Yönlendirmeleri
 ====================================================== */
-// ==================== PUBLIC PATH (FINAL FIX) ====================
 const publicPath = path.join(__dirname, "..", "public");
 
-// Static dosyaları buradan servis et
-app.use(express.static(publicPath));
+// 301 SEO Yönlendirmeleri (Eski/Kırık linkleri doğru sayfalara yönlendir)
+const redirects = {
+  '/hizmetlerimiz': '/hizmetler.html',
+  '/hizmetlerimiz.html': '/hizmetler.html',
+  '/hakkimizda': '/referanslar.html',
+  '/hakkimizda.html': '/referanslar.html',
+  '/referanslarimiz': '/referanslar.html',
+  '/referanslarimiz.html': '/referanslar.html',
+  '/teklif-al': '/teklif.html',
+  '/teklif-al.html': '/teklif.html',
+  '/sifremi-unuttum': '/sifre-degistir.html',
+  '/sifremi-unuttum.html': '/sifre-degistir.html'
+};
 
-
-/* ======================================================
-   ✅ HTML Sayfa Route Garantisi
-====================================================== */
-const htmlPages = ['index', 'sepet', 'profil', 'odeme', 'siparisler', 'giris', 'kayit', 'sifremi-unuttum', 'hakkimizda', 'hizmetlerimiz', 'urunler', 'referanslarimiz', 'iletisim', 'teklif-al', 'destek-sorularim', 'kargo-takip', 'gizlilik-ve-guvenlik-politikasi', 'mesafeli-satis-sozlesmesi', 'iptal-ve-iade-kosullari', 'kullanim-kosullari', 'on-bilgilendirme-formu', 'faturalarim', 'faturalar'];
-htmlPages.forEach(page => {
-  app.get(`/${page}.html`, (req, res) => {
-    res.sendFile(path.join(publicPath, `${page}.html`));
-  });
+Object.entries(redirects).forEach(([oldUrl, newUrl]) => {
+  app.get(oldUrl, (req, res) => res.redirect(301, newUrl));
 });
+
+// Static dosyaları servis et (uzantısız istekler için .html desteğiyle)
+app.use(express.static(publicPath, { extensions: ['html'] }));
 
 app.get("/", (req, res) => {
   res.sendFile(path.join(publicPath, "index.html"));
@@ -344,6 +357,7 @@ app.use((req, res) => {
   if (req.path.startsWith("/api")) {
     return res.status(404).json({ success: false, message: "Endpoint bulunamadı" });
   }
+  // Var olmayan sayfalarda anasayfaya yönlendir veya 404 ile index gönder
   res.status(404).sendFile(path.join(publicPath, "index.html"));
 });
 

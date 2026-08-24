@@ -1,3 +1,27 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /sepet.html
+Disallow: /sepet
+Disallow: /odeme.html
+Disallow: /odeme
+Disallow: /profil.html
+Disallow: /profil
+Disallow: /siparisler.html
+Disallow: /siparisler
+Disallow: /faturalar.html
+Disallow: /faturalar
+Disallow: /faturalarim.html
+Disallow: /faturalarim
+Disallow: /iade-taleplerim.html
+Disallow: /iade-taleplerim
+Disallow: /adreslerim.html
+Disallow: /adreslerim
+Disallow: /sifre-degistir.html
+Disallow: /sifre-degistir
+Disallow: /test_mobile.html
+Disallow: /test_mobile
+Disallow: /*_backup*
+
 Sitemap: https://www.tedarikci.org.tr/sitemap.xml
