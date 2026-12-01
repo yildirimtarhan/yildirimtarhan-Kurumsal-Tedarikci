@@ -5,6 +5,8 @@
     { type: "dropdown", label: "Cari & Müşteri", icon: "fa-users", open: false, children: [
         { href: "cari-yonetim.html", icon: "fa-address-book", label: "Cari Hesaplar" },
         { href: "cari-ekstre.html", icon: "fa-file-invoice", label: "Cari Ekstre" },
+        { href: "bayilik-basvurulari.html", icon: "fa-handshake", label: "Bayilik Başvuruları" },
+        { href: "destek.html", icon: "fa-headset", label: "Destek Talepleri" },
         { href: "users.html", icon: "fa-user-cog", label: "Kullanıcılar" }
     ]},
 
@@ -13,13 +15,16 @@
         { href: "products-manage.html", icon: "fa-plus", label: "Ürün Ekle / Yönet" },
         { href: "kategori-yonetim.html", icon: "fa-tags", label: "Kategori Yönetimi" },
         { href: "paket-yonetim.html", icon: "fa-box-open", label: "Paket Yönetimi" },
-        { href: "urun-alisi.html", icon: "fa-truck-loading", label: "Ürün Alışı" }
+        { href: "urun-alisi.html", icon: "fa-truck-loading", label: "Ürün Alışı" },
+        { href: "alis-listesi.html", icon: "fa-clipboard-list", label: "Alış Listesi" }
     ]},
 
     { type: "dropdown", label: "Satış & Siparişler", icon: "fa-shopping-cart", open: false, children: [
         { href: "orders.html", icon: "fa-shopping-bag", label: "Siparişler" },
+        { href: "kargo-bildirim.html", icon: "fa-shipping-fast", label: "Kargo Bildirim" },
         { href: "satislar.html", icon: "fa-cash-register", label: "Satış Geçmişi" },
-        { href: "teklif-formu.html", icon: "fa-file-pdf", label: "Teklif Formu" }
+        { href: "teklif-formu.html", icon: "fa-file-pdf", label: "Teklif Formu" },
+        { href: "teklifler.html", icon: "fa-file-signature", label: "Teklifler Listesi" }
     ]},
 
     { type: "dropdown", label: "Finans & Fatura", icon: "fa-money-bill-wave", open: false, children: [

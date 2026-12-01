@@ -218,6 +218,7 @@ const teklifRoutes = require('./routes/teklif');
 const reviewsRoutes = require('./routes/reviews');
 const returnsRoutes = require('./routes/returns');
 const socialMediaRoutes = require('./routes/socialMedia');
+const kargoRoutes = require('./routes/kargo');
 
 // Route Kullanımları
 app.use("/api/auth", authRoutes);
@@ -249,6 +250,7 @@ app.use('/api/vapi', vapiRoutes);
 app.use('/api/reviews', reviewsRoutes);
 app.use('/api/returns', returnsRoutes);
 app.use('/api/social-media', socialMediaRoutes);
+app.use('/api/kargo', kargoRoutes);
 
 
 /* ======================================================
