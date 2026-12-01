@@ -1,7 +1,7 @@
 const crypto = require("crypto");
 const bcrypt = require("bcryptjs");
 const User = require("../models/User");
-const { sendCustomerToERP } = require("./erpService");
+// ERP integration removed
 
 function displayNameFromProfile(profile, email) {
   if (profile.displayName && profile.displayName.trim()) return profile.displayName.trim();
@@ -108,15 +108,7 @@ async function upsertOAuthUser(provider, profile) {
     addresses: [],
   });
 
-  sendCustomerToERP(user).then((erpResult) => {
-    if (erpResult.success) {
-      user.erpSynced = true;
-      user.erpCariId = erpResult.erpCariId || "";
-      user.erpSyncDate = new Date();
-      return user.save();
-    }
-  }).catch(() => {});
-
+  // Old ERP sync logic removed
   return user;
 }
 

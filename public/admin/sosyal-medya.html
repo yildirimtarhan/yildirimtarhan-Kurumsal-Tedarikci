@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Otonom Sosyal Medya & Reels Merkezi - Kurumsal Tedarikçi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .card-dark { background: #0f172a; border: 1px solid rgba(148, 163, 184, 0.16); }
+    .btn-orange { background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); }
+    .btn-orange:hover { filter: brightness(1.06); }
+    .btn-green { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+    .btn-green:hover { filter: brightness(1.06); }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen">
+
+  <!-- Sidebar (admin-menu.js tarafından doldurulur) -->
+  <aside class="sidebar fixed left-0 top-0 h-full w-[260px] bg-slate-900 text-white z-40 flex flex-col">
+    <div class="p-5 flex items-center justify-between border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 bg-orange-500 rounded-xl flex items-center justify-center font-extrabold text-white">KT</div>
+        <div>
+          <div class="font-bold text-sm leading-tight">Kurumsal Tedarikçi</div>
+          <div class="text-[11px] text-slate-400">www.tedarikci.org.tr</div>
+        </div>
+      </div>
+    </div>
+    <nav class="flex-1 overflow-y-auto p-3"></nav>
+    <div class="p-3 border-t border-slate-800">
+      <button onclick="logout()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-red-600/90 hover:bg-red-600 text-white text-sm font-semibold transition">
+        <i class="fas fa-sign-out-alt"></i> Çıkış Yap
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="ml-[260px] p-6 lg:p-8 max-w-[1440px]">
+    <!-- Top Header -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+      <div>
+        <h1 class="text-2xl lg:text-3xl font-extrabold text-slate-900 flex items-center gap-2.5">
+          <span>📱</span> Otonom Görsel &amp; Reels Video Merkezi
+        </h1>
+        <p class="text-slate-500 text-sm mt-1">
+          Her gün otomatik logolu HD görsel ve sesli Reels videosu üretir, <strong>www.tedarikci.org.tr</strong> Instagram ve Facebook hesabınızda paylaşır.
+        </p>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button onclick="openSettingsModal()" class="btn-orange text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-lg shadow-orange-500/25 flex items-center gap-2 transition">
+          <i class="fas fa-cog"></i> Meta Token &amp; Günlük Otomasyon Ayarları
+        </button>
+      </div>
+    </div>
+
+    <!-- Meta Status Banner -->
+    <div class="card-dark rounded-2xl p-4 lg:p-5 text-white mb-6 flex flex-wrap items-center justify-between gap-4 shadow-xl">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-pink-500 via-red-500 to-yellow-500 flex items-center justify-center text-2xl shadow-lg">
+          <i class="fab fa-instagram"></i>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="font-bold text-base">Meta (Facebook &amp; Instagram) Durumu</span>
+            <span id="metaStatusBadge" class="px-3 py-0.5 rounded-full text-xs font-bold bg-slate-700 text-slate-300">
+              Kontrol ediliyor...
+            </span>
+          </div>
+          <p id="metaStatusSub" class="text-xs text-slate-300 mt-1">
+            Sayfa ve Instagram Business bağlantısı yükleniyor...
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="runAutoNow()" id="btnRunCron" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 flex items-center gap-2 transition">
+          <i class="fas fa-bolt text-amber-400"></i> Günlük Otomasyonu Şimdi Tetikle
+        </button>
+      </div>
+    </div>
+
+    <!-- Alert Box -->
+    <div id="alertBox" class="hidden mb-5 px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-between"></div>
+
+    <!-- 2-Column Studio -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left: Generator -->
+      <div class="lg:col-span-5 card-dark rounded-2xl p-5 text-white shadow-xl flex flex-col justify-between">
+        <div>
+          <h2 class="text-base font-extrabold flex items-center gap-2 mb-4">
+            <span class="text-amber-400">✨</span> Otonom Görsel &amp; Reels Video Üretici
+          </h2>
+
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Konu &amp; Hizmet Kategorisi</label>
+          <select id="topicSelect" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500 mb-4">
+            <option value="">Yükleniyor...</option>
+          </select>
+
+          <div class="flex items-center justify-between gap-3 mb-4 text-xs text-slate-300 bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="chkIncludeVideo" checked class="accent-orange-500 w-4 h-4" />
+              <span>Sesli Reels Video (MP4) Üret</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="chkAiCaption" checked class="accent-orange-500 w-4 h-4" />
+              <span>AI Metin Yaz</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <button onclick="generateContent(false)" id="btnGenerateOnly" class="btn-orange text-white font-bold text-xs sm:text-sm py-3 px-3 rounded-xl shadow-lg shadow-orange-500/20 flex items-center justify-center gap-2 transition">
+              <i class="fas fa-magic"></i> Şimdi Görsel + Video Üret
+            </button>
+            <button onclick="generateContent(true)" id="btnGeneratePublish" class="btn-green text-white font-bold text-xs sm:text-sm py-3 px-3 rounded-xl shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition">
+              <i class="fas fa-rocket"></i> Üret ve Hemen Paylaş
+            </button>
+          </div>
+
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Gönderi Metni (Caption &amp; Hashtag)</label>
+          <textarea id="captionInput" rows="8" placeholder="Üretilen AI açıklaması burada görünür, dilerseniz düzenleyip paylaşabilirsiniz..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3.5 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-orange-500 resize-y mb-3"></textarea>
+        </div>
+
+        <button onclick="publishSelectedPost()" id="btnPublishSelected" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm py-3 rounded-xl shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 transition">
+          <i class="fas fa-paper-plane"></i> Seçili Görsel/Videoyu Şimdi Yayınla
+        </button>
+      </div>
+
+      <!-- Right: Generated & Published Posts -->
+      <div class="lg:col-span-7 card-dark rounded-2xl p-5 text-white shadow-xl">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-base font-extrabold flex items-center gap-2">
+            <span>🎬</span> Üretilen &amp; Paylaşılan Gönderiler (<span id="postsCount">0</span>)
+          </h2>
+          <button onclick="loadPosts()" class="text-xs text-slate-300 hover:text-white bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">
+            <i class="fas fa-sync-alt"></i> Yenile
+          </button>
+        </div>
+
+        <div id="postsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[640px] overflow-y-auto pr-1">
+          <div class="col-span-2 text-center text-slate-400 py-12 text-sm">Yükleniyor...</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full p-6 text-white shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+        <h3 class="text-lg font-extrabold flex items-center gap-2">
+          <i class="fas fa-plug text-orange-400"></i> Meta Token &amp; Günlük Otomasyon Ayarları
+        </h3>
+        <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+
+      <div class="space-y-4 text-sm">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Meta Graph API Access Token</label>
+          <textarea id="metaTokenInput" rows="3" placeholder="EAAG... (Facebook Sayfa & Instagram izinli token)" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white focus:border-orange-500 focus:outline-none"></textarea>
+          <p class="text-[11px] text-slate-400 mt-1">İzinler: <code>pages_show_list</code>, <code>pages_manage_posts</code>, <code>instagram_basic</code>, <code>instagram_content_publish</code></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Facebook Page ID (Opsiyonel)</label>
+            <input id="metaPageIdInput" type="text" placeholder="Otomatik bulunur" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Instagram Account ID (Opsiyonel)</label>
+            <input id="metaIgIdInput" type="text" placeholder="Otomatik bulunur" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Marka Adı</label>
+            <input id="brandNameInput" type="text" value="Kurumsal Tedarikçi" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Web Sitesi (Görsel &amp; Metin)</label>
+            <input id="brandWebsiteInput" type="text" value="www.tedarikci.org.tr" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
+          </div>
+        </div>
+
+        <div class="border-t border-slate-800 pt-4">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-orange-400 mb-3">Günlük Otomatik Paylaşım</h4>
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Otomasyon</label>
+              <select id="autoEnabledInput" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                <option value="true">Aktif</option>
+                <option value="false">Pasif</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Paylaşım Saati (TR)</label>
+              <input id="autoHourInput" type="number" min="0" max="23" value="11" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Medya Modu</label>
+              <select id="autoModeInput" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                <option value="both">Görsel + Reels</option>
+                <option value="video">Sadece Reels</option>
+                <option value="image">Sadece Görsel</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-800">
+          <button onclick="disconnectMeta()" class="px-4 py-2 rounded-xl bg-red-600/20 hover:bg-red-600/30 text-red-400 text-xs font-bold border border-red-500/30">
+            Bağlantıyı Kaldır
+          </button>
+          <div class="flex gap-2">
+            <button onclick="saveAutomationOnly()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-600">
+              Sadece Otomasyonu Kaydet
+            </button>
+            <button onclick="saveMetaToken()" class="btn-orange px-5 py-2 rounded-xl text-white text-xs font-bold shadow-lg">
+              Token Doğrula &amp; Bağla
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Preview Modal -->
+  <div id="videoModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-4 text-white">
+      <div class="flex items-center justify-between mb-3">
+        <span class="font-bold text-sm">🎬 Reels MP4 Önizleme</span>
+        <button onclick="closeVideoModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <video id="videoPlayer" controls class="w-full rounded-xl bg-black max-h-[70vh]"></video>
+    </div>
+  </div>
+
+  <script src="../js/api-config.js"></script>
+  <script src="admin-menu.js"></script>
+  <script>
+    const API_BASE = (window.KT_API_URL || '/api') + '/social-media';
+    let selectedPostId = null;
+    let postsCache = [];
+
+    function getToken() {
+      return localStorage.getItem('adminToken') || localStorage.getItem('token') || '';
+    }
+
+    async function apiFetch(path, options = {}) {
+      const headers = {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + getToken(),
+        ...(options.headers || {}),
+      };
+      const res = await fetch(API_BASE + path, { ...options, headers });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message || 'İstek başarısız');
+      return data;
+    }
+
+    function showAlert(msg, type = 'success') {
+      const box = document.getElementById('alertBox');
+      box.className = 'mb-5 px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-between ' +
+        (type === 'error'
+          ? 'bg-red-100 text-red-800 border border-red-300'
+          : 'bg-emerald-100 text-emerald-800 border border-emerald-300');
+      box.innerHTML = `<span>${msg}</span><button onclick="this.parentElement.classList.add('hidden')" class="ml-4 font-bold">&times;</button>`;
+      box.classList.remove('hidden');
+    }
+
+    async function loadMetaStatus() {
+      try {
+        const data = await apiFetch('/meta-connect');
+        const badge = document.getElementById('metaStatusBadge');
+        const sub = document.getElementById('metaStatusSub');
+        const integ = data.integration;
+
+        if (data.connected && integ) {
+          badge.className = 'px-3 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+          badge.textContent = integ.autoPostEnabled
+            ? '● Bağlı ve Günlük Otomasyon Aktif'
+            : '● Bağlı (Otomasyon Pasif)';
+          sub.textContent = `Sayfa: ${integ.facebookPageName || '-'} (${integ.facebookPageId || '-'}) | Instagram: ${
+            integ.instagramUsername ? '@' + integ.instagramUsername : 'Bağlı değil'
+          } | Web: ${integ.brandWebsite || 'www.tedarikci.org.tr'}`;
+
+          document.getElementById('brandNameInput').value = integ.brandDisplayName || 'Kurumsal Tedarikçi';
+          document.getElementById('brandWebsiteInput').value = integ.brandWebsite || 'www.tedarikci.org.tr';
+          document.getElementById('autoEnabledInput').value = String(integ.autoPostEnabled !== false);
+          document.getElementById('autoHourInput').value = integ.autoPostHour ?? 11;
+          document.getElementById('autoModeInput').value = integ.autoPostMediaMode || 'both';
+        } else {
+          badge.className = 'px-3 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
+          badge.textContent = '○ Bağlı Değil';
+          sub.textContent = 'Otomatik paylaşım için sağ üstten Meta Access Token bağlayın.';
+        }
+      } catch (err) {
+        showAlert('Meta durumu alınamadı: ' + err.message, 'error');
+      }
+    }
+
+    async function loadTopics() {
+      try {
+        const data = await apiFetch('/topics');
+        const sel = document.getElementById('topicSelect');
+        sel.innerHTML = (data.topics || [])
+          .map((t) => `<option value="${t.key}">${t.title}</option>`)
+          .join('');
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function loadPosts() {
+      try {
+        const data = await apiFetch('/posts?limit=30');
+        postsCache = data.posts || [];
+        document.getElementById('postsCount').textContent = postsCache.length;
+        const grid = document.getElementById('postsGrid');
+
+        if (postsCache.length === 0) {
+          grid.innerHTML = '<div class="col-span-2 text-center text-slate-400 py-12 text-sm">Henüz üretilen gönderi yok. Soldan ilk görsel &amp; Reels videonuzu üretin!</div>';
+          return;
+        }
+
+        if (!selectedPostId && postsCache[0]) {
+          selectPost(postsCache[0]._id);
+        }
+
+        grid.innerHTML = postsCache
+          .map((p) => {
+            const isSelected = p._id === selectedPostId;
+            const statusBadge =
+              p.status === 'published'
+                ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/20 text-emerald-300">✅ Yayınlandı</span>'
+                : p.status === 'failed'
+                ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-red-500/20 text-red-300">❌ Hata</span>'
+                : '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/20 text-amber-300">📝 Taslak</span>';
+
+            return `
+              <div onclick="selectPost('${p._id}')" class="cursor-pointer rounded-2xl bg-slate-950 border ${
+              isSelected ? 'border-orange-500 ring-2 ring-orange-500/30' : 'border-slate-800 hover:border-slate-700'
+            } overflow-hidden flex flex-col justify-between transition">
+                <div>
+                  <div class="relative h-44 bg-slate-900">
+                    ${
+                      p.mediaUrl
+                        ? `<img src="${p.mediaUrl}" alt="Post" class="w-full h-full object-cover" />`
+                        : '<div class="w-full h-full flex items-center justify-center text-slate-600"><i class="fas fa-image text-3xl"></i></div>'
+                    }
+                    ${
+                      p.videoUrl
+                        ? `<button onclick="event.stopPropagation(); openVideoModal('${p.videoUrl}')" class="absolute bottom-2 right-2 bg-slate-900/90 hover:bg-orange-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg border border-orange-500/50 flex items-center gap-1">
+                            🎬 Reels MP4
+                          </button>`
+                        : ''
+                    }
+                  </div>
+                  <div class="p-3">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                      ${statusBadge}
+                      <button onclick="event.stopPropagation(); deletePost('${p._id}')" class="text-slate-500 hover:text-red-400 text-xs" title="Sil">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </div>
+                    <div class="text-xs font-bold text-white line-clamp-1">${p.topicTitle || 'Kurumsal Tedarikçi'}</div>
+                    <p class="text-[11px] text-slate-400 mt-1 line-clamp-2">${(p.caption || '').replace(/</g, '&lt;')}</p>
+                    ${p.errorDetails ? `<p class="text-[10px] text-red-400 mt-1 line-clamp-2">${p.errorDetails}</p>` : ''}
+                  </div>
+                </div>
+                <div class="px-3 pb-3">
+                  <button onclick="event.stopPropagation(); publishPostById('${p._id}')" class="w-full btn-orange text-white text-xs font-bold py-2 rounded-xl flex items-center justify-center gap-1.5">
+                    🚀 Şimdi Instagram &amp; FB'de Paylaş
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      } catch (err) {
+        showAlert('Gönderiler yüklenemedi: ' + err.message, 'error');
+      }
+    }
+
+    function selectPost(id) {
+      selectedPostId = id;
+      const post = postsCache.find((p) => p._id === id);
+      if (post) {
+        document.getElementById('captionInput').value = post.caption || '';
+      }
+      // Re-render highlight
+      document.querySelectorAll('#postsGrid > div').forEach((el) => {
+        if (el.getAttribute('onclick')?.includes(id)) {
+          el.classList.add('border-orange-500', 'ring-2', 'ring-orange-500/30');
+          el.classList.remove('border-slate-800');
+        } else {
+          el.classList.remove('border-orange-500', 'ring-2', 'ring-orange-500/30');
+          el.classList.add('border-slate-800');
+        }
+      });
+    }
+
+    async function generateContent(publishNow) {
+      const btn1 = document.getElementById('btnGenerateOnly');
+      const btn2 = document.getElementById('btnGeneratePublish');
+      btn1.disabled = true;
+      btn2.disabled = true;
+      const orig1 = btn1.innerHTML;
+      const orig2 = btn2.innerHTML;
+      (publishNow ? btn2 : btn1).innerHTML = '<i class="fas fa-spinner fa-spin"></i> Üretiliyor (30-60 sn)...';
+
+      try {
+        const topicKey = document.getElementById('topicSelect').value;
+        const includeVideo = document.getElementById('chkIncludeVideo').checked;
+        const useAiCaption = document.getElementById('chkAiCaption').checked;
+
+        const data = await apiFetch('/generate', {
+          method: 'POST',
+          body: JSON.stringify({
+            topicKey,
+            includeVideo,
+            useAiCaption,
+            publishNow,
+            mediaType: includeVideo ? 'video' : 'image',
+            platforms: ['facebook', 'instagram'],
+          }),
+        });
+
+        selectedPostId = data.post._id;
+        document.getElementById('captionInput').value = data.post.caption || '';
+        showAlert(
+          publishNow
+            ? 'Gönderi üretildi ve Facebook/Instagram hesabınızda yayınlandı!'
+            : 'HD Görsel ve Reels videosu başarıyla üretildi!'
+        );
+        await loadPosts();
+      } catch (err) {
+        showAlert('Üretim hatası: ' + err.message, 'error');
+      } finally {
+        btn1.disabled = false;
+        btn2.disabled = false;
+        btn1.innerHTML = orig1;
+        btn2.innerHTML = orig2;
+      }
+    }
+
+    async function publishPostById(postId) {
+      try {
+        const caption = postId === selectedPostId ? document.getElementById('captionInput').value : undefined;
+        await apiFetch('/posts', {
+          method: 'POST',
+          body: JSON.stringify({ action: 'publish_existing', postId, caption }),
+        });
+        showAlert('Gönderi Instagram & Facebook üzerinde başarıyla yayınlandı!');
+        await loadPosts();
+      } catch (err) {
+        showAlert('Paylaşım hatası: ' + err.message, 'error');
+        await loadPosts();
+      }
+    }
+
+    async function publishSelectedPost() {
+      if (!selectedPostId) {
+        return showAlert('Önce sağdaki listeden bir gönderi seçin veya yeni üretin.', 'error');
+      }
+      await publishPostById(selectedPostId);
+    }
+
+    async function deletePost(postId) {
+      if (!confirm('Bu gönderiyi silmek istediğinize emin misiniz?')) return;
+      try {
+        await apiFetch('/posts/' + postId, { method: 'DELETE' });
+        if (selectedPostId === postId) selectedPostId = null;
+        await loadPosts();
+      } catch (err) {
+        showAlert('Silme hatası: ' + err.message, 'error');
+      }
+    }
+
+    async function runAutoNow() {
+      const btn = document.getElementById('btnRunCron');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Çalıştırılıyor...';
+      try {
+        const data = await apiFetch('/cron/run?force=1', { method: 'POST' });
+        showAlert(`Otomasyon tamamlandı. Üretilen: ${data.generatedCount || 0}, Zamanlanmış: ${data.scheduledPublished || 0}`);
+        await loadPosts();
+      } catch (err) {
+        showAlert('Otomasyon hatası: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-bolt text-amber-400"></i> Günlük Otomasyonu Şimdi Tetikle';
+      }
+    }
+
+    function openSettingsModal() { document.getElementById('settingsModal').classList.remove('hidden'); }
+    function closeSettingsModal() { document.getElementById('settingsModal').classList.add('hidden'); }
+    function openVideoModal(url) {
+      document.getElementById('videoPlayer').src = url;
+      document.getElementById('videoModal').classList.remove('hidden');
+    }
+    function closeVideoModal() {
+      const v = document.getElementById('videoPlayer');
+      v.pause();
+      v.src = '';
+      document.getElementById('videoModal').classList.add('hidden');
+    }
+
+    async function saveMetaToken() {
+      try {
+        const accessToken = document.getElementById('metaTokenInput').value.trim();
+        if (!accessToken) return showAlert('Lütfen Meta Access Token girin.', 'error');
+        await apiFetch('/meta-connect', {
+          method: 'POST',
+          body: JSON.stringify({
+            accessToken,
+            facebookPageId: document.getElementById('metaPageIdInput').value.trim(),
+            instagramAccountId: document.getElementById('metaIgIdInput').value.trim(),
+            brandDisplayName: document.getElementById('brandNameInput').value.trim(),
+            brandWebsite: document.getElementById('brandWebsiteInput').value.trim(),
+            autoPostEnabled: document.getElementById('autoEnabledInput').value === 'true',
+            autoPostHour: Number(document.getElementById('autoHourInput').value || 11),
+            autoPostMediaMode: document.getElementById('autoModeInput').value,
+          }),
+        });
+        closeSettingsModal();
+        showAlert('Meta hesabınız başarıyla doğrulandı ve bağlandı!');
+        await loadMetaStatus();
+      } catch (err) {
+        showAlert('Meta bağlantı hatası: ' + err.message, 'error');
+      }
+    }
+
+    async function saveAutomationOnly() {
+      try {
+        await apiFetch('/meta-connect', {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'update_automation',
+            brandDisplayName: document.getElementById('brandNameInput').value.trim(),
+            brandWebsite: document.getElementById('brandWebsiteInput').value.trim(),
+            autoPostEnabled: document.getElementById('autoEnabledInput').value === 'true',
+            autoPostHour: Number(document.getElementById('autoHourInput').value || 11),
+            autoPostMediaMode: document.getElementById('autoModeInput').value,
+          }),
+        });
+        closeSettingsModal();
+        showAlert('Günlük otomatik paylaşım ayarları güncellendi.');
+        await loadMetaStatus();
+      } catch (err) {
+        showAlert('Güncelleme hatası: ' + err.message, 'error');
+      }
+    }
+
+    async function disconnectMeta() {
+      if (!confirm('Meta bağlantısını kaldırmak istediğinize emin misiniz?')) return;
+      try {
+        await apiFetch('/meta-connect', {
+          method: 'POST',
+          body: JSON.stringify({ action: 'disconnect' }),
+        });
+        closeSettingsModal();
+        showAlert('Meta bağlantısı kaldırıldı.');
+        await loadMetaStatus();
+      } catch (err) {
+        showAlert(err.message, 'error');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadMetaStatus();
+      loadTopics();
+      loadPosts();
+    });
+  </script>
+</body>
+</html>

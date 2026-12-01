@@ -3,7 +3,7 @@ const router = express.Router();
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
-const { sendCustomerToERP } = require('../services/erpService');
+const CariHesap = require('../models/CariHesap');
 const emailService = require('../services/emailService');
 
 const { JWT_SECRET } = require('../config/jwt');
@@ -185,28 +185,34 @@ router.post("/register", async (req, res) => {
 
       rol: "user",
     });
+    // OTOMATİK CARİ HESAP OLUŞTURMA (ERP/Cari Entegrasyonu)
+    try {
+      const yeniCari = await CariHesap.create({
+        kullaniciId: newUser._id,
+        firmaUnvan: newUser.firma || newUser.ad || 'Bilinmeyen Cari',
+        vknTckn: newUser.vergiNo || newUser.tcNo || '11111111111',
+        email: newUser.email,
+        telefon: newUser.telefon,
+        adres: {
+          il: yeniFaturaAdresi.sehir || '',
+          ilce: yeniFaturaAdresi.ilce || '',
+          acikAdres: yeniFaturaAdresi.acikAdres || ''
+        },
+        etiket: newUser.uyelikTipi === 'kurumsal' ? 'B2B' : 'B2C'
+      });
+      // Cari kaydı başarılıysa kullanıcıya erpSynced=true atayalım
+      newUser.erpSynced = true;
+      newUser.erpCariId = yeniCari._id;
+      await newUser.save();
+      console.log("✅ Yeni Cari Hesap başarıyla oluşturuldu:", yeniCari._id);
+    } catch(cariErr) {
+      console.error("❌ Cari Hesap oluşturulamadı:", cariErr.message);
+    }
 
     // Hoşgeldin e-postası gönder
     sendWelcomeEmail(newUser.email, newUser.ad || 'Değerli Üyemiz', newUser.uyelikTipi || 'bireysel').catch(err => {
       console.warn("Hoşgeldin e-postası gönderilemedi:", err.message);
     });
-
-    // ERP'ye otomatik cari kaydı
-    try {
-      const erpResult = await sendCustomerToERP(newUser);
-      if (erpResult.success) {
-        newUser.erpSynced = true;
-        newUser.erpCariId = erpResult.erpCariId || '';
-        newUser.erpSyncDate = new Date();
-        await newUser.save();
-        console.log('✅ Müşteri ERP\'ye aktarıldı:', newUser.email);
-      } else {
-        console.warn('⚠️ ERP aktarım başarısız (kayıt devam etti):', erpResult.error);
-      }
-    } catch (erpErr) {
-      console.warn('⚠️ ERP hatası (kayıt devam etti):', erpErr.message);
-      // Kayıt başarılı sayılır, ERP hatası kullanıcıyı engellemez
-    }
 
     // Token oluştur
     const token = jwt.sign(

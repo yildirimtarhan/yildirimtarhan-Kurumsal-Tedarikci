@@ -217,6 +217,7 @@ const dovizRoutes = require('./routes/doviz');
 const teklifRoutes = require('./routes/teklif');
 const reviewsRoutes = require('./routes/reviews');
 const returnsRoutes = require('./routes/returns');
+const socialMediaRoutes = require('./routes/socialMedia');
 
 // Route Kullanımları
 app.use("/api/auth", authRoutes);
@@ -247,6 +248,7 @@ app.use('/api/external', externalVoiceApiRoutes);
 app.use('/api/vapi', vapiRoutes);
 app.use('/api/reviews', reviewsRoutes);
 app.use('/api/returns', returnsRoutes);
+app.use('/api/social-media', socialMediaRoutes);
 
 
 /* ======================================================
@@ -426,6 +428,20 @@ cron.schedule('0 */4 * * *', async () => {
 });
 
 console.log('[CRON] Taxten senkronizasyon zamanlayıcısı aktif (her 4 saat)');
+
+// ==================== OTONOM SOSYAL MEDYA & REELS CRON ====================
+const { runDailySocialAutomation } = require('./cron/socialMediaCron');
+cron.schedule('5 * * * *', async () => {
+  try {
+    const res = await runDailySocialAutomation({ force: false });
+    if (res && res.generatedCount > 0) {
+      console.log(`[CRON][SosyalMedya] ${res.generatedCount} gönderi üretildi/paylaşıldı.`);
+    }
+  } catch (err) {
+    console.error('[CRON][SosyalMedya] Hata:', err.message);
+  }
+});
+console.log('[CRON] Otonom Sosyal Medya & Reels zamanlayıcısı aktif (saatlik kontrol)');
 /* ======================================================
    ✅ Server Start
 ====================================================== */

@@ -5,7 +5,6 @@ const User = require("../models/User");
 const Order = require("../models/Order");
 const Product = require("../models/Product");
 const Package = require("../models/Package");
-const { sendOrderToERP } = require("../services/erpService");
 const emailService = require("../services/emailService");
 const notificationService = require("../services/notificationService");
 const { JWT_SECRET } = require('../config/jwt');
@@ -203,28 +202,10 @@ router.post("/", authMiddleware, async (req, res) => {
       items: orderItems,
     }).catch((err) => console.warn('Yönetici bildirimi hatası:', err.message));
 
-    // 🚀 Otomatik ERP'ye gönder (async, kullanıcıyı bekleme)
-    sendOrderToERP(newOrder, user).then(async (erpResult) => {
-      if (erpResult.success) {
-        newOrder.erpStatus = 'synced';
-        newOrder.erpOrderId = erpResult.erpOrderId;
-        newOrder.erpSyncDate = new Date();
-        console.log(`✅ Sipariş ${newOrder._id} ERP'ye aktarıldı: ${erpResult.erpOrderId}`);
-      } else {
-        newOrder.erpStatus = 'failed';
-        newOrder.erpError = erpResult.error;
-        console.error(`❌ Sipariş ${newOrder._id} ERP'ye aktarılamadı:`, erpResult.error);
-      }
-      await newOrder.save();
-    }).catch(err => {
-      console.error('ERP gönderim hatası:', err);
-    });
-
     return res.json({
       success: true,
       message: "Sipariş başarıyla oluşturuldu",
-      orderId: newOrder._id,
-      erpSync: 'pending' // Kullanıcıya async olduğunu bildir
+      orderId: newOrder._id
     });
   } catch (err) {
     console.error("ORDER ERROR:", err.message);
@@ -386,26 +367,8 @@ router.post("/:id/sync-erp", authMiddleware, async (req, res) => {
       return res.status(404).json({ success: false, message: "Kullanıcı bulunamadı" });
     }
 
-    const result = await sendOrderToERP(order, user);
-    
-    if (result.success) {
-      order.erpStatus = 'synced';
-      order.erpOrderId = result.erpOrderId;
-      order.erpSyncDate = new Date();
-      order.erpError = null;
-    } else {
-      order.erpStatus = 'failed';
-      order.erpError = result.error;
-    }
-    
-    await order.save();
-
-    res.json({
-      success: result.success,
-      message: result.success ? 'ERP\'ye senkronize edildi' : 'Senkronizasyon başarısız',
-      erpOrderId: result.erpOrderId,
-      error: result.error
-    });
+    // ERP senkronizasyonu kaldırıldı
+    return res.status(501).json({ success: false, message: "ERP senkronizasyonu şu an aktif değil." });
 
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
@@ -452,7 +415,21 @@ router.post("/:id/kargo/hareket", authMiddleware, async (req, res) => {
     }
 
     await order.save();
-    res.json({ success: true, message: 'Kargo hareketi eklendi', order });
+
+    // Kargo E-postası Gönder
+    const userName = order.invoiceAddress?.fullName || order.shippingAddress?.fullName || 'Değerli Müşterimiz';
+    const orderDataForEmail = {
+      siparisNo: order._id.toString().slice(-8).toUpperCase(),
+      durum: durum || 'İşlem Görüyor',
+      takipNo: order.kargoBilgisi.takipNo,
+      firma: order.kargoBilgisi.firma,
+      aciklama: aciklama || ''
+    };
+    emailService.sendCargoNotificationEmail(order.email, userName, orderDataForEmail).catch(err => {
+      console.warn("Kargo e-postası gönderilemedi:", err.message);
+    });
+
+    res.json({ success: true, message: 'Kargo hareketi eklendi ve müşteriye bildirildi', order });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }

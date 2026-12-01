@@ -500,4 +500,36 @@ router.get('/social', adminOnly, async (req, res) => {
   }
 });
 
+// Ayrshare ile sosyal medyada yayınla
+router.post('/social/:id/publish', adminOnly, async (req, res) => {
+  try {
+    const SocialContent = require('../models/SocialContent');
+    const ayrshareService = require('../services/ayrshareService');
+    
+    const plan = await SocialContent.findById(req.params.id);
+    if (!plan) return res.status(404).json({ success: false, message: 'İçerik planı bulunamadı' });
+
+    const { platforms, mediaUrls } = req.body;
+    
+    // Açıklama ve hashtagleri birleştirip gönder
+    const postText = plan.aciklama + "\n\n" + (plan.hashtags || []).map(h => h.startsWith('#') ? h : '#'+h).join(' ');
+
+    const result = await ayrshareService.publishPost(
+      postText,
+      platforms || [plan.platform],
+      mediaUrls || []
+    );
+
+    // Durumu paylaşıldı yap
+    plan.durum = 'paylasildi';
+    plan.paylasimTarihi = new Date();
+    await plan.save();
+
+    res.json({ success: true, message: 'Gönderi başarıyla paylaşıldı!', result });
+  } catch (err) {
+    console.error("Sosyal medya paylaşım hatası:", err);
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
 module.exports = router;

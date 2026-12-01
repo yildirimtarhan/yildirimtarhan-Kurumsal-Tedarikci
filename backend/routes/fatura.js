@@ -85,6 +85,12 @@ router.post('/from-siparis', authMiddleware, async (req, res) => {
     const vadeTarihi = new Date();
     vadeTarihi.setDate(vadeTarihi.getDate() + parseInt(odemeVadesi));
 
+    let mappedOdemeSekli = 'AÇIK';
+    const pm = (order.paymentMethod || '').toLowerCase();
+    if (pm === 'transfer' || pm === 'havale') mappedOdemeSekli = 'HAVALE_EFT';
+    else if (pm === 'credit_card' || pm === 'kredi_karti') mappedOdemeSekli = 'KREDİ_KARTI';
+    else if (pm === 'cash' || pm === 'nakit') mappedOdemeSekli = 'NAKİT';
+
     const fatura = await Fatura.create({
       cariHesapId: cari._id,
       aliciVkn: cari.vknTckn,
@@ -99,7 +105,7 @@ router.post('/from-siparis', authMiddleware, async (req, res) => {
       kdvTutari,
       toplamTutar: toplam,
       siparisId: order._id,
-      odemeSekli: order.paymentMethod || 'ACIK',
+      odemeSekli: mappedOdemeSekli,
       vadeTarihi,
       durum: 'TASLAK',
       custInvId: `SIP-${order._id}`,
@@ -247,7 +253,8 @@ router.post('/create', authMiddleware, async (req, res) => {
       siparisId,
       odemeSekli,
       vadeTarihi,
-      durum: 'TASLAK',
+      durum: req.body.durum || 'TASLAK',
+      faturaTipi: req.body.faturaTipi || 'SATIŞ',
       custInvId: siparisId || `F-${Date.now()}`
     });
     
@@ -255,10 +262,61 @@ router.post('/create', authMiddleware, async (req, res) => {
     
     res.status(201).json({
       success: true,
-      message: 'Fatura taslak olarak oluşturuldu',
+      message: 'Fatura oluşturuldu',
       data: fatura
     });
     
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// Fatura Onayla (Stok ve Bakiye Güncelle)
+router.post('/:id/onayla', authMiddleware, async (req, res) => {
+  try {
+    const fatura = await Fatura.findById(req.params.id);
+    if (!fatura) return res.status(404).json({ success: false, message: 'Fatura bulunamadı' });
+    
+    if (fatura.durum === '1300-BAŞARILI' || fatura.durum === 'ONAYLI') {
+      return res.status(400).json({ success: false, message: 'Bu fatura zaten onaylanmış.' });
+    }
+
+    const CariHesap = require('../models/CariHesap');
+    const Product = require('../models/Product');
+    const cari = await CariHesap.findById(fatura.cariHesapId);
+    
+    if (cari) {
+      if (fatura.faturaTipi === 'ALIŞ') {
+        // Alış: Tedarikçiye borçlanıyoruz (Alacak bakiye artar)
+        await cari.bakiyeGuncelle(0, fatura.toplamTutar);
+        
+        // Stok artışı (İsim eşleşen ürünleri bulup stok ekle)
+        for (const k of fatura.kalemler) {
+          const urun = await Product.findOne({ name: k.malHizmet });
+          if (urun) {
+            urun.stock += k.miktar;
+            await urun.save();
+          }
+        }
+      } else {
+        // Satış: Müşteri bize borçlanıyor (Borç bakiye artar)
+        await cari.bakiyeGuncelle(fatura.toplamTutar, 0);
+        
+        // Stok düşüşü
+        for (const k of fatura.kalemler) {
+          const urun = await Product.findOne({ name: k.malHizmet });
+          if (urun) {
+            urun.stock = Math.max(0, urun.stock - k.miktar);
+            await urun.save();
+          }
+        }
+      }
+    }
+
+    fatura.durum = '1300-BAŞARILI'; // ERP'de Onaylandı/İşlendi demek
+    await fatura.save();
+
+    res.json({ success: true, message: 'Fatura onaylandı. Stok ve Cari bakiye güncellendi.' });
   } catch (error) {
     res.status(500).json({ success: false, error: error.message });
   }

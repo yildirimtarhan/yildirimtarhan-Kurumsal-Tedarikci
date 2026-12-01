@@ -17,7 +17,7 @@ class TaxtenService {
     
     this.vkn = process.env.TAXTEN_VKN || process.env.TAXTEN_TEST_CLIENT_ID;
     this.gbEtiket = process.env.TAXTEN_GB_ETIKET || process.env.TAXTEN_TEST_CLIENT_ID;
-    this.pkEtiket = process.env.TAXTEN_PK_ETIKET || this.gbEtiket.replace('gb@', 'pk@'); // PK etiketi genellikle gb@ yerine pk@ içerir
+    this.pkEtiket = process.env.TAXTEN_PK_ETIKET || (this.gbEtiket ? this.gbEtiket.replace('gb@', 'pk@') : null);
     
     if (!this.auth.username || !this.auth.password) {
       console.warn('[Taxten] UYARI: TAXTEN_USERNAME/PASSWORD veya TAXTEN_TEST_CLIENT_ID/TAXTEN_TEST_API_KEY tanımlı değil!');

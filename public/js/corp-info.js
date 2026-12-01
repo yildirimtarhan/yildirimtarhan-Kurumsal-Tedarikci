@@ -6,8 +6,8 @@
   const DEFAULT = {
     unvan: 'KURUMSAL TEDARİKÇİ - YILDIRIM AYLUÇTARHAN',
     adres: 'Hacı Yusuf Mah. Eser Sokak No:4/10 Bandırma/Balıkesir',
-    telefon: '0505 911 27 49',
-    telefonDisplay: '+90 505 911 27 49',
+    telefon: '0505 911 27 49 / 0266 225 52 54',
+    telefonDisplay: '+90 505 911 27 49 / +90 266 225 52 54',
     email: 'iletisim@tedarikci.org.tr',
     kep: 'yildirim.ayluctarhan@hs03.kep.tr',
     vergiDairesi: 'BANDIRMA',
@@ -161,11 +161,25 @@
     });
   }
 
+  function replaceHardcodedNumbers() {
+    const elements = document.querySelectorAll('span, p, a, td, div');
+    elements.forEach(function (el) {
+      if (el.children.length === 0) {
+        if (el.textContent.includes('+90 505 911 27 49') && !el.textContent.includes('0266')) {
+          el.innerHTML = el.innerHTML.replace('+90 505 911 27 49', '+90 505 911 27 49 / +90 266 225 52 54');
+        } else if (el.textContent.includes('0505 911 27 49') && !el.textContent.includes('0266')) {
+          el.innerHTML = el.innerHTML.replace('0505 911 27 49', '0505 911 27 49 / 0266 225 52 54');
+        }
+      }
+    });
+  }
+
   async function init() {
     await loadFromApi();
     applyDataCorpAttributes();
     injectFooterLegal();
     enhanceLegalLinks();
+    replaceHardcodedNumbers();
     const seller = document.getElementById('seller-info-block');
     if (seller) seller.innerHTML = sellerInfoHtml();
     const sellerTable = document.getElementById('seller-info-table-body');

@@ -38,7 +38,7 @@
   body.home .hero-content {
     width: 100% !important;
     max-width: 100% !important;
-    flex: 0 0 auto !important;
+    display: block !important;
   }
 
   body.home .hero-content h1,

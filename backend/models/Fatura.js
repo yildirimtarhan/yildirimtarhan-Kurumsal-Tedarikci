@@ -47,6 +47,11 @@ const faturaSchema = new mongoose.Schema({
   kdvOrani: { type: Number, default: 20 },
   kdvTutari: { type: Number, required: true },
   toplamTutar: { type: Number, required: true },
+  odemeSekli: { 
+    type: String, 
+    enum: ['AÇIK', 'NAKİT', 'KREDİ_KARTI', 'HAVALE_EFT', 'ÇEK', 'SENET'], 
+    default: 'AÇIK' 
+  },
   kalemler: [faturaKalemSchema],
   aciklama: String,
   notlar: String,

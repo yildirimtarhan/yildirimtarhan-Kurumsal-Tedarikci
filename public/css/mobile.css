@@ -256,7 +256,7 @@
     body.home .hero-content {
         width: 100% !important;
         max-width: 100% !important;
-        flex: none !important;
+        display: block !important;
         text-align: center !important;
     }
     body.home .hero h1,

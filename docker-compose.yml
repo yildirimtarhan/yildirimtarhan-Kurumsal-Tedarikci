@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:6.0
+    container_name: kurumsal-mongodb
+    restart: unless-stopped
+    # ports:
+    #   - "27018:27017" # Diğer projeniz 27017 kullandığı için çakışmayı önlemek adına dışarıya kapattık veya değiştirebilirsiniz.
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - app-network
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: kurumsal-web
+    restart: unless-stopped
+    ports:
+      - "3001:3000" # Sunucuda 3000 portu dolu olduğu için 3001 portuna yönlendirdik.
+    environment:
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb://mongodb:27017/kurumsal-tedarikci
+      - PORT=3000
+    env_file:
+      - ./backend/.env
+    volumes:
+      - uploads_data:/app/public/uploads
+    depends_on:
+      - mongodb
+    networks:
+      - app-network
+
+volumes:
+  mongodb_data:
+    driver: local
+  uploads_data:
+    driver: local
+
+networks:
+  app-network:
+    driver: bridge

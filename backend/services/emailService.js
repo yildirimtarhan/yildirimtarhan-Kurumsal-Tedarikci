@@ -238,6 +238,53 @@ class EmailService {
         });
     }
 
+    /** Kargo Durumu Güncellendiğinde Müşteriye Gönderilecek E-posta */
+    async sendCargoNotificationEmail(userEmail, userName, orderData) {
+        if (!userEmail) return { skipped: true };
+
+        const htmlContent = `
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <style>
+                    .container { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 10px; }
+                    .header { background: #6366f1; color: white; padding: 20px; text-align: center; border-radius: 10px 10px 0 0; }
+                    .content { background: #f9fafb; padding: 30px; border-radius: 0 0 10px 10px; }
+                    .order-details { background: white; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #f59e0b; }
+                    .btn { display: inline-block; background: #6366f1; color: white; padding: 12px 25px; text-decoration: none; border-radius: 6px; font-weight: bold; margin-top: 15px;}
+                </style>
+            </head>
+            <body>
+                <div class="container">
+                    <div class="header">
+                        <h2>📦 Siparişinizin Kargo Durumu Güncellendi</h2>
+                    </div>
+                    <div class="content">
+                        <p>Sayın <strong>${userName}</strong>,</p>
+                        <p><strong>#${orderData.siparisNo}</strong> numaralı siparişinizin kargo durumu güncellendi.</p>
+                        
+                        <div class="order-details">
+                            <p><strong>Yeni Durum:</strong> ${orderData.durum}</p>
+                            ${orderData.takipNo ? `<p><strong>Kargo Firması:</strong> ${orderData.firma || 'Belirtilmedi'}</p>` : ''}
+                            ${orderData.takipNo ? `<p><strong>Takip Numarası:</strong> ${orderData.takipNo}</p>` : ''}
+                            ${orderData.aciklama ? `<p><strong>Açıklama:</strong> ${orderData.aciklama}</p>` : ''}
+                        </div>
+                        
+                        <p>Sipariş detaylarınızı ve kargo hareketlerinizi Müşteri Paneli üzerinden detaylıca takip edebilirsiniz.</p>
+                        <a href="https://tedarikci.org.tr/siparisler.html" class="btn">Siparişlerime Git</a>
+                    </div>
+                </div>
+            </body>
+            </html>
+        `;
+
+        return await this.send({
+            to: userEmail,
+            subject: `📦 Kargo Durum Güncellemesi - Sipariş #${orderData.siparisNo}`,
+            htmlContent
+        });
+    }
+
     /** Yeni sipariş geldiğinde admin(ler)e bilgi maili (ADMIN_ORDER_NOTIFY_EMAIL) */
     async sendNewOrderAdminNotification(adminEmails, orderData) {
         if (!adminEmails || !adminEmails.length) return { skipped: true };

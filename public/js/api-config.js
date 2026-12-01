@@ -4,7 +4,7 @@
  *
  * Site ile API aynı domainde tek Node'da ise boş bırakın.
  */
-const KT_RENDER_API_BASE = "https://api.tedarikci.org.tr/api";
+const KT_RENDER_API_BASE = "";
 
 window.__KT_API_BASE__ = window.__KT_API_BASE__ || KT_RENDER_API_BASE;
 

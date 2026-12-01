@@ -303,21 +303,7 @@ router.put("/bayi-basvurulari/:id", adminOnly, async (req, res) => {
         { new: true }
       );
       if (user) {
-        try {
-          const { sendCustomerToERP } = require("../services/erpService");
-          const erpResult = await sendCustomerToERP(user);
-          if (erpResult.success) {
-            user.erpSynced = true;
-            user.erpCariId = erpResult.erpCariId || "";
-            user.erpSyncDate = new Date();
-            await user.save();
-            console.log("✅ Bayi ERP'ye aktarıldı:", user.email);
-          } else {
-            console.warn("⚠️ Bayi ERP aktarımı başarısız:", erpResult.error);
-          }
-        } catch (erpErr) {
-          console.warn("⚠️ Bayi ERP hatası:", erpErr.message);
-        }
+        // ERP sync removed
         try {
           const emailService = require("../services/emailService");
           await emailService.sendBayilikOnaylandi(basvuru.email, basvuru.firmaAdi || basvuru.ad);
@@ -1034,21 +1020,7 @@ router.post("/cari-olustur", adminOnly, async (req, res) => {
 
     await newUser.save();
 
-    // ERP'ye gönder
-    if (syncERP !== false) {
-      try {
-        const { sendCustomerToERP } = require('../services/erpService');
-        const erpResult = await sendCustomerToERP(newUser);
-        if (erpResult.success) {
-          newUser.erpSynced = true;
-          newUser.erpCariId = erpResult.erpCariId || '';
-          newUser.erpSyncDate = new Date();
-          await newUser.save();
-        }
-      } catch (erpErr) {
-        console.error('❌ ERP hatası:', erpErr.message);
-      }
-    }
+    // ERP'ye gönder kısmı kaldırıldı
 
     res.json({
       success: true,
@@ -1070,20 +1042,10 @@ router.post("/cari-sync-erp/:id", adminOnly, async (req, res) => {
       return res.status(404).json({ success: false, message: "Cari bulunamadı" });
     }
 
-    const { sendCustomerToERP } = require('../services/erpService');
-    const erpResult = await sendCustomerToERP(user);
-
-    if (erpResult.success) {
-      user.erpSynced = true;
-      user.erpCariId = erpResult.erpCariId || '';
-      user.erpSyncDate = new Date();
-      await user.save();
-    }
-
     res.json({
-      success: erpResult.success,
-      message: erpResult.success ? "ERP'ye aktarıldı" : "Aktarım başarısız",
-      error: erpResult.error
+      success: false,
+      message: "ERP senkronizasyonu devre dışı",
+      error: "Devre dışı"
     });
 
   } catch (err) {

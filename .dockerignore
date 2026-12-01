@@ -1,0 +1,12 @@
+.git
+.gitignore
+.vercelignore
+node_modules
+backend/node_modules
+backend/tmp
+backend/sync2_output.txt
+*.xlsx
+*.doc
+*.pdf
+mobile-app
+scratch
