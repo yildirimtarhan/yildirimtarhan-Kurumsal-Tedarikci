@@ -169,16 +169,16 @@
       if (!sidebarByClass) return;
       const h2 = sidebarByClass.querySelector("h2");
       const titleHtml = h2 ? `<h2>${h2.textContent || "Kurumsal Tedarikçi"}</h2>` : `<h2>Kurumsal Tedarikçi</h2>`;
-      const links = MENU.map((it) => buildSimpleLink(it, file)).join("\\n");
+      const links = MENU.map((it) => buildSimpleLink(it, file)).join("\n");
       const logout = `<a href="#" onclick="logout()" style="margin-top:20px; border-top:1px solid #333; padding-top:15px;"><i class="fas fa-sign-out-alt"></i> Çıkış Yap</a>`;
-      sidebarByClass.innerHTML = `${titleHtml}\\n${links}\\n${logout}`;
+      sidebarByClass.innerHTML = `${titleHtml}\n${links}\n${logout}`;
       return;
     }
 
     const useTailwind = isTailwindSidebar(nav);
     const html = MENU.map((it) =>
       useTailwind ? buildTailwindLink(it, file) : buildSimpleLink(it, file)
-    ).join("\\n");
+    ).join("\n");
 
     if (useTailwind) {
       nav.innerHTML =
@@ -192,7 +192,7 @@
         </div>
       `;
     } else {
-      nav.innerHTML = html + `\\n<a href="#" onclick="logout()" style="margin-top:20px; border-top:1px solid #333; padding-top:15px;"><i class="fas fa-sign-out-alt"></i> Çıkış Yap</a>`;
+      nav.innerHTML = html + `\n<a href="#" onclick="logout()" style="margin-top:20px; border-top:1px solid #333; padding-top:15px;"><i class="fas fa-sign-out-alt"></i> Çıkış Yap</a>`;
     }
   }
 
