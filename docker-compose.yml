@@ -22,7 +22,6 @@ services:
       - "3001:3000" # Sunucuda 3000 portu dolu olduğu için 3001 portuna yönlendirdik.
     environment:
       - NODE_ENV=production
-      - MONGODB_URI=mongodb://mongodb:27017/kurumsal-tedarikci
       - PORT=3000
     env_file:
       - ./backend/.env
