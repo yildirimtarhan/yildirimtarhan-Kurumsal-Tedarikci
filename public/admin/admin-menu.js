@@ -87,25 +87,25 @@
       const isActiveChild = item.children.some(child => child.href === currentFile);
       const isOpen = isActiveChild || item.open ? 'open' : '';
       
-      let html = \`<details class="group mb-1" \${isOpen}>\`;
-      html += \`<summary class="flex items-center justify-between px-4 py-2.5 rounded-lg cursor-pointer text-gray-400 hover:bg-slate-800 hover:text-white transition-colors select-none list-none [&::-webkit-details-marker]:hidden">
+      let html = `<details class="group mb-1" ${isOpen}>`;
+      html += `<summary class="flex items-center justify-between px-4 py-2.5 rounded-lg cursor-pointer text-gray-400 hover:bg-slate-800 hover:text-white transition-colors select-none list-none [&::-webkit-details-marker]:hidden">
         <div class="flex items-center gap-3">
-          <i class="fas \${item.icon} w-5 text-center"></i>
-          <span class="menu-text font-medium text-sm">\${item.label}</span>
+          <i class="fas ${item.icon} w-5 text-center"></i>
+          <span class="menu-text font-medium text-sm">${item.label}</span>
         </div>
         <i class="fas fa-chevron-down text-xs transition-transform group-open:rotate-180"></i>
-      </summary>\`;
-      html += \`<div class="mt-1 ml-4 pl-4 border-l border-slate-700/50 flex flex-col gap-1">\`;
+      </summary>`;
+      html += `<div class="mt-1 ml-4 pl-4 border-l border-slate-700/50 flex flex-col gap-1">`;
       item.children.forEach(child => {
         const active = child.href === currentFile;
         const baseCls = active 
           ? "text-blue-400 font-bold bg-blue-500/10 rounded-md px-3 py-1.5" 
           : "text-gray-400 hover:text-gray-200 px-3 py-1.5 rounded-md hover:bg-slate-800/50 transition-colors";
-        html += \`<a href="\${child.href}" class="flex items-center gap-2 text-sm \${baseCls}">
-          <i class="fas \${child.icon} w-4 text-center opacity-70"></i> \${child.label}
-        </a>\`;
+        html += `<a href="${child.href}" class="flex items-center gap-2 text-sm ${baseCls}">
+          <i class="fas ${child.icon} w-4 text-center opacity-70"></i> ${child.label}
+        </a>`;
       });
-      html += \`</div></details>\`;
+      html += `</div></details>`;
       return html;
     }
     
@@ -113,12 +113,12 @@
     const active = item.href === currentFile;
     const base = "flex items-center gap-3 px-4 py-2.5 rounded-lg mb-1 " +
       (active ? "bg-blue-600 text-white shadow-md shadow-blue-500/20" : "text-gray-400 hover:bg-slate-800 hover:text-white transition-colors");
-    return \`
-      <a href="\${item.href}" class="\${base}">
-        <i class="fas \${item.icon} w-5 text-center"></i>
-        <span class="menu-text font-medium text-sm">\${item.label}</span>
+    return `
+      <a href="${item.href}" class="${base}">
+        <i class="fas ${item.icon} w-5 text-center"></i>
+        <span class="menu-text font-medium text-sm">${item.label}</span>
       </a>
-    \`;
+    `;
   }
 
   function buildSimpleLink(item, currentFile) {
@@ -126,23 +126,23 @@
       const isActiveChild = item.children.some(child => child.href === currentFile);
       const isOpen = isActiveChild || item.open ? 'open' : '';
       
-      let html = \`<details class="simple-dropdown" \${isOpen} style="margin-bottom: 5px;">\`;
-      html += \`<summary style="padding: 10px 15px; color: #ddd; cursor: pointer; border-radius: 5px; list-style: none; display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.05);">
-        <div><i class="fas \${item.icon}" style="width: 25px; text-align: center;"></i> \${item.label}</div>
+      let html = `<details class="simple-dropdown" ${isOpen} style="margin-bottom: 5px;">`;
+      html += `<summary style="padding: 10px 15px; color: #ddd; cursor: pointer; border-radius: 5px; list-style: none; display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.05);">
+        <div><i class="fas ${item.icon}" style="width: 25px; text-align: center;"></i> ${item.label}</div>
         <i class="fas fa-chevron-down" style="font-size: 10px;"></i>
-      </summary>\`;
-      html += \`<div style="padding-left: 15px; margin-top: 5px; border-left: 2px solid rgba(255,255,255,0.1); margin-left: 20px;">\`;
+      </summary>`;
+      html += `<div style="padding-left: 15px; margin-top: 5px; border-left: 2px solid rgba(255,255,255,0.1); margin-left: 20px;">`;
       item.children.forEach(child => {
         const active = child.href === currentFile;
         const color = active ? "#4dabf7" : "#bbb";
         const fontWeight = active ? "bold" : "normal";
-        html += \`<a href="\${child.href}" style="display: block; padding: 8px 10px; color: \${color}; text-decoration: none; font-size: 14px; font-weight: \${fontWeight};"><i class="fas \${child.icon}" style="width: 20px; font-size:12px;"></i> \${child.label}</a>\`;
+        html += `<a href="${child.href}" style="display: block; padding: 8px 10px; color: ${color}; text-decoration: none; font-size: 14px; font-weight: ${fontWeight};"><i class="fas ${child.icon}" style="width: 20px; font-size:12px;"></i> ${child.label}</a>`;
       });
-      html += \`</div></details>\`;
+      html += `</div></details>`;
       
       // Inline style injection to hide native details arrow for simple menu
       if (!window.__ktSimpleDropdownCSS) {
-        html += \`<style>details.simple-dropdown summary::-webkit-details-marker { display:none; }</style>\`;
+        html += `<style>details.simple-dropdown summary::-webkit-details-marker { display:none; }</style>`;
         window.__ktSimpleDropdownCSS = true;
       }
       return html;
@@ -150,7 +150,7 @@
     
     // Normal link
     const cls = item.href === currentFile ? "active" : "";
-    return \`<a href="\${item.href}" class="\${cls}"><i class="fas \${item.icon}"></i> \${item.label}</a>\`;
+    return `<a href="${item.href}" class="${cls}"><i class="fas ${item.icon}"></i> ${item.label}</a>`;
   }
 
   function renderMenu() {
@@ -168,10 +168,10 @@
     if (!nav) {
       if (!sidebarByClass) return;
       const h2 = sidebarByClass.querySelector("h2");
-      const titleHtml = h2 ? \`<h2>\${h2.textContent || "Kurumsal Tedarikçi"}</h2>\` : \`<h2>Kurumsal Tedarikçi</h2>\`;
+      const titleHtml = h2 ? `<h2>${h2.textContent || "Kurumsal Tedarikçi"}</h2>` : `<h2>Kurumsal Tedarikçi</h2>`;
       const links = MENU.map((it) => buildSimpleLink(it, file)).join("\\n");
-      const logout = \`<a href="#" onclick="logout()" style="margin-top:20px; border-top:1px solid #333; padding-top:15px;"><i class="fas fa-sign-out-alt"></i> Çıkış Yap</a>\`;
-      sidebarByClass.innerHTML = \`\${titleHtml}\\n\${links}\\n\${logout}\`;
+      const logout = `<a href="#" onclick="logout()" style="margin-top:20px; border-top:1px solid #333; padding-top:15px;"><i class="fas fa-sign-out-alt"></i> Çıkış Yap</a>`;
+      sidebarByClass.innerHTML = `${titleHtml}\\n${links}\\n${logout}`;
       return;
     }
 
@@ -183,16 +183,16 @@
     if (useTailwind) {
       nav.innerHTML =
         html +
-        \`
+        `
         <div class="mt-auto pt-4 border-t border-slate-700/50">
           <a href="#" onclick="logout()" class="flex items-center gap-3 px-4 py-2.5 text-red-400 hover:bg-red-500/10 hover:text-red-300 rounded-lg transition-colors">
             <i class="fas fa-sign-out-alt w-5 text-center"></i>
             <span class="menu-text font-medium text-sm">Çıkış Yap</span>
           </a>
         </div>
-      \`;
+      `;
     } else {
-      nav.innerHTML = html + \`\\n<a href="#" onclick="logout()" style="margin-top:20px; border-top:1px solid #333; padding-top:15px;"><i class="fas fa-sign-out-alt"></i> Çıkış Yap</a>\`;
+      nav.innerHTML = html + `\\n<a href="#" onclick="logout()" style="margin-top:20px; border-top:1px solid #333; padding-top:15px;"><i class="fas fa-sign-out-alt"></i> Çıkış Yap</a>`;
     }
   }
 
@@ -206,6 +206,7 @@
     const style = document.createElement('style');
     style.id = 'kt-mobile-style';
     style.innerHTML = `
+      .sidebar { overflow-y: auto !important; }
       @media (max-width: 1024px) {
         .sidebar {
           transform: translateX(-100%) !important;
