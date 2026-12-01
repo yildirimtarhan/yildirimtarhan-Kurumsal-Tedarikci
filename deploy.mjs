@@ -64,7 +64,8 @@ conn.on('ready', () => {
     tar -xf /home/satis/tedarikci_deploy.tar -C ${SERVER_DIR}/ &&
     rm -f /home/satis/tedarikci_deploy.tar &&
     cd ${SERVER_DIR} &&
-    docker-compose up -d --build web &&
+    docker rm -f tedarikci-web 2>/dev/null || true &&
+    docker-compose up -d --build --remove-orphans web &&
     echo '✅ Hızlı deploy tamamlandı!'
   `;
 
