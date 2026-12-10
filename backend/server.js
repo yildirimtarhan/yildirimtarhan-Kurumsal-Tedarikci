@@ -78,14 +78,40 @@ const passport = require("passport");
 require("./config/passportStrategies")(passport);
 
 /* ======================================================
-   ✅ MongoDB Bağlantısı
+   ✅ MongoDB Bağlantısı (Otomatik Yeniden Bağlanma Korumalı)
 ====================================================== */
 const mongoUri = process.env.MONGODB_URI || "mongodb://localhost:27017/kurumsal-tedarikci";
 
-mongoose
-  .connect(mongoUri, { family: 4 })
-  .then(() => console.log("✅ MongoDB bağlandı"))
-  .catch((err) => console.error("❌ MongoDB bağlantı hatası:", err));
+function connectMongoWithRetry() {
+  mongoose
+    .connect(mongoUri, {
+      family: 4,
+      serverSelectionTimeoutMS: 10000,
+      socketTimeoutMS: 45000,
+      heartbeatFrequencyMS: 10000,
+      maxPoolSize: 10,
+    })
+    .then(() => console.log("✅ MongoDB bağlandı"))
+    .catch((err) => {
+      console.error("❌ MongoDB bağlantı hatası (5 sn sonra yeniden denenecek):", err.message);
+      setTimeout(connectMongoWithRetry, 5000);
+    });
+}
+
+mongoose.connection.on("disconnected", () => {
+  console.warn("⚠️ MongoDB bağlantısı koptu! Yeniden bağlanılıyor...");
+  setTimeout(() => {
+    if (mongoose.connection.readyState === 0) {
+      connectMongoWithRetry();
+    }
+  }, 3000);
+});
+
+mongoose.connection.on("error", (err) => {
+  console.error("❌ MongoDB socket hatası:", err.message);
+});
+
+connectMongoWithRetry();
 
 /* ======================================================
    ✅ Güvenlik: Helmet (HTTP başlıkları)
