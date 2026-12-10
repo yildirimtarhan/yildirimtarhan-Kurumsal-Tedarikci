@@ -8,7 +8,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
     <link href="css/style.css?v=2" rel="stylesheet"/>
     <link href="css/mobile.css" rel="stylesheet"/>
-    <link href="css/index-home.css?v=3" rel="stylesheet"/>
+    <link href="css/index-home.css?v=4" rel="stylesheet"/>
 
 
     <!-- SEO & Social Meta Tags -->
@@ -177,6 +177,67 @@
         <div class="kt-trust-item">
             <i class="fas fa-shield-halved"></i>
             <span>ETBİS Kayıtlı &amp; Resmi Faturalı Hizmet</span>
+        </div>
+    </div>
+</section>
+
+<!-- ================= OTOMATİK KAMPANYA & REKLAM SLİDER ================= -->
+<section class="kt-promo-section">
+    <div class="container">
+        <div class="kt-promo-slider" id="ktPromoSlider">
+            <div class="kt-promo-track" id="ktPromoTrack">
+                <div class="kt-promo-slide kt-slide-1">
+                    <div>
+                        <span class="kt-promo-tag">Aynı Gün Teslimat • e-İmza</span>
+                        <h3>1, 2 ve 3 Yıllık e-İmza Paketlerinde Uzaktan Ücretsiz Kurulum</h3>
+                        <p>Başvurunuz onaylandığı gün aktivasyon ve uzaktan teknik kurulum desteğiyle resmi işlemlerinize hemen başlayın.</p>
+                        <a class="btn btn-primary" href="urunler.html?kategori=e-imza" style="background:#f59e0b; color:#0f172a; border:none;">e-İmza Paketlerini İncele →</a>
+                    </div>
+                    <div class="kt-promo-media">
+                        <img src="images/kurumsal_pazarlama_visual.png" alt="e-İmza Kampanyası">
+                    </div>
+                </div>
+
+                <div class="kt-promo-slide kt-slide-2">
+                    <div>
+                        <span class="kt-promo-tag">Yeni Şirketlere Özel • Uyum Paketi</span>
+                        <h3>Kurumsal Uyum Paketi: e-İmza + KEP + Mali Mühür Tek Pakette</h3>
+                        <p>Tüm resmi dijital sertifikalarınızı tek seferde avantajlı fiyatla alın, kurulum sürecini uzmanlarımıza bırakın.</p>
+                        <a class="btn btn-primary" href="paketler.html" style="background:#ffffff; color:#064e3b; border:none;">Paket Detaylarını Gör →</a>
+                    </div>
+                    <div class="kt-promo-media">
+                        <img src="kurumsal-tedarikci-logo.jpeg" alt="Kurumsal Uyum Paketi">
+                    </div>
+                </div>
+
+                <div class="kt-promo-slide kt-slide-3">
+                    <div>
+                        <span class="kt-promo-tag">GİB Uyumlu • Kontör Paketleri</span>
+                        <h3>e-Fatura &amp; e-Arşiv Kontör Paketleri ₺399 + KDV'den Başlayan Fiyatlarla</h3>
+                        <p>100'den 10.000 kontöre kadar işletmenizin hacmine uygun ekonomik paketler ve 10 yıl güvenli arşivleme.</p>
+                        <a class="btn btn-primary" href="urunler.html?kategori=e-fatura" style="background:#ffffff; color:#312e81; border:none;">Kontör Fiyatlarını Gör →</a>
+                    </div>
+                    <div class="kt-promo-media">
+                        <img src="images/kurumsal_pazarlama_visual.png" alt="e-Fatura Kontör">
+                    </div>
+                </div>
+
+                <div class="kt-promo-slide kt-slide-4">
+                    <div>
+                        <span class="kt-promo-tag">E-Ticaret • Pazaryeri Otomasyonu</span>
+                        <h3>Trendyol, Hepsiburada, N11 ve Amazon Siparişleri Otomatik Faturalansın</h3>
+                        <p>Tüm mağazalarınızı tek panelde yönetin, stoklarınızı eşitleyin ve kargo barkodunuzu tek tıkla yazdırın.</p>
+                        <a class="btn btn-primary" href="hizmetler.html?tab=pazaryeri" style="background:#ffffff; color:#7c2d12; border:none;">Entegrasyonları İncele →</a>
+                    </div>
+                    <div class="kt-promo-media" style="background:#ffffff; padding:16px;">
+                        <img src="images/marketplaces/trendyol.png" alt="Pazaryeri Entegrasyonu" style="object-fit:contain;">
+                    </div>
+                </div>
+            </div>
+
+            <button class="kt-promo-nav kt-promo-prev" onclick="movePromoSlide(-1)" aria-label="Önceki"><i class="fas fa-chevron-left"></i></button>
+            <button class="kt-promo-nav kt-promo-next" onclick="movePromoSlide(1)" aria-label="Sonraki"><i class="fas fa-chevron-right"></i></button>
+            <div class="kt-promo-dots" id="ktPromoDots"></div>
         </div>
     </div>
 </section>
@@ -450,6 +511,64 @@
         el.style.opacity = '0'; // Initial state
         observer.observe(el);
     });
+
+    // Otomatik Kampanya, Duyuru & Reklam Slider
+    (function () {
+        const track = document.getElementById('ktPromoTrack');
+        const dotsWrap = document.getElementById('ktPromoDots');
+        const slider = document.getElementById('ktPromoSlider');
+        if (!track || !dotsWrap || !slider) return;
+        const total = track.children.length;
+        let current = 0;
+        let timer = null;
+        let touchStartX = 0;
+
+        for (let i = 0; i < total; i++) {
+            const dot = document.createElement('button');
+            dot.className = 'kt-promo-dot' + (i === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', 'Slayt ' + (i + 1));
+            dot.onclick = () => goTo(i);
+            dotsWrap.appendChild(dot);
+        }
+
+        function goTo(idx) {
+            current = (idx + total) % total;
+            track.style.transform = 'translateX(-' + (current * 100) + '%)';
+            Array.from(dotsWrap.children).forEach((d, i) => {
+                d.classList.toggle('active', i === current);
+            });
+        }
+
+        window.movePromoSlide = function (delta) {
+            goTo(current + delta);
+            restart();
+        };
+
+        function start() {
+            stop();
+            timer = setInterval(() => goTo(current + 1), 4500);
+        }
+        function stop() {
+            if (timer) clearInterval(timer);
+        }
+        function restart() {
+            start();
+        }
+
+        slider.addEventListener('mouseenter', stop);
+        slider.addEventListener('mouseleave', start);
+        slider.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            stop();
+        }, { passive: true });
+        slider.addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
+            start();
+        }, { passive: true });
+
+        start();
+    })();
 </script>
 </body>
 </html>
