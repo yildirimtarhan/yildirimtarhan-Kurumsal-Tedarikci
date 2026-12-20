@@ -140,7 +140,14 @@ router.post("/", authMiddleware, async (req, res) => {
     const kdv = subtotal * 0.2;
     const toplam = subtotal + kdv;
 
-    const rawPm = String(paymentMethod || "").trim().toLowerCase();
+    if (!paymentMethod || !String(paymentMethod).trim()) {
+      return res.status(400).json({
+        success: false,
+        message: 'Lütfen ödeme yöntemini seçin (Banka Havalesi / EFT veya Kapıda Nakit Ödeme).',
+      });
+    }
+
+    const rawPm = String(paymentMethod).trim().toLowerCase();
     const isTransfer = rawPm === "transfer" || rawPm.includes("havale") || rawPm.includes("eft") || rawPm.includes("banka") || rawPm.includes("iban");
     const normalizedPaymentMethod = isTransfer ? "Banka Havalesi / EFT" : "Kapıda Nakit Ödeme";
     const initialStatus = isTransfer ? "Ödeme Bekleniyor" : "Onay Bekliyor";

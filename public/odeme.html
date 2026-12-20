@@ -1106,14 +1106,17 @@
                 </div>
 
                 <div class="payment-methods">
-                    <label class="payment-option selected" style="position:relative;" onclick="selectPayment('transfer')">
+                    <p id="paymentRequiredHint" style="font-size:13px;color:#4f46e5;font-weight:600;margin-bottom:10px;">
+                        <i class="fas fa-hand-pointer"></i> Devam etmek için lütfen aşağıdan bir ödeme yöntemi seçiniz:
+                    </p>
+                    <label class="payment-option" style="position:relative;" onclick="selectPayment('transfer', this)">
                         <div class="promo-badge">ÖNERİLEN</div>
-                        <input type="radio" name="payment" value="transfer" checked>
+                        <input type="radio" name="payment" value="transfer">
                         <i class="fas fa-university"></i>
                         <span>Banka Havalesi (Hızlı QR)</span>
                     </label>
 
-                    <label class="payment-option" onclick="selectPayment('cash')">
+                    <label class="payment-option" onclick="selectPayment('cash', this)">
                         <input type="radio" name="payment" value="cash">
                         <i class="fas fa-money-bill-wave"></i>
                         <span>Kapıda Nakit Ödeme</span>
@@ -1125,7 +1128,7 @@
                         <span>Kredi Kartı</span>
                     </label>
                     
-                    <div class="transfer-info show" id="transferInfo">
+                    <div class="transfer-info" id="transferInfo">
                         <h4 style="margin-bottom:15px;color:#1e40af;"><i class="fas fa-magic"></i> Akıllı QR Kod ile Hızlı Ödeme</h4>
                         
                         <div class="bank-cards">
@@ -1374,7 +1377,7 @@
         let addresses = [];
         let selectedAddressId = null;
         let selectedInvoiceAddressId = null;
-        let selectedPayment = 'transfer';
+        let selectedPayment = null;
         const KDV_ORANI = 0.20;
         let currentUser = null;
         let authToken = null;
@@ -1738,10 +1741,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         // ==================== ÖDEME İŞLEMLERİ ====================
 
-        function selectPayment(method) {
+        function selectPayment(method, el) {
             selectedPayment = method;
-            document.querySelectorAll('.payment-option').forEach(el => el.classList.remove('selected'));
-            event.currentTarget.classList.add('selected');
+            document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('selected'));
+            const targetEl = el || (typeof event !== 'undefined' && event.currentTarget);
+            if (targetEl) targetEl.classList.add('selected');
+            const hint = document.getElementById('paymentRequiredHint');
+            if (hint) hint.style.display = 'none';
             
             const transferInfo = document.getElementById('transferInfo');
             const cashInfo = document.getElementById('cashInfo');
@@ -1786,6 +1792,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         async function completeOrder() {
             if (!authToken) { showToast("Lütfen önce giriş yapın", "error"); return; }
             if (cart.length === 0) { showToast('Sepetiniz boş', 'error'); return; }
+
+            if (!selectedPayment) {
+                showToast('Lütfen önce ödeme yöntemini seçin (Banka Havalesi veya Kapıda Nakit Ödeme).', 'error');
+                const pm = document.querySelector('.payment-methods');
+                if (pm) pm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
 
             // Yasal Onay Kontrolü (Profesyonel Uyarı)
             const c1 = document.getElementById('legalConfirm1');
