@@ -5,6 +5,7 @@ const User = require("../models/User");
 const Order = require("../models/Order");
 const Product = require("../models/Product");
 const Package = require("../models/Package");
+const ConsentLog = require("../models/ConsentLog");
 const emailService = require("../services/emailService");
 const notificationService = require("../services/notificationService");
 const whatsappService = require("../services/whatsappService");
@@ -193,6 +194,24 @@ router.post("/", authMiddleware, async (req, res) => {
       erpStatus: 'pending', // Başlangıçta beklemede
       createdAt: new Date(),
     });
+
+    ConsentLog.create({
+      userId: user._id,
+      orderId: newOrder._id,
+      adSoyad: user.ad || user.firma || invoiceAddress?.fullName || "",
+      email: user.email,
+      telefon: user.telefon || shippingAddress?.phone || invoiceAddress?.phone || "",
+      islemTipi: "SIPARIS_SOZLESME",
+      onaylar: {
+        kvkk: true,
+        onBilgilendirme: true,
+        mesafeliSatis: true,
+        iptalIade: Boolean(legalAcceptance?.iptalIade),
+      },
+      sozlesmeVersiyonu: "v2026-12",
+      ip: (req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '').toString().split(',')[0].trim(),
+      userAgent: (req.headers['user-agent'] || '').slice(0, 500),
+    }).catch((err) => console.warn("ConsentLog sipariş hatası:", err.message));
 
     // Sipariş onay e-postası gönder
     const orderDataForEmail = {

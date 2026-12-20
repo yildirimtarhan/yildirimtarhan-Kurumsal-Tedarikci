@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yasal Onay &amp; IP Logları - Kurumsal Admin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { margin: 0; background: #f1f5f9; color: #0f172a; display: flex; min-height: 100vh; }
+    .sidebar { width: 260px; background: #0f172a; color: #fff; min-height: 100vh; position: fixed; left: 0; top: 0; padding: 20px; }
+    .sidebar .logo h2 { margin: 0; font-size: 20px; color: #fff; }
+    .sidebar .logo span { color: #818cf8; }
+    .sidebar nav { margin-top: 24px; display: flex; flex-direction: column; gap: 6px; }
+    .sidebar nav a { color: #cbd5e1; text-decoration: none; padding: 10px 12px; border-radius: 8px; display: flex; align-items: center; gap: 10px; font-size: 14px; }
+    .sidebar nav a:hover, .sidebar nav a.active { background: #1e293b; color: #fff; }
+    .main-content { margin-left: 260px; flex: 1; padding: 24px; width: calc(100% - 260px); }
+    .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .header h1 { margin: 0; font-size: 22px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; background: #fff; padding: 14px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 16px; }
+    .toolbar input, .toolbar select { padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+    .toolbar input { flex: 1; min-width: 200px; }
+    .btn { padding: 9px 14px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-primary { background: #4f46e5; color: #fff; }
+    .btn-success { background: #059669; color: #fff; }
+    .btn-dark { background: #0f172a; color: #fff; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f8fafc; font-weight: 700; color: #334155; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .b-kayit { background: #e0e7ff; color: #3730a3; }
+    .b-siparis { background: #dcfce7; color: #166534; }
+    .b-evet { background: #dcfce7; color: #166534; }
+    .b-hayir { background: #f1f5f9; color: #64748b; }
+    @media print {
+      .sidebar, .toolbar, .kt-admin-mobile-bar, .no-print { display: none !important; }
+      .main-content { margin-left: 0 !important; width: 100% !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <div class="logo"><h2>Kurumsal<span>Admin</span></h2></div>
+    <nav></nav>
+  </div>
+
+  <div class="main-content">
+    <div class="header">
+      <div>
+        <h1><i class="fas fa-shield-alt" style="color:#4f46e5;"></i> Yasal Onay, Sözleşme &amp; IP Logları</h1>
+        <p style="margin:4px 0 0;color:#64748b;font-size:13px;">6698 KVKK, 6502 Tüketici Kanunu ve 6563 İYS delil kayıtları (değiştirilemez log).</p>
+      </div>
+      <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-success" onclick="downloadCsv()"><i class="fas fa-file-csv"></i> CSV İndir</button>
+        <button class="btn btn-dark" onclick="window.print()"><i class="fas fa-print"></i> Yazdır / PDF Delil</button>
+      </div>
+    </div>
+
+    <div class="toolbar no-print">
+      <input type="text" id="qInput" placeholder="Ad, e-posta, telefon veya IP ara..." onkeydown="if(event.key==='Enter') loadLogs()">
+      <select id="tipFilter" onchange="loadLogs()">
+        <option value="">Tüm İşlemler</option>
+        <option value="KAYIT_ONAY">Kayıt Onayları</option>
+        <option value="SIPARIS_SOZLESME">Sipariş Sözleşmeleri</option>
+      </select>
+      <select id="iysFilter" onchange="loadLogs()">
+        <option value="">Ticari İleti (Tümü)</option>
+        <option value="true">Ticari İleti İzinli</option>
+        <option value="false">Ticari İleti İzinsiz</option>
+      </select>
+      <button class="btn btn-primary" onclick="loadLogs()"><i class="fas fa-search"></i> Filtrele</button>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Tarih / Saat</th>
+            <th>İşlem</th>
+            <th>Müşteri</th>
+            <th>E-posta / Tel</th>
+            <th>IP Adresi</th>
+            <th>Onaylanan Metinler</th>
+            <th>Ticari İleti</th>
+            <th>Versiyon</th>
+          </tr>
+        </thead>
+        <tbody id="logsBody">
+          <tr><td colspan="8" style="text-align:center;padding:24px;color:#64748b;">Yükleniyor...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="../js/api-config.js"></script>
+  <script src="admin-menu.js?v=6"></script>
+  <script>
+    const API_URL = window.KT_API_URL || '/api';
+    const token = localStorage.getItem('adminToken') || localStorage.getItem('token');
+
+    function esc(s) {
+      const d = document.createElement('div');
+      d.textContent = String(s || '');
+      return d.innerHTML;
+    }
+
+    async function loadLogs() {
+      const q = document.getElementById('qInput').value.trim();
+      const tip = document.getElementById('tipFilter').value;
+      const ticariIleti = document.getElementById('iysFilter').value;
+      const params = new URLSearchParams();
+      if (q) params.set('q', q);
+      if (tip) params.set('tip', tip);
+      if (ticariIleti) params.set('ticariIleti', ticariIleti);
+
+      const tbody = document.getElementById('logsBody');
+      try {
+        const res = await fetch(`${API_URL}/legal-logs?${params.toString()}`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.message || 'Loglar alınamadı');
+
+        if (!data.logs || !data.logs.length) {
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:24px;color:#64748b;">Kayıt bulunamadı.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = data.logs.map((l) => {
+          const dt = l.createdAt ? new Date(l.createdAt).toLocaleString('tr-TR') : '-';
+          const isKayit = l.islemTipi === 'KAYIT_ONAY';
+          const o = l.onaylar || {};
+          const flags = [
+            o.kvkk ? 'KVKK' : null,
+            o.acikRiza ? 'Açık Rıza' : null,
+            o.kullanimSartlari ? 'Üyelik/Gizlilik' : null,
+            o.onBilgilendirme ? 'Ön Bilgilendirme' : null,
+            o.mesafeliSatis ? 'Mesafeli Satış' : null,
+            o.iptalIade ? 'İptal/İade' : null,
+          ].filter(Boolean).join(', ');
+
+          return `
+            <tr>
+              <td>${esc(dt)}</td>
+              <td><span class="badge ${isKayit ? 'b-kayit' : 'b-siparis'}">${esc(l.islemTipi)}</span></td>
+              <td><strong>${esc(l.adSoyad || '-')}</strong></td>
+              <td>${esc(l.email)}<br><small style="color:#64748b;">${esc(l.telefon || '-')}</small></td>
+              <td style="font-family:monospace;">${esc(l.ip || '-')}</td>
+              <td>${esc(flags || '-')}</td>
+              <td><span class="badge ${o.ticariIleti ? 'b-evet' : 'b-hayir'}">${o.ticariIleti ? 'İZİNLİ' : 'YOK'}</span></td>
+              <td>${esc(l.sozlesmeVersiyonu || 'v2026-12')}</td>
+            </tr>
+          `;
+        }).join('');
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:24px;color:#ef4444;">Hata: ${esc(err.message)}</td></tr>`;
+      }
+    }
+
+    async function downloadCsv() {
+      try {
+        const res = await fetch(`${API_URL}/legal-logs/export.csv`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (!res.ok) throw new Error('CSV indirilemedi');
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'yasal-onay-loglari.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    loadLogs();
+  </script>
+</body>
+</html>

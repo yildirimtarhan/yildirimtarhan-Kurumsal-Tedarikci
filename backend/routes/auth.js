@@ -4,6 +4,7 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const CariHesap = require('../models/CariHesap');
+const ConsentLog = require('../models/ConsentLog');
 const emailService = require('../services/emailService');
 const whatsappService = require('../services/whatsappService');
 
@@ -202,6 +203,23 @@ router.post("/register", async (req, res) => {
         ip: String(req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "").split(",")[0].trim(),
       },
     });
+
+    ConsentLog.create({
+      userId: newUser._id,
+      adSoyad: newUser.ad || newUser.firma || "",
+      email: newUser.email,
+      telefon: newUser.telefon || "",
+      islemTipi: "KAYIT_ONAY",
+      onaylar: {
+        kvkk: true,
+        acikRiza: true,
+        kullanimSartlari: true,
+        ticariIleti: Boolean(legalAcceptance.ticariIleti),
+      },
+      sozlesmeVersiyonu: "v2026-12",
+      ip: String(req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "").split(",")[0].trim(),
+      userAgent: String(req.headers["user-agent"] || "").slice(0, 500),
+    }).catch((err) => console.warn("ConsentLog kayıt hatası:", err.message));
     // OTOMATİK CARİ HESAP OLUŞTURMA (ERP/Cari Entegrasyonu)
     try {
       const yeniCari = await CariHesap.create({

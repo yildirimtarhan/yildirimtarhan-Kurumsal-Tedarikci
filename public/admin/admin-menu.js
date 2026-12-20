@@ -44,7 +44,8 @@
     { type: "dropdown", label: "Sistem & Ayarlar", icon: "fa-cogs", open: false, children: [
         { href: "sosyal-medya.html", icon: "fa-share-alt", label: "Otonom Sosyal Medya" },
         { href: "pazarlama.html", icon: "fa-robot", label: "AI Pazarlama" },
-        { href: "veri-aktar.html", icon: "fa-cloud-upload-alt", label: "Veri İçe Aktarma" }
+        { href: "veri-aktar.html", icon: "fa-cloud-upload-alt", label: "Veri İçe Aktarma" },
+        { href: "yasal-loglar.html", icon: "fa-shield-alt", label: "Yasal Onay & IP Logları" }
     ]}
   ];
 

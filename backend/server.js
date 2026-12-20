@@ -245,6 +245,7 @@ const reviewsRoutes = require('./routes/reviews');
 const returnsRoutes = require('./routes/returns');
 const socialMediaRoutes = require('./routes/socialMedia');
 const kargoRoutes = require('./routes/kargo');
+const legalLogsRoutes = require('./routes/legalLogs');
 
 // Route Kullanımları
 app.use("/api/auth", authRoutes);
@@ -277,6 +278,7 @@ app.use('/api/reviews', reviewsRoutes);
 app.use('/api/returns', returnsRoutes);
 app.use('/api/social-media', socialMediaRoutes);
 app.use('/api/kargo', kargoRoutes);
+app.use('/api/legal-logs', legalLogsRoutes);
 
 
 /* ======================================================
