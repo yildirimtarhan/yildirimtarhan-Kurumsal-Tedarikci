@@ -64,6 +64,83 @@ document.addEventListener("DOMContentLoaded", async () => {
   } catch (_) {
     /* localhost / tek sunucu: /api yeter */
   }
+  window.ktGoBack = function () {
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      window.location.href = "index.html";
+    }
+  };
+
+  function ensureMobileMenuScaffold() {
+    if (window.location.pathname.includes("/admin/")) return;
+    const nav = document.querySelector("nav.navbar");
+    if (!nav) return;
+
+    const cur = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+    const isHome = cur === "" || cur === "index.html";
+
+    if (!isHome && !nav.querySelector(".kt-nav-back-btn")) {
+      const backBtn = document.createElement("button");
+      backBtn.type = "button";
+      backBtn.className = "kt-nav-back-btn";
+      backBtn.setAttribute("aria-label", "Geri Dön");
+      backBtn.setAttribute("onclick", "ktGoBack()");
+      backBtn.innerHTML = '<i class="fas fa-arrow-left"></i><span>Geri</span>';
+      nav.insertBefore(backBtn, nav.firstChild);
+    }
+
+    if (!nav.querySelector(".mobile-menu-btn")) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mobile-menu-btn";
+      btn.setAttribute("aria-label", "Menüyü Aç");
+      btn.setAttribute("onclick", "toggleMenu()");
+      btn.innerHTML = '<i class="fas fa-bars" id="menuIcon"></i>';
+      nav.appendChild(btn);
+    }
+
+    if (!document.getElementById("mobileMenu")) {
+      const links = [
+        ["index.html", "Anasayfa"],
+        ["hizmetler.html", "Hizmetler"],
+        ["paketler.html", "Paketler"],
+        ["urunler.html", "Ürünler"],
+        ["referanslar.html", "Referanslar"],
+        ["teklif.html", "Teklif Al"],
+        ["bayilik-basvuru.html", "Bayilik Başvurusu"],
+        ["bayi-giris.html", "Bayi Girişi"],
+        ["iletisim.html", "İletişim"],
+      ];
+      const liHtml = links
+        .map(([href, label]) => `<li><a href="${href}"${cur === href ? ' class="active"' : ""}>${label}</a></li>`)
+        .join("");
+      const drawer = document.createElement("div");
+      drawer.className = "mobile-menu";
+      drawer.id = "mobileMenu";
+      drawer.innerHTML = `
+        <div class="mobile-menu-panel">
+          <button aria-label="Menüyü Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button>
+          <ul class="mobile-nav-links">${liHtml}</ul>
+        </div>
+      `;
+      nav.insertAdjacentElement("afterend", drawer);
+    }
+
+    const panel = document.querySelector("#mobileMenu .mobile-menu-panel");
+    const navList = panel && panel.querySelector(".mobile-nav-links");
+    if (panel && navList && !panel.querySelector(".mobile-drawer-back")) {
+      const drawerBack = document.createElement("button");
+      drawerBack.type = "button";
+      drawerBack.className = "mobile-drawer-back";
+      drawerBack.setAttribute("onclick", "toggleMenu(true); ktGoBack();");
+      drawerBack.innerHTML = '<i class="fas fa-arrow-left"></i><span>Önceki Sayfaya Dön</span>';
+      panel.insertBefore(drawerBack, navList);
+    }
+  }
+
+  ensureMobileMenuScaffold();
+
   // -------------------------
   // 1) Mobil Menü (eski HTML yapına uyumlu)
   // -------------------------
@@ -119,45 +196,39 @@ document.addEventListener("DOMContentLoaded", async () => {
   // 1.8) Dinamik Kategori Yükleme (Ürünler Menüsü)
   // -------------------------
   async function loadNavbarData() {
-    const urunlerNav = document.getElementById("urunlerNavItem");
     const urunlerDropdown = document.getElementById("urunlerDropdown");
-    
-    if (!urunlerDropdown) return;
+    const hasMobileNav = Boolean(document.querySelector("#mobileMenu .mobile-nav-links"));
+
+    if (!urunlerDropdown && !hasMobileNav) return;
 
     try {
       const response = await fetch(`${ktApiUrl()}/categories/public`);
       const data = await response.json();
 
       if (data.success && data.categories && data.categories.length > 0) {
-        // Dropdown içeriğini temizle (opsiyonel, statik yedekleri korumak istersen kalsın)
-        // urunlerDropdown.innerHTML = ""; 
+        if (urunlerDropdown) {
+          let html = "";
+          data.categories.forEach(cat => {
+            let icon = "fa-tag";
+            const name = cat.name.toLowerCase();
+            if (name.includes("imza")) icon = "fa-pen-fancy";
+            else if (name.includes("fatura")) icon = "fa-file-invoice";
+            else if (name.includes("kep")) icon = "fa-envelope";
+            else if (name.includes("mühür")) icon = "fa-stamp";
+            else if (name.includes("damga")) icon = "fa-clock";
+            else if (name.includes("irsaliye")) icon = "fa-truck-loading";
+            else if (name.includes("defter")) icon = "fa-book";
 
-        let html = "";
-        data.categories.forEach(cat => {
-          // İkon belirleme (isime göre eşleşme)
-          let icon = "fa-tag";
-          const name = cat.name.toLowerCase();
-          if (name.includes("imza")) icon = "fa-pen-fancy";
-          else if (name.includes("fatura")) icon = "fa-file-invoice";
-          else if (name.includes("kep")) icon = "fa-envelope";
-          else if (name.includes("mühür")) icon = "fa-stamp";
-          else if (name.includes("damga")) icon = "fa-clock";
-          else if (name.includes("irsaliye")) icon = "fa-truck-loading";
-          else if (name.includes("defter")) icon = "fa-book";
-
-          html += `<a href="urunler.html?kategori=${encodeURIComponent(cat.name)}"><i class="fas ${icon}"></i> ${cat.name}</a>`;
-        });
-        
-        // "Tümünü Göster" linkini en sona ekle
-        html += `<a href="urunler.html" style="border-top: 1px solid #f1f5f9; padding-top: 10px; margin-top: 5px;"><i class="fas fa-th-list"></i> Tümünü Göster</a>`;
-        
-        urunlerDropdown.innerHTML = html;
+            html += `<a href="urunler.html?kategori=${encodeURIComponent(cat.name)}"><i class="fas ${icon}"></i> ${cat.name}</a>`;
+          });
+          html += `<a href="urunler.html" style="border-top: 1px solid #f1f5f9; padding-top: 10px; margin-top: 5px;"><i class="fas fa-th-list"></i> Tümünü Göster</a>`;
+          urunlerDropdown.innerHTML = html;
+        }
         populateMobileUrunlerSubnav(data.categories);
         console.log("✅ Kategoriler başarıyla yüklendi.");
       }
     } catch (err) {
       console.error("❌ Kategoriler yüklenirken hata oluştu:", err);
-      // Hata durumunda HTML'deki statik yedekler görünecektir (hiçbir şey yapma)
     }
   }
 
@@ -182,8 +253,14 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   function updateCartCount() {
+    const count = getCartCount();
     const countEl = document.getElementById("cart-count");
-    if (countEl) countEl.textContent = String(getCartCount());
+    if (countEl) countEl.textContent = String(count);
+    const badgeEl = document.getElementById("ktBottomCartBadge");
+    if (badgeEl) {
+      badgeEl.textContent = String(count);
+      badgeEl.style.display = count > 0 ? "inline-flex" : "none";
+    }
   }
 
   // -------------------------
@@ -352,6 +429,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           <li class="mobile-auth-link"><a href="profil.html"><i class="fas fa-user-circle"></i> ${ad}</a></li>
           <li class="mobile-auth-link"><a href="siparisler.html"><i class="fas fa-box"></i> Siparişlerim</a></li>
           <li class="mobile-auth-link"><a href="faturalarim.html"><i class="fas fa-file-invoice"></i> Faturalarım</a></li>
+          <li class="mobile-auth-link"><a href="iade-taleplerim.html"><i class="fas fa-undo"></i> İadelerim</a></li>
           <li class="mobile-auth-link"><a href="adreslerim.html"><i class="fas fa-map-marker-alt"></i> Adreslerim</a></li>
           <li class="mobile-auth-link"><a href="destek-sorularim.html"><i class="fas fa-headset"></i> Destek</a></li>
           <li class="mobile-auth-link"><a href="sifre-degistir.html"><i class="fas fa-lock"></i> Şifre Değiştir</a></li>
@@ -364,9 +442,59 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   }
 
+  function renderMobileBottomNav() {
+    if (window.location.pathname.includes("/admin/")) return;
+    if (document.getElementById("ktMobileBottomNav")) return;
+    if (!document.querySelector("nav.navbar")) return;
+
+    const cur = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+    const isHome = cur === "index.html" || cur === "";
+    const isLoggedIn = Boolean(localStorage.getItem("token") || sessionStorage.getItem("token"));
+    const accountHref = isLoggedIn ? "profil.html" : "giris.html";
+    const accountActive = ["profil.html", "siparisler.html", "faturalarim.html", "iade-taleplerim.html", "adreslerim.html", "giris.html", "kayit.html"].includes(cur);
+    const cartActive = cur === "odeme.html" || cur === "sepet.html";
+    const count = getCartCount();
+
+    const bar = document.createElement("nav");
+    bar.id = "ktMobileBottomNav";
+    bar.className = "kt-mobile-bottom-nav";
+    bar.setAttribute("aria-label", "Mobil Alt Menü");
+    bar.innerHTML = `
+      ${isHome ? `
+        <a href="index.html" class="active">
+          <i class="fas fa-home"></i><span>Anasayfa</span>
+        </a>
+      ` : `
+        <a href="#" onclick="ktGoBack(); return false;">
+          <i class="fas fa-arrow-left"></i><span>Geri</span>
+        </a>
+      `}
+      <a href="urunler.html" class="${cur === "urunler.html" ? "active" : ""}">
+        <i class="fas fa-th-large"></i><span>Ürünler</span>
+      </a>
+      <a href="paketler.html" class="${cur === "paketler.html" ? "active" : ""}">
+        <i class="fas fa-box-open"></i><span>Paketler</span>
+      </a>
+      <a href="odeme.html" class="${cartActive ? "active" : ""}">
+        <i class="fas fa-shopping-cart"></i><span>Sepet</span>
+        <span class="kt-bottom-badge" id="ktBottomCartBadge" style="display:${count > 0 ? "inline-flex" : "none"}">${count}</span>
+      </a>
+      <a href="${accountHref}" class="${accountActive ? "active" : ""}">
+        <i class="fas fa-user"></i><span>${isLoggedIn ? "Hesabım" : "Giriş"}</span>
+      </a>
+      ${isLoggedIn ? `
+        <a href="#" onclick="logout(); return false;" style="color:#ef4444;">
+          <i class="fas fa-sign-out-alt"></i><span>Çıkış</span>
+        </a>
+      ` : ""}
+    `;
+    document.body.appendChild(bar);
+  }
+
   // İlk yükleme
   renderNavbarUser();
   loadNavbarData();
+  renderMobileBottomNav();
   updateCartCount();
   renderMobileMenu();
 

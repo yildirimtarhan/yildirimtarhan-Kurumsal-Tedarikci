@@ -472,3 +472,79 @@
   .kt-promo-slide h3 { font-size: 1.25rem; }
   .kt-promo-media { height: 145px; }
 }
+
+/* ================= PAZARYERİ ENTEGRASYONLARI ================= */
+.kt-mp-section {
+  padding: 56px 0 40px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-bottom: 1px solid #e2e8f0;
+}
+.kt-mp-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 32px;
+}
+.kt-mp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #4f46e5;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.kt-mp-header h2 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 10px;
+}
+.kt-mp-header p {
+  color: #64748b;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+.kt-mp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 14px;
+}
+.kt-mp-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.kt-mp-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.1);
+}
+.kt-mp-card img {
+  height: 36px;
+  max-width: 110px;
+  object-fit: contain;
+}
+.kt-mp-card span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .kt-mp-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .kt-mp-header h2 { font-size: 1.4rem; }
+}

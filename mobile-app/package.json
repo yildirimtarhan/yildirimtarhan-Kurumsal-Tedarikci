@@ -8,7 +8,9 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "build:android": "eas build -p android --profile production",
-    "build:preview": "eas build -p android --profile preview"
+    "build:preview": "eas build -p android --profile preview",
+    "build:ios": "eas build -p ios --profile production",
+    "build:ios-preview": "eas build -p ios --profile preview"
   },
   "dependencies": {
     "expo": "^51.0.0",
