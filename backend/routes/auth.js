@@ -5,6 +5,7 @@ const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const CariHesap = require('../models/CariHesap');
 const emailService = require('../services/emailService');
+const whatsappService = require('../services/whatsappService');
 
 const { JWT_SECRET } = require('../config/jwt');
 
@@ -229,6 +230,11 @@ router.post("/register", async (req, res) => {
     sendWelcomeEmail(newUser.email, newUser.ad || 'Değerli Üyemiz', newUser.uyelikTipi || 'bireysel').catch(err => {
       console.warn("Hoşgeldin e-postası gönderilemedi:", err.message);
     });
+    if (newUser.telefon) {
+      whatsappService.sendWelcomeWhatsApp(newUser.telefon, newUser.ad || 'Değerli Üyemiz').catch(err => {
+        console.warn("Hoşgeldin WhatsApp gönderilemedi:", err.message);
+      });
+    }
 
     // Token oluştur
     const token = jwt.sign(

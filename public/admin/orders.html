@@ -396,6 +396,9 @@
               <button class="btn btn-detail" onclick="showDetail('${order._id}')">
                 <i class="fas fa-eye"></i> Detay
               </button>
+              <button class="btn" onclick="openOrderWhatsApp('${order._id}', '${(order.shippingAddress?.phone || order.invoiceAddress?.phone || '').replace(/'/g, '')}', '${(order.status || '').replace(/'/g, '')}', '${(order.kargoBilgisi?.takipNo || '').replace(/'/g, '')}')" style="background:#25d366;color:#fff;" title="Müşteriye WhatsApp ile Sipariş/Kargo Bildir">
+                <i class="fab fa-whatsapp"></i>
+              </button>
               ${order.faturaId ? `
                 <a class="btn" href="fatura-yonetim.html?id=${order.faturaId}" style="background:#059669;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:4px;">
                   <i class="fas fa-check-circle"></i> ${order.faturaNo || 'Faturalandı'}
@@ -413,6 +416,22 @@
       console.error('Sipariş yükleme hatası:', error);
       showToast('Siparişler yüklenirken hata oluştu', 'error');
     }
+  }
+
+  // Admin'den tek tıkla müşteriye WhatsApp bilgilendirme aç
+  function openOrderWhatsApp(orderId, rawPhone, status, takipNo) {
+    let digits = String(rawPhone || '').replace(/\D/g, '');
+    if (digits.length === 10 && digits.startsWith('5')) digits = '90' + digits;
+    else if (digits.length === 11 && digits.startsWith('05')) digits = '9' + digits;
+    if (!digits) {
+      showToast('Müşterinin telefon numarası kayıtlı değil.', 'error');
+      return;
+    }
+    const shortId = String(orderId).slice(-8).toUpperCase();
+    let msg = `Merhaba, #${shortId} nolu Kurumsal Tedarikçi siparişinizin güncel durumu: ${status}.`;
+    if (takipNo) msg += ` Kargo Takip No: ${takipNo}.`;
+    msg += ` Detay: https://www.tedarikci.org.tr/siparisler.html`;
+    window.open(`https://wa.me/${digits}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
   }
 
   // Tek tıkla Taxten'e faturalandır + müşteriye e-posta gönder

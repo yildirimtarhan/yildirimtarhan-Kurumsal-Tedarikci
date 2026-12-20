@@ -6,6 +6,7 @@ const Order = require('../models/Order');
 const User = require('../models/User');
 const TaxtenService = require('../services/taxtenService');
 const emailService = require('../services/emailService');
+const whatsappService = require('../services/whatsappService');
 const DefterKaydi = require('../models/DefterKaydi');
 const KasaBanka = require('../models/KasaBanka');
 const { authMiddleware, adminMiddleware } = require('../middleware/auth');
@@ -950,6 +951,15 @@ router.post('/from-siparis-and-send', authMiddleware, adminMiddleware, async (re
     }
 
     await order.save();
+
+    const custPhone = fatura.aliciTelefon || user.telefon || order.invoiceAddress?.phone || order.shippingAddress?.phone;
+    if (custPhone) {
+      whatsappService.sendInvoiceNotificationWhatsApp(custPhone, fatura.aliciUnvan, {
+        siparisNo: String(order._id).slice(-8).toUpperCase(),
+        faturaNo: fatura.faturaNo,
+        toplamTutar: fatura.toplamTutar,
+      }).catch(err => console.warn('Fatura WhatsApp gönderilemedi:', err.message));
+    }
 
     return res.json({
       success: true,

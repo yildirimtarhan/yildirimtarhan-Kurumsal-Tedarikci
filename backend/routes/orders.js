@@ -7,6 +7,7 @@ const Product = require("../models/Product");
 const Package = require("../models/Package");
 const emailService = require("../services/emailService");
 const notificationService = require("../services/notificationService");
+const whatsappService = require("../services/whatsappService");
 const { JWT_SECRET } = require('../config/jwt');
 
 function authMiddleware(req, res, next) {
@@ -202,6 +203,15 @@ router.post("/", authMiddleware, async (req, res) => {
     emailService.sendOrderConfirmation(user.email, user.ad || user.firma || 'Müşteri', orderDataForEmail).catch(err => {
       console.warn("Sipariş onay e-postası gönderilemedi:", err.message);
     });
+    const orderPhone = user.telefon || shippingAddress?.telefon || invoiceAddress?.telefon;
+    if (orderPhone) {
+      whatsappService.sendOrderConfirmationWhatsApp(orderPhone, user.ad || user.firma || 'Müşteri', {
+        siparisNo: orderDataForEmail.siparisNo,
+        toplam,
+        status: initialStatus,
+        paymentMethod: normalizedPaymentMethod,
+      }).catch(err => console.warn("Sipariş WhatsApp gönderilemedi:", err.message));
+    }
 
     // 🔔 YÖNETİCİYE BİLDİRİM (E-posta + SMS)
     notificationService.notifyAdminOfNewOrder({
@@ -442,6 +452,12 @@ router.post("/:id/kargo/hareket", authMiddleware, async (req, res) => {
     emailService.sendCargoNotificationEmail(order.email, userName, orderDataForEmail).catch(err => {
       console.warn("Kargo e-postası gönderilemedi:", err.message);
     });
+    const cargoPhone = order.shippingAddress?.phone || order.invoiceAddress?.phone;
+    if (cargoPhone) {
+      whatsappService.sendCargoNotificationWhatsApp(cargoPhone, userName, orderDataForEmail).catch(err => {
+        console.warn("Kargo WhatsApp gönderilemedi:", err.message);
+      });
+    }
 
     res.json({ success: true, message: 'Kargo hareketi eklendi ve müşteriye bildirildi', order });
   } catch (err) {
