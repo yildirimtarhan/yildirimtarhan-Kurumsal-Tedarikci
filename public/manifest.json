@@ -1,0 +1,26 @@
+{
+  "name": "Kurumsal Tedarikçi",
+  "short_name": "Tedarikçi",
+  "description": "e-İmza, Mali Mühür, e-Fatura ve Kurumsal Çözümler",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#4f46e5",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "/images/pwa-icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/pwa-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -492,11 +492,84 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   // İlk yükleme
+  function initPwaSupport() {
+    if (!document.querySelector('link[rel="manifest"]')) {
+      const m = document.createElement("link");
+      m.rel = "manifest";
+      m.href = "/manifest.json";
+      document.head.appendChild(m);
+    }
+    if (!document.querySelector('meta[name="theme-color"]')) {
+      const t = document.createElement("meta");
+      t.name = "theme-color";
+      t.content = "#4f46e5";
+      document.head.appendChild(t);
+    }
+    if (!document.querySelector('link[rel="apple-touch-icon"]')) {
+      const a = document.createElement("link");
+      a.rel = "apple-touch-icon";
+      a.href = "/images/pwa-icon.png";
+      document.head.appendChild(a);
+    }
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
+
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    if (isStandalone) return;
+
+    let deferredPrompt = null;
+    const floatBtn = document.createElement("button");
+    floatBtn.type = "button";
+    floatBtn.id = "ktPwaInstallFloating";
+    floatBtn.className = "kt-pwa-floating";
+    floatBtn.innerHTML = '<i class="fas fa-mobile-alt"></i><span>Uygulamayı Yükle</span>';
+    document.body.appendChild(floatBtn);
+
+    const drawerBtn = document.createElement("button");
+    drawerBtn.type = "button";
+    drawerBtn.id = "ktPwaInstallDrawer";
+    drawerBtn.className = "kt-pwa-install-btn";
+    drawerBtn.innerHTML = '<i class="fas fa-download"></i><span>Telefonuna Uygulama Olarak Yükle</span>';
+    const panel = document.querySelector("#mobileMenu .mobile-menu-panel");
+    const navList = panel && panel.querySelector(".mobile-nav-links");
+    if (panel && navList) panel.insertBefore(drawerBtn, navList);
+
+    const triggerInstall = async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice.catch(() => ({}));
+        if (choice?.outcome === "accepted") {
+          floatBtn.style.display = "none";
+          drawerBtn.style.display = "none";
+        }
+        deferredPrompt = null;
+      } else if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+        alert("iPhone / iPad'de yüklemek için alttaki Paylaş (kare+ok) simgesine basıp 'Ana Ekrana Ekle' seçin.");
+      }
+    };
+
+    floatBtn.addEventListener("click", triggerInstall);
+    drawerBtn.addEventListener("click", triggerInstall);
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      floatBtn.style.display = "inline-flex";
+      drawerBtn.style.display = "inline-flex";
+    });
+
+    if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      drawerBtn.style.display = "inline-flex";
+    }
+  }
+
   renderNavbarUser();
   loadNavbarData();
   renderMobileBottomNav();
   updateCartCount();
   renderMobileMenu();
+  initPwaSupport();
 
   // Sepet değişince sayıyı güncelle
   window.addEventListener("storage", updateCartCount);

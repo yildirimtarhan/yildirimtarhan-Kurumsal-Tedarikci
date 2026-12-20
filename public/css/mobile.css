@@ -727,6 +727,43 @@ body.menu-open {
     width: calc(100% - 40px);
 }
 
+.kt-pwa-install-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 10px 20px;
+    padding: 11px 14px;
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    width: calc(100% - 40px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+}
+
+.kt-pwa-floating {
+    position: fixed;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    right: 14px;
+    z-index: 1950;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(79, 70, 229, 0.35);
+}
+
 @media (max-width: 1024px) {
     body {
         padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)) !important;

@@ -199,116 +199,171 @@
   ensureLogout();
   ensureAuth();
   
+  function initAdminPwa() {
+    if (!document.querySelector('link[rel="manifest"]')) {
+      const m = document.createElement('link');
+      m.rel = 'manifest';
+      m.href = '/manifest.json';
+      document.head.appendChild(m);
+    }
+    if (!document.querySelector('meta[name="theme-color"]')) {
+      const t = document.createElement('meta');
+      t.name = 'theme-color';
+      t.content = '#0f172a';
+      document.head.appendChild(t);
+    }
+    if (!document.querySelector('link[rel="apple-touch-icon"]')) {
+      const a = document.createElement('link');
+      a.rel = 'apple-touch-icon';
+      a.href = '/images/pwa-icon.png';
+      document.head.appendChild(a);
+    }
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  }
+
   function initResponsive() {
+    initAdminPwa();
     if (document.getElementById('kt-mobile-style')) return;
-    
-    // Inject responsive CSS
+
     const style = document.createElement('style');
     style.id = 'kt-mobile-style';
     style.innerHTML = `
       .sidebar { overflow-y: auto !important; }
+      .kt-admin-mobile-bar { display: none; }
       @media (max-width: 1024px) {
+        html, body { max-width: 100vw !important; overflow-x: hidden !important; }
+        body { padding-top: 56px !important; }
+        .menu-btn { display: none !important; }
+        .kt-admin-mobile-bar {
+          display: flex !important;
+          position: fixed;
+          top: 0; left: 0; right: 0;
+          height: 54px;
+          background: #0f172a;
+          color: #ffffff;
+          z-index: 10002;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0 10px;
+          gap: 8px;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .kt-admin-mob-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: rgba(255,255,255,0.12);
+          color: #ffffff;
+          border: none;
+          border-radius: 8px;
+          padding: 7px 10px;
+          font-size: 13px;
+          font-weight: 600;
+          cursor: pointer;
+          white-space: nowrap;
+        }
+        .kt-admin-mob-btn.logout { background: rgba(239,68,68,0.22); color: #fecaca; }
+        .kt-admin-mob-title {
+          flex: 1;
+          text-align: center;
+          font-size: 14px;
+          font-weight: 700;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
         .sidebar {
           transform: translateX(-100%) !important;
-          z-index: 10000 !important;
+          z-index: 10005 !important;
+          top: 0 !important;
+          height: 100vh !important;
           transition: transform 0.3s ease-in-out !important;
         }
-        /* Tailwind variants support */
-        div.sidebar.fixed {
-          left: 0 !important;
-        }
-        .sidebar.mobile-open {
+        div.sidebar.fixed { left: 0 !important; }
+        .sidebar.mobile-open, .sidebar.active {
           transform: translateX(0) !important;
           box-shadow: 2px 0 15px rgba(0,0,0,0.5);
         }
-        .main-content, .content-area {
+        .main-content, .content-area, .main, main, .main-container {
           margin-left: 0 !important;
-          padding: 1rem !important;
+          padding: 14px !important;
           width: 100% !important;
+          max-width: 100vw !important;
+          box-sizing: border-box !important;
         }
-        
-        .mobile-toggle-btn {
-          display: flex !important;
+        .header, .top-bar, .page-header, .filters, .filter-bar, .toolbar, .actions {
+          flex-wrap: wrap !important;
+          gap: 8px !important;
         }
-        
-        /* Grid adjustments for mobile */
-        .stats-grid, .grid, .grid-cols-2, .grid-cols-3, .grid-cols-4 {
+        .stats-grid, .grid, .grid-cols-2, .grid-cols-3, .grid-cols-4, .form-grid {
           grid-template-columns: 1fr !important;
         }
-        
-        /* Table overflow for mobile */
+        .modal-content, .modal-box, .card {
+          max-width: 100% !important;
+          box-sizing: border-box !important;
+        }
         table, .overflow-x-auto {
           display: block;
           overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
           white-space: nowrap;
           width: 100%;
         }
       }
-      
-      .mobile-toggle-btn {
-        display: none;
-        position: fixed;
-        bottom: 25px;
-        right: 25px;
-        background: #2563eb;
-        color: white;
-        border: none;
-        border-radius: 50%;
-        width: 55px;
-        height: 55px;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.5rem;
-        z-index: 10001;
-        cursor: pointer;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-        transition: transform 0.2s;
-      }
-      .mobile-toggle-btn:active {
-        transform: scale(0.95);
-      }
-      
+      .mobile-toggle-btn { display: none !important; }
       .mobile-overlay {
         display: none;
         position: fixed;
         top: 0; left: 0; right: 0; bottom: 0;
         background: rgba(0,0,0,0.5);
-        z-index: 9999;
+        z-index: 10003;
         backdrop-filter: blur(2px);
       }
-      .mobile-overlay.active {
-        display: block;
-      }
+      .mobile-overlay.active { display: block; }
     `;
     document.head.appendChild(style);
 
-    // Create toggle button
-    const btn = document.createElement('button');
-    btn.className = 'mobile-toggle-btn';
-    btn.innerHTML = '<i class="fas fa-bars"></i>';
-    document.body.appendChild(btn);
+    const file = currentFileName();
+    const isDash = file === 'index.html';
+    const topBar = document.createElement('div');
+    topBar.className = 'kt-admin-mobile-bar';
+    topBar.innerHTML = `
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" class="kt-admin-mob-btn" id="ktAdminMenuBtn"><i class="fas fa-bars"></i> Menü</button>
+        ${isDash ? '' : '<button type="button" class="kt-admin-mob-btn" id="ktAdminBackBtn"><i class="fas fa-arrow-left"></i> Geri</button>'}
+      </div>
+      <div class="kt-admin-mob-title">Kurumsal Admin</div>
+      <button type="button" class="kt-admin-mob-btn logout" id="ktAdminLogoutBtn"><i class="fas fa-sign-out-alt"></i> Çıkış</button>
+    `;
+    document.body.appendChild(topBar);
 
-    // Create overlay
     const overlay = document.createElement('div');
     overlay.className = 'mobile-overlay';
     document.body.appendChild(overlay);
 
-    // Toggle event
+    const menuBtn = document.getElementById('ktAdminMenuBtn');
+    const backBtn = document.getElementById('ktAdminBackBtn');
+    const logoutBtn = document.getElementById('ktAdminLogoutBtn');
+
     function toggleMenu() {
       const sidebar = document.querySelector('.sidebar');
       if (sidebar) {
         const isOpen = sidebar.classList.toggle('mobile-open');
+        sidebar.classList.toggle('active', isOpen);
         overlay.classList.toggle('active', isOpen);
-        btn.innerHTML = isOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
-        if (isOpen) {
-          document.body.style.overflow = 'hidden';
-        } else {
-          document.body.style.overflow = '';
-        }
+        if (menuBtn) menuBtn.innerHTML = isOpen ? '<i class="fas fa-times"></i> Kapat' : '<i class="fas fa-bars"></i> Menü';
+        document.body.style.overflow = isOpen ? 'hidden' : '';
       }
     }
 
-    btn.addEventListener('click', toggleMenu);
+    if (menuBtn) menuBtn.addEventListener('click', toggleMenu);
+    if (backBtn) backBtn.addEventListener('click', () => {
+      if (window.history.length > 1) window.history.back();
+      else window.location.href = 'index.html';
+    });
+    if (logoutBtn) logoutBtn.addEventListener('click', () => window.logout && window.logout());
     overlay.addEventListener('click', toggleMenu);
   }
 
