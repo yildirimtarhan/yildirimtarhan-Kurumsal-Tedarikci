@@ -862,3 +862,40 @@ body.menu-open {
 .footer a:hover {
     color: #ffffff !important;
 }
+
+/* ========== YÜZEN WHATSAPP DESTEK BUTONU ========== */
+.kt-whatsapp-float {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 1940;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #25d366;
+    color: #ffffff !important;
+    text-decoration: none;
+    padding: 11px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 8px 22px rgba(37, 211, 102, 0.38);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.kt-whatsapp-float:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(37, 211, 102, 0.48);
+    color: #ffffff !important;
+}
+.kt-whatsapp-float i {
+    font-size: 20px;
+}
+@media (max-width: 1024px) {
+    .kt-whatsapp-float {
+        bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+        left: 14px;
+        right: auto;
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+}

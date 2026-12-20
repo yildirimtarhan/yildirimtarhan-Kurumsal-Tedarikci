@@ -564,12 +564,27 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   }
 
+  function renderWhatsAppSupport() {
+    if (window.location.pathname.includes("/admin/")) return;
+    if (document.getElementById("ktWhatsAppSupport")) return;
+    const a = document.createElement("a");
+    a.id = "ktWhatsAppSupport";
+    a.className = "kt-whatsapp-float";
+    a.href = "https://wa.me/905059112749?text=" + encodeURIComponent("Merhaba, Kurumsal Tedarikçi hakkında destek almak istiyorum.");
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.setAttribute("aria-label", "WhatsApp Destek");
+    a.innerHTML = '<i class="fab fa-whatsapp"></i><span>WhatsApp Destek</span>';
+    document.body.appendChild(a);
+  }
+
   renderNavbarUser();
   loadNavbarData();
   renderMobileBottomNav();
   updateCartCount();
   renderMobileMenu();
   initPwaSupport();
+  renderWhatsAppSupport();
 
   // Sepet değişince sayıyı güncelle
   window.addEventListener("storage", updateCartCount);
