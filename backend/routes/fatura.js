@@ -5,6 +5,7 @@ const CariHesap = require('../models/CariHesap');
 const Order = require('../models/Order');
 const User = require('../models/User');
 const TaxtenService = require('../services/taxtenService');
+const emailService = require('../services/emailService');
 const DefterKaydi = require('../models/DefterKaydi');
 const KasaBanka = require('../models/KasaBanka');
 const { authMiddleware, adminMiddleware } = require('../middleware/auth');
@@ -714,6 +715,259 @@ router.post('/sync-taxten', authMiddleware, adminMiddleware, async (req, res) =>
     res.json({ success: true, sonuclar });
   } catch (error) {
     res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// Tek tıkla siparişten fatura oluştur, Taxten'e gönder ve müşteriye e-posta at (mock/sahte veri yok)
+router.post('/from-siparis-and-send', authMiddleware, adminMiddleware, async (req, res) => {
+  try {
+    const hasAuth = (process.env.TAXTEN_USERNAME || process.env.TAXTEN_TEST_CLIENT_ID) &&
+      (process.env.TAXTEN_PASSWORD || process.env.TAXTEN_TEST_API_KEY);
+    if (!hasAuth) {
+      return res.status(400).json({
+        success: false,
+        message: 'Taxten API bilgileri sunucuda tanımlı değil.',
+      });
+    }
+
+    const { siparisId, tip = 'efatura', odemeVadesi = 14 } = req.body || {};
+    if (!siparisId) {
+      return res.status(400).json({ success: false, message: 'siparisId zorunludur.' });
+    }
+
+    const order = await Order.findById(siparisId);
+    if (!order) {
+      return res.status(404).json({ success: false, message: 'Sipariş bulunamadı.' });
+    }
+
+    if (order.faturaId) {
+      const existingFatura = await Fatura.findById(order.faturaId);
+      if (existingFatura && existingFatura.durum === 'GÖNDERİLDİ') {
+        return res.status(400).json({
+          success: false,
+          message: `Bu sipariş zaten faturalandırılmış (${existingFatura.faturaNo || existingFatura._id}).`,
+        });
+      }
+    }
+
+    const user = await User.findById(order.userId);
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'Sipariş kullanıcısı bulunamadı.' });
+    }
+
+    const rawVkn = String(user.vergiNo || user.tcNo || '').replace(/\D/g, '');
+    if (rawVkn.length !== 10 && rawVkn.length !== 11) {
+      return res.status(400).json({
+        success: false,
+        message: 'Müşterinin geçerli 10 haneli Vergi No veya 11 haneli TCKN bilgisi eksik.',
+      });
+    }
+
+    let cari = await CariHesap.findOne({ kullaniciId: user._id });
+    if (!cari) {
+      cari = await CariHesap.create({
+        kullaniciId: user._id,
+        firmaUnvan: user.firma || user.ad || order.invoiceAddress?.fullName || 'Müşteri',
+        vknTckn: rawVkn,
+        email: user.email || order.email,
+        telefon: user.telefon || order.invoiceAddress?.phone || '',
+      });
+    }
+
+    const toplam = Number(order.toplam || order.total || 0);
+    const matrah = Number((toplam / 1.2).toFixed(2));
+    const kdvTutari = Number((toplam - matrah).toFixed(2));
+
+    const kalemler = (order.items || []).map((item, index) => {
+      const ad = item.ad || item.name || 'Ürün';
+      const fiyat = parseFloat(item.fiyat || item.price || 0);
+      const adet = parseInt(item.adet || item.quantity || 1, 10) || 1;
+      const tutar = Number((fiyat * adet).toFixed(2));
+      const kdv = Number((tutar * 0.2).toFixed(2));
+      return {
+        siraNo: index + 1,
+        malHizmet: ad,
+        miktar: adet,
+        birim: 'ADET',
+        birimFiyat: fiyat,
+        tutar,
+        kdvOrani: 20,
+        kdvTutari: kdv,
+        toplamTutar: Number((tutar + kdv).toFixed(2)),
+      };
+    });
+
+    if (kalemler.length === 0) {
+      kalemler.push({
+        siraNo: 1,
+        malHizmet: 'Sipariş Tutarı',
+        miktar: 1,
+        birim: 'ADET',
+        birimFiyat: matrah,
+        tutar: matrah,
+        kdvOrani: 20,
+        kdvTutari,
+        toplamTutar: toplam,
+      });
+    }
+
+    const vadeTarihi = new Date();
+    vadeTarihi.setDate(vadeTarihi.getDate() + parseInt(odemeVadesi, 10));
+
+    const pm = String(order.paymentMethod || '').toLowerCase();
+    const odemeSekli = pm.includes('havale') || pm.includes('eft') || pm.includes('transfer')
+      ? 'HAVALE_EFT'
+      : pm.includes('kapıda') || pm.includes('kapida') || pm.includes('nakit')
+        ? 'NAKİT'
+        : 'AÇIK';
+
+    let fatura = await Fatura.findOne({ siparisId: order._id, durum: { $in: ['TASLAK', 'HATA'] } });
+    if (!fatura) {
+      fatura = await Fatura.create({
+        cariHesapId: cari._id,
+        aliciVkn: rawVkn,
+        aliciEtiket: cari.etiket,
+        aliciUnvan: cari.firmaUnvan,
+        aliciAdres: order.invoiceAddress?.address || user.faturaAdresi?.acikAdres || '',
+        aliciTelefon: cari.telefon || order.invoiceAddress?.phone || '',
+        aliciEmail: cari.email || user.email || order.email,
+        kalemler,
+        matrah,
+        kdvOrani: 20,
+        kdvTutari,
+        toplamTutar: toplam,
+        siparisId: order._id,
+        odemeSekli,
+        vadeTarihi,
+        durum: 'TASLAK',
+        custInvId: `SIP-${order._id}`,
+        tip,
+      });
+    }
+
+    const gondericiBilgileri = {
+      vkn: process.env.FIRMA_VKN || process.env.TAXTEN_VKN || process.env.TAXTEN_TEST_CLIENT_ID,
+      unvan: process.env.FIRMA_UNVAN || 'Kurumsal Tedarikçi',
+      adres: {
+        il: process.env.FIRMA_IL || 'Balıkesir',
+        ilce: process.env.FIRMA_ILCE || 'Bandırma',
+        cadde: process.env.FIRMA_ADRES || 'Hacı Yusuf Mah. Eser Sokak No:4/10',
+        binaNo: process.env.FIRMA_BINA_NO || '4/10',
+        postaKodu: process.env.FIRMA_POSTA_KODU || '10200',
+      },
+      telefon: process.env.FIRMA_TELEFON || '+90 505 911 27 49',
+      email: process.env.FIRMA_EMAIL || 'iletisim@tedarikci.org.tr',
+      website: process.env.FIRMA_WEBSITE || 'https://www.tedarikci.org.tr',
+      vergiDairesi: process.env.FIRMA_VERGI_DAIRESI || 'Bandırma',
+    };
+
+    const aliciAdresObj = {
+      cadde: order.invoiceAddress?.address || user.faturaAdresi?.acikAdres || '',
+      il: order.invoiceAddress?.city || user.faturaAdresi?.sehir || '',
+      ilce: order.invoiceAddress?.district || user.faturaAdresi?.ilce || '',
+      postaKodu: user.faturaAdresi?.postaKodu || '',
+      binaNo: '',
+    };
+
+    const faturaData = {
+      faturaNo: fatura.faturaNo,
+      custInvId: fatura.custInvId,
+      aliciVkn: fatura.aliciVkn,
+      aliciEtiket: fatura.aliciEtiket || (rawVkn.length === 11 ? '' : rawVkn),
+      aliciUnvan: fatura.aliciUnvan,
+      aliciAdres: aliciAdresObj,
+      aliciVergiDairesi: user.vergiDairesi || order.invoiceAddress?.district || '',
+      aliciTelefon: fatura.aliciTelefon,
+      aliciEmail: fatura.aliciEmail,
+      kalemler: fatura.kalemler,
+      matrah: fatura.matrah,
+      kdvOrani: fatura.kdvOrani,
+      kdvTutari: fatura.kdvTutari,
+      toplamTutar: fatura.toplamTutar,
+      aciklama: `Sipariş No: ${String(order._id).slice(-8).toUpperCase()}`,
+      odemeSekli: fatura.odemeSekli,
+      vadeTarihi: fatura.vadeTarihi,
+      siparisNo: fatura.custInvId,
+    };
+
+    const result = await taxtenService.sendInvoice(faturaData, gondericiBilgileri);
+    if (!result.success) {
+      fatura.durum = 'HATA';
+      fatura.taxtenHata = typeof result.error === 'object' ? JSON.stringify(result.error) : String(result.error || '');
+      await fatura.save();
+      const errMsg = result.errorMessage || (typeof result.error === 'object' ? (result.error?.Message || result.error?.message || JSON.stringify(result.error)) : result.error);
+      return res.status(400).json({
+        success: false,
+        message: 'Taxten gönderimi başarısız: ' + (errMsg || 'Bilinmeyen hata'),
+        error: result.error,
+      });
+    }
+
+    fatura.uuid = result.uuid;
+    fatura.envUUID = result.envUUID;
+    fatura.faturaNo = result.faturaId || fatura.faturaNo;
+    fatura.durum = 'GÖNDERİLDİ';
+    fatura.taxtenGonderimTarihi = new Date();
+    await fatura.save();
+
+    if (typeof cari.bakiyeGuncelle === 'function') {
+      await cari.bakiyeGuncelle(fatura.toplamTutar, 0);
+    }
+
+    order.faturaId = fatura._id;
+    order.faturaNo = fatura.faturaNo || String(fatura._id);
+    order.faturaTipi = tip;
+
+    let pdfBase64 = null;
+    try {
+      const viewRes = await taxtenService.getInvoiceView(fatura.uuid, 'OUTBOUND', 'PDF');
+      if (viewRes?.success && viewRes.data) {
+        pdfBase64 = Buffer.isBuffer(viewRes.data) ? viewRes.data.toString('base64') : String(viewRes.data);
+      }
+    } catch (pdfErr) {
+      console.warn('Taxten PDF eki alınamadı (e-posta PDF ekisiz gönderilecek):', pdfErr.message);
+    }
+
+    let emailSent = false;
+    let emailError = null;
+    const recipientEmail = fatura.aliciEmail || user.email || order.email;
+    if (recipientEmail) {
+      try {
+        await emailService.sendInvoiceEmail(recipientEmail, fatura.aliciUnvan, {
+          faturaNo: fatura.faturaNo,
+          uuid: fatura.uuid,
+          siparisNo: String(order._id).slice(-8).toUpperCase(),
+          toplamTutar: fatura.toplamTutar,
+          kalemler: fatura.kalemler,
+          pdfBase64,
+        });
+        emailSent = true;
+        order.faturaEmailSentAt = new Date();
+      } catch (mailErr) {
+        emailError = mailErr.message;
+        console.warn('Fatura e-postası gönderilemedi:', mailErr.message);
+      }
+    }
+
+    await order.save();
+
+    return res.json({
+      success: true,
+      message: emailSent
+        ? `Fatura Taxten'e gönderildi (${fatura.faturaNo || fatura.uuid}) ve müşteriye e-posta ile iletildi.`
+        : `Fatura Taxten'e gönderildi (${fatura.faturaNo || fatura.uuid}), ancak e-posta gönderilemedi: ${emailError || 'E-posta yok'}`,
+      data: {
+        faturaId: fatura._id,
+        faturaNo: fatura.faturaNo,
+        uuid: fatura.uuid,
+        envUUID: fatura.envUUID,
+        emailSent,
+        emailError,
+      },
+    });
+  } catch (error) {
+    console.error('from-siparis-and-send error:', error);
+    return res.status(500).json({ success: false, message: error.message || 'Sunucu hatası' });
   }
 });
 

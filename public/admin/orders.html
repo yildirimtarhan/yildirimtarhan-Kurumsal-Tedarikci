@@ -381,9 +381,8 @@
       }
 
       tbody.innerHTML = data.orders.map(order => {
-        // Fatura butonu için uygun durumlar
-        const faturaDurumlari = ['Yeni', 'Hazırlanıyor', 'Kargoya Verildi', 'Teslim Edildi'];
-        const faturaBtnGoster = faturaDurumlari.includes(order.status);
+        const faturaDurumlari = ['Ödeme Bekleniyor', 'Onay Bekleniyor', 'Yeni', 'Hazırlanıyor', 'Kargoya Verildi', 'Teslim Edildi'];
+        const faturaBtnGoster = faturaDurumlari.includes(order.status) && !order.faturaId;
         
         return `
           <tr>
@@ -397,11 +396,15 @@
               <button class="btn btn-detail" onclick="showDetail('${order._id}')">
                 <i class="fas fa-eye"></i> Detay
               </button>
-              ${faturaBtnGoster ? `
-                <button class="btn btn-fatura" onclick="createFaturaFromOrder('${order._id}')" title="Fatura Oluştur">
-                  <i class="fas fa-file-invoice"></i> Fatura
+              ${order.faturaId ? `
+                <a class="btn" href="fatura-yonetim.html?id=${order.faturaId}" style="background:#059669;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:4px;">
+                  <i class="fas fa-check-circle"></i> ${order.faturaNo || 'Faturalandı'}
+                </a>
+              ` : (faturaBtnGoster ? `
+                <button class="btn btn-fatura" onclick="createAndSendTaxtenInvoice('${order._id}')" title="Taxten ile Tek Tıkla Faturalandır ve Müşteriye E-posta Gönder">
+                  <i class="fas fa-bolt"></i> Taxten Faturalandır
                 </button>
-              ` : ''}
+              ` : '')}
             </td>
           </tr>
         `;
@@ -409,6 +412,33 @@
     } catch (error) {
       console.error('Sipariş yükleme hatası:', error);
       showToast('Siparişler yüklenirken hata oluştu', 'error');
+    }
+  }
+
+  // Tek tıkla Taxten'e faturalandır + müşteriye e-posta gönder
+  async function createAndSendTaxtenInvoice(orderId) {
+    if (!confirm('Bu siparişi Taxten üzerinden faturalandırıp müşteriye e-posta göndermek istiyor musunuz?')) return;
+    showLoading();
+    try {
+      const response = await fetch(`${API_URL}/faturalar/from-siparis-and-send`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({ siparisId: orderId, tip: 'efatura', odemeVadesi: 14 })
+      });
+      const data = await response.json();
+      hideLoading();
+      if (data.success) {
+        showToast('✅ ' + (data.message || 'Fatura Taxten\'e gönderildi'), 'success');
+        loadOrders();
+      } else {
+        showToast('❌ ' + (data.message || 'Fatura gönderilemedi'), 'error');
+      }
+    } catch (error) {
+      hideLoading();
+      showToast('❌ API Hatası: ' + (error.message || 'Bağlantı hatası'), 'error');
     }
   }
 

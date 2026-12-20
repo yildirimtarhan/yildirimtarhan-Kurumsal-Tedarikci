@@ -73,6 +73,11 @@ const OrderSchema = new mongoose.Schema({
   erpSyncDate: { type: Date, default: null },
   erpError: { type: String, default: null },         // Hata mesajı (varsa)
 
+  faturaId: { type: mongoose.Schema.Types.ObjectId, ref: "Fatura", default: null },
+  faturaNo: { type: String, default: null },
+  faturaTipi: { type: String, default: null },
+  faturaEmailSentAt: { type: Date, default: null },
+
   kargoBilgisi: {
     takipNo: { type: String, default: null },
     firma: { type: String, default: null },

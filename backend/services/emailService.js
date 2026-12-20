@@ -37,7 +37,7 @@ class EmailService {
         return list.map((e) => String(e).trim()).filter(Boolean);
     }
 
-    async sendViaSmtp({ to, subject, htmlContent }) {
+    async sendViaSmtp({ to, subject, htmlContent, attachments }) {
         if (!this._smtpConfigured()) {
             throw new Error('SMTP eksik: SMTP_HOST, SMTP_USER, SMTP_PASS (veya BREVO_API_KEY) gerekli');
         }
@@ -46,12 +46,16 @@ class EmailService {
         const transporter = this._smtpTransporter();
         const fromEmail = this.sender.email;
         const fromName = this.sender.name;
-        await transporter.sendMail({
+        const mailOpts = {
             from: `"${fromName}" <${fromEmail}>`,
             to: recipients.join(', '),
             subject,
             html: htmlContent
-        });
+        };
+        if (Array.isArray(attachments) && attachments.length > 0) {
+            mailOpts.attachments = attachments;
+        }
+        await transporter.sendMail(mailOpts);
         console.log('✅ E-posta gönderildi (SMTP):', subject);
         return { success: true, messageId: 'smtp' };
     }
@@ -78,7 +82,7 @@ class EmailService {
      * Önce Brevo API (BREVO_API_KEY), başarısız veya yoksa SMTP (SMTP_HOST + USER + PASS).
      * Şablonlu posta (templateId) yalnızca Brevo ile.
      */
-    async send({ to, subject, htmlContent, templateId, params }) {
+    async send({ to, subject, htmlContent, templateId, params, attachments }) {
         try {
             if (templateId) {
                 if (!process.env.BREVO_API_KEY) {
@@ -87,7 +91,7 @@ class EmailService {
                 return await this.sendViaBrevo({ to, subject, htmlContent, templateId, params });
             }
 
-            if (process.env.BREVO_API_KEY) {
+            if (process.env.BREVO_API_KEY && !(Array.isArray(attachments) && attachments.length > 0)) {
                 try {
                     return await this.sendViaBrevo({ to, subject, htmlContent });
                 } catch (brevoErr) {
@@ -95,7 +99,7 @@ class EmailService {
                 }
             }
 
-            return await this.sendViaSmtp({ to, subject, htmlContent });
+            return await this.sendViaSmtp({ to, subject, htmlContent, attachments });
         } catch (error) {
             console.error('❌ E-posta gönderme hatası:', error);
             throw new Error(`E-posta gönderilemedi: ${error.message}`);
@@ -577,6 +581,65 @@ class EmailService {
             to: userEmail,
             subject: subject || `${companyName} — Görüşmemiz Hakkında`,
             htmlContent
+        });
+    }
+
+    async sendInvoiceEmail(userEmail, userName, invoiceData) {
+        const { faturaNo, uuid, siparisNo, toplamTutar, kalemler = [], pdfBase64 } = invoiceData;
+        const rowsHtml = (kalemler || []).map((k) => `
+            <tr>
+                <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;">${k.malHizmet || 'Ürün'}</td>
+                <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:center;">${k.miktar || 1}</td>
+                <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;">₺${Number(k.toplamTutar || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2 })}</td>
+            </tr>
+        `).join('');
+
+        const htmlContent = `
+            <div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;background:#f8fafc;padding:24px;">
+                <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;">
+                    <div style="background:linear-gradient(135deg,#4f46e5,#6366f1);color:#ffffff;padding:22px 24px;">
+                        <h2 style="margin:0;font-size:20px;">Faturanız Oluşturuldu</h2>
+                        <p style="margin:6px 0 0;font-size:13px;opacity:0.9;">Kurumsal Tedarikçi Resmi E-Fatura / E-Arşiv Bilgilendirmesi</p>
+                    </div>
+                    <div style="padding:24px;color:#0f172a;font-size:14px;line-height:1.6;">
+                        <p>Sayın <strong>${userName || 'Müşterimiz'}</strong>,</p>
+                        <p><strong>#${siparisNo || '-'}</strong> numaralı siparişinize ait resmi faturanız Taxten üzerinden kesilmiş ve işleme alınmıştır.</p>
+                        <div style="background:#f1f5f9;border-radius:10px;padding:14px 16px;margin:16px 0;">
+                            <div><strong>Fatura No:</strong> ${faturaNo || '-'}</div>
+                            ${uuid ? `<div><strong>ETTN (UUID):</strong> <span style="font-family:monospace;font-size:12px;">${uuid}</span></div>` : ''}
+                            <div><strong>Toplam Tutar:</strong> ₺${Number(toplamTutar || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2 })}</div>
+                        </div>
+                        ${rowsHtml ? `
+                        <table style="width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;">
+                            <thead>
+                                <tr style="background:#f8fafc;text-align:left;">
+                                    <th style="padding:8px 10px;border-bottom:2px solid #cbd5e1;">Ürün / Hizmet</th>
+                                    <th style="padding:8px 10px;border-bottom:2px solid #cbd5e1;text-align:center;">Adet</th>
+                                    <th style="padding:8px 10px;border-bottom:2px solid #cbd5e1;text-align:right;">Tutar</th>
+                                </tr>
+                            </thead>
+                            <tbody>${rowsHtml}</tbody>
+                        </table>` : ''}
+                        <p style="font-size:12px;color:#64748b;">Sorularınız için <a href="mailto:iletisim@tedarikci.org.tr">iletisim@tedarikci.org.tr</a> veya WhatsApp (+90 505 911 27 49) üzerinden bize ulaşabilirsiniz.</p>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        const attachments = [];
+        if (pdfBase64) {
+            attachments.push({
+                filename: `${faturaNo || 'fatura'}.pdf`,
+                content: Buffer.from(pdfBase64, 'base64'),
+                contentType: 'application/pdf',
+            });
+        }
+
+        return await this.send({
+            to: userEmail,
+            subject: `Faturanız Hazır (${faturaNo || siparisNo}) — Kurumsal Tedarikçi`,
+            htmlContent,
+            attachments,
         });
     }
 }
