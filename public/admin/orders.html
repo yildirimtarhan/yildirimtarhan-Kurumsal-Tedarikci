@@ -562,6 +562,8 @@
         
         <label>Durum</label>
         <select id="statusSelect" style="width: 100%; padding: 8px; margin-bottom: 15px;">
+          <option ${order.status==="Ödeme Bekleniyor"?"selected":""}>Ödeme Bekleniyor</option>
+          <option ${order.status==="Onay Bekliyor"?"selected":""}>Onay Bekliyor</option>
           <option ${order.status==="Yeni"?"selected":""}>Yeni</option>
           <option ${order.status==="Hazırlanıyor"?"selected":""}>Hazırlanıyor</option>
           <option ${order.status==="Kargoya Verildi"?"selected":""}>Kargoya Verildi</option>

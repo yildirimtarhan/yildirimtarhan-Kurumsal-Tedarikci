@@ -1115,14 +1115,14 @@
 
                     <label class="payment-option" onclick="selectPayment('cash')">
                         <input type="radio" name="payment" value="cash">
-                        <i class="fas fa-truck-loading"></i>
-                        <span>Kapıda Ödeme</span>
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Kapıda Nakit Ödeme</span>
                     </label>
 
-                    <label class="payment-option" style="opacity: 0.6; cursor: not-allowed;">
+                    <label class="payment-option" style="display: none; opacity: 0.6; cursor: not-allowed;">
                         <input type="radio" name="payment" value="card" disabled>
                         <i class="fas fa-credit-card"></i>
-                        <span>Kredi Kartı (Bakımda)</span>
+                        <span>Kredi Kartı</span>
                     </label>
                     
                     <div class="transfer-info show" id="transferInfo">
@@ -1165,13 +1165,13 @@
 
                         <p style="margin-top:15px;font-size:12px;color:#1e40af; line-height: 1.4;">
                             <i class="fas fa-info-circle"></i> 
-                            Ödemenizi yaparken açıklama kısmına <strong>sipariş numaranızı</strong> veya <strong>adınızı</strong> yazmayı unutmayın.
+                            Ödemenizi yaparken açıklama kısmına <strong>sipariş numaranızı</strong> veya <strong>adınızı</strong> yazmayı unutmayın. Siparişiniz <strong>Ödeme Bekleniyor</strong> olarak alınır; ödemeniz hesabımıza geçince onaylanıp hazırlanır.
                         </p>
                     </div>
 
                     <div class="cash-info" id="cashInfo">
-                        <h4 style="margin-bottom:10px;"><i class="fas fa-truck"></i> Kapıda Ödeme Hakkında</h4>
-                        <p>Siparişiniz kargoya verilir ve ödemeyi kapıda nakit veya kartla yapabilirsiniz. Kargo firmasının kapıda tahsilat hizmet bedeli ve (kartla ödemede) POS komisyonu kargo anlaşmasına göre sipariş teyidinde ayrıca bildirilir.</p>
+                        <h4 style="margin-bottom:10px;"><i class="fas fa-money-bill-wave"></i> Kapıda Nakit Ödeme Hakkında</h4>
+                        <p>Siparişiniz <strong>Onay Bekleniyor</strong> olarak alınır. Müşteri temsilcimiz teyit aldıktan sonra siparişiniz kargoya verilir ve ödemeyi teslimat anında kapıda nakit olarak yapabilirsiniz. Ek kapıda ödeme hizmet bedeli alınmaz.</p>
                     </div>
                 </div>
             </div>
@@ -1820,9 +1820,11 @@ document.addEventListener("DOMContentLoaded", async () => {
                     body: JSON.stringify(orderData)
                 });
                 if (response.ok) {
+                    const resData = await response.json().catch(() => ({}));
                     localStorage.removeItem('cart');
-                    showToast('Siparişiniz başarıyla oluşturuldu!');
-                    setTimeout(() => window.location.href = 'siparisler.html?success=true', 1500);
+                    const statusLabel = resData.status || (selectedPayment === 'transfer' ? 'Ödeme Bekleniyor' : 'Onay Bekleniyor');
+                    showToast(`Siparişiniz alındı (${statusLabel})!`);
+                    setTimeout(() => window.location.href = 'siparisler.html?success=true', 1800);
                 } else {
                     const res = await response.json();
                     throw new Error(res.message);

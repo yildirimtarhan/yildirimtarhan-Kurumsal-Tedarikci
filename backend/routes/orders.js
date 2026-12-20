@@ -140,6 +140,11 @@ router.post("/", authMiddleware, async (req, res) => {
     const kdv = subtotal * 0.2;
     const toplam = subtotal + kdv;
 
+    const rawPm = String(paymentMethod || "").trim().toLowerCase();
+    const isTransfer = rawPm === "transfer" || rawPm.includes("havale") || rawPm.includes("eft") || rawPm.includes("banka") || rawPm.includes("iban");
+    const normalizedPaymentMethod = isTransfer ? "Banka Havalesi / EFT" : "Kapıda Nakit Ödeme";
+    const initialStatus = isTransfer ? "Ödeme Bekleniyor" : "Onay Bekliyor";
+
     const orderType = (user.rol === 'bayi') ? 'b2b' : 'b2c';
     const newOrder = await Order.create({
       userId: user._id,
@@ -163,7 +168,8 @@ router.post("/", authMiddleware, async (req, res) => {
         district: invoiceAddress.ilce || invoiceAddress.district || '',
         address: invoiceAddress.acikAdres || invoiceAddress.address || '',
       },
-      paymentMethod: paymentMethod || "Kapıda Ödeme",
+      paymentMethod: normalizedPaymentMethod,
+      paymentStatus: 'pending',
       legalAcceptance: {
         onBilgilendirme: true,
         mesafeliSatis: true,
@@ -175,7 +181,7 @@ router.post("/", authMiddleware, async (req, res) => {
       subtotal,
       kdv,
       toplam,
-      status: "Hazırlanıyor",
+      status: initialStatus,
       erpStatus: 'pending', // Başlangıçta beklemede
       createdAt: new Date(),
     });
@@ -197,15 +203,16 @@ router.post("/", authMiddleware, async (req, res) => {
       musteriAd: user.ad || user.firma || 'Müşteri',
       musteriEmail: user.email,
       firmaAdi: user.firma || '',
-      paymentMethod: paymentMethod || 'Kapıda Ödeme',
+      paymentMethod: normalizedPaymentMethod,
       toplam,
       items: orderItems,
     }).catch((err) => console.warn('Yönetici bildirimi hatası:', err.message));
 
     return res.json({
       success: true,
-      message: "Sipariş başarıyla oluşturuldu",
-      orderId: newOrder._id
+      message: `Siparişiniz alındı (${initialStatus})`,
+      orderId: newOrder._id,
+      status: initialStatus
     });
   } catch (err) {
     console.error("ORDER ERROR:", err.message);
