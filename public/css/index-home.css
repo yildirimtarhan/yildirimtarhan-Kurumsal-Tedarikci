@@ -531,9 +531,10 @@
   box-shadow: 0 10px 24px rgba(79, 70, 229, 0.1);
 }
 .kt-mp-card img {
-  height: 36px;
-  max-width: 110px;
+  width: 100px;
+  height: 34px;
   object-fit: contain;
+  display: block;
 }
 .kt-mp-card span {
   font-size: 12px;

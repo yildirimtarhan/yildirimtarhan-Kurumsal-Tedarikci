@@ -117,9 +117,7 @@
 
         @supports (padding: max(0px)) {
             body {
-                padding-left: max(12px, env(safe-area-inset-left));
-                padding-right: max(12px, env(safe-area-inset-right));
-                padding-bottom: max(12px, env(safe-area-inset-bottom));
+                                padding-bottom: max(12px, env(safe-area-inset-bottom));
             }
         }
     </style>
@@ -189,7 +187,7 @@
 <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
     <div class="max-w-md w-full glass-effect rounded-2xl shadow-2xl overflow-hidden animate-slide-in">
         <!-- Header -->
-        <div class="bg-gradient-to-br from-primary to-secondary p-8 text-center text-white">
+        <div class="p-8 text-center text-white" style="background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);">
             <h1 class="text-2xl font-bold mb-2">Kurumsal Tedarikçi</h1>
             <p class="text-blue-100 text-sm">Giriş yapın veya yeni bir hesap oluşturun</p>
         </div>
@@ -223,7 +221,7 @@
                         <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
                             <i class="fas fa-lock"></i>
                         </span>
-                        <input type="password" id="loginPassword" required class="w-full pl-10 pr-12 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-accent focus:bg-white outline-none transition-all" placeholder="”¢”¢”¢”¢”¢”¢”¢”¢">
+                        <input type="password" id="loginPassword" required class="w-full pl-10 pr-12 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-accent focus:bg-white outline-none transition-all" placeholder="••••••••">
                         <button type="button" onclick="togglePassword('loginPassword')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-accent">
                             <i class="fas fa-eye"></i>
                         </button>

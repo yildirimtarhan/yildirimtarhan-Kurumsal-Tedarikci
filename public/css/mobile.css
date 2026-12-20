@@ -29,14 +29,19 @@
 /* ========== NAVBAR & MENÜ ========== */
 @media (max-width: 1024px) {
     .navbar {
-        padding: 12px 15px !important;
-        flex-wrap: wrap;
+        padding: 10px 56px 10px 12px !important;
+        flex-wrap: nowrap !important;
         position: fixed !important;
+        gap: 6px !important;
     }
     
     .logo { 
-        font-size: 20px !important; 
+        font-size: 16px !important; 
         z-index: 1001;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        min-width: 0 !important;
     }
     
     /* Hamburger Buton */
@@ -131,8 +136,13 @@
     .nav-links { display: none !important; } /* Desktop menüsünü mobilde gizle */
     
     .nav-right {
-        gap: 10px !important;
-        margin-right: 50px; /* Hamburger butonu için boşluk */
+        gap: 6px !important;
+        margin-right: 0 !important;
+        margin-left: auto !important;
+        flex-shrink: 0 !important;
+    }
+    .nav-right .login-btn, .nav-right .register-btn {
+        display: none !important;
     }
     
     .cart-btn {
@@ -696,16 +706,18 @@ body.menu-open {
 .kt-nav-back-btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     background: #f1f5f9;
     color: #0f172a;
     border: 1px solid #e2e8f0;
     border-radius: 10px;
-    padding: 6px 12px;
-    font-size: 13px;
+    padding: 5px 9px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
-    margin-right: 10px;
+    margin-right: 6px;
+    flex-shrink: 0;
+    min-height: 34px !important;
     transition: background 0.15s ease;
 }
 .kt-nav-back-btn:hover {
@@ -827,4 +839,26 @@ body.menu-open {
         align-items: center;
         justify-content: center;
     }
+
+    #kt-cookie-bar {
+        bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+}
+
+/* ========== FOOTER KONTRAST DÜZELTMESİ ========== */
+.footer,
+.footer p,
+.footer li,
+.footer-contact-item,
+.footer-contact-item span,
+.footer-contact-item a,
+.footer-links a {
+    color: #cbd5e1 !important;
+}
+.footer h4,
+.footer .logo {
+    color: #ffffff !important;
+}
+.footer a:hover {
+    color: #ffffff !important;
 }
