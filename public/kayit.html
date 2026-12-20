@@ -694,17 +694,26 @@
                 <div class="checkbox-group">
                     <input type="checkbox" id="kvkk" required>
                     <label for="kvkk">
-                        <a href="#" target="_blank">KVKK Aydınlatma Metni</a>'ni okudum, 
-                        <a href="#" target="_blank">Üyelik Sözleşmesi</a>'ni ve 
-                        <a href="#" target="_blank">Gizlilik Politikası</a>'nı kabul ediyorum. <span class="required">*</span>
+                        <a href="kvkk.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>'ni,
+                        <a href="kullanim-kosullari.html" target="_blank" rel="noopener">Kullanım Şartları (Üyelik Sözleşmesi)</a>'nı ve
+                        <a href="gizlilik-ve-guvenlik-politikasi.html" target="_blank" rel="noopener">Gizlilik Politikası</a>'nı okudum, anladım ve kabul ediyorum. <span class="required">*</span>
                     </label>
                 </div>
-                
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="acikRiza" required>
+                    <label for="acikRiza">
+                        <a href="acik-riza-metni.html" target="_blank" rel="noopener">Açık Rıza Metni</a> kapsamında kişisel verilerimin belirtilen amaçlarla işlenmesine ve yasal/teknik zorunluluklar çerçevesinde aktarılmasına açık rıza veriyorum. <span class="required">*</span>
+                    </label>
+                </div>
+
                 <div class="checkbox-group">
                     <input type="checkbox" id="kampanya">
-                    <label for="kampanya">Kampanya ve indirimlerden e-posta/SMS ile haberdar olmak istiyorum.</label>
+                    <label for="kampanya">
+                        6563 sayılı Kanun kapsamında kampanya, indirim ve duyurulara ilişkin ticari elektronik ileti (e-posta / SMS / arama) gönderilmesine izin veriyorum. (İsteğe bağlı)
+                    </label>
                 </div>
-                
+
                 <button type="submit" class="submit-btn" id="submitBtn">
                     Hesap Oluştur →
                 </button>
@@ -912,10 +921,9 @@
                     var sameAddr = document.getElementById('sameAddress').checked;
                     var data = {
                         ad:           document.getElementById('ad').value.trim(),
-                        soyad:        document.getElementById('soyad').value.trim(),
                         email:        document.getElementById('email').value.trim(),
                         telefon:      document.getElementById('telefon').value.trim(),
-                        sifre:        document.getElementById('sifre').value,
+                        password:     (document.getElementById('password') || document.getElementById('sifre')).value,
                         uyelikTipi:   document.getElementById('uyelikTipi').value,
                         firma:        document.getElementById('firma') ? document.getElementById('firma').value.trim() : '',
                         vergiNo:      document.getElementById('vergiNo') ? document.getElementById('vergiNo').value.trim() : '',
@@ -938,11 +946,17 @@
                             postaKodu: document.getElementById('teslimatPostaKodu').value.trim(),
                             adres:     document.getElementById('teslimatAdres').value.trim()
                         },
-                        teslimatSameFatura: sameAddr
+                        teslimatSameFatura: sameAddr,
+                        legalAcceptance: {
+                            kvkk: Boolean(document.getElementById('kvkk') && document.getElementById('kvkk').checked),
+                            acikRiza: Boolean(document.getElementById('acikRiza') && document.getElementById('acikRiza').checked),
+                            kullanimSartlari: Boolean(document.getElementById('kvkk') && document.getElementById('kvkk').checked),
+                            ticariIleti: Boolean(document.getElementById('kampanya') && document.getElementById('kampanya').checked)
+                        }
                     };
 
-                    var sifreOnay = document.getElementById('sifreOnay').value;
-                    if (data.sifre !== sifreOnay) {
+                    var sifreOnay = (document.getElementById('passwordConfirm') || document.getElementById('sifreOnay')).value;
+                    if (data.password !== sifreOnay) {
                         alert('Şifreler eşleşmiyor!');
                         if (submitBtn) submitBtn.disabled = false;
                         if (btnText)   btnText.style.display = 'inline';
@@ -950,6 +964,13 @@
                         return;
                     }
 
+                    if (!data.legalAcceptance.kvkk || !data.legalAcceptance.acikRiza) {
+                        alert('Kayıt olabilmek için KVKK Aydınlatma Metni, Kullanım Şartları ve Açık Rıza onayları zorunludur.');
+                        if (submitBtn) submitBtn.disabled = false;
+                        if (btnText)   btnText.style.display = 'inline';
+                        if (btnLoader) btnLoader.style.display = 'none';
+                        return;
+                    }
                     try {
                         var res = await fetch(window.KT_API_URL + '/auth/register', {
                             method: 'POST',

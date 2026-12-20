@@ -92,8 +92,16 @@ router.post("/register", async (req, res) => {
       city,
       district,
       faturaAdresi: eskiFaturaAdresi,
-      teslimatAdresi: eskiTeslimatAdresi
+      teslimatAdresi: eskiTeslimatAdresi,
+      legalAcceptance,
     } = req.body;
+
+    if (!legalAcceptance || !legalAcceptance.kvkk || !legalAcceptance.kullanimSartlari || !legalAcceptance.acikRiza) {
+      return res.status(400).json({
+        success: false,
+        message: "Kayıt için KVKK Aydınlatma Metni, Açık Rıza Metni ve Kullanım/Gizlilik Şartları onayı zorunludur.",
+      });
+    }
 
     // Email kontrol
     const existing = await User.findOne({ email });
@@ -184,6 +192,14 @@ router.post("/register", async (req, res) => {
       addresses: addresses,
 
       rol: "user",
+      legalAcceptance: {
+        kvkk: true,
+        acikRiza: true,
+        kullanimSartlari: true,
+        ticariIleti: Boolean(legalAcceptance.ticariIleti),
+        acceptedAt: new Date(),
+        ip: String(req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "").split(",")[0].trim(),
+      },
     });
     // OTOMATİK CARİ HESAP OLUŞTURMA (ERP/Cari Entegrasyonu)
     try {

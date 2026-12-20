@@ -435,8 +435,19 @@
                     <span id="genelToplam">₺0,00</span>
                 </div>
 
+                                <div style="margin: 14px 0; padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 12.5px; color: #334155; line-height: 1.5;">
+                    <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" id="sepetLegalCheck" style="margin-top: 3px; width: 16px; height: 16px; accent-color: #4f46e5;">
+                        <span>
+                            <a href="on-bilgilendirme-formu.html" target="_blank" rel="noopener" style="color:#4f46e5;font-weight:600;">Ön Bilgilendirme Formu</a>,
+                            <a href="mesafeli-satis-sozlesmesi.html" target="_blank" rel="noopener" style="color:#4f46e5;font-weight:600;">Mesafeli Satış Sözleşmesi</a>,
+                            <a href="iptal-ve-iade-kosullari.html" target="_blank" rel="noopener" style="color:#4f46e5;font-weight:600;">İptal/İade Koşulları</a> ve
+                            <a href="kvkk.html" target="_blank" rel="noopener" style="color:#4f46e5;font-weight:600;">KVKK Aydınlatma Metni</a>'ni okudum. <span style="color:#ef4444;font-weight:700;">*</span>
+                        </span>
+                    </label>
+                </div>
                 <div class="btn-group">
-                    <a href="odeme.html" class="btn-odeme" id="odemeBtn">
+                    <a href="odeme.html" class="btn-odeme" id="odemeBtn" onclick="var c=document.getElementById('sepetLegalCheck'); if(!c||!c.checked){ event.preventDefault(); alert('Ödemeye geçebilmek için lütfen yasal bilgilendirme metinlerini onaylayın.'); return false; }">
                         <i class="fas fa-credit-card"></i> Ödemeye Geç
                     </a>
                     <a href="urunler.html" class="btn-devam">

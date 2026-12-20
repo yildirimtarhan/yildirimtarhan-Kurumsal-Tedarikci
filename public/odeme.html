@@ -1226,6 +1226,10 @@
                         <input type="checkbox" id="legalKvkk">
                         <span><a href="javascript:void(0)" onclick="showLegalModal('kvkk')" class="legal-link">KVKK Aydınlatma Metni</a>'ni okudum ve içeriğini anladım.</span>
                     </label>
+                    <label class="legal-check-item">
+                        <input type="checkbox" id="legalCancel">
+                        <span><a href="iptal-ve-iade-kosullari.html" target="_blank" rel="noopener" class="legal-link">İptal ve İade Koşulları</a>'nı ve dijital/aktivasyonlu hizmetlerde cayma hakkı bilgilendirmesini okudum, onaylıyorum.</span>
+                    </label>
                 </div>
 
                 <button class="btn-checkout" id="completeOrderBtn" onclick="completeOrder()">
@@ -1787,8 +1791,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             const c1 = document.getElementById('legalConfirm1');
             const c2 = document.getElementById('legalConfirm2');
             const kvkk = document.getElementById('legalKvkk');
+            const cCancel = document.getElementById('legalCancel');
 
-            if (!c1.checked || !c2.checked || !kvkk.checked) {
+            if (!c1.checked || !c2.checked || !kvkk.checked || !cCancel.checked) {
                 showAgreementWarning();
                 return;
             }
@@ -1803,7 +1808,8 @@ document.addEventListener("DOMContentLoaded", async () => {
                 legalAcceptance: {
                     onBilgilendirme: true,
                     mesafeliSatis: true,
-                    kvkk: true
+                    kvkk: true,
+                    iptalIade: true
                 }
             };
 

@@ -91,6 +91,15 @@ const UserSchema = new mongoose.Schema({
   facebookId: { type: String, sparse: true, unique: true },
   instagramId: { type: String, sparse: true, unique: true },
 
+  legalAcceptance: {
+    kvkk: { type: Boolean, default: false },
+    acikRiza: { type: Boolean, default: false },
+    kullanimSartlari: { type: Boolean, default: false },
+    ticariIleti: { type: Boolean, default: false },
+    acceptedAt: { type: Date },
+    ip: { type: String, default: "" },
+  },
+
   createdAt: { type: Date, default: Date.now },
 });
 
