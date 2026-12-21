@@ -915,6 +915,33 @@ router.post('/from-siparis-and-send', authMiddleware, adminMiddleware, async (re
       await cari.bakiyeGuncelle(fatura.toplamTutar, 0);
     }
 
+    try {
+      const fDate = new Date();
+      const fYil = fDate.getFullYear();
+      const fAy = fDate.getMonth() + 1;
+      const fDonem = `${fYil}-${DefterKaydi.ayToDonem ? DefterKaydi.ayToDonem(fAy) : String(fAy).padStart(2, '0')}`;
+      await DefterKaydi.create({
+        tip: 'gelir',
+        kategori: 'satis',
+        altKategori: tip === 'earsiv' ? 'E-Arşiv Fatura' : 'E-Fatura',
+        tarih: fDate,
+        yil: fYil,
+        ay: fAy,
+        donem: fDonem,
+        aciklama: `${fatura.aliciUnvan} - Sipariş #${String(order._id).slice(-8).toUpperCase()} (${fatura.faturaNo || fatura.uuid})`,
+        belgeNo: fatura.faturaNo || fatura.custInvId,
+        belgeTipi: 'fatura',
+        tutar: Number(fatura.matrah || 0),
+        kdvOrani: Number(fatura.kdvOrani || 20),
+        kdvTutar: Number(fatura.kdvTutari || 0),
+        toplamTutar: Number(fatura.toplamTutar || 0),
+        odemeDurumu: 'beklemede',
+        cariHesapId: cari._id,
+      });
+    } catch (defterErr) {
+      console.warn('DefterKaydi oluşturulamadı:', defterErr.message);
+    }
+
     order.faturaId = fatura._id;
     order.faturaNo = fatura.faturaNo || String(fatura._id);
     order.faturaTipi = tip;

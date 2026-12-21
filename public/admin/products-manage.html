@@ -856,7 +856,11 @@
                     <td><code style="background: #f8f9fa; padding: 2px 6px; border-radius: 4px;">${p.sku}</code></td>
                     <td><code style="background: #f0f9ff; padding: 2px 6px; border-radius: 4px;">${p.barcode || '—'}</code></td>
                     <td>${p.category}</td>
-                    <td>₺${p.price.toFixed(2)}${(p.kdvDahil !== true) ? ' <small style="color:#059669;">+ KDV</small>' : ''}</td>
+                    <td>
+                        <button type="button" onclick="quickEditPrice('${p._id}', ${Number(p.price || 0)}, '${String(p.name || '').replace(/'/g, '')}')" title="Fiyatı hızlı değiştir" style="background:none;border:1px dashed #cbd5e1;border-radius:6px;padding:4px 8px;cursor:pointer;font-weight:700;color:#0f172a;">
+                            ₺${Number(p.price || 0).toFixed(2)}${(p.kdvDahil !== true) ? ' <small style="color:#059669;">+ KDV</small>' : ''} <i class="fas fa-pen" style="font-size:11px;color:#6366f1;margin-left:4px;"></i>
+                        </button>
+                    </td>
                     <td>
                         <span class="badge ${stockBadge}">${stockText}</span>
                         <div style="margin-top: 5px; font-size: 0.85rem;">
@@ -1000,6 +1004,11 @@
                     body: JSON.stringify(data)
                 });
 
+                if (res.status === 401) {
+                    localStorage.removeItem('adminToken');
+                    window.location.href = 'login.html';
+                    return;
+                }
                 const result = await res.json();
                 
                 if (result.success) {
@@ -1016,11 +1025,50 @@
             }
         }
 
+        async function quickEditPrice(id, currentPrice, name) {
+            const val = prompt(`${name}\nYeni satış fiyatını girin (₺):`, String(currentPrice));
+            if (val === null) return;
+            const parsed = parseFloat(String(val).replace(',', '.'));
+            if (!Number.isFinite(parsed) || parsed < 0) {
+                alert('Geçerli bir fiyat girin.');
+                return;
+            }
+            try {
+                const res = await fetch(`${API_URL}/products/${id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ price: parsed })
+                });
+                if (res.status === 401) {
+                    localStorage.removeItem('adminToken');
+                    window.location.href = 'login.html';
+                    return;
+                }
+                const result = await res.json();
+                if (result.success) {
+                    loadProducts();
+                    loadStats();
+                } else {
+                    alert('Hata: ' + (result.message || 'Fiyat güncellenemedi'));
+                }
+            } catch (err) {
+                alert('Bağlantı hatası: ' + err.message);
+            }
+        }
+
         async function editProduct(id) {
             try {
                 const res = await fetch(`${API_URL}/products/${id}`, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
+                if (res.status === 401) {
+                    localStorage.removeItem('adminToken');
+                    window.location.href = 'login.html';
+                    return;
+                }
                 const data = await res.json();
                 
                 if (!data.success) throw new Error(data.message);
@@ -1081,6 +1129,11 @@
                     body: JSON.stringify(data)
                 });
 
+                if (res.status === 401) {
+                    localStorage.removeItem('adminToken');
+                    window.location.href = 'login.html';
+                    return;
+                }
                 const result = await res.json();
                 
                 if (result.success) {
@@ -1105,6 +1158,11 @@
                     headers: { Authorization: `Bearer ${token}` }
                 });
 
+                if (res.status === 401) {
+                    localStorage.removeItem('adminToken');
+                    window.location.href = 'login.html';
+                    return;
+                }
                 const result = await res.json();
                 
                 if (result.success) {

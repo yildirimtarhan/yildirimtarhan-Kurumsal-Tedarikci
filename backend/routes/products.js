@@ -175,20 +175,36 @@ router.post("/", adminOnly, async (req, res) => {
 // ============================================
 router.put("/:id", adminOnly, async (req, res) => {
   try {
-    const { name, price, minStock, category, description, unit, isActive, kdvDahil, kdvOrani, wholesalePrice, minQuantityWholesale, image } = req.body;
-
-    const updates = {
+    const {
       name,
-      price: parseFloat(price),
-      minStock: parseInt(minStock),
+      sku,
+      price,
+      costPrice,
+      stock,
+      minStock,
       category,
       description,
       unit,
       isActive,
-      updatedAt: new Date()
-    };
+      kdvDahil,
+      kdvOrani,
+      wholesalePrice,
+      minQuantityWholesale,
+      image,
+    } = req.body;
+
+    const updates = { updatedAt: new Date() };
+    if (name !== undefined) updates.name = String(name).trim();
+    if (sku !== undefined && String(sku).trim()) updates.sku = String(sku).trim();
+    if (price !== undefined && Number.isFinite(parseFloat(price))) updates.price = parseFloat(price);
+    if (costPrice !== undefined && Number.isFinite(parseFloat(costPrice))) updates.costPrice = parseFloat(costPrice);
+    if (stock !== undefined && Number.isFinite(parseInt(stock, 10))) updates.stock = parseInt(stock, 10);
+    if (minStock !== undefined && Number.isFinite(parseInt(minStock, 10))) updates.minStock = parseInt(minStock, 10);
+    if (description !== undefined) updates.description = description;
+    if (unit !== undefined) updates.unit = unit;
+    if (isActive !== undefined) updates.isActive = Boolean(isActive);
     if (wholesalePrice !== undefined) updates.wholesalePrice = (wholesalePrice === '' || wholesalePrice == null) ? null : parseFloat(wholesalePrice);
-    if (minQuantityWholesale !== undefined) updates.minQuantityWholesale = minQuantityWholesale === '' || minQuantityWholesale == null ? 1 : parseInt(minQuantityWholesale);
+    if (minQuantityWholesale !== undefined) updates.minQuantityWholesale = minQuantityWholesale === '' || minQuantityWholesale == null ? 1 : parseInt(minQuantityWholesale, 10);
     if (kdvDahil !== undefined) updates.kdvDahil = kdvDahil === true || kdvDahil === 'true';
     if (kdvOrani !== undefined) updates.kdvOrani = Math.min(100, Math.max(0, parseFloat(kdvOrani) || 20));
     if (category !== undefined) updates.category = String(category).trim() || 'Diğer';
@@ -196,8 +212,8 @@ router.put("/:id", adminOnly, async (req, res) => {
 
     const product = await Product.findByIdAndUpdate(
       req.params.id,
-      updates,
-      { new: true }
+      { $set: updates },
+      { new: true, runValidators: true }
     );
 
     if (!product) {
