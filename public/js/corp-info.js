@@ -120,8 +120,26 @@
     });
   }
 
+  function injectEtbisLogoStyles() {
+    if (document.getElementById('etbis-logo-card-style')) return;
+    const style = document.createElement('style');
+    style.id = 'etbis-logo-card-style';
+    style.textContent =
+      '.etbis-logo-card{display:inline-flex;align-items:center;gap:12px;background:#ffffff;color:#0f172a;padding:10px 14px;border-radius:12px;text-decoration:none;border:1px solid rgba(255,255,255,0.22);box-shadow:0 8px 24px rgba(0,0,0,0.28);transition:transform .18s ease,box-shadow .18s ease;margin-bottom:10px;text-align:left;}' +
+      '.etbis-logo-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,0.38);color:#0f172a;}' +
+      '.etbis-logo-qr{width:56px;height:56px;border-radius:6px;border:1px solid #e2e8f0;padding:2px;background:#fff;flex-shrink:0;display:block;}' +
+      '.etbis-logo-meta{display:flex;flex-direction:column;gap:2px;line-height:1.15;}' +
+      '.etbis-logo-ministry{font-size:9px;font-weight:700;letter-spacing:.4px;color:#b91c1c;text-transform:uppercase;}' +
+      '.etbis-logo-title{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:900;letter-spacing:.5px;color:#0f172a;}' +
+      '.etbis-logo-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#dc2626;}' +
+      '.etbis-logo-sub{font-size:10.5px;font-weight:700;color:#047857;}' +
+      '.etbis-logo-hint{font-size:9.5px;font-weight:600;color:#475569;margin-top:1px;}';
+    document.head.appendChild(style);
+  }
+
   function enhanceEtbisFooter() {
     const url = etbisUrl();
+    injectEtbisLogoStyles();
 
     document.querySelectorAll('.etbis-footer-badge').forEach(function (badge) {
       if (badge.dataset.etbisLinked) return;
@@ -130,9 +148,17 @@
       a.href = url;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
-      a.className = 'etbis-footer-badge etbis-footer-badge-link';
-      a.title = 'ETBİS kayıt doğrulama — ' + corp.website;
-      a.innerHTML = badge.innerHTML;
+      a.className = 'etbis-logo-card';
+      a.setAttribute('aria-label', 'ETBİS Kayıt Bilgilerini Görüntüle — ' + corp.website);
+      a.title = 'T.C. Ticaret Bakanlığı ETBİS Kayıt Bilgilerini Görüntüle — ' + corp.website;
+      a.innerHTML =
+        '<img src="/images/etbis-qr.svg" alt="ETBİS QR Kod" class="etbis-logo-qr" width="56" height="56" loading="lazy" />' +
+        '<span class="etbis-logo-meta">' +
+          '<span class="etbis-logo-ministry">T.C. TİCARET BAKANLIĞI</span>' +
+          '<span class="etbis-logo-title"><span class="etbis-logo-dot"></span>ETBİS</span>' +
+          '<span class="etbis-logo-sub">✓ ETBİS\'e Kayıtlıdır</span>' +
+          '<span class="etbis-logo-hint">Kayıt bilgilerini görüntüle ↗</span>' +
+        '</span>';
       badge.replaceWith(a);
     });
 
