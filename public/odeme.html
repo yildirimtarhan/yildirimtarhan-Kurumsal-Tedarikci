@@ -1823,6 +1823,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         let lastQueriedBin = '';
         let payinallConfigLoaded = false;
+        let payinallEnv = 'test';
 
         async function loadPayinallConfigBadge() {
             if (payinallConfigLoaded) return;
@@ -1830,8 +1831,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             try {
                 const res = await fetch(`${API_URL}/payinall/config`);
                 const data = await res.json().catch(() => ({}));
+                payinallEnv = data.env || 'test';
                 const badge = document.getElementById('payinallEnvBadge');
-                if (badge && data.env === 'test') {
+                if (badge && payinallEnv === 'test') {
                     badge.textContent = 'Payinall 3D (Test Modu)';
                     badge.style.background = '#fef3c7';
                     badge.style.color = '#92400e';
@@ -1839,8 +1841,14 @@ document.addEventListener("DOMContentLoaded", async () => {
             } catch (_) {}
         }
 
+        function resetInstallmentSelect() {
+            const sel = document.getElementById('cardInstallment');
+            if (sel) sel.innerHTML = '<option value="1">Tek Çekim</option>';
+        }
+
         function luhnValidClient(num) {
             const d = String(num || '').replace(/\D/g, '');
+            if (payinallEnv !== 'prod' && d === '4876125794792381') return true;
             if (d.length < 13 || d.length > 19) return false;
             let sum = 0, dbl = false;
             for (let i = d.length - 1; i >= 0; i--) {
@@ -1858,6 +1866,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             const bin = digits.slice(0, 6);
             if (bin.length === 6 && bin !== lastQueriedBin) {
                 lastQueriedBin = bin;
+                resetInstallmentSelect();
                 try {
                     const res = await fetch(`${API_URL}/payinall/bin`, {
                         method: 'POST',
@@ -1871,18 +1880,27 @@ document.addEventListener("DOMContentLoaded", async () => {
                         const info = [data.card.bankName, data.card.scheme, data.card.type].filter(Boolean).join(' • ');
                         if (info) { bankEl.textContent = info; bankEl.style.display = 'block'; }
                     }
-                    if (data.success && Array.isArray(data.rates) && data.rates.length > 0 && sel) {
+                    const cardTypeLow = String(data.card?.type || '').toLowerCase();
+                    const isDebitOrPrepaid = cardTypeLow.includes('debit') || cardTypeLow.includes('prepaid');
+                    if (data.success && data.pricingStatus !== 'not_configured' && !isDebitOrPrepaid && Array.isArray(data.rates) && data.rates.length > 0 && sel) {
                         const instSet = new Set([1]);
                         data.rates.forEach(r => {
-                            const c = parseInt(r.installment || r.installmentCount || r.taksit || 1, 10);
+                            if (r.product && r.product !== 'virtual_pos') return;
+                            if (r.currency && r.currency !== 'TRY') return;
+                            const c = parseInt(r.installment || 1, 10);
                             if (c >= 1 && c <= 12) instSet.add(c);
                         });
                         const sorted = [...instSet].sort((a, b) => a - b);
                         sel.innerHTML = sorted.map(n => `<option value="${n}">${n === 1 ? 'Tek Çekim' : n + ' Taksit'}</option>`).join('');
+                    } else {
+                        resetInstallmentSelect();
                     }
-                } catch (_) {}
+                } catch (_) {
+                    resetInstallmentSelect();
+                }
             } else if (bin.length < 6) {
                 lastQueriedBin = '';
+                resetInstallmentSelect();
                 const bankEl = document.getElementById('binBankInfo');
                 if (bankEl) bankEl.style.display = 'none';
             }
@@ -1954,9 +1972,19 @@ document.addEventListener("DOMContentLoaded", async () => {
                 const cvv = (document.getElementById('cardCvv')?.value || '').replace(/\D/g, '');
                 const installment = document.getElementById('cardInstallment')?.value || '1';
 
-                if (owner.length < 3) { showToast('Lütfen kart üzerindeki ad soyad bilgisini giriniz.', 'error'); return; }
+                const ownerParts = owner.split(/\s+/).filter(Boolean);
+                if (ownerParts.length < 2 || owner.length < 4) { showToast('Lütfen kart sahibinin ad ve soyad bilgisini giriniz.', 'error'); return; }
                 if (!luhnValidClient(number)) { showToast('Lütfen geçerli bir kart numarası giriniz.', 'error'); return; }
                 if (!expireMonth || !expireYear) { showToast('Lütfen kartın son kullanma tarihini seçiniz.', 'error'); return; }
+                const nowDate = new Date();
+                const curY2 = nowDate.getFullYear() % 100;
+                const curM = nowDate.getMonth() + 1;
+                const expYNum = parseInt(expireYear, 10);
+                const expMNum = parseInt(expireMonth, 10);
+                if (expYNum < curY2 || (expYNum === curY2 && expMNum < curM)) {
+                    showToast('Kartın son kullanma tarihi geçmiş.', 'error');
+                    return;
+                }
                 if (cvv.length < 3) { showToast('Lütfen kartın arkasındaki CVV güvenlik kodunu giriniz.', 'error'); return; }
 
                 showLoading(true);

@@ -130,6 +130,7 @@ router.post('/bin', async (req, res) => {
     if (result.ok && data.success) {
       return res.json({
         success: true,
+        code: data.code || '00',
         card: data.card || null,
         pricingStatus: data.pricingStatus || 'available',
         rates: Array.isArray(data.rates) ? data.rates : [],
@@ -138,8 +139,9 @@ router.post('/bin', async (req, res) => {
 
     return res.json({
       success: false,
+      code: data.code || null,
       fallbackSingleShot: true,
-      message: data.message || 'Taksit bilgisi alınamadı, tek çekim devam edebilirsiniz.',
+      message: payinallService.resolveErrorMessage(data, 'Taksit bilgisi alınamadı, tek çekim devam edebilirsiniz.'),
       rates: [],
     });
   } catch (err) {
@@ -179,10 +181,13 @@ router.post('/init-3d', authMiddleware, async (req, res) => {
     if (expYear.length === 4) expYear = expYear.slice(-2);
     const cvv = String(card?.cvv || '').replace(/\D/g, '');
 
-    if (!cardOwner || cardOwner.length < 3) {
-      return res.status(400).json({ success: false, message: 'Kart üzerindeki ad soyad bilgisini giriniz.' });
+    const ownerParts = cardOwner.split(/\s+/).filter(Boolean);
+    if (ownerParts.length < 2 || cardOwner.length < 4) {
+      return res.status(400).json({ success: false, message: 'Kart sahibinin ad ve soyad bilgisini eksiksiz giriniz.' });
     }
-    if (!luhnCheck(cardNumber)) {
+    const payinallCfg = payinallService.getConfig();
+    const isOfficialTestCard = !payinallCfg.isProd && cardNumber === payinallService.OFFICIAL_TEST_CARD_NUMBER;
+    if (!isOfficialTestCard && !luhnCheck(cardNumber)) {
       return res.status(400).json({ success: false, message: 'Geçersiz kart numarası (Luhn kontrolü başarısız).' });
     }
     const monthNum = parseInt(expMonth, 10);
@@ -374,7 +379,7 @@ router.post('/init-3d', authMiddleware, async (req, res) => {
 
       return res.status(400).json({
         success: false,
-        message: data.UserMessage || data.Message || data.message || '3D ödeme başlatılamadı.',
+        message: payinallService.resolveErrorMessage(data, '3D ödeme başlatılamadı.'),
         code: data.MessageCode || data.code || null,
       });
     }
@@ -413,7 +418,10 @@ async function handleCallback(req, res) {
   const successFlag = payload.Success === true || String(payload.Success || payload.success || '').toLowerCase() === 'true';
   const msgCode = String(payload.MessageCode || payload.messageCode || '');
   const userMessage = String(payload.UserMessage || payload.Message || payload.message || '');
-  const wantsJson = String(req.headers.accept || '').includes('application/json') && !String(req.headers.accept || '').includes('text/html');
+  const acceptHdr = String(req.headers.accept || '');
+  const wantsJson =
+    Boolean(req.is && req.is('application/json')) ||
+    (acceptHdr.includes('application/json') && !acceptHdr.includes('text/html'));
 
   const sendResult = (ok, redirectUrl, jsonBody) => {
     if (wantsJson) {
@@ -475,7 +483,7 @@ async function handleCallback(req, res) {
         completeResponse: compData,
       };
       await order.save();
-      const reason = compData.UserMessage || compData.Message || 'Ödeme tamamlama başarısız oldu.';
+      const reason = payinallService.resolveErrorMessage(compData, 'Ödeme tamamlama başarısız oldu.');
       return sendResult(false, '/odeme.html?payment=failed&reason=' + encodeURIComponent(reason), {
         success: false,
         message: reason,
@@ -637,15 +645,24 @@ router.post('/refund', authMiddleware, adminMiddleware, async (req, res) => {
       makerDescription,
     });
     const data = refundRes.data || {};
-    const ok = refundRes.ok && (data.Success === true || data.success === true || String(data.status || '').toLowerCase() === 'success' || Boolean(data.approvalRequestId));
+    const statusUpper = String(data.status || '').trim().toUpperCase();
+    const isPendingApproval = Boolean(data.approvalRequestId || data.approval);
+    const ok =
+      refundRes.ok &&
+      (data.Success === true ||
+        data.success === true ||
+        statusUpper === 'OK' ||
+        statusUpper === 'SUCCESS' ||
+        isPendingApproval);
 
     if (ok) {
       await Order.updateOne(
         { paymentTransactionId: transactionId },
         {
           $set: {
-            ...(data.approvalRequestId ? {} : { paymentStatus: 'refunded' }),
+            ...(isPendingApproval ? {} : { paymentStatus: 'refunded' }),
             'paymentMeta.refundResponse': data,
+            'paymentMeta.refundPendingApproval': isPendingApproval,
             'paymentMeta.refundedAt': new Date(),
           },
         }
@@ -654,10 +671,33 @@ router.post('/refund', authMiddleware, adminMiddleware, async (req, res) => {
 
     return res.status(ok ? 200 : 400).json({
       success: ok,
-      pendingApproval: Boolean(data.approvalRequestId),
-      message: data.approvalRequestId
-        ? 'İade talebi oluşturuldu, Payinall onayı bekleniyor.'
-        : (data.UserMessage || data.Message || (ok ? 'İade işlemi başarılı.' : 'İade başarısız.')),
+      pendingApproval: isPendingApproval,
+      message: isPendingApproval
+        ? (data.message || data.Message || 'İade talebiniz Payinall onayına iletildi.')
+        : payinallService.resolveErrorMessage(data, ok ? 'İade işlemi başarılı.' : 'İade başarısız.'),
+      data,
+    });
+  } catch (err) {
+    return res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+// ======================================================
+// 7) Link ile Ödeme Oluşturma (Admin)
+// POST /api/payinall/create-link
+// ======================================================
+router.post('/create-link', authMiddleware, adminMiddleware, async (req, res) => {
+  try {
+    const backrefUrl = String(req.body?.backrefUrl || `${getPublicBaseUrl(req)}/api/payinall/callback`).trim();
+    const linkRes = await payinallService.createPayLink({ backrefUrl });
+    const data = linkRes.data || {};
+    const ok = Boolean(data.success === true || data.Success === true) && Boolean(data.paymentUrl);
+
+    return res.status(ok ? 200 : 400).json({
+      success: ok,
+      linkId: data.linkId || null,
+      paymentUrl: data.paymentUrl || null,
+      message: data.message || data.Message || (ok ? 'Ödeme linki oluşturuldu.' : 'Ödeme linki oluşturulamadı.'),
       data,
     });
   } catch (err) {

@@ -8,6 +8,68 @@ const PROD_BASE_URL = 'https://payinallposapi.erpapay.com';
 // Payinall dokümantasyonundaki resmi test bilgileri (sadece PAYINALL_ENV=test iken fallback)
 const DEFAULT_TEST_MERCHANT_ID = '687f626b3c88616d096815ef';
 const DEFAULT_TEST_SECRET_KEY = 'Xfur6QewXiKMHXsPJmnRrJkF';
+const OFFICIAL_TEST_CARD_NUMBER = '4876125794792381';
+
+// Payinall resmi hata kodları referans tablosu
+const PAYINALL_ERROR_CODES = Object.freeze({
+  '6648': 'Bu işlemde hata oluştu.',
+  '7101': 'BIN numarası kayıtlı değil.',
+  '7105': 'Sistem hatası.',
+  '7199': 'Kart numarası geçersiz formatta.',
+  '7201': 'Sisteme kayıtlı aktif bir MerchantId bulunamadı.',
+  '7202': 'UserId bulunamadı.',
+  '7203': 'EntegratorId bulunamadı.',
+  '7211': 'TransactionId benzersiz olmalıdır.',
+  '7213': 'Üye işyeri saat kısıtlaması bulunmaktadır.',
+  '7214': 'Aynı gün içinde işlem kısıtı bulunmaktadır.',
+  '7215': 'Üye işyeri için minimum limit kısıtlaması bulunmaktadır.',
+  '7216': 'Üye işyeri için maksimum limit kısıtlaması bulunmaktadır.',
+  '7217': 'Üye işyeri için günlük toplam limit kısıtlaması bulunmaktadır.',
+  '7218': 'Üye işyeri için aylık toplam limit kısıtlaması bulunmaktadır.',
+  '7220': 'İmza uyuşmazlığı (Signature not match).',
+  '7221': 'BIN numarası kayıtlı değil.',
+  '7222': 'Para birimi (Currency) kodu hatalı.',
+  '7223': 'Üye işyeri yurtdışı kartlara kapalı.',
+  '7224': 'Gateway bulunamadı.',
+  '7225': 'MerchantGroup bulunamadı.',
+  '7226': 'Ödeme kaydı (Payorder) kaydedilemedi.',
+  '7227': 'Şu an taksitli işlem yapılamamaktadır.',
+  '7228': 'Ödeme kaydı (Payorder) bulunamadı.',
+  '7229': 'Banka işlemi kabul etmedi.',
+  '7231': 'Kart güvenlik kısıtlamasına takıldı.',
+  '7232': 'İşlem saat kısıtlaması bulunmaktadır.',
+  '7233': 'Yurtdışı kartlara taksit yapılamaz.',
+  '7234': 'Açıklama alanı sayısal değer olmalıdır.',
+  '7235': 'Kullandığınız banka ön provizyon uyumlu değildir.',
+  '7236': 'Secret Key bilginizi kontrol ediniz.',
+  '7237': 'Aynı kart ile kısa süre içinde birden fazla işlem yapılamaz.',
+  '7238': 'Firma tanımınız gereği 5000 TL üzerinde 6 taksitten fazla yapılamaz.',
+  '7239': 'Firma valör çekim yapmaya uygun değil.',
+  '7240': 'Kullandığınız banka için PF tanımı eksik.',
+  '7259': 'Kullanıcı güvenlik kısıtlamasına takıldı.',
+  '7260': 'Payinall hesabına reyon olarak kayıtlı değilsiniz.',
+  '7628': 'Ödeme kaydı (Payorder) bulunamadı.',
+  '7629': 'Geçersiz para birimi bilgisi (TRY gönderilmelidir).',
+  '7891': 'Bloke edilecek gün sayısı belirtilmemiş.',
+  '7892': 'Bloke bilgilerinde eksik alan var.',
+  '7893': 'Bloke bilgilerinde eksik alan var.',
+  '7894': 'Bloke edilecek gün sayısı 0 olamaz.',
+  '7895': 'Üye işyeri gün sonu saat kısıtlaması bulunmaktadır.',
+  '9977': 'Kullandığınız banka bulunamadı.',
+  '9979': 'Onaylanmamış üye işyeri.',
+  '9980': 'Kartınızla taksitli işlem yapılamamaktadır.',
+  '9981': 'Tanımlı olmayan IP hatası (IP whitelist gerekli).',
+  '9998': 'Müşteriye kapalı banka.',
+});
+
+function resolveErrorMessage(data, fallback = 'Ödeme işlemi tamamlanamadı.') {
+  const code = String(data?.MessageCode || data?.code || '').trim();
+  const userMsg = String(data?.UserMessage || data?.Message || data?.message || '').trim();
+  const mapped = code && PAYINALL_ERROR_CODES[code] ? PAYINALL_ERROR_CODES[code] : '';
+  if (userMsg && code) return `${userMsg} (Kod: ${code})`;
+  if (mapped && code) return `${mapped} (Kod: ${code})`;
+  return userMsg || mapped || fallback;
+}
 
 function getConfig() {
   const envMode = String(process.env.PAYINALL_ENV || 'test').trim().toLowerCase();
@@ -137,7 +199,7 @@ async function queryBin(binCode) {
   return postJson(
     '/api/payment3d/bin/v1',
     {
-      MerchantId: cfg.merchantId,
+      MerchantId: cfg.subMerchantId || cfg.merchantId,
       BinCode: cleanBin,
     },
     7000
@@ -178,6 +240,8 @@ async function init3DPayment({
   const numericAmount = Number(Number(amount).toFixed(2));
   const transactionTime = String(Date.now());
 
+  const useBinOnly = String(process.env.PAYINALL_SIGN_CARD_BIN_ONLY || '').trim().toLowerCase() === 'true';
+
   const signature = createSignature({
     secretKey: cfg.secretKey,
     merchantId: cfg.merchantId,
@@ -187,7 +251,7 @@ async function init3DPayment({
     currency,
     installment: cleanInstallment,
     cardNumber: cleanCard,
-    useBinOnly: false,
+    useBinOnly,
   });
 
   const payload = {
@@ -290,8 +354,9 @@ async function voidPayment(transactionId) {
 /**
  * 6) İade (Refund — Tam veya Parçalı)
  * POST /api/refund/v1/create/refund
+ * Not: Payinall dokümantasyonuna göre iade statü kodu status: 4'tür.
  */
-async function refundPayment({ transactionId, makerDescription = 'Musteri iade talebi', amount, status = 1 }) {
+async function refundPayment({ transactionId, makerDescription = 'Musteri iade talebi', amount, status = 4 }) {
   const cfg = getConfig();
   if (!cfg.configured) {
     throw new Error('Payinall MerchantId / SecretKey yapılandırılmamış.');
@@ -302,7 +367,7 @@ async function refundPayment({ transactionId, makerDescription = 'Musteri iade t
     merchantId: cfg.merchantId,
     secretKey: cfg.secretKey,
     makerDescription: String(makerDescription || 'Musteri iade talebi'),
-    status: Number(status || 1),
+    status: Number(status || 4),
   };
   if (amount != null && Number(amount) > 0) {
     payload.amount = Number(Number(amount).toFixed(2));
@@ -314,7 +379,26 @@ async function refundPayment({ transactionId, makerDescription = 'Musteri iade t
   return postJson('/api/refund/v1/create/refund', payload);
 }
 
+/**
+ * 7) Link ile Ödeme
+ * POST /api/payorderlink/createpaylink
+ */
+async function createPayLink({ backrefUrl }) {
+  const cfg = getConfig();
+  if (!cfg.configured) {
+    throw new Error('Payinall MerchantId / SecretKey yapılandırılmamış.');
+  }
+  return postJson('/api/payorderlink/createpaylink', {
+    merchantId: cfg.merchantId,
+    secretKey: cfg.secretKey,
+    backrefUrl: String(backrefUrl),
+  });
+}
+
 module.exports = {
+  OFFICIAL_TEST_CARD_NUMBER,
+  PAYINALL_ERROR_CODES,
+  resolveErrorMessage,
   getConfig,
   createSignature,
   queryBin,
@@ -323,4 +407,5 @@ module.exports = {
   getPaymentInfo,
   voidPayment,
   refundPayment,
+  createPayLink,
 };
