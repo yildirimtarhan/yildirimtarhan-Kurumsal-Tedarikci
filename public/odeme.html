@@ -1106,7 +1106,7 @@
                 </div>
 
                 <div class="payment-methods">
-                    <p id="paymentRequiredHint" style="font-size:13px;color:#4f46e5;font-weight:600;margin-bottom:10px;">
+                    <p id="paymentRequiredHint" style="grid-column:1 / -1;font-size:13px;color:#4f46e5;font-weight:600;margin-bottom:4px;">
                         <i class="fas fa-hand-pointer"></i> Devam etmek için lütfen aşağıdan bir ödeme yöntemi seçiniz:
                     </p>
                     <label class="payment-option" style="position:relative;" onclick="selectPayment('transfer', this)">
@@ -1126,7 +1126,7 @@
                         <div class="promo-badge" style="background:#0f766e;">3D SECURE</div>
                         <input type="radio" name="payment" value="card">
                         <i class="fas fa-credit-card"></i>
-                        <span>Kredi Kartı (Payinall 3D Secure)</span>
+                        <span>Kredi / Banka Kartı</span>
                     </label>
                     
                     <div class="transfer-info" id="transferInfo">
@@ -1181,7 +1181,7 @@
                     <div class="cash-info" id="cardInfo" style="background:#f8fafc;border:1px solid #cbd5e1;">
                         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
                             <h4 style="margin:0;color:#0f172a;"><i class="fas fa-lock" style="color:#0f766e;"></i> Kredi / Banka Kartı ile 3D Secure Ödeme</h4>
-                            <span id="payinallEnvBadge" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#e0f2fe;color:#0369a1;">Payinall 3D</span>
+                            <span id="payinallEnvBadge" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#e0f2fe;color:#0369a1;">256-bit SSL • 3D Secure</span>
                         </div>
                         <div style="display:grid;grid-template-columns:1fr;gap:12px;">
                             <div>
@@ -1226,7 +1226,7 @@
                         </div>
                         <p style="margin-top:12px;font-size:11.5px;color:#475569;line-height:1.4;">
                             <i class="fas fa-shield-halved" style="color:#0f766e;"></i>
-                            Kart bilgileriniz sunucularımızda saklanmaz; ödeme işlemi <strong>Payinall 256-bit SSL &amp; 3D Secure</strong> altyapısı üzerinden bankanızın SMS doğrulaması ile tamamlanır.
+                            Kart bilgileriniz sunucularımızda saklanmaz; ödeme işlemi <strong>256-bit SSL &amp; 3D Secure</strong> altyapısı üzerinden bankanızın SMS doğrulaması ile tamamlanır.
                         </p>
                     </div>
                 </div>
@@ -1834,7 +1834,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 payinallEnv = data.env || 'test';
                 const badge = document.getElementById('payinallEnvBadge');
                 if (badge && payinallEnv === 'test') {
-                    badge.textContent = 'Payinall 3D (Test Modu)';
+                    badge.textContent = '3D Secure (Test Modu)';
                     badge.style.background = '#fef3c7';
                     badge.style.color = '#92400e';
                 }
