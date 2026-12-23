@@ -44,7 +44,10 @@ const OrderSchema = new mongoose.Schema({
   paymentMethod: { type: String, default: "Kapida Odeme" },
 
   paymentProvider: { type: String, default: null },
-  paymentStatus: { type: String, enum: ['pending', 'paid', 'failed', 'cancelled', null], default: null },
+  paymentStatus: { type: String, enum: ['pending', 'paid', 'failed', 'cancelled', 'refunded', null], default: null },
+  paymentTransactionId: { type: String, default: null, index: true },
+  paymentInstallment: { type: Number, default: 1 },
+  paymentMeta: { type: mongoose.Schema.Types.Mixed, default: null },
 
   legalAcceptance: {
     onBilgilendirme: { type: Boolean, default: false },

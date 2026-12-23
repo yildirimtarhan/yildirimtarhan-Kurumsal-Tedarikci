@@ -1122,10 +1122,11 @@
                         <span>Kapıda Nakit Ödeme</span>
                     </label>
 
-                    <label class="payment-option" style="display: none; opacity: 0.6; cursor: not-allowed;">
-                        <input type="radio" name="payment" value="card" disabled>
+                    <label class="payment-option" style="position:relative;" onclick="selectPayment('card', this)">
+                        <div class="promo-badge" style="background:#0f766e;">3D SECURE</div>
+                        <input type="radio" name="payment" value="card">
                         <i class="fas fa-credit-card"></i>
-                        <span>Kredi Kartı</span>
+                        <span>Kredi Kartı (Payinall 3D Secure)</span>
                     </label>
                     
                     <div class="transfer-info" id="transferInfo">
@@ -1175,6 +1176,58 @@
                     <div class="cash-info" id="cashInfo">
                         <h4 style="margin-bottom:10px;"><i class="fas fa-money-bill-wave"></i> Kapıda Nakit Ödeme Hakkında</h4>
                         <p>Siparişiniz <strong>Onay Bekleniyor</strong> olarak alınır. Müşteri temsilcimiz teyit aldıktan sonra siparişiniz kargoya verilir ve ödemeyi teslimat anında kapıda nakit olarak yapabilirsiniz. Ek kapıda ödeme hizmet bedeli alınmaz.</p>
+                    </div>
+
+                    <div class="cash-info" id="cardInfo" style="background:#f8fafc;border:1px solid #cbd5e1;">
+                        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+                            <h4 style="margin:0;color:#0f172a;"><i class="fas fa-lock" style="color:#0f766e;"></i> Kredi / Banka Kartı ile 3D Secure Ödeme</h4>
+                            <span id="payinallEnvBadge" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#e0f2fe;color:#0369a1;">Payinall 3D</span>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr;gap:12px;">
+                            <div>
+                                <label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">Kart Üzerindeki Ad Soyad *</label>
+                                <input id="cardOwner" type="text" autocomplete="cc-name" placeholder="AD SOYAD" style="width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff;">
+                            </div>
+                            <div>
+                                <label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">Kart Numarası *</label>
+                                <input id="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="0000 0000 0000 0000" oninput="onCardNumberInput(this)" style="width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:monospace;letter-spacing:1px;background:#fff;">
+                                <div id="binBankInfo" style="font-size:11.5px;color:#0369a1;margin-top:4px;display:none;"></div>
+                            </div>
+                            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+                                <div>
+                                    <label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">Ay *</label>
+                                    <select id="cardExpMonth" autocomplete="cc-exp-month" style="width:100%;padding:10px 8px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff;">
+                                        <option value="">Ay</option>
+                                        <option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option>
+                                        <option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option>
+                                        <option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">Yıl *</label>
+                                    <select id="cardExpYear" autocomplete="cc-exp-year" style="width:100%;padding:10px 8px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff;">
+                                        <option value="">Yıl</option>
+                                        <option value="26">2026</option><option value="27">2027</option><option value="28">2028</option><option value="29">2029</option>
+                                        <option value="30">2030</option><option value="31">2031</option><option value="32">2032</option><option value="33">2033</option>
+                                        <option value="34">2034</option><option value="35">2035</option><option value="36">2036</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">CVV *</label>
+                                    <input id="cardCvv" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="***" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" style="width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:monospace;background:#fff;">
+                                </div>
+                            </div>
+                            <div>
+                                <label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">Taksit Seçeneği</label>
+                                <select id="cardInstallment" style="width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff;">
+                                    <option value="1">Tek Çekim</option>
+                                </select>
+                            </div>
+                        </div>
+                        <p style="margin-top:12px;font-size:11.5px;color:#475569;line-height:1.4;">
+                            <i class="fas fa-shield-halved" style="color:#0f766e;"></i>
+                            Kart bilgileriniz sunucularımızda saklanmaz; ödeme işlemi <strong>Payinall 256-bit SSL &amp; 3D Secure</strong> altyapısı üzerinden bankanızın SMS doğrulaması ile tamamlanır.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -1751,17 +1804,99 @@ document.addEventListener("DOMContentLoaded", async () => {
             
             const transferInfo = document.getElementById('transferInfo');
             const cashInfo = document.getElementById('cashInfo');
+            const cardInfo = document.getElementById('cardInfo');
             
             transferInfo.classList.remove('show');
             cashInfo.classList.remove('show');
+            if (cardInfo) cardInfo.classList.remove('show');
             
             if (method === 'transfer') {
                 transferInfo.classList.add('show');
                 updateQR(); // Update QR with current total
             } else if (method === 'cash') {
                 cashInfo.classList.add('show');
+            } else if (method === 'card' && cardInfo) {
+                cardInfo.classList.add('show');
+                loadPayinallConfigBadge();
             }
         }
+
+        let lastQueriedBin = '';
+        let payinallConfigLoaded = false;
+
+        async function loadPayinallConfigBadge() {
+            if (payinallConfigLoaded) return;
+            payinallConfigLoaded = true;
+            try {
+                const res = await fetch(`${API_URL}/payinall/config`);
+                const data = await res.json().catch(() => ({}));
+                const badge = document.getElementById('payinallEnvBadge');
+                if (badge && data.env === 'test') {
+                    badge.textContent = 'Payinall 3D (Test Modu)';
+                    badge.style.background = '#fef3c7';
+                    badge.style.color = '#92400e';
+                }
+            } catch (_) {}
+        }
+
+        function luhnValidClient(num) {
+            const d = String(num || '').replace(/\D/g, '');
+            if (d.length < 13 || d.length > 19) return false;
+            let sum = 0, dbl = false;
+            for (let i = d.length - 1; i >= 0; i--) {
+                let n = parseInt(d[i], 10);
+                if (dbl) { n *= 2; if (n > 9) n -= 9; }
+                sum += n;
+                dbl = !dbl;
+            }
+            return sum % 10 === 0;
+        }
+
+        async function onCardNumberInput(input) {
+            const digits = input.value.replace(/\D/g, '').slice(0, 16);
+            input.value = digits.replace(/(.{4})/g, '$1 ').trim();
+            const bin = digits.slice(0, 6);
+            if (bin.length === 6 && bin !== lastQueriedBin) {
+                lastQueriedBin = bin;
+                try {
+                    const res = await fetch(`${API_URL}/payinall/bin`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ binCode: bin })
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    const bankEl = document.getElementById('binBankInfo');
+                    const sel = document.getElementById('cardInstallment');
+                    if (data.success && data.card && bankEl) {
+                        const info = [data.card.bankName, data.card.scheme, data.card.type].filter(Boolean).join(' • ');
+                        if (info) { bankEl.textContent = info; bankEl.style.display = 'block'; }
+                    }
+                    if (data.success && Array.isArray(data.rates) && data.rates.length > 0 && sel) {
+                        const instSet = new Set([1]);
+                        data.rates.forEach(r => {
+                            const c = parseInt(r.installment || r.installmentCount || r.taksit || 1, 10);
+                            if (c >= 1 && c <= 12) instSet.add(c);
+                        });
+                        const sorted = [...instSet].sort((a, b) => a - b);
+                        sel.innerHTML = sorted.map(n => `<option value="${n}">${n === 1 ? 'Tek Çekim' : n + ' Taksit'}</option>`).join('');
+                    }
+                } catch (_) {}
+            } else if (bin.length < 6) {
+                lastQueriedBin = '';
+                const bankEl = document.getElementById('binBankInfo');
+                if (bankEl) bankEl.style.display = 'none';
+            }
+        }
+
+        (function checkReturnedPaymentStatus() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('payment') === 'failed') {
+                    const reason = params.get('reason') || '3D Secure ödeme tamamlanamadı.';
+                    setTimeout(() => showToast('Ödeme Başarısız: ' + reason, 'error'), 400);
+                }
+            } catch (_) {}
+        })();
 
         function updateBank(name, iban, el) {
             document.querySelectorAll('.bank-card').forEach(b => b.classList.remove('active'));
@@ -1794,7 +1929,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             if (cart.length === 0) { showToast('Sepetiniz boş', 'error'); return; }
 
             if (!selectedPayment) {
-                showToast('Lütfen önce ödeme yöntemini seçin (Banka Havalesi veya Kapıda Nakit Ödeme).', 'error');
+                showToast('Lütfen önce ödeme yöntemini seçin (Banka Havalesi, Kredi Kartı veya Kapıda Nakit Ödeme).', 'error');
                 const pm = document.querySelector('.payment-methods');
                 if (pm) pm.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 return;
@@ -1811,6 +1946,48 @@ document.addEventListener("DOMContentLoaded", async () => {
                 return;
             }
             
+            if (selectedPayment === 'card') {
+                const owner = (document.getElementById('cardOwner')?.value || '').trim();
+                const number = (document.getElementById('cardNumber')?.value || '').replace(/\D/g, '');
+                const expireMonth = document.getElementById('cardExpMonth')?.value || '';
+                const expireYear = document.getElementById('cardExpYear')?.value || '';
+                const cvv = (document.getElementById('cardCvv')?.value || '').replace(/\D/g, '');
+                const installment = document.getElementById('cardInstallment')?.value || '1';
+
+                if (owner.length < 3) { showToast('Lütfen kart üzerindeki ad soyad bilgisini giriniz.', 'error'); return; }
+                if (!luhnValidClient(number)) { showToast('Lütfen geçerli bir kart numarası giriniz.', 'error'); return; }
+                if (!expireMonth || !expireYear) { showToast('Lütfen kartın son kullanma tarihini seçiniz.', 'error'); return; }
+                if (cvv.length < 3) { showToast('Lütfen kartın arkasındaki CVV güvenlik kodunu giriniz.', 'error'); return; }
+
+                showLoading(true);
+                try {
+                    const response = await fetch(`${API_URL}/payinall/init-3d`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
+                        body: JSON.stringify({
+                            items: cart,
+                            shippingAddressId: addresses[selectedAddressId]?._id,
+                            invoiceAddressId: document.getElementById('sameAddress').checked ? addresses[selectedAddressId]?._id : addresses[selectedInvoiceAddressId]?._id,
+                            legalAcceptance: { onBilgilendirme: true, mesafeliSatis: true, kvkk: true, iptalIade: true },
+                            card: { owner, number, expireMonth, expireYear, cvv },
+                            installment
+                        })
+                    });
+                    const resData = await response.json().catch(() => ({}));
+                    if (response.ok && resData.success && resData.secure3dUrl) {
+                        showToast('3D Secure banka doğrulama ekranına yönlendiriliyorsunuz...');
+                        window.location.href = resData.secure3dUrl;
+                        return;
+                    }
+                    throw new Error(resData.message || '3D ödeme başlatılamadı.');
+                } catch (error) {
+                    showToast('Ödeme Hatası: ' + error.message, 'error');
+                } finally {
+                    showLoading(false);
+                }
+                return;
+            }
+
             showLoading(true);
             const orderData = {
                 items: cart,
