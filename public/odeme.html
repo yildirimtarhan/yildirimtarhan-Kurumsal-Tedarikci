@@ -1926,12 +1926,12 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         function updateQR(bankName) {
             const name = bankName || document.getElementById('selectedBankName').innerText;
-            // Bankanın kendi uygulamasından alınan orijinal QR görseli kullanılıyor
-            // Bu QR'lar bankanın kendi formatında üretildiği için uygulamalar tarafından doğru tanınır
             if (name === 'KUVEYT TÜRK') {
+                // Kuveyt Türk QR'ı statik (süresiz) TR Karekod
                 document.getElementById('qrImage').src = 'images/kuveytturk_qr.png';
             } else {
-                document.getElementById('qrImage').src = 'images/tombank_hadi_qr.png';
+                // TOM-BANK için her açılışta +1 saat geçerli taze TCMB TR Karekod (CRC16 doğrulamalı)
+                document.getElementById('qrImage').src = `${API_URL}/public/bank-qr?bank=tombank&t=${Date.now()}`;
             }
         }
 

@@ -33,6 +33,7 @@
     "passport-facebook": "^3.0.0",
     "passport-google-oauth20": "^2.0.0",
     "puppeteer": "^25.19.0",
+    "qrcode": "^1.5.4",
     "sib-api-v3-sdk": "^8.5.0",
     "twilio": "^5.12.1",
     "uuid": "^13.0.0",
