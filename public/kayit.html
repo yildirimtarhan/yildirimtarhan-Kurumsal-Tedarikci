@@ -906,7 +906,7 @@
             });
 
             // ---- Form gönderimi ----
-            var form = document.getElementById('kayitForm');
+            var form = document.getElementById('registerForm') || document.getElementById('kayitForm');
             if (form) {
                 form.addEventListener('submit', async function(e) {
                     e.preventDefault();
@@ -923,6 +923,7 @@
                         ad:           document.getElementById('ad').value.trim(),
                         email:        document.getElementById('email').value.trim(),
                         telefon:      document.getElementById('telefon').value.trim(),
+                        tcNo:         document.getElementById('tcNo') ? document.getElementById('tcNo').value.trim() : '',
                         password:     (document.getElementById('password') || document.getElementById('sifre')).value,
                         uyelikTipi:   document.getElementById('uyelikTipi').value,
                         firma:        document.getElementById('firma') ? document.getElementById('firma').value.trim() : '',
@@ -996,7 +997,7 @@
             }
 
             // TC Kimlik No doğrulama
-            var tcEl = document.getElementById('tcKimlik');
+            var tcEl = document.getElementById('tcNo') || document.getElementById('tcKimlik');
             if (tcEl) {
                 tcEl.addEventListener('input', function() {
                     var v = this.value.replace(/[^0-9]/g, '');

@@ -291,9 +291,11 @@ router.post("/register", async (req, res) => {
 // Login - Sadece gerekli alanlar çekilir (hızlı yanıt)
 router.post("/login", async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const rawEmail = String(req.body?.email || "").trim();
+    const { password } = req.body || {};
+    const escapedEmail = rawEmail.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     
-    const user = await User.findOne({ email })
+    const user = await User.findOne({ email: new RegExp(`^${escapedEmail}$`, "i") })
       .select("password ad email rol uyelikTipi firma telefon tcNo vergiNo vergiDairesi faturaAdresi teslimatAdresi addresses googleId facebookId instagramId");
     if (!user) return res.status(400).json({ success: false, message: "Email veya şifre yanlış" });
 
@@ -341,19 +343,24 @@ router.post("/login", async (req, res) => {
 // Forgot Password
 router.post("/forgot-password", async (req, res) => {
   try {
-    const { email } = req.body;
-    
-    const user = await User.findOne({ email });
-    if (!user) return res.json({ success: true, message: "Eğer kayıtlıysa kod gönderildi" });
+    const rawEmail = String(req.body?.email || "").trim();
+    if (!rawEmail) {
+      return res.status(400).json({ success: false, message: "E-posta adresi gereklidir." });
+    }
+    const escapedEmail = rawEmail.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const user = await User.findOne({ email: new RegExp(`^${escapedEmail}$`, "i") });
+    if (!user) return res.json({ success: true, message: "Eğer kayıtlıysa 6 haneli sıfırlama kodu e-posta adresinize gönderildi." });
 
+    const keyEmail = String(user.email).trim().toLowerCase();
     const kod = Math.floor(100000 + Math.random() * 900000).toString();
-    resetCodes.set(email, { kod, expiry: Date.now() + 900000 });
+    resetCodes.set(keyEmail, { kod, expiry: Date.now() + 900000, dbEmail: user.email });
 
-    const sent = await sendResetEmail(email, kod, user.ad);
-    if (!sent) return res.status(500).json({ success: false, message: "Mail gönderilemedi" });
+    const sent = await sendResetEmail(user.email, kod, user.ad || user.firma || "Değerli Üyemiz");
+    if (!sent) return res.status(500).json({ success: false, message: "Şifre sıfırlama e-postası gönderilemedi. Lütfen daha sonra tekrar deneyin." });
 
-    res.json({ success: true, message: "Kod mail ile gönderildi" });
+    res.json({ success: true, message: "6 haneli şifre sıfırlama kodu e-posta adresinize gönderildi." });
   } catch (err) {
+    console.error("Forgot password hatası:", err);
     res.status(500).json({ success: false, message: "Forgot password hatası" });
   }
 });
@@ -361,18 +368,25 @@ router.post("/forgot-password", async (req, res) => {
 // Reset Password
 router.post("/reset-password", async (req, res) => {
   try {
-    const { email, code, newPassword } = req.body;
-    
-    const data = resetCodes.get(email);
+    const keyEmail = String(req.body?.email || "").trim().toLowerCase();
+    const code = String(req.body?.code || "").trim();
+    const newPassword = String(req.body?.newPassword || "");
+
+    if (!keyEmail || !code || newPassword.length < 6) {
+      return res.status(400).json({ success: false, message: "E-posta, 6 haneli kod ve en az 6 karakterli yeni şifre gereklidir." });
+    }
+
+    const data = resetCodes.get(keyEmail);
     if (!data || data.kod !== code) return res.status(400).json({ success: false, message: "Kod hatalı" });
     if (Date.now() > data.expiry) return res.status(400).json({ success: false, message: "Kod süresi doldu" });
 
     const hashed = await bcrypt.hash(newPassword, 10);
-    await User.updateOne({ email }, { $set: { password: hashed } });
-    resetCodes.delete(email);
+    await User.updateOne({ email: data.dbEmail || keyEmail }, { $set: { password: hashed } });
+    resetCodes.delete(keyEmail);
 
-    res.json({ success: true, message: "Şifre güncellendi" });
+    res.json({ success: true, message: "Şifreniz başarıyla güncellendi. Yeni şifrenizle giriş yapabilirsiniz." });
   } catch (err) {
+    console.error("Reset password hatası:", err);
     res.status(500).json({ success: false, message: "Reset hatası" });
   }
 });
