@@ -22,6 +22,8 @@ const OrderSchema = new mongoose.Schema({
   toplam: Number,
   subtotal: Number,
   kdv: Number,
+  vadeFarki: { type: Number, default: 0 },
+  vadeFarkiOrani: { type: Number, default: 0 },
 
   shippingAddress: {
     title: String,

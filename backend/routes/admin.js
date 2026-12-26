@@ -7,6 +7,8 @@ const User = require("../models/User");
 const Order = require("../models/Order");
 const BayiBasvuru = require("../models/BayiBasvuru");
 const SupportTicket = require("../models/SupportTicket");
+const emailService = require("../services/emailService");
+const whatsappService = require("../services/whatsappService");
 const { execFile } = require("child_process");
 const path = require("path");
 
@@ -419,9 +421,36 @@ router.put("/orders/:id/status", adminOnly, async (req, res) => {
       });
     }
 
+    // Her aşamada müşteriye E-posta + WhatsApp bildirimi
+    const siparisNo = order._id.toString().slice(-8).toUpperCase();
+    const user = order.userId ? await User.findById(order.userId).select('ad firma email telefon').catch(() => null) : null;
+    const customerEmail = order.email || user?.email;
+    const customerName = user?.ad || user?.firma || order.invoiceAddress?.fullName || order.shippingAddress?.fullName || 'Değerli Müşterimiz';
+    const customerPhone = user?.telefon || order.shippingAddress?.phone || order.invoiceAddress?.phone;
+
+    if (customerEmail) {
+      emailService.sendOrderStatusEmail(customerEmail, customerName, {
+        siparisNo,
+        status: order.status,
+        items: order.items || [],
+        toplam: order.toplam || 0,
+        paymentMethod: order.paymentMethod || '',
+        paymentInstallment: order.paymentInstallment || 1,
+        vadeFarki: order.vadeFarki || 0,
+      }).catch((e) => console.warn('[Admin] Durum e-postası gönderilemedi:', e.message));
+    }
+    if (customerPhone) {
+      whatsappService.sendOrderStatusUpdateWhatsApp(customerPhone, customerName, {
+        siparisNo,
+        status: order.status,
+        toplam: order.toplam || 0,
+        paymentMethod: order.paymentMethod || '',
+      }).catch((e) => console.warn('[Admin] Durum WhatsApp gönderilemedi:', e.message));
+    }
+
     res.json({
       success: true,
-      message: "Sipariş durumu güncellendi",
+      message: "Sipariş durumu güncellendi ve müşteriye bildirildi",
       order
     });
 

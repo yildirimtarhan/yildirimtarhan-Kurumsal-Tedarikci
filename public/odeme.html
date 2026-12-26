@@ -1116,12 +1116,6 @@
                         <span>Banka Havalesi (Hızlı QR)</span>
                     </label>
 
-                    <label class="payment-option" onclick="selectPayment('cash', this)">
-                        <input type="radio" name="payment" value="cash">
-                        <i class="fas fa-money-bill-wave"></i>
-                        <span>Kapıda Nakit Ödeme</span>
-                    </label>
-
                     <label class="payment-option" style="position:relative;" onclick="selectPayment('card', this)">
                         <div class="promo-badge" style="background:#0f766e;">3D SECURE</div>
                         <input type="radio" name="payment" value="card">
@@ -1173,11 +1167,6 @@
                         </p>
                     </div>
 
-                    <div class="cash-info" id="cashInfo">
-                        <h4 style="margin-bottom:10px;"><i class="fas fa-money-bill-wave"></i> Kapıda Nakit Ödeme Hakkında</h4>
-                        <p>Siparişiniz <strong>Onay Bekleniyor</strong> olarak alınır. Müşteri temsilcimiz teyit aldıktan sonra siparişiniz kargoya verilir ve ödemeyi teslimat anında kapıda nakit olarak yapabilirsiniz. Ek kapıda ödeme hizmet bedeli alınmaz.</p>
-                    </div>
-
                     <div class="cash-info" id="cardInfo" style="background:#f8fafc;border:1px solid #cbd5e1;">
                         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
                             <h4 style="margin:0;color:#0f172a;"><i class="fas fa-lock" style="color:#0f766e;"></i> Kredi / Banka Kartı ile 3D Secure Ödeme</h4>
@@ -1218,10 +1207,11 @@
                                 </div>
                             </div>
                             <div>
-                                <label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">Taksit Seçeneği</label>
-                                <select id="cardInstallment" style="width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff;">
-                                    <option value="1">Tek Çekim</option>
+                                <label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">Taksit Seçeneği <span style="font-weight:400;color:#64748b;">(Tek çekim vade farksız, 2–12 taksit vade farklı)</span></label>
+                                <select id="cardInstallment" onchange="updateTotals()" style="width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff;">
+                                    <option value="1">Tek Çekim (Vade Farksız)</option>
                                 </select>
+                                <div id="installmentSummaryHint" style="font-size:11.5px;color:#0f766e;font-weight:600;margin-top:5px;display:none;"></div>
                             </div>
                         </div>
                         <p style="margin-top:12px;font-size:11.5px;color:#475569;line-height:1.4;">
@@ -1262,6 +1252,10 @@
                     <div class="total-row">
                         <span>Kargo</span>
                         <span id="shipping">₺0,00</span>
+                    </div>
+                    <div class="total-row" id="vadeFarkiRow" style="display:none;color:#b45309;font-weight:600;">
+                        <span id="vadeFarkiLabel">Taksit Vade Farkı</span>
+                        <span id="vadeFarkiAmount">₺0,00</span>
                     </div>
                     <div class="total-row final">
                         <span>Toplam</span>
@@ -1679,20 +1673,54 @@ document.addEventListener("DOMContentLoaded", async () => {
             updateTotals();
         }
 
-        function updateTotals() {
+        let binInstallmentRates = { 1: 0 };
+
+        function getBaseCartTotal() {
             const totalPrice = cart.reduce((toplam, item) => {
                 return toplam + (parseFloat(item.price || item.fiyat || 0) * parseInt(item.qty || item.adet || 1));
             }, 0);
-            
+            const kargo = totalPrice > 500 ? 0 : 29.90;
+            return { totalPrice, kargo, baseTotal: totalPrice + kargo };
+        }
+
+        function updateTotals() {
+            const { totalPrice, kargo, baseTotal } = getBaseCartTotal();
             const araToplamKDVsiz = totalPrice / (1 + KDV_ORANI);
             const kdvTutari = totalPrice - araToplamKDVsiz;
-            const kargo = totalPrice > 500 ? 0 : 29.90;
-            const genelToplam = totalPrice + kargo;
+
+            const selInst = selectedPayment === 'card' ? parseInt(document.getElementById('cardInstallment')?.value || '1', 10) : 1;
+            const rate = selInst > 1 ? Number(binInstallmentRates[selInst] || 0) : 0;
+            const vadeFarki = selInst > 1 && rate > 0 ? Number(((baseTotal * rate) / 100).toFixed(2)) : 0;
+            const genelToplam = Number((baseTotal + vadeFarki).toFixed(2));
 
             document.getElementById('subtotalWithoutKDV').textContent = `₺${araToplamKDVsiz.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
             document.getElementById('kdvAmount').textContent = `₺${kdvTutari.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
             document.getElementById('subtotal').textContent = `₺${totalPrice.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
             document.getElementById('shipping').textContent = kargo === 0 ? 'Ücretsiz' : `₺${kargo.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+            const vfRow = document.getElementById('vadeFarkiRow');
+            const vfLbl = document.getElementById('vadeFarkiLabel');
+            const vfAmt = document.getElementById('vadeFarkiAmount');
+            const hintEl = document.getElementById('installmentSummaryHint');
+            if (vfRow && vfLbl && vfAmt) {
+                if (selInst > 1 && vadeFarki > 0) {
+                    vfRow.style.display = 'flex';
+                    vfLbl.textContent = `${selInst} Taksit Vade Farkı (%${rate.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })})`;
+                    vfAmt.textContent = `+₺${vadeFarki.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                } else {
+                    vfRow.style.display = 'none';
+                }
+            }
+            if (hintEl) {
+                if (selectedPayment === 'card' && selInst > 1) {
+                    const monthly = genelToplam / selInst;
+                    hintEl.textContent = `${selInst} x ₺${monthly.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} = ₺${genelToplam.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                    hintEl.style.display = 'block';
+                } else {
+                    hintEl.style.display = 'none';
+                }
+            }
+
             document.getElementById('total').textContent = `₺${genelToplam.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
         }
 
@@ -1803,22 +1831,19 @@ document.addEventListener("DOMContentLoaded", async () => {
             if (hint) hint.style.display = 'none';
             
             const transferInfo = document.getElementById('transferInfo');
-            const cashInfo = document.getElementById('cashInfo');
             const cardInfo = document.getElementById('cardInfo');
             
             transferInfo.classList.remove('show');
-            cashInfo.classList.remove('show');
             if (cardInfo) cardInfo.classList.remove('show');
             
             if (method === 'transfer') {
                 transferInfo.classList.add('show');
                 updateQR(); // Update QR with current total
-            } else if (method === 'cash') {
-                cashInfo.classList.add('show');
             } else if (method === 'card' && cardInfo) {
                 cardInfo.classList.add('show');
                 loadPayinallConfigBadge();
             }
+            updateTotals();
         }
 
         let lastQueriedBin = '';
@@ -1842,8 +1867,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
         function resetInstallmentSelect() {
+            binInstallmentRates = { 1: 0 };
             const sel = document.getElementById('cardInstallment');
-            if (sel) sel.innerHTML = '<option value="1">Tek Çekim</option>';
+            if (sel) sel.innerHTML = '<option value="1">Tek Çekim (Vade Farksız)</option>';
+            updateTotals();
         }
 
         function luhnValidClient(num) {
@@ -1883,15 +1910,31 @@ document.addEventListener("DOMContentLoaded", async () => {
                     const cardTypeLow = String(data.card?.type || '').toLowerCase();
                     const isDebitOrPrepaid = cardTypeLow.includes('debit') || cardTypeLow.includes('prepaid');
                     if (data.success && data.pricingStatus !== 'not_configured' && !isDebitOrPrepaid && Array.isArray(data.rates) && data.rates.length > 0 && sel) {
-                        const instSet = new Set([1]);
+                        const rateMap = { 1: 0 };
                         data.rates.forEach(r => {
                             if (r.product && r.product !== 'virtual_pos') return;
                             if (r.currency && r.currency !== 'TRY') return;
                             const c = parseInt(r.installment || 1, 10);
-                            if (c >= 1 && c <= 12) instSet.add(c);
+                            const rateVal = Number(r.rate || 0);
+                            if (c >= 2 && c <= 12 && Number.isFinite(rateVal)) {
+                                if (rateMap[c] === undefined || rateVal < rateMap[c]) {
+                                    rateMap[c] = rateVal;
+                                }
+                            }
                         });
-                        const sorted = [...instSet].sort((a, b) => a - b);
-                        sel.innerHTML = sorted.map(n => `<option value="${n}">${n === 1 ? 'Tek Çekim' : n + ' Taksit'}</option>`).join('');
+                        binInstallmentRates = rateMap;
+                        const { baseTotal } = getBaseCartTotal();
+                        const sorted = Object.keys(rateMap).map(Number).sort((a, b) => a - b);
+                        sel.innerHTML = sorted.map(n => {
+                            if (n === 1) {
+                                return `<option value="1">Tek Çekim (Vade Farksız) — ₺${baseTotal.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</option>`;
+                            }
+                            const rt = Number(rateMap[n] || 0);
+                            const tot = Number((baseTotal * (1 + rt / 100)).toFixed(2));
+                            const mon = tot / n;
+                            return `<option value="${n}">${n} Taksit (%${rt.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} vade farkı) — ${n} x ₺${mon.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} = ₺${tot.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</option>`;
+                        }).join('');
+                        updateTotals();
                     } else {
                         resetInstallmentSelect();
                     }
@@ -1947,7 +1990,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             if (cart.length === 0) { showToast('Sepetiniz boş', 'error'); return; }
 
             if (!selectedPayment) {
-                showToast('Lütfen önce ödeme yöntemini seçin (Banka Havalesi, Kredi Kartı veya Kapıda Nakit Ödeme).', 'error');
+                showToast('Lütfen önce ödeme yöntemini seçin (Banka Havalesi veya Kredi / Banka Kartı).', 'error');
                 const pm = document.querySelector('.payment-methods');
                 if (pm) pm.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 return;
@@ -2040,9 +2083,10 @@ document.addEventListener("DOMContentLoaded", async () => {
                 if (response.ok) {
                     const resData = await response.json().catch(() => ({}));
                     localStorage.removeItem('cart');
-                    const statusLabel = resData.status || (selectedPayment === 'transfer' ? 'Ödeme Bekleniyor' : 'Onay Bekleniyor');
+                    const statusLabel = resData.status || 'Ödeme Bekleniyor';
+                    const orderShort = resData.orderId ? String(resData.orderId).slice(-8).toUpperCase() : '';
                     showToast(`Siparişiniz alındı (${statusLabel})!`);
-                    setTimeout(() => window.location.href = 'siparisler.html?success=true', 1800);
+                    setTimeout(() => window.location.href = `siparisler.html?success=true&payment=transfer${orderShort ? '&order=' + encodeURIComponent(orderShort) : ''}`, 1200);
                 } else {
                     const res = await response.json();
                     throw new Error(res.message);

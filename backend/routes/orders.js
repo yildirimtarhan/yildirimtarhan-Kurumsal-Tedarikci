@@ -145,14 +145,19 @@ router.post("/", authMiddleware, async (req, res) => {
     if (!paymentMethod || !String(paymentMethod).trim()) {
       return res.status(400).json({
         success: false,
-        message: 'Lütfen ödeme yöntemini seçin (Banka Havalesi / EFT veya Kapıda Nakit Ödeme).',
+        message: 'Lütfen ödeme yöntemini seçin (Banka Havalesi / EFT veya Kredi Kartı).',
       });
     }
 
     const rawPm = String(paymentMethod).trim().toLowerCase();
-    const isTransfer = rawPm === "transfer" || rawPm.includes("havale") || rawPm.includes("eft") || rawPm.includes("banka") || rawPm.includes("iban");
-    const normalizedPaymentMethod = isTransfer ? "Banka Havalesi / EFT" : "Kapıda Nakit Ödeme";
-    const initialStatus = isTransfer ? "Ödeme Bekleniyor" : "Onay Bekliyor";
+    if (rawPm === "cash" || rawPm.includes("kapida") || rawPm.includes("kapıda") || rawPm.includes("nakit")) {
+      return res.status(400).json({
+        success: false,
+        message: 'Kapıda nakit ödeme seçeneği kaldırılmıştır. Lütfen Banka Havalesi / EFT veya Kredi Kartı ile devam ediniz.',
+      });
+    }
+    const normalizedPaymentMethod = "Banka Havalesi / EFT";
+    const initialStatus = "Ödeme Bekleniyor";
 
     const orderType = (user.rol === 'bayi') ? 'b2b' : 'b2c';
     const newOrder = await Order.create({
@@ -389,6 +394,34 @@ router.put("/:id/status", authMiddleware, async (req, res) => {
     const { status } = req.body;
     const order = await Order.findByIdAndUpdate(req.params.id, { status }, { new: true });
     if (!order) return res.status(404).json({ success: false, message: "Sipariş bulunamadı" });
+
+    // Her aşamada müşteriye E-posta + WhatsApp bildirimi
+    const siparisNo = order._id.toString().slice(-8).toUpperCase();
+    const user = order.userId ? await User.findById(order.userId).select('ad firma email telefon').catch(() => null) : null;
+    const customerEmail = order.email || user?.email;
+    const customerName = user?.ad || user?.firma || order.invoiceAddress?.fullName || order.shippingAddress?.fullName || 'Değerli Müşterimiz';
+    const customerPhone = user?.telefon || order.shippingAddress?.phone || order.invoiceAddress?.phone;
+
+    if (customerEmail) {
+      emailService.sendOrderStatusEmail(customerEmail, customerName, {
+        siparisNo,
+        status: order.status,
+        items: order.items || [],
+        toplam: order.toplam || 0,
+        paymentMethod: order.paymentMethod || '',
+        paymentInstallment: order.paymentInstallment || 1,
+        vadeFarki: order.vadeFarki || 0,
+      }).catch((e) => console.warn('Durum e-postası gönderilemedi:', e.message));
+    }
+    if (customerPhone) {
+      whatsappService.sendOrderStatusUpdateWhatsApp(customerPhone, customerName, {
+        siparisNo,
+        status: order.status,
+        toplam: order.toplam || 0,
+        paymentMethod: order.paymentMethod || '',
+      }).catch((e) => console.warn('Durum WhatsApp gönderilemedi:', e.message));
+    }
+
     res.json({ success: true, order });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });

@@ -272,12 +272,36 @@ router.post('/init-3d', authMiddleware, async (req, res) => {
     });
 
     const kdv = Number((subtotal * 0.2).toFixed(2));
-    const toplam = Number((subtotal + kdv).toFixed(2));
-    if (toplam <= 0) {
+    const baseTotal = Number((subtotal + kdv).toFixed(2));
+    if (baseTotal <= 0) {
       return res.status(400).json({ success: false, message: 'Ödeme tutarı sıfırdan büyük olmalıdır.' });
     }
 
     const installmentCount = Math.max(1, Math.min(12, parseInt(installment, 10) || 1));
+
+    // Tek çekimde vade farkı 0 TL; 2+ taksitte Payinall canlı oranına göre sunucu tarafında vade farkı hesaplanır
+    let vadeFarkiOrani = 0;
+    let vadeFarki = 0;
+    if (installmentCount > 1) {
+      try {
+        const binRes = await payinallService.queryBin(cardNumber.slice(0, 6));
+        const rates = Array.isArray(binRes?.data?.rates) ? binRes.data.rates : [];
+        const matched = rates.find(
+          (r) =>
+            (!r.product || r.product === 'virtual_pos') &&
+            (!r.currency || r.currency === 'TRY') &&
+            parseInt(r.installment, 10) === installmentCount
+        );
+        if (matched && Number(matched.rate) > 0) {
+          vadeFarkiOrani = Number(Number(matched.rate).toFixed(2));
+          vadeFarki = Number(((baseTotal * vadeFarkiOrani) / 100).toFixed(2));
+        }
+      } catch (binErr) {
+        console.warn('[Payinall init-3d] Taksit vade farkı BIN sorgu hatası:', binErr.message);
+      }
+    }
+
+    const toplam = Number((baseTotal + vadeFarki).toFixed(2));
     const transactionId = `KT${Date.now()}${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
     const clientIp = getClientIp(req);
     const orderType = user.rol === 'bayi' ? 'b2b' : 'b2c';
@@ -324,6 +348,8 @@ router.post('/init-3d', authMiddleware, async (req, res) => {
       },
       subtotal,
       kdv,
+      vadeFarki,
+      vadeFarkiOrani,
       toplam,
       status: '3D Ödeme Bekleniyor',
       erpStatus: 'pending',

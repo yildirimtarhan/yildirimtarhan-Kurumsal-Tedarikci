@@ -642,6 +642,84 @@ class EmailService {
             attachments,
         });
     }
+
+    // Sipariş aşama güncelleme e-postası (Hazırlanıyor, Kargoya Verildi, Teslim Edildi, İptal vb.)
+    async sendOrderStatusEmail(userEmail, userName, { siparisNo, status, items = [], toplam = 0, paymentMethod = '', paymentInstallment = 1, vadeFarki = 0 }) {
+        if (!userEmail) return { success: false, skipped: true };
+        const stLow = String(status || '').toLowerCase();
+        let badgeColor = '#2563eb';
+        let stageNote = 'Siparişinizin durumu güncellendi.';
+        if (stLow.includes('hazır') || stLow.includes('hazir')) {
+            badgeColor = '#0284c7';
+            stageNote = 'Siparişiniz onaylandı ve uzman ekibimiz tarafından hazırlanıyor.';
+        } else if (stLow.includes('kargo')) {
+            badgeColor = '#7c3aed';
+            stageNote = 'Siparişiniz kargoya verildi. Kargo detaylarını panelinizden takip edebilirsiniz.';
+        } else if (stLow.includes('teslim') || stLow.includes('tamam')) {
+            badgeColor = '#059669';
+            stageNote = 'Siparişiniz teslim edildi. Bizi tercih ettiğiniz için teşekkür ederiz!';
+        } else if (stLow.includes('iptal')) {
+            badgeColor = '#dc2626';
+            stageNote = 'Siparişiniz iptal edilmiştir. Sorularınız için destek ekibimizle iletişime geçebilirsiniz.';
+        }
+
+        const itemsHtml = (Array.isArray(items) ? items : [])
+            .map((it) => {
+                const qty = Number(it.adet || it.quantity || 1);
+                const prc = Number(it.fiyat || it.price || 0);
+                return `<tr>
+                    <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;">${it.ad || it.name || 'Ürün / Paket'}</td>
+                    <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:center;">${qty}</td>
+                    <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:600;">₺${(qty * prc).toLocaleString('tr-TR', { minimumFractionDigits: 2 })}</td>
+                </tr>`;
+            })
+            .join('');
+
+        const instText = Number(paymentInstallment || 1) > 1
+            ? `${paymentInstallment} Taksit${Number(vadeFarki || 0) > 0 ? ` (Vade Farkı: +₺${Number(vadeFarki).toLocaleString('tr-TR', { minimumFractionDigits: 2 })})` : ''}`
+            : 'Tek Çekim / Peşin';
+
+        const htmlContent = `
+            <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;background:#f8fafc;padding:24px;border-radius:12px;">
+                <div style="background:#0f172a;color:#fff;padding:20px 24px;border-radius:10px 10px 0 0;">
+                    <div style="font-size:12px;color:#93c5fd;text-transform:uppercase;letter-spacing:1px;">Kurumsal Tedarikçi • Sipariş Bildirimi</div>
+                    <h2 style="margin:6px 0 0;font-size:20px;">Sipariş #${siparisNo} — ${status}</h2>
+                </div>
+                <div style="background:#ffffff;padding:24px;border-radius:0 0 10px 10px;border:1px solid #e2e8f0;border-top:none;">
+                    <p style="margin:0 0 12px;color:#1e293b;">Sayın <strong>${userName || 'Değerli Müşterimiz'}</strong>,</p>
+                    <p style="margin:0 0 16px;color:#334155;">${stageNote}</p>
+                    <div style="display:inline-block;padding:8px 16px;border-radius:999px;background:${badgeColor};color:#fff;font-weight:700;font-size:13px;margin-bottom:18px;">
+                        Güncel Durum: ${status}
+                    </div>
+                    ${itemsHtml ? `
+                    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px;">
+                        <thead>
+                            <tr style="background:#f1f5f9;text-align:left;">
+                                <th style="padding:8px 10px;">Ürün / Paket</th>
+                                <th style="padding:8px 10px;text-align:center;">Adet</th>
+                                <th style="padding:8px 10px;text-align:right;">Tutar</th>
+                            </tr>
+                        </thead>
+                        <tbody>${itemsHtml}</tbody>
+                    </table>` : ''}
+                    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px 14px;font-size:13px;color:#334155;margin-bottom:18px;">
+                        <div><strong>Ödeme Yöntemi:</strong> ${paymentMethod || '—'} (${instText})</div>
+                        <div style="margin-top:4px;"><strong>Toplam Tutar:</strong> ₺${Number(toplam || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2 })}</div>
+                    </div>
+                    <a href="https://www.tedarikci.org.tr/siparisler.html" style="display:inline-block;padding:11px 22px;background:#4f46e5;color:#fff;text-decoration:none;border-radius:8px;font-weight:700;font-size:13px;">
+                        Siparişimi Takip Et →
+                    </a>
+                    <p style="margin:18px 0 0;font-size:12px;color:#64748b;">Destek için: destek@tedarikci.org.tr • WhatsApp: +90 505 911 27 49</p>
+                </div>
+            </div>
+        `;
+
+        return await this.send({
+            to: userEmail,
+            subject: `Siparişiniz #${siparisNo}: ${status} — Kurumsal Tedarikçi`,
+            htmlContent,
+        });
+    }
 }
 
 module.exports = new EmailService();

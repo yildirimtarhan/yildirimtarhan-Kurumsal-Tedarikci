@@ -139,6 +139,19 @@ class WhatsAppService {
       `Merhaba ${userName || "Müşterimiz"}, #${siparisNo} nolu siparişinize ait faturanız oluşturuldu.\nFatura No: ${faturaNo || "-"}\nTutar: ${tutarStr}\nFaturanız e-posta adresinize de gönderilmiştir.`
     );
   }
+
+  async sendOrderStatusUpdateWhatsApp(phone, userName, { siparisNo, status, toplam, paymentMethod }) {
+    if (!this.isConfigured()) return { success: false, skipped: true };
+    const tpl = process.env.WHATSAPP_TEMPLATE_ORDER_STATUS;
+    const tutarStr = `₺${Number(toplam || 0).toLocaleString("tr-TR", { minimumFractionDigits: 2 })}`;
+    if (tpl) {
+      return this.sendTemplate(phone, tpl, [userName || "Müşterimiz", siparisNo, status || "Güncellendi", tutarStr]);
+    }
+    return this.sendText(
+      phone,
+      `Merhaba ${userName || "Müşterimiz"}, #${siparisNo} nolu siparişinizin durumu güncellendi.\nYeni Durum: ${status}\nÖdeme: ${paymentMethod || "-"}\nTutar: ${tutarStr}\nTakip: https://www.tedarikci.org.tr/siparisler.html`
+    );
+  }
 }
 
 module.exports = new WhatsAppService();
