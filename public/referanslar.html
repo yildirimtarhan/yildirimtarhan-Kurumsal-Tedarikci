@@ -63,19 +63,101 @@
         .sahibi-info span { color: #6b7280; font-size: 14px; }
         .stars { color: #f59e0b; margin-top: 5px; font-size: 14px; }
         
-        /* Partner Logoları */
+        /* Referans & Partner Logoları */
         .partnerler {
-            background: white; padding: 60px 5%; border-radius: 20px; 
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05); text-align: center;
+            background: white; padding: 48px 36px; border-radius: 20px; 
+            box-shadow: 0 4px 24px rgba(15, 23, 42, 0.05); text-align: center;
+            border: 1px solid #f1f5f9;
+        }
+        .partnerler-header {
+            max-width: 680px; margin: 0 auto 32px;
+        }
+        .partnerler-badge {
+            display: inline-block; background: #ecfdf5; color: #059669;
+            font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+            padding: 5px 12px; border-radius: 999px; margin-bottom: 10px;
+        }
+        .partnerler-badge.indigo {
+            background: #eef2ff; color: #4f46e5;
+        }
+        .partnerler-title {
+            font-size: 1.75rem; font-weight: 800; color: #0f172a; margin-bottom: 8px;
+        }
+        .partnerler-subtitle {
+            color: #64748b; font-size: 15px; line-height: 1.5;
+        }
+        .ref-brand-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+            gap: 18px;
+            margin-top: 28px;
         }
         .partner-grid {
-            display: flex; justify-content: center; align-items: center; 
-            gap: 40px; flex-wrap: wrap; margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(152px, 1fr));
+            gap: 14px;
+            margin-top: 28px;
+        }
+        .ref-brand-card,
+        .partner-logo {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 18px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 124px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
         .partner-logo {
-            width: 120px; height: 60px; background: #f3f4f6; 
-            border-radius: 8px; display: flex; align-items: center; justify-content: center;
-            color: #9ca3af; font-weight: 700; font-size: 14px; border: 2px solid #e5e7eb;
+            min-height: 108px;
+            padding: 14px 12px 12px;
+        }
+        .ref-brand-card:hover,
+        .partner-logo:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+            border-color: #cbd5e1;
+        }
+        .ref-logo-wrap {
+            width: 100%;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .partner-logo .ref-logo-wrap {
+            height: 48px;
+        }
+        .ref-logo-wrap img {
+            max-width: 148px;
+            max-height: 56px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 6px;
+            transition: transform 0.2s ease;
+        }
+        .partner-logo .ref-logo-wrap img {
+            max-width: 118px;
+            max-height: 40px;
+        }
+        .ref-brand-card:hover .ref-logo-wrap img,
+        .partner-logo:hover .ref-logo-wrap img {
+            transform: scale(1.04);
+        }
+        .ref-brand-name {
+            margin-top: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            line-height: 1.3;
+        }
+        .partner-logo .ref-brand-name {
+            font-size: 12.5px;
+            margin-top: 8px;
         }
         
         /* Başarı Hikayeleri */
@@ -105,6 +187,12 @@
             .nav-links { display: none; }
             .stats-bar { gap: 30px; }
             .yorumlar-grid { grid-template-columns: 1fr; }
+            .partnerler { padding: 32px 18px; }
+            .partnerler-title { font-size: 1.4rem; }
+            .ref-brand-grid,
+            .partner-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .ref-brand-card { min-height: 112px; padding: 14px 10px 12px; }
+            .ref-logo-wrap img { max-width: 118px; max-height: 46px; }
         }
     </style>
 
@@ -262,45 +350,143 @@
 
 <!-- Referans Markalarımız -->
 <div class="partnerler" style="margin-top: 60px;">
-<h3 style="color: #6b7280; font-size: 18px; margin-bottom: 10px;">Referanslarımız</h3>
-<div class="partner-grid">
-<div class="partner-logo">Rönesans Holding</div>
-<div class="partner-logo">HABAŞ</div>
-<div class="partner-logo">Medipol</div>
-<div class="partner-logo">Bayındır</div>
-<div class="partner-logo">Kolin</div>
-<div class="partner-logo">Arvato</div>
-<div class="partner-logo">Tefal</div>
-<div class="partner-logo">GÜRİŞ</div>
-<div class="partner-logo">EMT</div>
-<div class="partner-logo">Çelik Boru</div>
-<div class="partner-logo">Cesur Ambalaj</div>
+<div class="partnerler-header">
+<span class="partnerler-badge">Kurumsal Müşterilerimiz</span>
+<h3 class="partnerler-title">Referanslarımız</h3>
+<p class="partnerler-subtitle">Türkiye'nin önde gelen holding, sanayi, sağlık ve teknoloji kuruluşları dijital dönüşüm ve tedarik süreçlerinde bizi tercih ediyor.</p>
+</div>
+<div class="ref-brand-grid">
+<div class="ref-brand-card">
+  <div class="ref-logo-wrap"><img src="images/referanslar/ronesans-holding.jpg" alt="Rönesans Holding" loading="lazy"></div>
+  <span class="ref-brand-name">Rönesans Holding</span>
+</div>
+<div class="ref-brand-card">
+  <div class="ref-logo-wrap"><img src="images/referanslar/habas.png" alt="HABAŞ" loading="lazy"></div>
+  <span class="ref-brand-name">HABAŞ</span>
+</div>
+<div class="ref-brand-card">
+  <div class="ref-logo-wrap"><img src="images/referanslar/medipol.png" alt="Medipol" loading="lazy"></div>
+  <span class="ref-brand-name">Medipol</span>
+</div>
+<div class="ref-brand-card">
+  <div class="ref-logo-wrap"><img src="images/referanslar/bayindir.png" alt="Bayındır Sağlık Grubu" loading="lazy"></div>
+  <span class="ref-brand-name">Bayındır Sağlık Grubu</span>
+</div>
+<div class="ref-brand-card">
+  <div class="ref-logo-wrap"><img src="images/referanslar/kolin.jpg" alt="Kolin" loading="lazy"></div>
+  <span class="ref-brand-name">Kolin</span>
+</div>
+<div class="ref-brand-card">
+  <div class="ref-logo-wrap"><img src="images/referanslar/arvato.jpg" alt="Arvato" loading="lazy"></div>
+  <span class="ref-brand-name">Arvato</span>
+</div>
+<div class="ref-brand-card">
+  <div class="ref-logo-wrap"><img src="images/referanslar/tefal.png" alt="Tefal" loading="lazy"></div>
+  <span class="ref-brand-name">Tefal</span>
+</div>
+<div class="ref-brand-card">
+  <div class="ref-logo-wrap"><img src="images/referanslar/guris.jpg" alt="GÜRİŞ Holding" loading="lazy"></div>
+  <span class="ref-brand-name">GÜRİŞ Holding</span>
+</div>
+<div class="ref-brand-card">
+  <div class="ref-logo-wrap"><img src="images/referanslar/emt.png" alt="EMT Electronics" loading="lazy"></div>
+  <span class="ref-brand-name">EMT Electronics</span>
+</div>
+<div class="ref-brand-card">
+  <div class="ref-logo-wrap"><img src="images/referanslar/celik-boru.png" alt="BCS Çelik Boru" loading="lazy"></div>
+  <span class="ref-brand-name">BCS Çelik Boru</span>
+</div>
+<div class="ref-brand-card">
+  <div class="ref-logo-wrap"><img src="images/referanslar/cesur-ambalaj.png" alt="Cesur Ambalaj" loading="lazy"></div>
+  <span class="ref-brand-name">Cesur Ambalaj</span>
+</div>
 </div>
 </div>
 
 <!-- Partnerler -->
-<div class="partnerler" style="margin-top: 60px;">
-<h3 style="color: #6b7280; font-size: 18px; margin-bottom: 10px;">Entegre Pazaryerleri & İş Ortakları</h3>
+<div class="partnerler" style="margin-top: 48px;">
+<div class="partnerler-header">
+<span class="partnerler-badge indigo">Ekosistem &amp; Entegrasyonlar</span>
+<h3 class="partnerler-title">Entegre Pazaryerleri &amp; İş Ortakları</h3>
+<p class="partnerler-subtitle">E-ticaret pazaryerleri, e-dönüşüm kurumları ve global teknoloji altyapılarıyla kesintisiz entegrasyon sağlıyoruz.</p>
+</div>
 <div class="partner-grid">
-<div class="partner-logo">Trendyol</div>
-<div class="partner-logo">Hepsiburada</div>
-<div class="partner-logo">Amazon</div>
-<div class="partner-logo">N11</div>
-<div class="partner-logo">ÇiçekSepeti</div>
-<div class="partner-logo">Pazarama</div>
-<div class="partner-logo">İdefix</div>
-<div class="partner-logo">PTTAVM</div>
-<div class="partner-logo">Taxten</div>
-<div class="partner-logo">Arksigner</div>
-<div class="partner-logo">ElevenLabs</div>
-<div class="partner-logo">GİB</div>
-<div class="partner-logo">e-Devlet</div>
-<div class="partner-logo">Google</div>
-<div class="partner-logo">OpenAI</div>
-<div class="partner-logo">ZOHO</div>
-<div class="partner-logo">Cloudflare</div>
-<div class="partner-logo">Dell</div>
-<div class="partner-logo">HP</div>
+<div class="partner-logo">
+  <div class="ref-logo-wrap"><img src="images/logos/trendyol.png" alt="Trendyol" loading="lazy"></div>
+  <span class="ref-brand-name">Trendyol</span>
+</div>
+<div class="partner-logo">
+  <div class="ref-logo-wrap"><img src="images/logos/hepsiburada.png.png" alt="Hepsiburada" loading="lazy"></div>
+  <span class="ref-brand-name">Hepsiburada</span>
+</div>
+<div class="partner-logo">
+  <div class="ref-logo-wrap"><img src="images/logos/amazon.svg" alt="Amazon" loading="lazy"></div>
+  <span class="ref-brand-name">Amazon</span>
+</div>
+<div class="partner-logo">
+  <div class="ref-logo-wrap"><img src="images/logos/n11.png" alt="N11" loading="lazy"></div>
+  <span class="ref-brand-name">N11</span>
+</div>
+<div class="partner-logo">
+  <div class="ref-logo-wrap"><img src="images/logos/ciceksepeti.png" alt="ÇiçekSepeti" loading="lazy"></div>
+  <span class="ref-brand-name">ÇiçekSepeti</span>
+</div>
+<div class="partner-logo">
+  <div class="ref-logo-wrap"><img src="images/logos/pazarama.jpg" alt="Pazarama" loading="lazy"></div>
+  <span class="ref-brand-name">Pazarama</span>
+</div>
+<div class="partner-logo">
+  <div class="ref-logo-wrap"><img src="images/logos/idefix.png" alt="İdefix" loading="lazy"></div>
+  <span class="ref-brand-name">İdefix</span>
+</div>
+<div class="partner-logo">
+  <div class="ref-logo-wrap"><img src="images/logos/pttavm.png" alt="PTTAVM" loading="lazy"></div>
+  <span class="ref-brand-name">PTTAVM</span>
+</div>
+<div class="partner-logo">
+  <div class="ref-logo-wrap"><img src="images/partners/taxten.svg" alt="Taxten" loading="lazy"></div>
+  <span class="ref-brand-name">Taxten</span>
+</div>
+<div class="partner-logo">
+  <div class="ref-logo-wrap"><img src="images/partners/arksigner.png" alt="Arksigner" loading="lazy"></div>
+  <span class="ref-brand-name">Arksigner</span>
+</div>
+<div class="partner-logo">
+  <div class="ref-logo-wrap"><img src="images/partners/elevenlabs.svg" alt="ElevenLabs" loading="lazy"></div>
+  <span class="ref-brand-name">ElevenLabs</span>
+</div>
+<div class="partner-logo">
+  <div class="ref-logo-wrap"><img src="images/partners/gib.svg" alt="GİB" loading="lazy"></div>
+  <span class="ref-brand-name">GİB</span>
+</div>
+<div class="partner-logo">
+  <div class="ref-logo-wrap"><img src="images/partners/edevlet.png" alt="e-Devlet" loading="lazy"></div>
+  <span class="ref-brand-name">e-Devlet</span>
+</div>
+<div class="partner-logo">
+  <div class="ref-logo-wrap"><img src="images/partners/google.svg" alt="Google" loading="lazy"></div>
+  <span class="ref-brand-name">Google</span>
+</div>
+<div class="partner-logo">
+  <div class="ref-logo-wrap"><img src="images/partners/openai.svg" alt="OpenAI" loading="lazy"></div>
+  <span class="ref-brand-name">OpenAI</span>
+</div>
+<div class="partner-logo">
+  <div class="ref-logo-wrap"><img src="images/partners/zoho.svg" alt="ZOHO" loading="lazy"></div>
+  <span class="ref-brand-name">ZOHO</span>
+</div>
+<div class="partner-logo">
+  <div class="ref-logo-wrap"><img src="images/partners/cloudflare.svg" alt="Cloudflare" loading="lazy"></div>
+  <span class="ref-brand-name">Cloudflare</span>
+</div>
+<div class="partner-logo">
+  <div class="ref-logo-wrap"><img src="images/partners/dell.svg" alt="Dell" loading="lazy"></div>
+  <span class="ref-brand-name">Dell</span>
+</div>
+<div class="partner-logo">
+  <div class="ref-logo-wrap"><img src="images/partners/hp.svg" alt="HP" loading="lazy"></div>
+  <span class="ref-brand-name">HP</span>
+</div>
 </div>
 </div>
 </div>

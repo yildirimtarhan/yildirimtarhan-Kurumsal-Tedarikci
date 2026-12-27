@@ -93,8 +93,6 @@ router.post("/register", async (req, res) => {
       // Eski alanlar (geriye uyumluluk)
       city,
       district,
-      faturaAdresi: eskiFaturaAdresi,
-      teslimatAdresi: eskiTeslimatAdresi,
       legalAcceptance,
     } = req.body;
 
@@ -105,8 +103,17 @@ router.post("/register", async (req, res) => {
       });
     }
 
-    // Email kontrol
-    const existing = await User.findOne({ email });
+    const normalizedEmail = String(email || "").trim().toLowerCase();
+    if (!normalizedEmail) {
+      return res.status(400).json({
+        success: false,
+        message: "Geçerli bir e-posta adresi giriniz.",
+      });
+    }
+
+    // Email kontrol (büyük/küçük harf duyarsız)
+    const escapedEmail = normalizedEmail.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const existing = await User.findOne({ email: new RegExp(`^${escapedEmail}$`, "i") });
     if (existing) {
       return res.status(400).json({ 
         success: false, 
@@ -117,27 +124,54 @@ router.post("/register", async (req, res) => {
     // Şifre hash
     const hashed = await bcrypt.hash(password, 10);
 
-    // ✅ YENİ: Fatura adresi objesi
-    const yeniFaturaAdresi = faturaAdresi || {
-      baslik: "Fatura Adresi",
-      sehir: city || "İstanbul",
-      ilce: district || "",
-      postaKodu: "",
-      acikAdres: eskiFaturaAdresi || "",
-      vergiDairesi: vergiDairesi || "",
-      vergiNo: vergiNo || ""
+    const extractAddressText = (val) => {
+      if (typeof val === "string") return val.trim();
+      if (val && typeof val === "object") {
+        return String(val.acikAdres || val.adres || "").trim();
+      }
+      return "";
     };
 
-    // ✅ YENİ: Teslimat adresi objesi
-    const yeniTeslimatAdresi = teslimatAdresi || {
-      baslik: "Teslimat Adresi",
-      adSoyad: ad,
-      telefon: telefon || "",
-      sehir: city || "İstanbul",
-      ilce: district || "",
-      postaKodu: "",
-      acikAdres: eskiTeslimatAdresi || eskiFaturaAdresi || ""
+    // ✅ YENİ: Fatura adresi objesi (obje veya string payload desteği)
+    const faturaObj = faturaAdresi && typeof faturaAdresi === "object" ? faturaAdresi : null;
+    const yeniFaturaAdresi = {
+      baslik: String(faturaObj?.baslik || "Fatura Adresi").trim(),
+      sehir: String(faturaObj?.sehir || city || "İstanbul").trim(),
+      ilce: String(faturaObj?.ilce || district || "").trim(),
+      mahalle: String(faturaObj?.mahalle || "").trim(),
+      sokak: String(faturaObj?.sokak || "").trim(),
+      postaKodu: String(faturaObj?.postaKodu || "").trim(),
+      acikAdres: extractAddressText(faturaAdresi),
+      vergiDairesi: String(faturaObj?.vergiDairesi || vergiDairesi || "").trim(),
+      vergiNo: String(faturaObj?.vergiNo || vergiNo || "").trim(),
     };
+
+    // ✅ YENİ: Teslimat adresi objesi (null ise fatura adresinden güvenli string klonu)
+    const teslimatObj = teslimatAdresi && typeof teslimatAdresi === "object" ? teslimatAdresi : null;
+    const teslimatText = extractAddressText(teslimatAdresi);
+    const yeniTeslimatAdresi = teslimatObj
+      ? {
+          baslik: String(teslimatObj.baslik || "Teslimat Adresi").trim(),
+          adSoyad: String(teslimatObj.adSoyad || ad || "").trim(),
+          telefon: String(teslimatObj.telefon || telefon || "").trim(),
+          sehir: String(teslimatObj.sehir || yeniFaturaAdresi.sehir || "İstanbul").trim(),
+          ilce: String(teslimatObj.ilce || yeniFaturaAdresi.ilce || "").trim(),
+          mahalle: String(teslimatObj.mahalle || "").trim(),
+          sokak: String(teslimatObj.sokak || "").trim(),
+          postaKodu: String(teslimatObj.postaKodu || "").trim(),
+          acikAdres: teslimatText || yeniFaturaAdresi.acikAdres,
+        }
+      : {
+          baslik: yeniFaturaAdresi.baslik || "Teslimat Adresi",
+          adSoyad: String(ad || "").trim(),
+          telefon: String(telefon || "").trim(),
+          sehir: yeniFaturaAdresi.sehir || "İstanbul",
+          ilce: yeniFaturaAdresi.ilce || "",
+          mahalle: yeniFaturaAdresi.mahalle || "",
+          sokak: yeniFaturaAdresi.sokak || "",
+          postaKodu: yeniFaturaAdresi.postaKodu || "",
+          acikAdres: teslimatText || yeniFaturaAdresi.acikAdres,
+        };
 
     // Adres dizisi - AddressSchema formatında
     const addresses = [];
@@ -167,7 +201,7 @@ router.post("/register", async (req, res) => {
       mahalle: yeniTeslimatAdresi.mahalle || "",
       sokak: yeniTeslimatAdresi.sokak || "",
       postaKodu: yeniTeslimatAdresi.postaKodu || "",
-      acikAdres: (yeniTeslimatAdresi.acikAdres || yeniFaturaAdresi.acikAdres) || "",
+      acikAdres: yeniTeslimatAdresi.acikAdres || yeniFaturaAdresi.acikAdres || "",
       tip: 'teslimat',
       varsayilan: true // Hem fatura hem teslimat için varsayılan birer tane olsun
     });
@@ -175,7 +209,7 @@ router.post("/register", async (req, res) => {
     // ✅ Kullanıcı oluştur - adresler tekil objeler + adres dizisi
     const newUser = await User.create({
       ad,
-      email,
+      email: normalizedEmail,
       password: hashed,
       telefon: telefon || "",
       tcNo: tcNo || "",
