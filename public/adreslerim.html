@@ -6,7 +6,7 @@
     <title>Adreslerim - Kurumsal Tedarikçi</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css?v=2">
-    <link rel="stylesheet" href="css/mobile.css?v=5">
+    <link rel="stylesheet" href="css/mobile.css?v=6">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         
@@ -197,11 +197,11 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.5);
-            z-index: 2000;
+            background: rgba(0,0,0,0.55);
+            z-index: 2500;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: calc(70px + env(safe-area-inset-top, 0px)) 16px calc(78px + env(safe-area-inset-bottom, 0px));
         }
 
         .modal.active {
@@ -211,11 +211,12 @@
         .modal-content {
             background: white;
             border-radius: 20px;
-            padding: 30px;
+            padding: 24px 20px;
             width: 100%;
             max-width: 500px;
-            max-height: 90vh;
+            max-height: 100%;
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         .modal-header {
@@ -516,7 +517,7 @@
     </div>
 
     <script src="js/api-config.js"></script>
-    <script src="js/turkiye-adresler.js"></script>
+    <script src="js/turkiye-adresler.js?v=20261227"></script>
     <script>
         const API_URL = window.KT_API_URL;
         window.ADRES_API_BASE = String(API_URL || '').replace(/\/api\/?$/, '') || window.location.origin;
@@ -541,13 +542,36 @@
             }
         }
 
-        function adreslerimIlDegisti(ilAdi) {
+        function selectOptionNormalized(selectEl, targetVal) {
+            if (!selectEl || !targetVal) {
+                if (selectEl) selectEl.value = '';
+                return '';
+            }
+            const norm = typeof normalizeTrAdresKey === 'function'
+                ? normalizeTrAdresKey
+                : (s) => String(s || '').trim().toLowerCase();
+            const wanted = norm(targetVal);
+            for (let i = 0; i < selectEl.options.length; i++) {
+                if (norm(selectEl.options[i].value) === wanted) {
+                    selectEl.value = selectEl.options[i].value;
+                    return selectEl.value;
+                }
+            }
+            selectEl.value = targetVal;
+            return selectEl.value;
+        }
+
+        async function adreslerimIlDegisti(ilAdi) {
             const districtSelect = document.getElementById('district');
             if (!districtSelect) return;
             districtSelect.innerHTML = ilAdi ? '<option value="">İlçe Seçiniz</option>' : '<option value="">Önce İl Seçiniz</option>';
             districtSelect.disabled = !ilAdi;
-            const ilceler = (typeof getIlceler === 'function' ? getIlceler(ilAdi) : (TURKIYE_ADRESLER && TURKIYE_ADRESLER[ilAdi]) ? [...TURKIYE_ADRESLER[ilAdi]].sort() : []);
-            if (ilAdi && ilceler.length) {
+            if (!ilAdi) return;
+            let ilceler = (typeof getIlceler === 'function' ? getIlceler(ilAdi) : []);
+            if (!ilceler.length && typeof getIlcelerAsync === 'function') {
+                ilceler = await getIlcelerAsync(ilAdi);
+            }
+            if (ilceler && ilceler.length) {
                 ilceler.forEach(ilce => {
                     const opt = document.createElement('option');
                     opt.value = ilce;
@@ -674,9 +698,9 @@
                 .join('');
         }
 
-        function openModal(id = null) {
+        async function openModal(id = null) {
             document.getElementById('addressModal').classList.add('active');
-            initAdreslerimDropdowns();
+            await initAdreslerimDropdowns();
             document.getElementById('modalTitle').textContent = id
                 ? 'Adresi Düzenle'
                 : 'Yeni Adres Ekle';
@@ -688,9 +712,9 @@
                 document.getElementById('addressTitle').value = addr.title;
                 document.getElementById('fullName').value = addr.fullName;
                 document.getElementById('phone').value = addr.phone;
-                document.getElementById('city').value = addr.city || '';
-                adreslerimIlDegisti(addr.city || '');
-                document.getElementById('district').value = addr.district || '';
+                const matchedCity = selectOptionNormalized(document.getElementById('city'), addr.city || '');
+                await adreslerimIlDegisti(matchedCity || addr.city || '');
+                selectOptionNormalized(document.getElementById('district'), addr.district || '');
                 document.getElementById('mahalle').value = addr.mahalle || '';
                 document.getElementById('sokak').value = addr.sokak || '';
                 document.getElementById('fullAddress').value = addr.address || '';

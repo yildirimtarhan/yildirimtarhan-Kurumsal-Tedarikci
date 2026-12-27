@@ -174,38 +174,77 @@ const TURKIYE_SOKAKLAR = {
 // ==========================================
 
 /**
- * Tüm illeri döndürür (alfabetik sıralı)
+ * Türkçe / ASCII uyumlu normalize anahtar (Balikesir <-> Balıkesir, Istanbul <-> İstanbul)
  */
-function getIller() {
-  return Object.keys(TURKIYE_ADRESLER).sort();
+function normalizeTrAdresKey(str) {
+  return String(str || '')
+    .trim()
+    .replace(/İ/g, 'i')
+    .replace(/I/g, 'i')
+    .replace(/ı/g, 'i')
+    .toLowerCase()
+    .replace(/ğ/g, 'g')
+    .replace(/ü/g, 'u')
+    .replace(/ş/g, 's')
+    .replace(/ö/g, 'o')
+    .replace(/ç/g, 'c')
+    .replace(/\s+/g, ' ');
+}
+
+function findIlKey(ilAdi, sourceObj) {
+  const obj = sourceObj || TURKIYE_ADRESLER;
+  if (!ilAdi || !obj) return null;
+  if (obj[ilAdi]) return ilAdi;
+  const target = normalizeTrAdresKey(ilAdi);
+  const keys = Object.keys(obj);
+  for (let i = 0; i < keys.length; i++) {
+    if (normalizeTrAdresKey(keys[i]) === target) return keys[i];
+  }
+  return null;
 }
 
 /**
- * Seçilen ilin ilçelerini döndürür (alfabetik sıralı)
+ * Tüm illeri döndürür (alfabetik sıralı)
+ */
+function getIller() {
+  return Object.keys(TURKIYE_ADRESLER).sort((a, b) => a.localeCompare(b, 'tr'));
+}
+
+/**
+ * Seçilen ilin ilçelerini döndürür (alfabetik sıralı, Türkçe/ASCII uyumlu)
  */
 function getIlceler(ilAdi) {
-  if (!ilAdi || !TURKIYE_ADRESLER[ilAdi]) return [];
-  return [...TURKIYE_ADRESLER[ilAdi]].sort();
+  const key = findIlKey(ilAdi, TURKIYE_ADRESLER);
+  if (!key) return [];
+  return [...TURKIYE_ADRESLER[key]].sort((a, b) => a.localeCompare(b, 'tr'));
 }
 
 /**
  * Seçilen il ve ilçeye göre mahalleleri döndürür (alfabetik sıralı)
  */
 function getMahalleler(ilAdi, ilceAdi) {
-  if (!ilAdi || !ilceAdi) return [];
-  const ilData = typeof TURKIYE_MAHALLELER !== 'undefined' ? TURKIYE_MAHALLELER[ilAdi] : null;
-  if (!ilData || !ilData[ilceAdi]) return [];
-  return [...ilData[ilceAdi]].sort();
+  if (!ilAdi || !ilceAdi || typeof TURKIYE_MAHALLELER === 'undefined') return [];
+  const ilKey = findIlKey(ilAdi, TURKIYE_MAHALLELER);
+  if (!ilKey) return [];
+  const ilData = TURKIYE_MAHALLELER[ilKey];
+  const ilceKey = findIlKey(ilceAdi, ilData);
+  if (!ilceKey) return [];
+  return [...ilData[ilceKey]].sort((a, b) => a.localeCompare(b, 'tr'));
 }
 
 /**
  * Seçilen il, ilçe ve mahalleye göre sokak/cadde listesini döndürür (alfabetik sıralı)
  */
 function getSokaklar(ilAdi, ilceAdi, mahalleAdi) {
-  if (!ilAdi || !ilceAdi || !mahalleAdi) return [];
-  const ilData = typeof TURKIYE_SOKAKLAR !== 'undefined' ? TURKIYE_SOKAKLAR[ilAdi] : null;
-  if (!ilData || !ilData[ilceAdi] || !ilData[ilceAdi][mahalleAdi]) return [];
-  return [...ilData[ilceAdi][mahalleAdi]].sort();
+  if (!ilAdi || !ilceAdi || !mahalleAdi || typeof TURKIYE_SOKAKLAR === 'undefined') return [];
+  const ilKey = findIlKey(ilAdi, TURKIYE_SOKAKLAR);
+  if (!ilKey) return [];
+  const ilData = TURKIYE_SOKAKLAR[ilKey];
+  const ilceKey = findIlKey(ilceAdi, ilData);
+  if (!ilceKey) return [];
+  const mahKey = findIlKey(mahalleAdi, ilData[ilceKey]);
+  if (!mahKey) return [];
+  return [...ilData[ilceKey][mahKey]].sort((a, b) => a.localeCompare(b, 'tr'));
 }
 
 /**
