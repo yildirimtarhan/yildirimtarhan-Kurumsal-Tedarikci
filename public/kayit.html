@@ -1,13 +1,13 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kurumsal Kayıt - Tedarikci.org.tr</title>
+    <title>Kurumsal KayÄ±t - Tedarikci.org.tr</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css?v=2">
-    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/mobile.css?v=4">
     <script src="js/turkiye-adresler.js"></script>
     <style>
         * {
@@ -273,7 +273,7 @@
             gap: 10px;
         }
         
-        /* YENİ: Adres Bölümü Stilleri */
+        /* YENÄ°: Adres BÃ¶lÃ¼mÃ¼ Stilleri */
         .address-section {
             background: #f8fafc;
             border: 2px solid #e2e8f0;
@@ -440,11 +440,11 @@
     </style>
 
     <!-- SEO & Social Meta Tags -->
-    <meta name="keywords" content="e-fatura, e-imza, mali mühür, e-defter, kep, e-dönüşüm, kurumsal tedarikçi">
-    <meta name="author" content="Kurumsal Tedarikçi">
+    <meta name="keywords" content="e-fatura, e-imza, mali mÃ¼hÃ¼r, e-defter, kep, e-dÃ¶nÃ¼ÅŸÃ¼m, kurumsal tedarikÃ§i">
+    <meta name="author" content="Kurumsal TedarikÃ§i">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Kurumsal Tedarikçi - Dijital Dönüşümde Güvenilir Çözüm Ortağınız">
-    <meta property="og:description" content="E-Fatura, E-İmza, Mali Mühür ve kurumsal IT çözümleriyle işletmenizi geleceğe taşıyoruz.">
+    <meta property="og:title" content="Kurumsal TedarikÃ§i - Dijital DÃ¶nÃ¼ÅŸÃ¼mde GÃ¼venilir Ã‡Ã¶zÃ¼m OrtaÄŸÄ±nÄ±z">
+    <meta property="og:description" content="E-Fatura, E-Ä°mza, Mali MÃ¼hÃ¼r ve kurumsal IT Ã§Ã¶zÃ¼mleriyle iÅŸletmenizi geleceÄŸe taÅŸÄ±yoruz.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.tedarikci.org.tr">
     <meta property="og:image" content="https://www.tedarikci.org.tr/kurumsal-tedarikci-logo.jpeg">
@@ -456,42 +456,42 @@
 <body>
 
 <nav class="navbar">
-<a class="logo" href="index.html">Kurumsal<span>Tedarikçi</span></a>
-<button aria-label="Menüyü Aç" class="mobile-menu-btn" onclick="toggleMenu()">
+<a class="logo" href="index.html">Kurumsal<span>TedarikÃ§i</span></a>
+<button aria-label="MenÃ¼yÃ¼ AÃ§" class="mobile-menu-btn" onclick="toggleMenu()">
 <i class="fas fa-bars" id="menuIcon"></i>
 </button>
 <ul class="nav-links" id="navLinks">
-<button aria-label="Menüyü Kapat" class="close-menu" onclick="toggleMenu()">
+<button aria-label="MenÃ¼yÃ¼ Kapat" class="close-menu" onclick="toggleMenu()">
 <i class="fas fa-times"></i>
 </button>
 <li><a href="index.html">Anasayfa</a></li>
 <li><a href="hizmetler.html">Hizmetler</a></li>
 <li><a href="paketler.html">Paketler</a></li>
 <li class="nav-item-dropdown" id="urunlerNavItem">
-<a href="urunler.html" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('urunlerDropdown'); return false;">Ürünler <i class="fas fa-chevron-down"></i></a>
+<a href="urunler.html" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('urunlerDropdown'); return false;">ÃœrÃ¼nler <i class="fas fa-chevron-down"></i></a>
 <div class="nav-dropdown-menu" id="urunlerDropdown">
-  <!-- JS tarafından dinamik olarak doldurulacak -->
-  <a href="urunler.html?kategori=e-imza"><i class="fas fa-pen-fancy"></i> Elektronik İmza (E-İmza)</a>
+  <!-- JS tarafÄ±ndan dinamik olarak doldurulacak -->
+  <a href="urunler.html?kategori=e-imza"><i class="fas fa-pen-fancy"></i> Elektronik Ä°mza (E-Ä°mza)</a>
   <a href="urunler.html?kategori=e-fatura"><i class="fas fa-file-invoice"></i> E-Fatura</a>
-  <a href="urunler.html"><i class="fas fa-th-list"></i> Tümünü göster</a>
+  <a href="urunler.html"><i class="fas fa-th-list"></i> TÃ¼mÃ¼nÃ¼ gÃ¶ster</a>
 </div>
 </li>
 <li class="nav-item-dropdown">
 <a href="#" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('kurumsalDropdown'); return false;">Kurumsal <i class="fas fa-chevron-down"></i></a>
 <div class="nav-dropdown-menu" id="kurumsalDropdown">
 <a href="referanslar.html"><i class="fas fa-handshake"></i> Referanslar</a>
-<a href="bayilik-basvuru.html"><i class="fas fa-file-signature"></i> Bayilik Başvurusu</a>
-<a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi Girişi</a>
-<a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> İletişim</a>
+<a href="bayilik-basvuru.html"><i class="fas fa-file-signature"></i> Bayilik BaÅŸvurusu</a>
+<a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi GiriÅŸi</a>
+<a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> Ä°letiÅŸim</a>
 </div>
 </li>
 
 <li><a href="teklif.html" style="color: #f59e0b; font-weight: 700;">Teklif Al</a></li>
 </ul>
 <div class="nav-right" id="navUserArea">
-  <!-- JS burayı dolduracak -->
-  <a class="login-btn" href="giris.html">Giriş Yap</a>
-  <a class="register-btn" href="kayit.html">Kayıt Ol</a>
+  <!-- JS burayÄ± dolduracak -->
+  <a class="login-btn" href="giris.html">GiriÅŸ Yap</a>
+  <a class="register-btn" href="kayit.html">KayÄ±t Ol</a>
   <a class="cart-btn" href="odeme.html">
     <i class="fas fa-shopping-cart"></i>
     <span class="cart-count" id="cart-count">0</span>
@@ -499,12 +499,12 @@
 </div>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="Menüyü Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a href="urunler.html">Ürünler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a href="bayilik-basvuru.html">Bayilik Başvurusu</a></li><li><a href="bayi-giris.html">Bayi Girişi</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div></div>
+<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="MenÃ¼yÃ¼ Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a href="urunler.html">ÃœrÃ¼nler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a href="bayilik-basvuru.html">Bayilik BaÅŸvurusu</a></li><li><a href="bayi-giris.html">Bayi GiriÅŸi</a></li><li><a href="iletisim.html">Ä°letiÅŸim</a></li></ul></div></div>
 
     <div class="container" style="margin: 0 auto;">
         <div class="header">
-            <h1>🚀 Kurumsal Tedarikçi'ye Katılın</h1>
-            <p>Dijital dönüşümde güvenilir çözüm ortağınız</p>
+            <h1>ğŸš€ Kurumsal TedarikÃ§i'ye KatÄ±lÄ±n</h1>
+            <p>Dijital dÃ¶nÃ¼ÅŸÃ¼mde gÃ¼venilir Ã§Ã¶zÃ¼m ortaÄŸÄ±nÄ±z</p>
         </div>
         
         <div class="form-container">
@@ -513,27 +513,27 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
                 <p>
-                    <strong>Bireysel Üyelik:</strong> E-fatura, e-imza ve dijital hizmetler<br>
-                    <strong>Kurumsal Üyelik:</strong> Mali mühür, e-defter, kurumsal çözümler ve özel fiyatlandırma
+                    <strong>Bireysel Ãœyelik:</strong> E-fatura, e-imza ve dijital hizmetler<br>
+                    <strong>Kurumsal Ãœyelik:</strong> Mali mÃ¼hÃ¼r, e-defter, kurumsal Ã§Ã¶zÃ¼mler ve Ã¶zel fiyatlandÄ±rma
                 </p>
             </div>
 
             
             <div class="tabs">
-                <button type="button" class="tab active" onclick="switchTab('bireysel')">👤 Bireysel Üyelik</button>
-                <button type="button" class="tab" onclick="switchTab('kurumsal')">🏢 Kurumsal Üyelik</button>
+                <button type="button" class="tab active" onclick="switchTab('bireysel')">ğŸ‘¤ Bireysel Ãœyelik</button>
+                <button type="button" class="tab" onclick="switchTab('kurumsal')">ğŸ¢ Kurumsal Ãœyelik</button>
             </div>
             
             <form id="registerForm">
                 <input type="hidden" id="uyelikTipi" value="bireysel">
                 
-                <!-- Kişisel Bilgiler -->
-                <div class="section-title"><i class="fas fa-user"></i> Kişisel Bilgiler</div>
+                <!-- KiÅŸisel Bilgiler -->
+                <div class="section-title"><i class="fas fa-user"></i> KiÅŸisel Bilgiler</div>
                 
                 <div class="form-grid">
                     <div class="form-group">
                         <label>Ad Soyad <span class="required">*</span></label>
-                        <input type="text" id="ad" required placeholder="Adınız ve soyadınız">
+                        <input type="text" id="ad" required placeholder="AdÄ±nÄ±z ve soyadÄ±nÄ±z">
                     </div>
                     
                     <div class="form-group">
@@ -547,70 +547,70 @@
                     </div>
                     
                     <div class="form-group">
-                        <label>Telefon Numarası <span class="required">*</span></label>
+                        <label>Telefon NumarasÄ± <span class="required">*</span></label>
                         <input type="tel" id="telefon" required placeholder="0555 123 4567">
                     </div>
                 </div>
                 
-                <!-- Kurumsal Bilgiler (Sadece Kurumsal için) -->
+                <!-- Kurumsal Bilgiler (Sadece Kurumsal iÃ§in) -->
                 <div id="kurumsalFields" class="hidden">
                     <div class="section-title"><i class="fas fa-building"></i> Kurumsal Bilgiler</div>
                     
                     <div class="form-grid">
                         <div class="form-group full-width">
-                            <label>Firma / Şirket Adı <span class="required">*</span></label>
-                            <input type="text" id="firma" placeholder="Şirket Unvanı A.Ş.">
+                            <label>Firma / Åirket AdÄ± <span class="required">*</span></label>
+                            <input type="text" id="firma" placeholder="Åirket UnvanÄ± A.Å.">
                         </div>
                         
                         <div class="form-group">
-                            <label>Vergi Numarası <span class="required">*</span></label>
+                            <label>Vergi NumarasÄ± <span class="required">*</span></label>
                             <input type="text" id="vergiNo" maxlength="10" placeholder="1234567890">
                         </div>
                         
                         <div class="form-group">
                             <label>Vergi Dairesi <span class="required">*</span></label>
-                            <input type="text" id="vergiDairesi" placeholder="İstanbul Vergi Dairesi">
+                            <input type="text" id="vergiDairesi" placeholder="Ä°stanbul Vergi Dairesi">
                         </div>
                     </div>
                 </div>
                 
-                <!-- YENİ: Fatura Adresi Bölümü -->
+                <!-- YENÄ°: Fatura Adresi BÃ¶lÃ¼mÃ¼ -->
                 <div class="section-title"><i class="fas fa-file-invoice"></i> Fatura Adresi</div>
                 
                 <div class="address-section">
-                    <!-- Kurumsal/Bireysel Bilgi Mesajı -->
+                    <!-- Kurumsal/Bireysel Bilgi MesajÄ± -->
                     <div id="faturaBilgiMesaji" class="bireysel-fatura-info">
-                        <i class="fas fa-info-circle"></i> Bireysel üyelikte fatura Ad Soyad ve TC Kimlik No bilgilerinize düzenlenecektir.
+                        <i class="fas fa-info-circle"></i> Bireysel Ã¼yelikte fatura Ad Soyad ve TC Kimlik No bilgilerinize dÃ¼zenlenecektir.
                     </div>
                     
                     <div class="form-grid">
                         <div class="form-group">
-                            <label>Adres Başlığı <span class="required">*</span></label>
-                            <input type="text" id="faturaAdresBaslik" required placeholder="Örn: Ev Adresi, İşyeri">
+                            <label>Adres BaÅŸlÄ±ÄŸÄ± <span class="required">*</span></label>
+                            <input type="text" id="faturaAdresBaslik" required placeholder="Ã–rn: Ev Adresi, Ä°ÅŸyeri">
                         </div>
                         
                         <div class="form-group">
-                            <label>Şehir <span class="required">*</span></label>
+                            <label>Åehir <span class="required">*</span></label>
                             <select id="faturaSehir" required onchange="faturaIlDegisti(this.value)">
-    <option value="">İl Seçiniz</option>
+    <option value="">Ä°l SeÃ§iniz</option>
 </select>
                         </div>
                         
                         <div class="form-group">
-    <label>İlçe <span class="required">*</span></label>
+    <label>Ä°lÃ§e <span class="required">*</span></label>
     <select id="faturaIlce" required disabled onchange="generateAdresSuggestions('fatura')">
-        <option value="">Önce İl Seçiniz</option>
+        <option value="">Ã–nce Ä°l SeÃ§iniz</option>
     </select>
 </div>
                         
                         <div class="form-group">
                             <label>Mahalle <span class="required">*</span></label>
-                            <input type="text" id="faturaMahalle" list="faturaMahalleList" required placeholder="Mahalle adı veya listeden seçin" onfocus="generateAdresSuggestions('fatura')">
+                            <input type="text" id="faturaMahalle" list="faturaMahalleList" required placeholder="Mahalle adÄ± veya listeden seÃ§in" onfocus="generateAdresSuggestions('fatura')">
                             <datalist id="faturaMahalleList"></datalist>
                         </div>
                         <div class="form-group">
                             <label>Sokak</label>
-                            <input type="text" id="faturaSokak" list="faturaSokakList" placeholder="Sokak, cadde adı veya listeden seçin" onfocus="generateAdresSuggestions('fatura', 'sokak')">
+                            <input type="text" id="faturaSokak" list="faturaSokakList" placeholder="Sokak, cadde adÄ± veya listeden seÃ§in" onfocus="generateAdresSuggestions('fatura', 'sokak')">
                             <datalist id="faturaSokakList"></datalist>
                         </div>
                         <div class="form-group">
@@ -618,50 +618,50 @@
                             <input type="text" id="faturaPostaKodu" required maxlength="5" placeholder="34000">
                         </div>
                         <div class="form-group full-width">
-                            <label>Açık Adres (Bina No, Daire No) <span class="required">*</span></label>
+                            <label>AÃ§Ä±k Adres (Bina No, Daire No) <span class="required">*</span></label>
                             <input type="text" id="faturaAdres" required placeholder="Bina No, Daire No, Kat...">
                         </div>
                     </div>
                 </div>
                 
-                <!-- YENİ: Teslimat Adresi Bölümü -->
+                <!-- YENÄ°: Teslimat Adresi BÃ¶lÃ¼mÃ¼ -->
                 <div class="section-title"><i class="fas fa-shipping-fast"></i> Teslimat Adresi</div>
                 
                 <div class="address-section">
                     <div class="same-address-check">
                         <input type="checkbox" id="sameAddress" onchange="toggleTeslimatAdresi()">
-                        <label for="sameAddress">Teslimat adresim fatura adresim ile aynı</label>
+                        <label for="sameAddress">Teslimat adresim fatura adresim ile aynÄ±</label>
                     </div>
                     
                     <div id="teslimatAdresiAlani">
                         <div class="form-grid">
                             <div class="form-group">
-                                <label>Adres Başlığı <span class="required">*</span></label>
-                                <input type="text" id="teslimatAdresBaslik" placeholder="Örn: Ev, İşyeri">
+                                <label>Adres BaÅŸlÄ±ÄŸÄ± <span class="required">*</span></label>
+                                <input type="text" id="teslimatAdresBaslik" placeholder="Ã–rn: Ev, Ä°ÅŸyeri">
                             </div>
                             
                             <div class="form-group">
-                                <label>Şehir <span class="required">*</span></label>
+                                <label>Åehir <span class="required">*</span></label>
                                 <select id="teslimatSehir" onchange="teslimatIlDegisti(this.value)">
-    <option value="">İl Seçiniz</option>
+    <option value="">Ä°l SeÃ§iniz</option>
 </select>
                             </div>
                             
                             <div class="form-group">
-    <label>İlçe <span class="required">*</span></label>
+    <label>Ä°lÃ§e <span class="required">*</span></label>
     <select id="teslimatIlce" disabled onchange="generateAdresSuggestions('teslimat')">
-        <option value="">Önce İl Seçiniz</option>
+        <option value="">Ã–nce Ä°l SeÃ§iniz</option>
     </select>
 </div>
                             
                             <div class="form-group">
                                 <label>Mahalle <span class="required">*</span></label>
-                                <input type="text" id="teslimatMahalle" list="teslimatMahalleList" placeholder="Mahalle adı veya listeden seçin" onfocus="generateAdresSuggestions('teslimat')">
+                                <input type="text" id="teslimatMahalle" list="teslimatMahalleList" placeholder="Mahalle adÄ± veya listeden seÃ§in" onfocus="generateAdresSuggestions('teslimat')">
                                 <datalist id="teslimatMahalleList"></datalist>
                             </div>
                             <div class="form-group">
                                 <label>Sokak</label>
-                                <input type="text" id="teslimatSokak" list="teslimatSokakList" placeholder="Sokak, cadde adı veya listeden seçin" onfocus="generateAdresSuggestions('teslimat', 'sokak')">
+                                <input type="text" id="teslimatSokak" list="teslimatSokakList" placeholder="Sokak, cadde adÄ± veya listeden seÃ§in" onfocus="generateAdresSuggestions('teslimat', 'sokak')">
                                 <datalist id="teslimatSokakList"></datalist>
                             </div>
                             <div class="form-group">
@@ -669,59 +669,59 @@
                                 <input type="text" id="teslimatPostaKodu" maxlength="5" placeholder="34000">
                             </div>
                             <div class="form-group full-width">
-                                <label>Açık Adres (Bina No, Daire No) <span class="required">*</span></label>
+                                <label>AÃ§Ä±k Adres (Bina No, Daire No) <span class="required">*</span></label>
                                 <input type="text" id="teslimatAdres" placeholder="Bina No, Daire No, Kat...">
                             </div>
                         </div>
                     </div>
                 </div>
                 
-                <!-- Güvenlik -->
-                <div class="section-title"><i class="fas fa-shield-alt"></i> Güvenlik</div>
+                <!-- GÃ¼venlik -->
+                <div class="section-title"><i class="fas fa-shield-alt"></i> GÃ¼venlik</div>
                 
                 <div class="form-grid">
                     <div class="form-group">
-                        <label>Şifre <span class="required">*</span></label>
+                        <label>Åifre <span class="required">*</span></label>
                         <input type="password" id="password" required minlength="8" placeholder="En az 8 karakter">
                     </div>
                     
                     <div class="form-group">
-                        <label>Şifre Tekrar <span class="required">*</span></label>
-                        <input type="password" id="passwordConfirm" required placeholder="Şifrenizi tekrar girin">
+                        <label>Åifre Tekrar <span class="required">*</span></label>
+                        <input type="password" id="passwordConfirm" required placeholder="Åifrenizi tekrar girin">
                     </div>
                 </div>
                 
                 <div class="checkbox-group">
                     <input type="checkbox" id="kvkk" required>
                     <label for="kvkk">
-                        <a href="kvkk.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>'ni,
-                        <a href="kullanim-kosullari.html" target="_blank" rel="noopener">Kullanım Şartları (Üyelik Sözleşmesi)</a>'nı ve
-                        <a href="gizlilik-ve-guvenlik-politikasi.html" target="_blank" rel="noopener">Gizlilik Politikası</a>'nı okudum, anladım ve kabul ediyorum. <span class="required">*</span>
+                        <a href="kvkk.html" target="_blank" rel="noopener">KVKK AydÄ±nlatma Metni</a>'ni,
+                        <a href="kullanim-kosullari.html" target="_blank" rel="noopener">KullanÄ±m ÅartlarÄ± (Ãœyelik SÃ¶zleÅŸmesi)</a>'nÄ± ve
+                        <a href="gizlilik-ve-guvenlik-politikasi.html" target="_blank" rel="noopener">Gizlilik PolitikasÄ±</a>'nÄ± okudum, anladÄ±m ve kabul ediyorum. <span class="required">*</span>
                     </label>
                 </div>
 
                 <div class="checkbox-group">
                     <input type="checkbox" id="acikRiza" required>
                     <label for="acikRiza">
-                        <a href="acik-riza-metni.html" target="_blank" rel="noopener">Açık Rıza Metni</a> kapsamında kişisel verilerimin belirtilen amaçlarla işlenmesine ve yasal/teknik zorunluluklar çerçevesinde aktarılmasına açık rıza veriyorum. <span class="required">*</span>
+                        <a href="acik-riza-metni.html" target="_blank" rel="noopener">AÃ§Ä±k RÄ±za Metni</a> kapsamÄ±nda kiÅŸisel verilerimin belirtilen amaÃ§larla iÅŸlenmesine ve yasal/teknik zorunluluklar Ã§erÃ§evesinde aktarÄ±lmasÄ±na aÃ§Ä±k rÄ±za veriyorum. <span class="required">*</span>
                     </label>
                 </div>
 
                 <div class="checkbox-group">
                     <input type="checkbox" id="kampanya">
                     <label for="kampanya">
-                        6563 sayılı Kanun kapsamında kampanya, indirim ve duyurulara ilişkin ticari elektronik ileti (e-posta / SMS / arama) gönderilmesine izin veriyorum. (İsteğe bağlı)
+                        6563 sayÄ±lÄ± Kanun kapsamÄ±nda kampanya, indirim ve duyurulara iliÅŸkin ticari elektronik ileti (e-posta / SMS / arama) gÃ¶nderilmesine izin veriyorum. (Ä°steÄŸe baÄŸlÄ±)
                     </label>
                 </div>
 
                 <button type="submit" class="submit-btn" id="submitBtn">
-                    Hesap Oluştur →
+                    Hesap OluÅŸtur â†’
                 </button>
                 
                 <div id="message" class="message"></div>
                 
                 <div class="login-link">
-                    Zaten hesabınız var mı? <a href="giris.html">Giriş Yapın</a>
+                    Zaten hesabÄ±nÄ±z var mÄ±? <a href="giris.html">GiriÅŸ YapÄ±n</a>
                 </div>
             </form>
         </div>
@@ -730,14 +730,14 @@
     <script src="js/api-config.js"></script>
     <script>
         // ============================================================
-        // KAYIT FORMU - ADRES & FORM LOJİĞİ
-        // TURKIYE_ADRESLER ve getMahallelerAsync → turkiye-adresler.js'den gelir
+        // KAYIT FORMU - ADRES & FORM LOJÄ°ÄÄ°
+        // TURKIYE_ADRESLER ve getMahallelerAsync â†’ turkiye-adresler.js'den gelir
         // ============================================================
 
-        // API kökü (turkiye-adresler.js: /api/adres/... için origin)
+        // API kÃ¶kÃ¼ (turkiye-adresler.js: /api/adres/... iÃ§in origin)
         window.ADRES_API_BASE = String(window.KT_API_URL || '').replace(/\/api\/?$/, '') || window.location.origin;
 
-        // ---- Mahalle & Sokak öneri fonksiyonu ----
+        // ---- Mahalle & Sokak Ã¶neri fonksiyonu ----
         async function generateAdresSuggestions(type, subType) {
             subType = subType || 'mahalle';
             var il   = document.getElementById(type + 'Sehir') ? document.getElementById(type + 'Sehir').value : '';
@@ -766,10 +766,10 @@
             }
         }
 
-        // ---- İl değişince ilçe doldur ----
+        // ---- Ä°l deÄŸiÅŸince ilÃ§e doldur ----
         function faturaIlDegisti(ilAdi) {
             var ilceSelect = document.getElementById('faturaIlce');
-            ilceSelect.innerHTML = '<option value="">İlçe Seçiniz</option>';
+            ilceSelect.innerHTML = '<option value="">Ä°lÃ§e SeÃ§iniz</option>';
             if (!ilAdi) { ilceSelect.disabled = true; return; }
 
             ilceSelect.disabled = false;
@@ -780,10 +780,10 @@
                 ilceSelect.appendChild(opt);
             });
 
-            // Fatura mahallesini güncelle
+            // Fatura mahallesini gÃ¼ncelle
             generateAdresSuggestions('fatura');
 
-            // Teslimat adresi aynıysa senkronize et
+            // Teslimat adresi aynÄ±ysa senkronize et
             if (document.getElementById('sameAddress').checked) {
                 document.getElementById('teslimatSehir').value = ilAdi;
                 teslimatIlDegisti(ilAdi);
@@ -792,7 +792,7 @@
 
         function teslimatIlDegisti(ilAdi) {
             var ilceSelect = document.getElementById('teslimatIlce');
-            ilceSelect.innerHTML = '<option value="">İlçe Seçiniz</option>';
+            ilceSelect.innerHTML = '<option value="">Ä°lÃ§e SeÃ§iniz</option>';
             if (!ilAdi) { ilceSelect.disabled = true; return; }
 
             ilceSelect.disabled = false;
@@ -809,20 +809,20 @@
             return window.ADRES_API_BASE || window.location.origin;
         }
 
-        // ---- Teslimat adresi göster/gizle ----
+        // ---- Teslimat adresi gÃ¶ster/gizle ----
         function toggleTeslimatAdresi() {
             var cb = document.getElementById('sameAddress');
             var alan = document.getElementById('teslimatAdresiAlani');
             if (cb.checked) {
                 alan.style.display = 'none';
-                // Fatura değerlerini teslimat alanlarına kopyala
+                // Fatura deÄŸerlerini teslimat alanlarÄ±na kopyala
                 var fields = ['AdresBaslik','Sehir','Adres','PostaKodu','Mahalle','Sokak'];
                 fields.forEach(function(f) {
                     var src = document.getElementById('fatura' + f);
                     var dst = document.getElementById('teslimat' + f);
                     if (src && dst) dst.value = src.value;
                 });
-                // İlçe özel: select
+                // Ä°lÃ§e Ã¶zel: select
                 var fi = document.getElementById('faturaIlce');
                 var ti = document.getElementById('teslimatIlce');
                 if (fi && ti) ti.value = fi.value;
@@ -831,7 +831,7 @@
             }
         }
 
-        // ---- Tab değiştirme ----
+        // ---- Tab deÄŸiÅŸtirme ----
         function switchTab(type) {
             document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
             event.target.classList.add('active');
@@ -849,25 +849,25 @@
                 vergiNoInput.required = true;
                 vergiDairesiInput.required = true;
                 faturaBilgiMesaji.className = 'kurumsal-fatura-info';
-                faturaBilgiMesaji.innerHTML = '<i class="fas fa-info-circle"></i> Kurumsal üyelikte fatura Firma Unvanı ve Vergi bilgilerinize düzenlenecektir.';
-                document.getElementById('faturaAdresBaslik').placeholder = 'Örn: İşyeri Merkez';
+                faturaBilgiMesaji.innerHTML = '<i class="fas fa-info-circle"></i> Kurumsal Ã¼yelikte fatura Firma UnvanÄ± ve Vergi bilgilerinize dÃ¼zenlenecektir.';
+                document.getElementById('faturaAdresBaslik').placeholder = 'Ã–rn: Ä°ÅŸyeri Merkez';
             } else {
                 kurumsalFields.classList.add('hidden');
                 firmaInput.required = false;
                 vergiNoInput.required = false;
                 vergiDairesiInput.required = false;
                 faturaBilgiMesaji.className = 'bireysel-fatura-info';
-                faturaBilgiMesaji.innerHTML = '<i class="fas fa-info-circle"></i> Bireysel üyelikte fatura Ad Soyad ve TC Kimlik No bilgilerinize düzenlenecektir.';
-                document.getElementById('faturaAdresBaslik').placeholder = 'Örn: Ev Adresi, İşyeri';
+                faturaBilgiMesaji.innerHTML = '<i class="fas fa-info-circle"></i> Bireysel Ã¼yelikte fatura Ad Soyad ve TC Kimlik No bilgilerinize dÃ¼zenlenecektir.';
+                document.getElementById('faturaAdresBaslik').placeholder = 'Ã–rn: Ev Adresi, Ä°ÅŸyeri';
             }
         }
 
-        // ---- Sayfa yüklendiğinde ----
+        // ---- Sayfa yÃ¼klendiÄŸinde ----
         document.addEventListener('DOMContentLoaded', function() {
             var faturaSehir   = document.getElementById('faturaSehir');
             var teslimatSehir = document.getElementById('teslimatSehir');
 
-            // İlleri doldur (turkiye-adresler.js'deki getIller fonksiyonu ile)
+            // Ä°lleri doldur (turkiye-adresler.js'deki getIller fonksiyonu ile)
             if (typeof getIller === 'function') {
                 var iller = getIller();
                 iller.forEach(function(il) {
@@ -905,7 +905,7 @@
                 }
             });
 
-            // ---- Form gönderimi ----
+            // ---- Form gÃ¶nderimi ----
             var form = document.getElementById('registerForm') || document.getElementById('kayitForm');
             if (form) {
                 form.addEventListener('submit', async function(e) {
@@ -958,7 +958,7 @@
 
                     var sifreOnay = (document.getElementById('passwordConfirm') || document.getElementById('sifreOnay')).value;
                     if (data.password !== sifreOnay) {
-                        alert('Şifreler eşleşmiyor!');
+                        alert('Åifreler eÅŸleÅŸmiyor!');
                         if (submitBtn) submitBtn.disabled = false;
                         if (btnText)   btnText.style.display = 'inline';
                         if (btnLoader) btnLoader.style.display = 'none';
@@ -966,7 +966,7 @@
                     }
 
                     if (!data.legalAcceptance.kvkk || !data.legalAcceptance.acikRiza) {
-                        alert('Kayıt olabilmek için KVKK Aydınlatma Metni, Kullanım Şartları ve Açık Rıza onayları zorunludur.');
+                        alert('KayÄ±t olabilmek iÃ§in KVKK AydÄ±nlatma Metni, KullanÄ±m ÅartlarÄ± ve AÃ§Ä±k RÄ±za onaylarÄ± zorunludur.');
                         if (submitBtn) submitBtn.disabled = false;
                         if (btnText)   btnText.style.display = 'inline';
                         if (btnLoader) btnLoader.style.display = 'none';
@@ -982,13 +982,13 @@
                         if (result.success) {
                             window.location.href = 'giris.html?kayit=basarili';
                         } else {
-                            alert(result.message || 'Kayıt sırasında hata oluştu.');
+                            alert(result.message || 'KayÄ±t sÄ±rasÄ±nda hata oluÅŸtu.');
                             if (submitBtn) submitBtn.disabled = false;
                             if (btnText)   btnText.style.display = 'inline';
                             if (btnLoader) btnLoader.style.display = 'none';
                         }
                     } catch(err) {
-                        alert('Sunucuya bağlanılamadı. Lütfen tekrar deneyin.');
+                        alert('Sunucuya baÄŸlanÄ±lamadÄ±. LÃ¼tfen tekrar deneyin.');
                         if (submitBtn) submitBtn.disabled = false;
                         if (btnText)   btnText.style.display = 'inline';
                         if (btnLoader) btnLoader.style.display = 'none';
@@ -996,7 +996,7 @@
                 });
             }
 
-            // TC Kimlik No doğrulama
+            // TC Kimlik No doÄŸrulama
             var tcEl = document.getElementById('tcNo') || document.getElementById('tcKimlik');
             if (tcEl) {
                 tcEl.addEventListener('input', function() {
@@ -1006,7 +1006,7 @@
                 });
             }
 
-            // Vergi no doğrulama
+            // Vergi no doÄŸrulama
             var vEl = document.getElementById('vergiNo');
             if (vEl) {
                 vEl.addEventListener('input', function() {
@@ -1019,7 +1019,7 @@
 
     </script>
     <script src="js/api-config.js"></script>
-<script src="js/corp-info.js?v=20261222"></script>
+<script src="js/corp-info.js?v=20261227"></script>
 <script src="js/cookie-consent.js"></script>
 <script src="js/main.js"></script>
 </body>

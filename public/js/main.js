@@ -493,6 +493,29 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // İlk yükleme
   function initPwaSupport() {
+    // iOS & Android tam ekran / çentik (safe-area) meta uyumu
+    const vp = document.querySelector('meta[name="viewport"]');
+    if (vp && !/viewport-fit=cover/i.test(vp.content || "")) {
+      vp.content = (vp.content ? vp.content + ", " : "width=device-width, initial-scale=1.0, ") + "viewport-fit=cover";
+    }
+    if (!document.querySelector('meta[name="apple-mobile-web-app-capable"]')) {
+      const m1 = document.createElement("meta");
+      m1.name = "apple-mobile-web-app-capable";
+      m1.content = "yes";
+      document.head.appendChild(m1);
+    }
+    if (!document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')) {
+      const m2 = document.createElement("meta");
+      m2.name = "apple-mobile-web-app-status-bar-style";
+      m2.content = "default";
+      document.head.appendChild(m2);
+    }
+    if (!document.querySelector('meta[name="apple-mobile-web-app-title"]')) {
+      const m3 = document.createElement("meta");
+      m3.name = "apple-mobile-web-app-title";
+      m3.content = "Kurumsal Tedarikçi";
+      document.head.appendChild(m3);
+    }
     if (!document.querySelector('link[rel="manifest"]')) {
       const m = document.createElement("link");
       m.rel = "manifest";

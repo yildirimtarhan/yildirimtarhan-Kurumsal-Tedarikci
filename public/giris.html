@@ -1,13 +1,13 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5">
-    <title>Giriş Yap - Kurumsal Tedarikçi</title>
+    <title>GiriÅŸ Yap - Kurumsal TedarikÃ§i</title>
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css?v=2">
-    <link rel="stylesheet" href="css/mobile.css?v=3">
+    <link rel="stylesheet" href="css/mobile.css?v=4">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
         
@@ -78,7 +78,7 @@
             background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
         }
 
-        /* Mobil: dokunma, güvenli alan, kompakt başlık */
+        /* Mobil: dokunma, gÃ¼venli alan, kompakt baÅŸlÄ±k */
         .oauth-btn-mobile {
             min-height: 48px;
             -webkit-tap-highlight-color: transparent;
@@ -123,11 +123,11 @@
     </style>
 
     <!-- SEO & Social Meta Tags -->
-    <meta name="keywords" content="e-fatura, e-imza, mali mühür, e-defter, kep, e-dönüşüm, kurumsal tedarikçi">
-    <meta name="author" content="Kurumsal Tedarikçi">
+    <meta name="keywords" content="e-fatura, e-imza, mali mÃ¼hÃ¼r, e-defter, kep, e-dÃ¶nÃ¼ÅŸÃ¼m, kurumsal tedarikÃ§i">
+    <meta name="author" content="Kurumsal TedarikÃ§i">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Kurumsal Tedarikçi - Dijital Dönüşümde Güvenilir Çözüm Ortağınız">
-    <meta property="og:description" content="E-Fatura, E-İmza, Mali Mühür ve kurumsal IT çözümleriyle işletmenizi geleceğe taşıyoruz.">
+    <meta property="og:title" content="Kurumsal TedarikÃ§i - Dijital DÃ¶nÃ¼ÅŸÃ¼mde GÃ¼venilir Ã‡Ã¶zÃ¼m OrtaÄŸÄ±nÄ±z">
+    <meta property="og:description" content="E-Fatura, E-Ä°mza, Mali MÃ¼hÃ¼r ve kurumsal IT Ã§Ã¶zÃ¼mleriyle iÅŸletmenizi geleceÄŸe taÅŸÄ±yoruz.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.tedarikci.org.tr">
     <meta property="og:image" content="https://www.tedarikci.org.tr/kurumsal-tedarikci-logo.jpeg">
@@ -139,42 +139,42 @@
 <body class="gradient-bg min-h-screen">
 
 <nav class="navbar">
-<a class="logo" href="index.html">Kurumsal<span>Tedarikçi</span></a>
-<button aria-label="Menüyü Aç" class="mobile-menu-btn" onclick="toggleMenu()">
+<a class="logo" href="index.html">Kurumsal<span>TedarikÃ§i</span></a>
+<button aria-label="MenÃ¼yÃ¼ AÃ§" class="mobile-menu-btn" onclick="toggleMenu()">
 <i class="fas fa-bars" id="menuIcon"></i>
 </button>
 <ul class="nav-links" id="navLinks">
-<button aria-label="Menüyü Kapat" class="close-menu" onclick="toggleMenu()">
+<button aria-label="MenÃ¼yÃ¼ Kapat" class="close-menu" onclick="toggleMenu()">
 <i class="fas fa-times"></i>
 </button>
 <li><a href="index.html">Anasayfa</a></li>
 <li><a href="hizmetler.html">Hizmetler</a></li>
 <li><a href="paketler.html">Paketler</a></li>
 <li class="nav-item-dropdown" id="urunlerNavItem">
-<a href="urunler.html" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('urunlerDropdown'); return false;">Ürünler <i class="fas fa-chevron-down"></i></a>
+<a href="urunler.html" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('urunlerDropdown'); return false;">ÃœrÃ¼nler <i class="fas fa-chevron-down"></i></a>
 <div class="nav-dropdown-menu" id="urunlerDropdown">
-  <!-- JS tarafından dinamik olarak doldurulacak -->
-  <a href="urunler.html?kategori=e-imza"><i class="fas fa-pen-fancy"></i> Elektronik İmza (E-İmza)</a>
+  <!-- JS tarafÄ±ndan dinamik olarak doldurulacak -->
+  <a href="urunler.html?kategori=e-imza"><i class="fas fa-pen-fancy"></i> Elektronik Ä°mza (E-Ä°mza)</a>
   <a href="urunler.html?kategori=e-fatura"><i class="fas fa-file-invoice"></i> E-Fatura</a>
-  <a href="urunler.html"><i class="fas fa-th-list"></i> Tümünü göster</a>
+  <a href="urunler.html"><i class="fas fa-th-list"></i> TÃ¼mÃ¼nÃ¼ gÃ¶ster</a>
 </div>
 </li>
 <li class="nav-item-dropdown">
 <a href="#" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('kurumsalDropdown'); return false;">Kurumsal <i class="fas fa-chevron-down"></i></a>
 <div class="nav-dropdown-menu" id="kurumsalDropdown">
 <a href="referanslar.html"><i class="fas fa-handshake"></i> Referanslar</a>
-<a href="bayilik-basvuru.html"><i class="fas fa-file-signature"></i> Bayilik Başvurusu</a>
-<a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi Girişi</a>
-<a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> İletişim</a>
+<a href="bayilik-basvuru.html"><i class="fas fa-file-signature"></i> Bayilik BaÅŸvurusu</a>
+<a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi GiriÅŸi</a>
+<a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> Ä°letiÅŸim</a>
 </div>
 </li>
 
 <li><a href="teklif.html" style="color: #f59e0b; font-weight: 700;">Teklif Al</a></li>
 </ul>
 <div class="nav-right" id="navUserArea">
-  <!-- JS burayı dolduracak -->
-  <a class="login-btn" href="giris.html">Giriş Yap</a>
-  <a class="register-btn" href="kayit.html">Kayıt Ol</a>
+  <!-- JS burayÄ± dolduracak -->
+  <a class="login-btn" href="giris.html">GiriÅŸ Yap</a>
+  <a class="register-btn" href="kayit.html">KayÄ±t Ol</a>
   <a class="cart-btn" href="odeme.html">
     <i class="fas fa-shopping-cart"></i>
     <span class="cart-count" id="cart-count">0</span>
@@ -182,23 +182,23 @@
 </div>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="Menüyü Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a href="urunler.html">Ürünler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a href="bayilik-basvuru.html">Bayilik Başvurusu</a></li><li><a href="bayi-giris.html">Bayi Girişi</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div></div>
+<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="MenÃ¼yÃ¼ Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a href="urunler.html">ÃœrÃ¼nler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a href="bayilik-basvuru.html">Bayilik BaÅŸvurusu</a></li><li><a href="bayi-giris.html">Bayi GiriÅŸi</a></li><li><a href="iletisim.html">Ä°letiÅŸim</a></li></ul></div></div>
 
 <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
     <div class="max-w-md w-full glass-effect rounded-2xl shadow-2xl overflow-hidden animate-slide-in">
         <!-- Header -->
         <div class="p-8 text-center text-white" style="background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);">
-            <h1 class="text-2xl font-bold mb-2">Kurumsal Tedarikçi</h1>
-            <p class="text-blue-100 text-sm">Giriş yapın veya yeni bir hesap oluşturun</p>
+            <h1 class="text-2xl font-bold mb-2">Kurumsal TedarikÃ§i</h1>
+            <p class="text-blue-100 text-sm">GiriÅŸ yapÄ±n veya yeni bir hesap oluÅŸturun</p>
         </div>
         
         <!-- Tabs -->
         <div class="flex border-b border-gray-100">
             <div class="flex-1 py-4 text-center font-semibold text-sm tab-active">
-                <i class="fas fa-sign-in-alt mr-2"></i>Giriş Yap
+                <i class="fas fa-sign-in-alt mr-2"></i>GiriÅŸ Yap
             </div>
             <a href="kayit.html" class="flex-1 py-4 text-center font-semibold text-sm transition-all tab-inactive hover:bg-gray-50 border-l border-gray-100">
-                <i class="fas fa-user-plus mr-2"></i>Kayıt Ol
+                <i class="fas fa-user-plus mr-2"></i>KayÄ±t Ol
             </a>
         </div>
         
@@ -216,12 +216,12 @@
                 </div>
                 
                 <div>
-                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Şifre</label>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Åifre</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
                             <i class="fas fa-lock"></i>
                         </span>
-                        <input type="password" id="loginPassword" required class="w-full pl-10 pr-12 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-accent focus:bg-white outline-none transition-all" placeholder="••••••••">
+                        <input type="password" id="loginPassword" required class="w-full pl-10 pr-12 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-accent focus:bg-white outline-none transition-all" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢">
                         <button type="button" onclick="togglePassword('loginPassword')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-accent">
                             <i class="fas fa-eye"></i>
                         </button>
@@ -231,13 +231,13 @@
                 <div class="flex items-center justify-between">
                     <label class="flex items-center cursor-pointer">
                         <input type="checkbox" id="rememberMe" class="w-4 h-4 text-accent border-gray-300 rounded focus:ring-accent">
-                        <span class="ml-2 text-xs text-gray-600">Beni hatırla</span>
+                        <span class="ml-2 text-xs text-gray-600">Beni hatÄ±rla</span>
                     </label>
-                    <a href="#" onclick="showForgotPassword()" class="text-xs font-semibold text-accent hover:underline">Şifremi unuttum</a>
+                    <a href="#" onclick="showForgotPassword()" class="text-xs font-semibold text-accent hover:underline">Åifremi unuttum</a>
                 </div>
 
                 <button type="submit" id="loginBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 rounded-xl font-bold shadow-lg hover:shadow-indigo-300/50 transform hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-2">
-                    <span id="loginBtnText">Giriş Yap</span>
+                    <span id="loginBtnText">GiriÅŸ Yap</span>
                     <i class="fas fa-arrow-right"></i>
                 </button>
                 
@@ -253,31 +253,31 @@
         <!-- Footer Info -->
         <div class="bg-gray-50 p-6 text-center border-t border-gray-100">
             <p class="text-xs text-gray-500">
-                Sorunuz mu var? <a href="iletisim.html" class="text-accent font-bold">Müşteri Hizmetleri</a>
+                Sorunuz mu var? <a href="iletisim.html" class="text-accent font-bold">MÃ¼ÅŸteri Hizmetleri</a>
             </p>
         </div>
     </div>
 </div>
 
-    <!-- Şifre Sıfırlama Modal -->
+    <!-- Åifre SÄ±fÄ±rlama Modal -->
     <div id="forgotModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
         <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4 animate-slide-in">
-            <h3 class="text-2xl font-bold mb-3 text-gray-800">Şifre Sıfırlama</h3>
-            <p id="forgotStepDesc" class="text-gray-600 mb-5 text-sm">E-posta adresinizi girin, 6 haneli doğrulama kodu gönderelim.</p>
+            <h3 class="text-2xl font-bold mb-3 text-gray-800">Åifre SÄ±fÄ±rlama</h3>
+            <p id="forgotStepDesc" class="text-gray-600 mb-5 text-sm">E-posta adresinizi girin, 6 haneli doÄŸrulama kodu gÃ¶nderelim.</p>
             <form id="forgotForm" class="space-y-4">
                 <input type="email" id="forgotEmail" required autocomplete="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none" placeholder="E-posta adresiniz">
                 <div class="flex gap-3">
-                    <button type="button" onclick="hideForgotPassword()" class="flex-1 px-4 py-3 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">İptal</button>
-                    <button type="submit" id="forgotBtn" class="flex-1 px-4 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors">Kod Gönder</button>
+                    <button type="button" onclick="hideForgotPassword()" class="flex-1 px-4 py-3 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">Ä°ptal</button>
+                    <button type="submit" id="forgotBtn" class="flex-1 px-4 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors">Kod GÃ¶nder</button>
                 </div>
             </form>
             <form id="resetForm" class="space-y-4 hidden">
                 <input type="text" id="resetCode" required maxlength="6" inputmode="numeric" class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none text-center tracking-widest font-mono text-lg" placeholder="6 Haneli Kod">
-                <input type="password" id="resetNewPassword" required minlength="6" autocomplete="new-password" class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none" placeholder="Yeni şifreniz (en az 6 karakter)">
-                <input type="password" id="resetNewPasswordConfirm" required minlength="6" autocomplete="new-password" class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none" placeholder="Yeni şifreniz (tekrar)">
+                <input type="password" id="resetNewPassword" required minlength="6" autocomplete="new-password" class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none" placeholder="Yeni ÅŸifreniz (en az 6 karakter)">
+                <input type="password" id="resetNewPasswordConfirm" required minlength="6" autocomplete="new-password" class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none" placeholder="Yeni ÅŸifreniz (tekrar)">
                 <div class="flex gap-3">
                     <button type="button" onclick="resetForgotModalStep()" class="flex-1 px-4 py-3 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">Geri</button>
-                    <button type="submit" id="resetBtn" class="flex-1 px-4 py-3 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors">Şifreyi Güncelle</button>
+                    <button type="submit" id="resetBtn" class="flex-1 px-4 py-3 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors">Åifreyi GÃ¼ncelle</button>
                 </div>
             </form>
         </div>
@@ -292,7 +292,7 @@
     <script>
         const API_URL = window.KT_API_URL;
 
-        // Şifre göster/gizle
+        // Åifre gÃ¶ster/gizle
         function togglePassword(inputId) {
             const input = document.getElementById(inputId);
             const icon = input.nextElementSibling.querySelector('i');
@@ -314,7 +314,7 @@
             const desc = document.getElementById("forgotStepDesc");
             if (f1) f1.classList.remove("hidden");
             if (f2) { f2.classList.add("hidden"); f2.reset(); }
-            if (desc) desc.textContent = "E-posta adresinizi girin, 6 haneli doğrulama kodu gönderelim.";
+            if (desc) desc.textContent = "E-posta adresinizi girin, 6 haneli doÄŸrulama kodu gÃ¶nderelim.";
         }
         function showForgotPassword() {
             resetForgotModalStep();
@@ -354,7 +354,7 @@
             
             if (isLoading) {
                 btn.classList.add('loading');
-                text.textContent = 'İşleniyor...';
+                text.textContent = 'Ä°ÅŸleniyor...';
                 if (icon) icon.classList.add('spinner');
             } else {
                 btn.classList.remove('loading');
@@ -362,7 +362,7 @@
             }
         }
 
-        // Login İşlemi
+        // Login Ä°ÅŸlemi
         document.getElementById('loginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             
@@ -386,19 +386,19 @@
                     storage.setItem('token', data.token);
                     storage.setItem('user', JSON.stringify(data.user));
                     
-                    showToast('Giriş başarılı! Yönlendiriliyorsunuz...');
+                    showToast('GiriÅŸ baÅŸarÄ±lÄ±! YÃ¶nlendiriliyorsunuz...');
                     setTimeout(() => {
                         window.location.href = 'profil.html';
                     }, 1000);
                 } else {
-                    showToast(data.message || 'E-posta veya şifre hatalı!', 'error');
+                    showToast(data.message || 'E-posta veya ÅŸifre hatalÄ±!', 'error');
                 }
             } catch (error) {
-                console.error('Giriş hatası:', error);
-                showToast('Bağlantı hatası! Lütfen tekrar deneyin.', 'error');
+                console.error('GiriÅŸ hatasÄ±:', error);
+                showToast('BaÄŸlantÄ± hatasÄ±! LÃ¼tfen tekrar deneyin.', 'error');
             } finally {
                 setLoading('loginBtn', 'loginBtnText', false);
-                document.getElementById('loginBtnText').textContent = 'Giriş Yap';
+                document.getElementById('loginBtnText').textContent = 'GiriÅŸ Yap';
             }
         });
 
@@ -406,16 +406,16 @@
             try {
                 const params = new URLSearchParams(window.location.search);
                 if (params.get("kayit") === "basarili") {
-                    setTimeout(() => showToast("Üyeliğiniz başarıyla oluşturuldu! Şimdi giriş yapabilirsiniz."), 300);
+                    setTimeout(() => showToast("ÃœyeliÄŸiniz baÅŸarÄ±yla oluÅŸturuldu! Åimdi giriÅŸ yapabilirsiniz."), 300);
                 }
             } catch (_) {}
         })();
 
-        // Şifre Sıfırlama İsteği (Adım 1: 6 Haneli Kod)
+        // Åifre SÄ±fÄ±rlama Ä°steÄŸi (AdÄ±m 1: 6 Haneli Kod)
         document.getElementById("forgotForm").addEventListener("submit", async (e) => {
             e.preventDefault();
             const email = document.getElementById("forgotEmail").value.trim();
-            document.getElementById("forgotBtn").textContent = "Gönderiliyor...";
+            document.getElementById("forgotBtn").textContent = "GÃ¶nderiliyor...";
             document.getElementById("forgotBtn").disabled = true;
             try {
                 const response = await fetch(`${API_URL}/auth/forgot-password`, {
@@ -426,30 +426,30 @@
                 const data = await response.json();
                 if (response.ok && data.success) {
                     pendingResetEmail = email;
-                    showToast(data.message || "6 haneli sıfırlama kodu e-posta adresinize gönderildi.");
+                    showToast(data.message || "6 haneli sÄ±fÄ±rlama kodu e-posta adresinize gÃ¶nderildi.");
                     document.getElementById("forgotForm").classList.add("hidden");
                     document.getElementById("resetForm").classList.remove("hidden");
-                    document.getElementById("forgotStepDesc").textContent = `${email} adresine gönderilen 6 haneli kodu ve yeni şifrenizi girin.`;
+                    document.getElementById("forgotStepDesc").textContent = `${email} adresine gÃ¶nderilen 6 haneli kodu ve yeni ÅŸifrenizi girin.`;
                 } else {
-                    showToast(data.message || "İşlem başarısız!", "error");
+                    showToast(data.message || "Ä°ÅŸlem baÅŸarÄ±sÄ±z!", "error");
                 }
             } catch (error) {
-                showToast("Bağlantı hatası! Lütfen tekrar deneyin.", "error");
+                showToast("BaÄŸlantÄ± hatasÄ±! LÃ¼tfen tekrar deneyin.", "error");
             } finally {
-                document.getElementById("forgotBtn").textContent = "Kod Gönder";
+                document.getElementById("forgotBtn").textContent = "Kod GÃ¶nder";
                 document.getElementById("forgotBtn").disabled = false;
             }
         });
 
-        // Şifre Sıfırlama Onayı (Adım 2: Kod + Yeni Şifre)
+        // Åifre SÄ±fÄ±rlama OnayÄ± (AdÄ±m 2: Kod + Yeni Åifre)
         document.getElementById("resetForm").addEventListener("submit", async (e) => {
             e.preventDefault();
             const code = document.getElementById("resetCode").value.trim();
             const newPassword = document.getElementById("resetNewPassword").value;
             const confirmPass = document.getElementById("resetNewPasswordConfirm").value;
-            if (newPassword !== confirmPass) { showToast("Yeni şifreler eşleşmiyor!", "error"); return; }
+            if (newPassword !== confirmPass) { showToast("Yeni ÅŸifreler eÅŸleÅŸmiyor!", "error"); return; }
             const btn = document.getElementById("resetBtn");
-            btn.textContent = "Güncelleniyor...";
+            btn.textContent = "GÃ¼ncelleniyor...";
             btn.disabled = true;
             try {
                 const response = await fetch(`${API_URL}/auth/reset-password`, {
@@ -459,16 +459,16 @@
                 });
                 const data = await response.json();
                 if (response.ok && data.success) {
-                    showToast(data.message || "Şifreniz güncellendi! Giriş yapabilirsiniz.");
+                    showToast(data.message || "Åifreniz gÃ¼ncellendi! GiriÅŸ yapabilirsiniz.");
                     hideForgotPassword();
                     document.getElementById("forgotForm").reset();
                 } else {
-                    showToast(data.message || "Şifre güncellenemedi!", "error");
+                    showToast(data.message || "Åifre gÃ¼ncellenemedi!", "error");
                 }
             } catch (error) {
-                showToast("Bağlantı hatası! Lütfen tekrar deneyin.", "error");
+                showToast("BaÄŸlantÄ± hatasÄ±! LÃ¼tfen tekrar deneyin.", "error");
             } finally {
-                btn.textContent = "Şifreyi Güncelle";
+                btn.textContent = "Åifreyi GÃ¼ncelle";
                 btn.disabled = false;
             }
         });
@@ -480,8 +480,8 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-col footer-about">
-        <a href="index.html" class="logo">Kurumsal<span>Tedarikçi</span></a>
-        <p>İşletmenizi dijital dünyaya taşıyan güvenilir çözüm ortağınız. E-dönüşüm süreçlerinizde her zaman yanınızdayız.</p>
+        <a href="index.html" class="logo">Kurumsal<span>TedarikÃ§i</span></a>
+        <p>Ä°ÅŸletmenizi dijital dÃ¼nyaya taÅŸÄ±yan gÃ¼venilir Ã§Ã¶zÃ¼m ortaÄŸÄ±nÄ±z. E-dÃ¶nÃ¼ÅŸÃ¼m sÃ¼reÃ§lerinizde her zaman yanÄ±nÄ±zdayÄ±z.</p>
         <div class="footer-social">
           <a href="mailto:iletisim@tedarikci.org.tr" class="social-link"><i class="fas fa-envelope"></i></a>
           <a href="https://wa.me/905059112749" target="_blank" class="social-link" style="color:#25d366;"><i class="fab fa-whatsapp"></i></a>
@@ -491,12 +491,12 @@
       </div>
       
       <div class="footer-col">
-        <h4>Ürünlerimiz</h4>
+        <h4>ÃœrÃ¼nlerimiz</h4>
         <ul class="footer-links">
-          <li><a href="urunler.html?kategori=e-imza"><i class="fas fa-chevron-right"></i> Elektronik İmza</a></li>
+          <li><a href="urunler.html?kategori=e-imza"><i class="fas fa-chevron-right"></i> Elektronik Ä°mza</a></li>
           <li><a href="urunler.html?kategori=e-fatura"><i class="fas fa-chevron-right"></i> E-Fatura</a></li>
           <li><a href="urunler.html?kategori=kep"><i class="fas fa-chevron-right"></i> KEP Paketleri</a></li>
-          <li><a href="urunler.html?kategori=mali-muhur"><i class="fas fa-chevron-right"></i> Mali Mühür</a></li>
+          <li><a href="urunler.html?kategori=mali-muhur"><i class="fas fa-chevron-right"></i> Mali MÃ¼hÃ¼r</a></li>
         </ul>
       </div>
       
@@ -504,17 +504,17 @@
         <h4>Kurumsal</h4>
         <ul class="footer-links">
           <li><a href="referanslar.html"><i class="fas fa-chevron-right"></i> Referanslar</a></li>
-          <li><a href="bayilik-basvuru.html"><i class="fas fa-chevron-right"></i> Bayilik Başvurusu</a></li>
-          <li><a href="iletisim.html"><i class="fas fa-chevron-right"></i> İletişim</a></li>
+          <li><a href="bayilik-basvuru.html"><i class="fas fa-chevron-right"></i> Bayilik BaÅŸvurusu</a></li>
+          <li><a href="iletisim.html"><i class="fas fa-chevron-right"></i> Ä°letiÅŸim</a></li>
           <li><a href="teklif.html"><i class="fas fa-chevron-right"></i> Teklif Al</a></li>
         </ul>
       </div>
       
       <div class="footer-col">
-        <h4>İletişim</h4>
+        <h4>Ä°letiÅŸim</h4>
         <div class="footer-contact-item">
           <i class="fas fa-map-marker-alt"></i>
-          <span>Hacı Yusuf Mah. Eser Sokak No:4/10 Bandırma/Balıkesir</span>
+          <span>HacÄ± Yusuf Mah. Eser Sokak No:4/10 BandÄ±rma/BalÄ±kesir</span>
         </div>
         <div class="footer-contact-item">
           <i class="fas fa-phone"></i>
@@ -531,23 +531,23 @@
   <div class="footer-bottom">
     <div class="container">
       <div class="etbis-footer-wrap">
-        <div class="etbis-footer-badge"><i class="fas fa-shield-halved"></i> ETBİS KAYITLI SİTE</div>
-        <p class="etbis-footer-text">Bu site, T.C. Ticaret Bakanlığı Elektronik Ticaret Bilgi Sistemi (ETBİS) kapsamında kayıtlı bir elektronik ticaret ortamıdır.</p>
+        <div class="etbis-footer-badge"><i class="fas fa-shield-halved"></i> ETBÄ°S KAYITLI SÄ°TE</div>
+        <p class="etbis-footer-text">Bu site, T.C. Ticaret BakanlÄ±ÄŸÄ± Elektronik Ticaret Bilgi Sistemi (ETBÄ°S) kapsamÄ±nda kayÄ±tlÄ± bir elektronik ticaret ortamÄ±dÄ±r.</p>
         <div class="legal-links">
-          <a href="gizlilik-ve-guvenlik-politikasi.html">Gizlilik Politikası</a>
-          <a href="cerez-politikasi.html">Çerez Politikası</a>
-          <a href="mesafeli-satis-sozlesmesi.html">Mesafeli Satış Sözleşmesi</a>
-          <a href="iptal-ve-iade-kosullari.html">İade Koşulları</a>
-          <a href="kullanim-kosullari.html">Kullanım Şartları</a>
+          <a href="gizlilik-ve-guvenlik-politikasi.html">Gizlilik PolitikasÄ±</a>
+          <a href="cerez-politikasi.html">Ã‡erez PolitikasÄ±</a>
+          <a href="mesafeli-satis-sozlesmesi.html">Mesafeli SatÄ±ÅŸ SÃ¶zleÅŸmesi</a>
+          <a href="iptal-ve-iade-kosullari.html">Ä°ade KoÅŸullarÄ±</a>
+          <a href="kullanim-kosullari.html">KullanÄ±m ÅartlarÄ±</a>
         </div>
         <div data-corp-legal-block></div>
-        <p class="footer-copyright">© 2026 Kurumsal Tedarikçi. Tüm hakları saklıdır.</p>
+        <p class="footer-copyright">Â© 2026 Kurumsal TedarikÃ§i. TÃ¼m haklarÄ± saklÄ±dÄ±r.</p>
       </div>
     </div>
   </div>
 </footer>
 
-<script src="js/corp-info.js?v=20261222"></script>
+<script src="js/corp-info.js?v=20261227"></script>
 <script src="js/cookie-consent.js"></script>
 <script src="js/main.js"></script>
 </body>

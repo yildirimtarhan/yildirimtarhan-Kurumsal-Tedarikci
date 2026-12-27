@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fatura Yönetimi - Tedarik.org.tr</title>
+    <title>Fatura YÃ¶netimi - Tedarik.org.tr</title>
     <link rel="stylesheet" href="css/style.css?v=2">
-    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/mobile.css?v=4">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         .fatura-container {
@@ -150,7 +150,7 @@
             ring: 2px solid rgba(102, 126, 234, 0.2);
         }
 
-        /* İstatistik Kartları */
+        /* Ä°statistik KartlarÄ± */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -477,11 +477,11 @@
     </style>
 
     <!-- SEO & Social Meta Tags -->
-    <meta name="keywords" content="e-fatura, e-imza, mali mühür, e-defter, kep, e-dönüşüm, kurumsal tedarikçi">
-    <meta name="author" content="Kurumsal Tedarikçi">
+    <meta name="keywords" content="e-fatura, e-imza, mali mÃ¼hÃ¼r, e-defter, kep, e-dÃ¶nÃ¼ÅŸÃ¼m, kurumsal tedarikÃ§i">
+    <meta name="author" content="Kurumsal TedarikÃ§i">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Kurumsal Tedarikçi - Dijital Dönüşümde Güvenilir Çözüm Ortağınız">
-    <meta property="og:description" content="E-Fatura, E-İmza, Mali Mühür ve kurumsal IT çözümleriyle işletmenizi geleceğe taşıyoruz.">
+    <meta property="og:title" content="Kurumsal TedarikÃ§i - Dijital DÃ¶nÃ¼ÅŸÃ¼mde GÃ¼venilir Ã‡Ã¶zÃ¼m OrtaÄŸÄ±nÄ±z">
+    <meta property="og:description" content="E-Fatura, E-Ä°mza, Mali MÃ¼hÃ¼r ve kurumsal IT Ã§Ã¶zÃ¼mleriyle iÅŸletmenizi geleceÄŸe taÅŸÄ±yoruz.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.tedarikci.org.tr">
     <meta property="og:image" content="https://www.tedarikci.org.tr/kurumsal-tedarikci-logo.jpeg">
@@ -500,42 +500,42 @@
     <div id="toastContainer" class="toast-container"></div>
 
 <nav class="navbar">
-<a class="logo" href="index.html">Kurumsal<span>Tedarikçi</span></a>
-<button aria-label="Menüyü Aç" class="mobile-menu-btn" onclick="toggleMenu()">
+<a class="logo" href="index.html">Kurumsal<span>TedarikÃ§i</span></a>
+<button aria-label="MenÃ¼yÃ¼ AÃ§" class="mobile-menu-btn" onclick="toggleMenu()">
 <i class="fas fa-bars" id="menuIcon"></i>
 </button>
 <ul class="nav-links" id="navLinks">
-<button aria-label="Menüyü Kapat" class="close-menu" onclick="toggleMenu()">
+<button aria-label="MenÃ¼yÃ¼ Kapat" class="close-menu" onclick="toggleMenu()">
 <i class="fas fa-times"></i>
 </button>
 <li><a href="index.html">Anasayfa</a></li>
 <li><a href="hizmetler.html">Hizmetler</a></li>
 <li><a href="paketler.html">Paketler</a></li>
 <li class="nav-item-dropdown" id="urunlerNavItem">
-<a href="urunler.html" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('urunlerDropdown'); return false;">Ürünler <i class="fas fa-chevron-down"></i></a>
+<a href="urunler.html" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('urunlerDropdown'); return false;">ÃœrÃ¼nler <i class="fas fa-chevron-down"></i></a>
 <div class="nav-dropdown-menu" id="urunlerDropdown">
-  <!-- JS tarafından dinamik olarak doldurulacak -->
-  <a href="urunler.html?kategori=e-imza"><i class="fas fa-pen-fancy"></i> Elektronik İmza (E-İmza)</a>
+  <!-- JS tarafÄ±ndan dinamik olarak doldurulacak -->
+  <a href="urunler.html?kategori=e-imza"><i class="fas fa-pen-fancy"></i> Elektronik Ä°mza (E-Ä°mza)</a>
   <a href="urunler.html?kategori=e-fatura"><i class="fas fa-file-invoice"></i> E-Fatura</a>
-  <a href="urunler.html"><i class="fas fa-th-list"></i> Tümünü göster</a>
+  <a href="urunler.html"><i class="fas fa-th-list"></i> TÃ¼mÃ¼nÃ¼ gÃ¶ster</a>
 </div>
 </li>
 <li class="nav-item-dropdown">
 <a href="#" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('kurumsalDropdown'); return false;">Kurumsal <i class="fas fa-chevron-down"></i></a>
 <div class="nav-dropdown-menu" id="kurumsalDropdown">
 <a href="referanslar.html"><i class="fas fa-handshake"></i> Referanslar</a>
-<a href="bayilik-basvuru.html"><i class="fas fa-file-signature"></i> Bayilik Başvurusu</a>
-<a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi Girişi</a>
-<a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> İletişim</a>
+<a href="bayilik-basvuru.html"><i class="fas fa-file-signature"></i> Bayilik BaÅŸvurusu</a>
+<a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi GiriÅŸi</a>
+<a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> Ä°letiÅŸim</a>
 </div>
 </li>
 
 <li><a href="teklif.html" style="color: #f59e0b; font-weight: 700;">Teklif Al</a></li>
 </ul>
 <div class="nav-right" id="navUserArea">
-  <!-- JS burayı dolduracak -->
-  <a class="login-btn" href="giris.html">Giriş Yap</a>
-  <a class="register-btn" href="kayit.html">Kayıt Ol</a>
+  <!-- JS burayÄ± dolduracak -->
+  <a class="login-btn" href="giris.html">GiriÅŸ Yap</a>
+  <a class="register-btn" href="kayit.html">KayÄ±t Ol</a>
   <a class="cart-btn" href="odeme.html">
     <i class="fas fa-shopping-cart"></i>
     <span class="cart-count" id="cart-count">0</span>
@@ -543,14 +543,14 @@
 </div>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="Menüyü Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a href="urunler.html">Ürünler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a href="bayilik-basvuru.html">Bayilik Başvurusu</a></li><li><a href="bayi-giris.html">Bayi Girişi</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div></div>
+<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="MenÃ¼yÃ¼ Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a href="urunler.html">ÃœrÃ¼nler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a href="bayilik-basvuru.html">Bayilik BaÅŸvurusu</a></li><li><a href="bayi-giris.html">Bayi GiriÅŸi</a></li><li><a href="iletisim.html">Ä°letiÅŸim</a></li></ul></div></div>
 
     <div class="fatura-container" style="padding-top: 2rem;">
         <!-- Header -->
         <div class="fatura-header">
             <h1 class="fatura-title">
                 <i class="fas fa-file-invoice-dollar"></i>
-                Fatura Yönetimi
+                Fatura YÃ¶netimi
             </h1>
             <div class="fatura-actions">
                 <button class="btn-secondary" onclick="faturaApp.refreshData()">
@@ -562,7 +562,7 @@
             </div>
         </div>
 
-        <!-- İstatistikler -->
+        <!-- Ä°statistikler -->
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="stat-icon blue">
@@ -579,7 +579,7 @@
                 </div>
                 <div class="stat-content">
                     <h3 id="statOnayli">0</h3>
-                    <p>Onaylı Fatura</p>
+                    <p>OnaylÄ± Fatura</p>
                 </div>
             </div>
             <div class="stat-card">
@@ -596,7 +596,7 @@
                     <i class="fas fa-lira-sign"></i>
                 </div>
                 <div class="stat-content">
-                    <h3 id="statToplamTutar">₺0,00</h3>
+                    <h3 id="statToplamTutar">â‚º0,00</h3>
                     <p>Toplam Tutar</p>
                 </div>
             </div>
@@ -608,28 +608,28 @@
                 <div class="form-group">
                     <label>Durum</label>
                     <select id="filterDurum" class="form-control" onchange="faturaApp.applyFilters()">
-                        <option value="">Tümü</option>
+                        <option value="">TÃ¼mÃ¼</option>
                         <option value="taslak">Taslak</option>
-                        <option value="gonderildi">Gönderildi</option>
-                        <option value="onaylandi">Onaylandı</option>
+                        <option value="gonderildi">GÃ¶nderildi</option>
+                        <option value="onaylandi">OnaylandÄ±</option>
                         <option value="reddedildi">Reddedildi</option>
-                        <option value="iptal">İptal</option>
+                        <option value="iptal">Ä°ptal</option>
                     </select>
                 </div>
                 <div class="form-group">
                     <label>Fatura Tipi</label>
                     <select id="filterTip" class="form-control" onchange="faturaApp.applyFilters()">
-                        <option value="">Tümü</option>
+                        <option value="">TÃ¼mÃ¼</option>
                         <option value="efatura">E-Fatura</option>
-                        <option value="earsiv">E-Arşiv</option>
+                        <option value="earsiv">E-ArÅŸiv</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Başlangıç Tarihi</label>
+                    <label>BaÅŸlangÄ±Ã§ Tarihi</label>
                     <input type="date" id="filterBaslangic" class="form-control" onchange="faturaApp.applyFilters()">
                 </div>
                 <div class="form-group">
-                    <label>Bitiş Tarihi</label>
+                    <label>BitiÅŸ Tarihi</label>
                     <input type="date" id="filterBitis" class="form-control" onchange="faturaApp.applyFilters()">
                 </div>
             </div>
@@ -641,17 +641,17 @@
                 <thead>
                     <tr>
                         <th>Fatura No</th>
-                        <th>Müşteri</th>
+                        <th>MÃ¼ÅŸteri</th>
                         <th>Tarih</th>
                         <th>Tip</th>
                         <th>Tutar</th>
                         <th>Durum</th>
                         <th>Taxten</th>
-                        <th>İşlemler</th>
+                        <th>Ä°ÅŸlemler</th>
                     </tr>
                 </thead>
                 <tbody id="faturaTableBody">
-                    <!-- Dinamik içerik -->
+                    <!-- Dinamik iÃ§erik -->
                 </tbody>
             </table>
         </div>
@@ -661,14 +661,14 @@
     <div id="createModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 class="modal-title">Yeni Fatura Oluştur</h2>
+                <h2 class="modal-title">Yeni Fatura OluÅŸtur</h2>
                 <button class="modal-close" onclick="faturaApp.closeModal('createModal')">&times;</button>
             </div>
             <div class="modal-body">
                 <div class="form-group">
-                    <label>Sipariş Seçin</label>
+                    <label>SipariÅŸ SeÃ§in</label>
                     <select id="siparisSelect" class="form-control">
-                        <option value="">Sipariş seçin...</option>
+                        <option value="">SipariÅŸ seÃ§in...</option>
                     </select>
                 </div>
                 <div class="form-row">
@@ -676,22 +676,22 @@
                         <label>Fatura Tipi</label>
                         <select id="faturaTip" class="form-control">
                             <option value="efatura">E-Fatura</option>
-                            <option value="earsiv">E-Arşiv</option>
+                            <option value="earsiv">E-ArÅŸiv</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Ödeme Vadesi (Gün)</label>
+                        <label>Ã–deme Vadesi (GÃ¼n)</label>
                         <input type="number" id="odemeVadesi" class="form-control" value="14">
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>Açıklama</label>
-                    <textarea id="faturaAciklama" class="form-control" placeholder="Fatura açıklaması..."></textarea>
+                    <label>AÃ§Ä±klama</label>
+                    <textarea id="faturaAciklama" class="form-control" placeholder="Fatura aÃ§Ä±klamasÄ±..."></textarea>
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn-secondary" onclick="faturaApp.closeModal('createModal')">İptal</button>
-                <button class="btn-primary" onclick="faturaApp.createFatura()">Oluştur</button>
+                <button class="btn-secondary" onclick="faturaApp.closeModal('createModal')">Ä°ptal</button>
+                <button class="btn-primary" onclick="faturaApp.createFatura()">OluÅŸtur</button>
             </div>
         </div>
     </div>
@@ -700,38 +700,38 @@
     <div id="detailModal" class="modal">
         <div class="modal-content" style="max-width: 800px;">
             <div class="modal-header">
-                <h2 class="modal-title">Fatura Detayı</h2>
+                <h2 class="modal-title">Fatura DetayÄ±</h2>
                 <button class="modal-close" onclick="faturaApp.closeModal('detailModal')">&times;</button>
             </div>
             <div class="modal-body" id="detailContent">
-                <!-- Dinamik içerik -->
+                <!-- Dinamik iÃ§erik -->
             </div>
             <div class="modal-footer">
                 <button class="btn-secondary" onclick="faturaApp.closeModal('detailModal')">Kapat</button>
                 <button class="btn-info" onclick="faturaApp.downloadCurrentPDF()">
-                    <i class="fas fa-download"></i> PDF İndir
+                    <i class="fas fa-download"></i> PDF Ä°ndir
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Taxten Gönderim Modal -->
+    <!-- Taxten GÃ¶nderim Modal -->
     <div id="taxtenModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 class="modal-title">Taxten'e Gönder</h2>
+                <h2 class="modal-title">Taxten'e GÃ¶nder</h2>
                 <button class="modal-close" onclick="faturaApp.closeModal('taxtenModal')">&times;</button>
             </div>
             <div class="modal-body">
-                <p>Bu faturayı Taxten e-fatura sistemine göndermek istediğinize emin misiniz?</p>
+                <p>Bu faturayÄ± Taxten e-fatura sistemine gÃ¶ndermek istediÄŸinize emin misiniz?</p>
                 <div id="taxtenInfo" style="margin-top: 1rem; padding: 1rem; background: #f3f4f6; border-radius: 8px;">
                     <!-- Fatura bilgisi -->
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn-secondary" onclick="faturaApp.closeModal('taxtenModal')">İptal</button>
+                <button class="btn-secondary" onclick="faturaApp.closeModal('taxtenModal')">Ä°ptal</button>
                 <button class="btn-primary" onclick="faturaApp.confirmTaxtenSend()">
-                    <i class="fas fa-paper-plane"></i> Gönder
+                    <i class="fas fa-paper-plane"></i> GÃ¶nder
                 </button>
             </div>
         </div>
@@ -753,7 +753,7 @@
                     await this.loadData();
                     await this.loadSiparisler();
                 } catch (error) {
-                    this.showToast('Veri yüklenirken hata oluştu', 'error');
+                    this.showToast('Veri yÃ¼klenirken hata oluÅŸtu', 'error');
                 } finally {
                     this.hideLoading();
                 }
@@ -803,7 +803,7 @@
             }
 
             async loadSiparisler() {
-                // Siparişleri yükle (fatura oluşturmak için)
+                // SipariÅŸleri yÃ¼kle (fatura oluÅŸturmak iÃ§in)
                 try {
                     const response = await fetch(`${faturaService.baseUrl}/siparisler?durum=onaylandi&limit=50`, {
                         headers: {
@@ -813,16 +813,16 @@
                     const data = await response.json();
                     
                     const select = document.getElementById('siparisSelect');
-                    select.innerHTML = '<option value="">Sipariş seçin...</option>';
+                    select.innerHTML = '<option value="">SipariÅŸ seÃ§in...</option>';
                     
                     (data.data || []).forEach(siparis => {
                         const option = document.createElement('option');
                         option.value = siparis._id;
-                        option.textContent = `Sipariş #${siparis.siparisNo} - ${siparis.musteri?.ad || 'İsimsiz'} (${this.formatMoney(siparis.toplamTutar)})`;
+                        option.textContent = `SipariÅŸ #${siparis.siparisNo} - ${siparis.musteri?.ad || 'Ä°simsiz'} (${this.formatMoney(siparis.toplamTutar)})`;
                         select.appendChild(option);
                     });
                 } catch (error) {
-                    console.error('Siparişler yüklenemedi:', error);
+                    console.error('SipariÅŸler yÃ¼klenemedi:', error);
                 }
             }
 
@@ -835,7 +835,7 @@
                         <tr>
                             <td colspan="8" style="text-align: center; padding: 3rem; color: #6b7280;">
                                 <i class="fas fa-inbox" style="font-size: 3rem; margin-bottom: 1rem; display: block;"></i>
-                                Henüz fatura bulunmuyor
+                                HenÃ¼z fatura bulunmuyor
                             </td>
                         </tr>
                     `;
@@ -851,21 +851,21 @@
                         </td>
                         <td>
                             <div class="musteri-info">
-                                <span class="musteri-ad">${fatura.musteri?.ad || 'İsimsiz'}</span>
+                                <span class="musteri-ad">${fatura.musteri?.ad || 'Ä°simsiz'}</span>
                                 <span class="musteri-vkn">VKN: ${fatura.musteri?.vergiNo || '-'}</span>
                             </div>
                         </td>
                         <td>${this.formatDate(fatura.faturaTarihi)}</td>
                         <td>
                             <span class="durum-badge" style="background: ${fatura.tip === 'efatura' ? '#dbeafe' : '#fef3c7'}; color: ${fatura.tip === 'efatura' ? '#1e40af' : '#92400e'};">
-                                ${fatura.tip === 'efatura' ? 'E-Fatura' : 'E-Arşiv'}
+                                ${fatura.tip === 'efatura' ? 'E-Fatura' : 'E-ArÅŸiv'}
                             </span>
                         </td>
                         <td class="tutar">${this.formatMoney(fatura.genelToplam)}</td>
                         <td>${this.getDurumBadge(fatura.durum)}</td>
                         <td>
                             ${fatura.taxtenUuid ? 
-                                `<span style="color: #10b981;"><i class="fas fa-check"></i> Gönderildi</span>` : 
+                                `<span style="color: #10b981;"><i class="fas fa-check"></i> GÃ¶nderildi</span>` : 
                                 `<span style="color: #9ca3af;">-</span>`
                             }
                         </td>
@@ -874,15 +874,15 @@
                                 <i class="fas fa-eye"></i>
                             </button>
                             ${fatura.durum === 'taslak' ? `
-                                <button class="btn-icon btn-success" onclick="faturaApp.sendToTaxten('${fatura._id}')" title="Taxten'e Gönder">
+                                <button class="btn-icon btn-success" onclick="faturaApp.sendToTaxten('${fatura._id}')" title="Taxten'e GÃ¶nder">
                                     <i class="fas fa-paper-plane"></i>
                                 </button>
                             ` : ''}
-                            <button class="btn-icon btn-secondary" onclick="faturaApp.downloadPDF('${fatura._id}')" title="PDF İndir">
+                            <button class="btn-icon btn-secondary" onclick="faturaApp.downloadPDF('${fatura._id}')" title="PDF Ä°ndir">
                                 <i class="fas fa-download"></i>
                             </button>
                             ${fatura.durum !== 'iptal' ? `
-                                <button class="btn-icon btn-danger" onclick="faturaApp.cancelFatura('${fatura._id}')" title="İptal Et">
+                                <button class="btn-icon btn-danger" onclick="faturaApp.cancelFatura('${fatura._id}')" title="Ä°ptal Et">
                                     <i class="fas fa-times"></i>
                                 </button>
                             ` : ''}
@@ -895,10 +895,10 @@
             getDurumBadge(durum) {
                 const durumlar = {
                     'taslak': '<span class="durum-badge durum-taslak"><i class="fas fa-pencil-alt"></i> Taslak</span>',
-                    'gonderildi': '<span class="durum-badge durum-gonderildi"><i class="fas fa-paper-plane"></i> Gönderildi</span>',
-                    'onaylandi': '<span class="durum-badge durum-onaylandi"><i class="fas fa-check"></i> Onaylandı</span>',
+                    'gonderildi': '<span class="durum-badge durum-gonderildi"><i class="fas fa-paper-plane"></i> GÃ¶nderildi</span>',
+                    'onaylandi': '<span class="durum-badge durum-onaylandi"><i class="fas fa-check"></i> OnaylandÄ±</span>',
                     'reddedildi': '<span class="durum-badge durum-reddedildi"><i class="fas fa-times"></i> Reddedildi</span>',
-                    'iptal': '<span class="durum-badge durum-iptal"><i class="fas fa-ban"></i> İptal</span>'
+                    'iptal': '<span class="durum-badge durum-iptal"><i class="fas fa-ban"></i> Ä°ptal</span>'
                 };
                 return durumlar[durum] || durum;
             }
@@ -921,7 +921,7 @@
                 this.showToast('Veriler yenilendi');
             }
 
-            // Modal işlemleri
+            // Modal iÅŸlemleri
             openCreateModal() {
                 document.getElementById('createModal').classList.add('active');
             }
@@ -933,7 +933,7 @@
             async createFatura() {
                 const siparisId = document.getElementById('siparisSelect').value;
                 if (!siparisId) {
-                    this.showToast('Lütfen bir sipariş seçin', 'error');
+                    this.showToast('LÃ¼tfen bir sipariÅŸ seÃ§in', 'error');
                     return;
                 }
 
@@ -946,11 +946,11 @@
                     };
 
                     await faturaService.createFromSiparis(siparisId, data);
-                    this.showToast('Fatura başarıyla oluşturuldu');
+                    this.showToast('Fatura baÅŸarÄ±yla oluÅŸturuldu');
                     this.closeModal('createModal');
                     await this.loadData();
                 } catch (error) {
-                    this.showToast(error.message || 'Fatura oluşturulurken hata', 'error');
+                    this.showToast(error.message || 'Fatura oluÅŸturulurken hata', 'error');
                 } finally {
                     this.hideLoading();
                 }
@@ -969,11 +969,11 @@
                                 <h4 style="color: #6b7280; font-size: 0.875rem; margin-bottom: 0.5rem;">Fatura Bilgileri</h4>
                                 <p><strong>Fatura No:</strong> ${fatura.faturaNo}</p>
                                 <p><strong>Tarih:</strong> ${this.formatDate(fatura.faturaTarihi)}</p>
-                                <p><strong>Tip:</strong> ${fatura.tip === 'efatura' ? 'E-Fatura' : 'E-Arşiv'}</p>
+                                <p><strong>Tip:</strong> ${fatura.tip === 'efatura' ? 'E-Fatura' : 'E-ArÅŸiv'}</p>
                                 <p><strong>Durum:</strong> ${this.getDurumBadge(fatura.durum)}</p>
                             </div>
                             <div>
-                                <h4 style="color: #6b7280; font-size: 0.875rem; margin-bottom: 0.5rem;">Müşteri Bilgileri</h4>
+                                <h4 style="color: #6b7280; font-size: 0.875rem; margin-bottom: 0.5rem;">MÃ¼ÅŸteri Bilgileri</h4>
                                 <p><strong>Ad:</strong> ${fatura.musteri?.ad || '-'}</p>
                                 <p><strong>Vergi No:</strong> ${fatura.musteri?.vergiNo || '-'}</p>
                                 <p><strong>Vergi Dairesi:</strong> ${fatura.musteri?.vergiDairesi || '-'}</p>
@@ -985,7 +985,7 @@
                         <table style="width: 100%; border-collapse: collapse; margin-bottom: 2rem;">
                             <thead>
                                 <tr style="background: #f9fafb;">
-                                    <th style="padding: 0.75rem; text-align: left; border-bottom: 1px solid #e5e7eb;">Ürün</th>
+                                    <th style="padding: 0.75rem; text-align: left; border-bottom: 1px solid #e5e7eb;">ÃœrÃ¼n</th>
                                     <th style="padding: 0.75rem; text-align: center; border-bottom: 1px solid #e5e7eb;">Miktar</th>
                                     <th style="padding: 0.75rem; text-align: right; border-bottom: 1px solid #e5e7eb;">Birim Fiyat</th>
                                     <th style="padding: 0.75rem; text-align: right; border-bottom: 1px solid #e5e7eb;">Toplam</th>
@@ -1017,7 +1017,7 @@
                             </div>
                             ${fatura.indirimTutari > 0 ? `
                                 <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; color: #ef4444;">
-                                    <span>İndirim:</span>
+                                    <span>Ä°ndirim:</span>
                                     <strong>-${this.formatMoney(fatura.indirimTutari)}</strong>
                                 </div>
                             ` : ''}
@@ -1032,8 +1032,8 @@
                                 <h4 style="color: #065f46; margin-bottom: 0.5rem;"><i class="fas fa-check-circle"></i> Taxten Bilgileri</h4>
                                 <p style="color: #065f46; font-size: 0.875rem; margin: 0;">
                                     <strong>UUID:</strong> ${fatura.taxtenUuid}<br>
-                                    <strong>Gönderim Tarihi:</strong> ${this.formatDate(fatura.taxtenGonderimTarihi)}<br>
-                                    <strong>Durum:</strong> ${fatura.taxtenDurum || 'İşleniyor'}
+                                    <strong>GÃ¶nderim Tarihi:</strong> ${this.formatDate(fatura.taxtenGonderimTarihi)}<br>
+                                    <strong>Durum:</strong> ${fatura.taxtenDurum || 'Ä°ÅŸleniyor'}
                                 </p>
                             </div>
                         ` : ''}
@@ -1041,7 +1041,7 @@
                     
                     document.getElementById('detailModal').classList.add('active');
                 } catch (error) {
-                    this.showToast('Detay yüklenirken hata oluştu', 'error');
+                    this.showToast('Detay yÃ¼klenirken hata oluÅŸtu', 'error');
                 } finally {
                     this.hideLoading();
                 }
@@ -1054,7 +1054,7 @@
                 this.currentFatura = fatura;
                 document.getElementById('taxtenInfo').innerHTML = `
                     <p><strong>Fatura No:</strong> ${fatura.faturaNo}</p>
-                    <p><strong>Müşteri:</strong> ${fatura.musteri?.ad}</p>
+                    <p><strong>MÃ¼ÅŸteri:</strong> ${fatura.musteri?.ad}</p>
                     <p><strong>Tutar:</strong> ${this.formatMoney(fatura.genelToplam)}</p>
                 `;
                 document.getElementById('taxtenModal').classList.add('active');
@@ -1066,11 +1066,11 @@
                 this.showLoading();
                 try {
                     await faturaService.sendToTaxten(this.currentFatura._id);
-                    this.showToast('Fatura Taxten\'e başarıyla gönderildi');
+                    this.showToast('Fatura Taxten\'e baÅŸarÄ±yla gÃ¶nderildi');
                     this.closeModal('taxtenModal');
                     await this.loadData();
                 } catch (error) {
-                    this.showToast(error.message || 'Gönderim başarısız', 'error');
+                    this.showToast(error.message || 'GÃ¶nderim baÅŸarÄ±sÄ±z', 'error');
                 } finally {
                     this.hideLoading();
                 }
@@ -1082,7 +1082,7 @@
                     await faturaService.downloadPDF(faturaId);
                     this.showToast('PDF indirildi');
                 } catch (error) {
-                    this.showToast('PDF indirme hatası', 'error');
+                    this.showToast('PDF indirme hatasÄ±', 'error');
                 } finally {
                     this.hideLoading();
                 }
@@ -1095,9 +1095,9 @@
             }
 
             async cancelFatura(faturaId) {
-                if (!confirm('Bu faturayı iptal etmek istediğinize emin misiniz?')) return;
+                if (!confirm('Bu faturayÄ± iptal etmek istediÄŸinize emin misiniz?')) return;
 
-                const aciklama = prompt('İptal nedeni:');
+                const aciklama = prompt('Ä°ptal nedeni:');
                 if (!aciklama) return;
 
                 this.showLoading();
@@ -1106,13 +1106,13 @@
                     this.showToast('Fatura iptal edildi');
                     await this.loadData();
                 } catch (error) {
-                    this.showToast(error.message || 'İptal işlemi başarısız', 'error');
+                    this.showToast(error.message || 'Ä°ptal iÅŸlemi baÅŸarÄ±sÄ±z', 'error');
                 } finally {
                     this.hideLoading();
                 }
             }
 
-            // Yardımcı metodlar
+            // YardÄ±mcÄ± metodlar
             formatMoney(amount) {
                 return new Intl.NumberFormat('tr-TR', {
                     style: 'currency',
@@ -1126,10 +1126,10 @@
             }
         }
 
-        // Uygulamayı başlat
+        // UygulamayÄ± baÅŸlat
         const faturaApp = new FaturaApp();
 
-        // Modal dışına tıklama ile kapatma
+        // Modal dÄ±ÅŸÄ±na tÄ±klama ile kapatma
         document.querySelectorAll('.modal').forEach(modal => {
             modal.addEventListener('click', (e) => {
                 if (e.target === modal) {
@@ -1139,7 +1139,7 @@
         });
     </script>
     <script src="js/api-config.js"></script>
-<script src="js/corp-info.js?v=20261222"></script>
+<script src="js/corp-info.js?v=20261227"></script>
 <script src="js/cookie-consent.js"></script>
 <script src="js/main.js"></script>
 </body>

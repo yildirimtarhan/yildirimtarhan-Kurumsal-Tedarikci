@@ -187,6 +187,40 @@
     });
   }
 
+  /** Boş (#) sosyal medya linklerini gizler; gerçek URL tanımlandığında otomatik aktifleştirir */
+  const SOCIAL_LINKS = {
+    instagram: '',
+    linkedin: '',
+    facebook: '',
+    youtube: '',
+    x: '',
+  };
+
+  function enhanceSocialLinks() {
+    document.querySelectorAll('.footer-social a.social-link').forEach(function (a) {
+      const href = (a.getAttribute('href') || '').trim();
+      const icon = a.querySelector('i');
+      const cls = icon ? icon.className : '';
+      let key = '';
+      if (cls.includes('fa-instagram')) key = 'instagram';
+      else if (cls.includes('fa-linkedin')) key = 'linkedin';
+      else if (cls.includes('fa-facebook')) key = 'facebook';
+      else if (cls.includes('fa-youtube')) key = 'youtube';
+      else if (cls.includes('fa-twitter') || cls.includes('fa-x-twitter')) key = 'x';
+
+      if (key) {
+        if (SOCIAL_LINKS[key]) {
+          a.href = SOCIAL_LINKS[key];
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.style.display = '';
+        } else if (href === '#' || href === '') {
+          a.style.display = 'none';
+        }
+      }
+    });
+  }
+
   function replaceHardcodedNumbers() {
     const elements = document.querySelectorAll('span, p, a, td, div');
     elements.forEach(function (el) {
@@ -205,6 +239,7 @@
     applyDataCorpAttributes();
     injectFooterLegal();
     enhanceLegalLinks();
+    enhanceSocialLinks();
     replaceHardcodedNumbers();
     const seller = document.getElementById('seller-info-block');
     if (seller) seller.innerHTML = sellerInfoHtml();

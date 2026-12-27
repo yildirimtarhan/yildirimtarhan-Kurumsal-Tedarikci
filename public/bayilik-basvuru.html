@@ -1,12 +1,12 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Bayilik Başvurusu - Kurumsal Tedarikçi</title>
+  <title>Bayilik BaÅŸvurusu - Kurumsal TedarikÃ§i</title>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
   <link href="css/style.css?v=2" rel="stylesheet"/>
-<link href="css/mobile.css" rel="stylesheet"/>
+<link href="css/mobile.css?v=4" rel="stylesheet"/>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Inter', system-ui, sans-serif; background: #f9fafb; padding-top: 80px; }
@@ -52,11 +52,11 @@
   </style>
 
     <!-- SEO & Social Meta Tags -->
-    <meta name="keywords" content="e-fatura, e-imza, mali mühür, e-defter, kep, e-dönüşüm, kurumsal tedarikçi">
-    <meta name="author" content="Kurumsal Tedarikçi">
+    <meta name="keywords" content="e-fatura, e-imza, mali mÃ¼hÃ¼r, e-defter, kep, e-dÃ¶nÃ¼ÅŸÃ¼m, kurumsal tedarikÃ§i">
+    <meta name="author" content="Kurumsal TedarikÃ§i">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Kurumsal Tedarikçi - Dijital Dönüşümde Güvenilir Çözüm Ortağınız">
-    <meta property="og:description" content="E-Fatura, E-İmza, Mali Mühür ve kurumsal IT çözümleriyle işletmenizi geleceğe taşıyoruz.">
+    <meta property="og:title" content="Kurumsal TedarikÃ§i - Dijital DÃ¶nÃ¼ÅŸÃ¼mde GÃ¼venilir Ã‡Ã¶zÃ¼m OrtaÄŸÄ±nÄ±z">
+    <meta property="og:description" content="E-Fatura, E-Ä°mza, Mali MÃ¼hÃ¼r ve kurumsal IT Ã§Ã¶zÃ¼mleriyle iÅŸletmenizi geleceÄŸe taÅŸÄ±yoruz.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.tedarikci.org.tr">
     <meta property="og:image" content="https://www.tedarikci.org.tr/kurumsal-tedarikci-logo.jpeg">
@@ -67,42 +67,42 @@
 </head>
 <body>
   <nav class="navbar">
-<a class="logo" href="index.html">Kurumsal<span>Tedarikçi</span></a>
-<button aria-label="Menüyü Aç" class="mobile-menu-btn" onclick="toggleMenu()">
+<a class="logo" href="index.html">Kurumsal<span>TedarikÃ§i</span></a>
+<button aria-label="MenÃ¼yÃ¼ AÃ§" class="mobile-menu-btn" onclick="toggleMenu()">
 <i class="fas fa-bars" id="menuIcon"></i>
 </button>
 <ul class="nav-links" id="navLinks">
-<button aria-label="Menüyü Kapat" class="close-menu" onclick="toggleMenu()">
+<button aria-label="MenÃ¼yÃ¼ Kapat" class="close-menu" onclick="toggleMenu()">
 <i class="fas fa-times"></i>
 </button>
 <li><a href="index.html">Anasayfa</a></li>
 <li><a href="hizmetler.html">Hizmetler</a></li>
 <li><a href="paketler.html">Paketler</a></li>
 <li class="nav-item-dropdown" id="urunlerNavItem">
-<a href="urunler.html" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('urunlerDropdown'); return false;">Ürünler <i class="fas fa-chevron-down"></i></a>
+<a href="urunler.html" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('urunlerDropdown'); return false;">ÃœrÃ¼nler <i class="fas fa-chevron-down"></i></a>
 <div class="nav-dropdown-menu" id="urunlerDropdown">
-  <!-- JS tarafından dinamik olarak doldurulacak -->
-  <a href="urunler.html?kategori=e-imza"><i class="fas fa-pen-fancy"></i> Elektronik İmza (E-İmza)</a>
+  <!-- JS tarafÄ±ndan dinamik olarak doldurulacak -->
+  <a href="urunler.html?kategori=e-imza"><i class="fas fa-pen-fancy"></i> Elektronik Ä°mza (E-Ä°mza)</a>
   <a href="urunler.html?kategori=e-fatura"><i class="fas fa-file-invoice"></i> E-Fatura</a>
-  <a href="urunler.html"><i class="fas fa-th-list"></i> Tümünü göster</a>
+  <a href="urunler.html"><i class="fas fa-th-list"></i> TÃ¼mÃ¼nÃ¼ gÃ¶ster</a>
 </div>
 </li>
 <li class="nav-item-dropdown">
 <a href="#" class="nav-link-dropdown active" onclick="event.preventDefault(); toggleDropdown('kurumsalDropdown'); return false;">Kurumsal <i class="fas fa-chevron-down"></i></a>
 <div class="nav-dropdown-menu" id="kurumsalDropdown">
 <a href="referanslar.html"><i class="fas fa-handshake"></i> Referanslar</a>
-<a href="bayilik-basvuru.html" class="active"><i class="fas fa-file-signature"></i> Bayilik Başvurusu</a>
-<a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi Girişi</a>
-<a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> İletişim</a>
+<a href="bayilik-basvuru.html" class="active"><i class="fas fa-file-signature"></i> Bayilik BaÅŸvurusu</a>
+<a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi GiriÅŸi</a>
+<a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> Ä°letiÅŸim</a>
 </div>
 </li>
 
 <li><a href="teklif.html" style="color: #f59e0b; font-weight: 700;">Teklif Al</a></li>
 </ul>
 <div class="nav-right" id="navUserArea">
-  <!-- JS burayı dolduracak -->
-  <a class="login-btn" href="giris.html">Giriş Yap</a>
-  <a class="register-btn" href="kayit.html">Kayıt Ol</a>
+  <!-- JS burayÄ± dolduracak -->
+  <a class="login-btn" href="giris.html">GiriÅŸ Yap</a>
+  <a class="register-btn" href="kayit.html">KayÄ±t Ol</a>
   <a class="cart-btn" href="odeme.html">
     <i class="fas fa-shopping-cart"></i>
     <span class="cart-count" id="cart-count">0</span>
@@ -110,46 +110,46 @@
 </div>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="Menüyü Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a href="urunler.html">Ürünler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a class="active" href="bayilik-basvuru.html">Bayilik Başvurusu</a></li><li><a href="bayi-giris.html">Bayi Girişi</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div></div>
+<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="MenÃ¼yÃ¼ Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a href="urunler.html">ÃœrÃ¼nler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a class="active" href="bayilik-basvuru.html">Bayilik BaÅŸvurusu</a></li><li><a href="bayi-giris.html">Bayi GiriÅŸi</a></li><li><a href="iletisim.html">Ä°letiÅŸim</a></li></ul></div></div>
 
   <section class="hero">
-    <h1><i class="fas fa-store"></i> Bayilik Başvurusu</h1>
-    <p>Toptan (B2B) fiyatlardan yararlanmak için başvurunuzu yapın. Admin onayından sonra <a href="bayi-giris.html" style="color:rgba(255,255,255,0.95);text-decoration:underline;">Bayi Girişi</a> ile toptan fiyatlara erişebilirsiniz.</p>
+    <h1><i class="fas fa-store"></i> Bayilik BaÅŸvurusu</h1>
+    <p>Toptan (B2B) fiyatlardan yararlanmak iÃ§in baÅŸvurunuzu yapÄ±n. Admin onayÄ±ndan sonra <a href="bayi-giris.html" style="color:rgba(255,255,255,0.95);text-decoration:underline;">Bayi GiriÅŸi</a> ile toptan fiyatlara eriÅŸebilirsiniz.</p>
   </section>
 
   <div class="form-container" id="formContainer">
     <div id="girisUyari" class="giris-uyari" style="display:none;">
-      <h3><i class="fas fa-info-circle"></i> Başvuruyu göndermek için giriş gerekli</h3>
-      <p>Formu doldurduktan sonra başvuruyu gönderebilmek için giriş yapın. Hesabınız yoksa kayıt olun, ardından bu sayfaya dönüp formu gönderin.</p>
-      <a href="giris.html?returnTo=bayilik-basvuru.html">Giriş Yap</a>
-      <a href="kayit.html?returnTo=bayilik-basvuru.html" class="secondary">Kayıt Ol</a>
+      <h3><i class="fas fa-info-circle"></i> BaÅŸvuruyu gÃ¶ndermek iÃ§in giriÅŸ gerekli</h3>
+      <p>Formu doldurduktan sonra baÅŸvuruyu gÃ¶nderebilmek iÃ§in giriÅŸ yapÄ±n. HesabÄ±nÄ±z yoksa kayÄ±t olun, ardÄ±ndan bu sayfaya dÃ¶nÃ¼p formu gÃ¶nderin.</p>
+      <a href="giris.html?returnTo=bayilik-basvuru.html">GiriÅŸ Yap</a>
+      <a href="kayit.html?returnTo=bayilik-basvuru.html" class="secondary">KayÄ±t Ol</a>
     </div>
 
     <div id="basvuruFormu">
       <div id="mevcutDurum"></div>
       <form id="bayiForm">
         <div class="form-group">
-          <label>Firma Adı *</label>
-          <input type="text" id="firmaAdi" required placeholder="Firma / Şirket ünvanı"/>
+          <label>Firma AdÄ± *</label>
+          <input type="text" id="firmaAdi" required placeholder="Firma / Åirket Ã¼nvanÄ±"/>
         </div>
         <div class="form-group">
           <label>Vergi Dairesi *</label>
-          <input type="text" id="vergiDairesi" required placeholder="Örn: Kadıköy"/>
+          <input type="text" id="vergiDairesi" required placeholder="Ã–rn: KadÄ±kÃ¶y"/>
         </div>
         <div class="form-group">
           <label>Vergi No (VKN) veya TC Kimlik No *</label>
           <div class="numara-turu-row" style="display:flex;gap:16px;margin-bottom:10px;flex-wrap:wrap;">
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:500;">
               <input type="radio" name="numaraTuru" value="vkn" id="numaraTuruVkn" checked/>
-              Vergi Numarası (Kurumsal)
+              Vergi NumarasÄ± (Kurumsal)
             </label>
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:500;">
               <input type="radio" name="numaraTuru" value="tc" id="numaraTuruTc"/>
-              TC Kimlik No (Şahıs Şirketi)
+              TC Kimlik No (ÅahÄ±s Åirketi)
             </label>
           </div>
-          <input type="text" id="vergiVeyaTcNo" required placeholder="10 haneli vergi numarası (VKN)" maxlength="10" pattern="[0-9]{10}" title="10 haneli vergi numarası"/>
-          <small id="numaraAciklama">Kurumsal şirketler için 10 haneli vergi numarası (VKN)</small>
+          <input type="text" id="vergiVeyaTcNo" required placeholder="10 haneli vergi numarasÄ± (VKN)" maxlength="10" pattern="[0-9]{10}" title="10 haneli vergi numarasÄ±"/>
+          <small id="numaraAciklama">Kurumsal ÅŸirketler iÃ§in 10 haneli vergi numarasÄ± (VKN)</small>
         </div>
         <div class="form-group">
           <label>Telefon *</label>
@@ -158,38 +158,38 @@
         <div class="form-group">
           <label>E-posta *</label>
           <input type="email" id="basvuruEmail" required placeholder="ornek@firma.com"/>
-          <small>Başvuru sonucu ve bilgilendirmeler bu adrese gönderilir.</small>
+          <small>BaÅŸvuru sonucu ve bilgilendirmeler bu adrese gÃ¶nderilir.</small>
         </div>
 
         <div class="form-section">
           <div class="form-section-title"><i class="fas fa-file-invoice"></i> Fatura Adresi</div>
           <div class="form-row-2">
             <div class="form-group">
-              <label>İl *</label>
+              <label>Ä°l *</label>
               <select id="faturaIl" required>
-                <option value="">İl seçiniz</option>
+                <option value="">Ä°l seÃ§iniz</option>
               </select>
             </div>
             <div class="form-group">
-              <label>İlçe *</label>
+              <label>Ä°lÃ§e *</label>
               <select id="faturaIlce" required disabled>
-                <option value="">Önce il seçiniz</option>
+                <option value="">Ã–nce il seÃ§iniz</option>
               </select>
             </div>
           </div>
           <div class="form-row-2">
             <div class="form-group">
               <label>Mahalle</label>
-              <input type="text" id="faturaMahalle" placeholder="Mahalle adı"/>
+              <input type="text" id="faturaMahalle" placeholder="Mahalle adÄ±"/>
             </div>
             <div class="form-group">
               <label>Sokak / Cadde</label>
-              <input type="text" id="faturaSokak" placeholder="Sokak veya cadde adı"/>
+              <input type="text" id="faturaSokak" placeholder="Sokak veya cadde adÄ±"/>
             </div>
           </div>
           <div class="form-group">
-            <label>Açık Adres (Bina no, daire no, kat) *</label>
-            <textarea id="faturaAdres" required placeholder="Bina no, daire no, kat ve diğer adres detayları" rows="3"></textarea>
+            <label>AÃ§Ä±k Adres (Bina no, daire no, kat) *</label>
+            <textarea id="faturaAdres" required placeholder="Bina no, daire no, kat ve diÄŸer adres detaylarÄ±" rows="3"></textarea>
           </div>
         </div>
 
@@ -197,31 +197,31 @@
           <div class="form-section-title"><i class="fas fa-truck"></i> Teslimat Adresi</div>
           <div class="form-row-2">
             <div class="form-group">
-              <label>İl *</label>
+              <label>Ä°l *</label>
               <select id="teslimatIl" required>
-                <option value="">İl seçiniz</option>
+                <option value="">Ä°l seÃ§iniz</option>
               </select>
             </div>
             <div class="form-group">
-              <label>İlçe *</label>
+              <label>Ä°lÃ§e *</label>
               <select id="teslimatIlce" required disabled>
-                <option value="">Önce il seçiniz</option>
+                <option value="">Ã–nce il seÃ§iniz</option>
               </select>
             </div>
           </div>
           <div class="form-row-2">
             <div class="form-group">
               <label>Mahalle</label>
-              <input type="text" id="teslimatMahalle" placeholder="Mahalle adı"/>
+              <input type="text" id="teslimatMahalle" placeholder="Mahalle adÄ±"/>
             </div>
             <div class="form-group">
               <label>Sokak / Cadde</label>
-              <input type="text" id="teslimatSokak" placeholder="Sokak veya cadde adı"/>
+              <input type="text" id="teslimatSokak" placeholder="Sokak veya cadde adÄ±"/>
             </div>
           </div>
           <div class="form-group">
-            <label>Açık Adres (Bina no, daire no, kat) *</label>
-            <textarea id="teslimatAdres" required placeholder="Bina no, daire no, kat ve diğer adres detayları" rows="3"></textarea>
+            <label>AÃ§Ä±k Adres (Bina no, daire no, kat) *</label>
+            <textarea id="teslimatAdres" required placeholder="Bina no, daire no, kat ve diÄŸer adres detaylarÄ±" rows="3"></textarea>
           </div>
         </div>
 
@@ -229,10 +229,10 @@
           <label>Mesaj (Opsiyonel)</label>
           <textarea id="mesaj" placeholder="Eklemek istedikleriniz..."></textarea>
         </div>
-        <button type="submit" class="btn-gonder" id="submitBtn"><i class="fas fa-paper-plane"></i> Başvuruyu Gönder</button>
+        <button type="submit" class="btn-gonder" id="submitBtn"><i class="fas fa-paper-plane"></i> BaÅŸvuruyu GÃ¶nder</button>
       </form>
       <div class="benim-basvurular" id="benimBasvurular" style="display:none;">
-        <h4><i class="fas fa-list"></i> Başvuru Geçmişim</h4>
+        <h4><i class="fas fa-list"></i> BaÅŸvuru GeÃ§miÅŸim</h4>
         <div id="benimBasvurularListe"></div>
       </div>
     </div>
@@ -242,8 +242,8 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-col footer-about">
-        <a href="index.html" class="logo">Kurumsal<span>Tedarikçi</span></a>
-        <p>İşletmenizi dijital dünyaya taşıyan güvenilir çözüm ortağınız. E-dönüşüm süreçlerinizde her zaman yanınızdayız.</p>
+        <a href="index.html" class="logo">Kurumsal<span>TedarikÃ§i</span></a>
+        <p>Ä°ÅŸletmenizi dijital dÃ¼nyaya taÅŸÄ±yan gÃ¼venilir Ã§Ã¶zÃ¼m ortaÄŸÄ±nÄ±z. E-dÃ¶nÃ¼ÅŸÃ¼m sÃ¼reÃ§lerinizde her zaman yanÄ±nÄ±zdayÄ±z.</p>
         <div class="footer-social">
           <a href="mailto:iletisim@tedarikci.org.tr" class="social-link"><i class="fas fa-envelope"></i></a>
           <a href="https://wa.me/905059112749" target="_blank" class="social-link" style="color:#25d366;"><i class="fab fa-whatsapp"></i></a>
@@ -253,12 +253,12 @@
       </div>
       
       <div class="footer-col">
-        <h4>Ürünlerimiz</h4>
+        <h4>ÃœrÃ¼nlerimiz</h4>
         <ul class="footer-links">
-          <li><a href="urunler.html?kategori=e-imza"><i class="fas fa-chevron-right"></i> Elektronik İmza</a></li>
+          <li><a href="urunler.html?kategori=e-imza"><i class="fas fa-chevron-right"></i> Elektronik Ä°mza</a></li>
           <li><a href="urunler.html?kategori=e-fatura"><i class="fas fa-chevron-right"></i> E-Fatura</a></li>
           <li><a href="urunler.html?kategori=kep"><i class="fas fa-chevron-right"></i> KEP Paketleri</a></li>
-          <li><a href="urunler.html?kategori=mali-muhur"><i class="fas fa-chevron-right"></i> Mali Mühür</a></li>
+          <li><a href="urunler.html?kategori=mali-muhur"><i class="fas fa-chevron-right"></i> Mali MÃ¼hÃ¼r</a></li>
         </ul>
       </div>
       
@@ -266,17 +266,17 @@
         <h4>Kurumsal</h4>
         <ul class="footer-links">
           <li><a href="referanslar.html"><i class="fas fa-chevron-right"></i> Referanslar</a></li>
-          <li><a href="bayilik-basvuru.html"><i class="fas fa-chevron-right"></i> Bayilik Başvurusu</a></li>
-          <li><a href="iletisim.html"><i class="fas fa-chevron-right"></i> İletişim</a></li>
+          <li><a href="bayilik-basvuru.html"><i class="fas fa-chevron-right"></i> Bayilik BaÅŸvurusu</a></li>
+          <li><a href="iletisim.html"><i class="fas fa-chevron-right"></i> Ä°letiÅŸim</a></li>
           <li><a href="teklif.html"><i class="fas fa-chevron-right"></i> Teklif Al</a></li>
         </ul>
       </div>
       
       <div class="footer-col">
-        <h4>İletişim</h4>
+        <h4>Ä°letiÅŸim</h4>
         <div class="footer-contact-item">
           <i class="fas fa-map-marker-alt"></i>
-          <span>Hacı Yusuf Mah. Eser Sokak No:4/10 Bandırma/Balıkesir</span>
+          <span>HacÄ± Yusuf Mah. Eser Sokak No:4/10 BandÄ±rma/BalÄ±kesir</span>
         </div>
         <div class="footer-contact-item">
           <i class="fas fa-phone"></i>
@@ -293,17 +293,17 @@
   <div class="footer-bottom">
     <div class="container">
       <div class="etbis-footer-wrap">
-        <div class="etbis-footer-badge"><i class="fas fa-shield-halved"></i> ETBİS KAYITLI SİTE</div>
-        <p class="etbis-footer-text">Bu site, T.C. Ticaret Bakanlığı Elektronik Ticaret Bilgi Sistemi (ETBİS) kapsamında kayıtlı bir elektronik ticaret ortamıdır.</p>
+        <div class="etbis-footer-badge"><i class="fas fa-shield-halved"></i> ETBÄ°S KAYITLI SÄ°TE</div>
+        <p class="etbis-footer-text">Bu site, T.C. Ticaret BakanlÄ±ÄŸÄ± Elektronik Ticaret Bilgi Sistemi (ETBÄ°S) kapsamÄ±nda kayÄ±tlÄ± bir elektronik ticaret ortamÄ±dÄ±r.</p>
         <div class="legal-links">
-          <a href="gizlilik-ve-guvenlik-politikasi.html">Gizlilik Politikası</a>
-          <a href="cerez-politikasi.html">Çerez Politikası</a>
-          <a href="mesafeli-satis-sozlesmesi.html">Mesafeli Satış Sözleşmesi</a>
-          <a href="iptal-ve-iade-kosullari.html">İade Koşulları</a>
-          <a href="kullanim-kosullari.html">Kullanım Şartları</a>
+          <a href="gizlilik-ve-guvenlik-politikasi.html">Gizlilik PolitikasÄ±</a>
+          <a href="cerez-politikasi.html">Ã‡erez PolitikasÄ±</a>
+          <a href="mesafeli-satis-sozlesmesi.html">Mesafeli SatÄ±ÅŸ SÃ¶zleÅŸmesi</a>
+          <a href="iptal-ve-iade-kosullari.html">Ä°ade KoÅŸullarÄ±</a>
+          <a href="kullanim-kosullari.html">KullanÄ±m ÅartlarÄ±</a>
         </div>
         <div data-corp-legal-block></div>
-        <p class="footer-copyright">© 2026 Kurumsal Tedarikçi. Tüm hakları saklıdır.</p>
+        <p class="footer-copyright">Â© 2026 Kurumsal TedarikÃ§i. TÃ¼m haklarÄ± saklÄ±dÄ±r.</p>
       </div>
     </div>
   </div>
@@ -330,7 +330,7 @@
       function fillIlceSelect(ilAdi, ilceSelectId) {
         const sel = document.getElementById(ilceSelectId);
         if (!sel) return;
-        sel.innerHTML = ilAdi ? '<option value="">İlçe seçiniz</option>' : '<option value="">Önce il seçiniz</option>';
+        sel.innerHTML = ilAdi ? '<option value="">Ä°lÃ§e seÃ§iniz</option>' : '<option value="">Ã–nce il seÃ§iniz</option>';
         sel.disabled = !ilAdi;
         if (!ilAdi) return;
         const ilceler = typeof getIlceler === 'function' ? getIlceler(ilAdi) : (TURKIYE_ADRESLER && TURKIYE_ADRESLER[ilAdi] ? TURKIYE_ADRESLER[ilAdi].slice().sort() : []);
@@ -357,17 +357,17 @@
         var aciklama = document.getElementById('numaraAciklama');
         if (!input || !aciklama) return;
         if (vknRadio && vknRadio.checked) {
-          input.placeholder = '10 haneli vergi numarası (VKN)';
+          input.placeholder = '10 haneli vergi numarasÄ± (VKN)';
           input.pattern = '[0-9]{10}';
           input.maxLength = 10;
-          input.title = '10 haneli vergi numarası';
-          aciklama.textContent = 'Kurumsal şirketler (Limited, A.Ş. vb.) için 10 haneli vergi numarası (VKN)';
+          input.title = '10 haneli vergi numarasÄ±';
+          aciklama.textContent = 'Kurumsal ÅŸirketler (Limited, A.Å. vb.) iÃ§in 10 haneli vergi numarasÄ± (VKN)';
         } else {
-          input.placeholder = '11 haneli TC kimlik numarası';
+          input.placeholder = '11 haneli TC kimlik numarasÄ±';
           input.pattern = '[0-9]{11}';
           input.maxLength = 11;
-          input.title = '11 haneli TC kimlik numarası';
-          aciklama.textContent = 'Şahıs şirketleri için yetkili kişinin 11 haneli TC kimlik numarası';
+          input.title = '11 haneli TC kimlik numarasÄ±';
+          aciklama.textContent = 'ÅahÄ±s ÅŸirketleri iÃ§in yetkili kiÅŸinin 11 haneli TC kimlik numarasÄ±';
         }
         input.value = '';
       }
@@ -403,11 +403,11 @@
           const bekleyen = list.find(function(b) { return b.durum === 'beklemede'; });
           const onayli = list.find(function(b) { return b.durum === 'onaylandi'; });
           if (onayli) {
-            durumDiv.innerHTML = '<div class="durum-kutusu durum-onaylandi"><strong><i class="fas fa-check-circle"></i> Bayi üyeliğiniz onaylı.</strong> Ürünler ve Paketler sayfasında toptan fiyatları görebilirsiniz.</div>';
+            durumDiv.innerHTML = '<div class="durum-kutusu durum-onaylandi"><strong><i class="fas fa-check-circle"></i> Bayi Ã¼yeliÄŸiniz onaylÄ±.</strong> ÃœrÃ¼nler ve Paketler sayfasÄ±nda toptan fiyatlarÄ± gÃ¶rebilirsiniz.</div>';
             formEl.style.display = 'none';
             submitBtn.style.display = 'none';
           } else if (bekleyen) {
-            durumDiv.innerHTML = '<div class="durum-kutusu durum-beklemede"><strong><i class="fas fa-clock"></i> Başvurunuz inceleniyor.</strong> Admin onayından sonra toptan fiyatlara erişebilirsiniz.</div>';
+            durumDiv.innerHTML = '<div class="durum-kutusu durum-beklemede"><strong><i class="fas fa-clock"></i> BaÅŸvurunuz inceleniyor.</strong> Admin onayÄ±ndan sonra toptan fiyatlara eriÅŸebilirsiniz.</div>';
             formEl.style.display = 'none';
             submitBtn.style.display = 'none';
           } else {
@@ -417,17 +417,17 @@
           }
           if (list.length > 0) {
             document.getElementById('benimBasvurular').style.display = 'block';
-            const durumTr = { beklemede: 'Beklemede', onaylandi: 'Onaylandı', reddedildi: 'Reddedildi' };
+            const durumTr = { beklemede: 'Beklemede', onaylandi: 'OnaylandÄ±', reddedildi: 'Reddedildi' };
             document.getElementById('benimBasvurularListe').innerHTML = list.map(function(b) {
               return '<div class="basvuru-item">' +
-                '<strong>' + (b.firmaAdi || '') + '</strong> ”” ' + (durumTr[b.durum] || b.durum) +
-                (b.onayTarihi ? ' ”” ' + new Date(b.onayTarihi).toLocaleDateString('tr-TR') : '') +
+                '<strong>' + (b.firmaAdi || '') + '</strong> â€â€ ' + (durumTr[b.durum] || b.durum) +
+                (b.onayTarihi ? ' â€â€ ' + new Date(b.onayTarihi).toLocaleDateString('tr-TR') : '') +
                 (b.adminNotu ? '<br><small>Not: ' + b.adminNotu + '</small>' : '') +
                 '</div>';
             }).join('');
           }
         } catch (e) {
-          console.warn('Başvurular yüklenemedi', e);
+          console.warn('BaÅŸvurular yÃ¼klenemedi', e);
         }
       }
 
@@ -441,7 +441,7 @@
             const el = document.getElementById('basvuruEmail');
             if (el && !el.value) el.value = data.user.email;
           }
-        } catch (e) { console.warn('Profil e-posta yüklenemedi', e); }
+        } catch (e) { console.warn('Profil e-posta yÃ¼klenemedi', e); }
       }
       basvuruEmailDoldur();
 
@@ -449,7 +449,7 @@
         e.preventDefault();
         const submitBtn = document.getElementById('submitBtn');
         submitBtn.disabled = true;
-        submitBtn.textContent = ' Gönderiliyor...';
+        submitBtn.textContent = ' GÃ¶nderiliyor...';
         try {
           const res = await fetch(API_URL + '/bayi-basvuru', {
             method: 'POST',
@@ -476,24 +476,24 @@
           });
           const data = await res.json();
           if (data.success) {
-            alert('Bayilik başvurunuz alındı. Admin onayından sonra toptan fiyatlara erişebilirsiniz.');
+            alert('Bayilik baÅŸvurunuz alÄ±ndÄ±. Admin onayÄ±ndan sonra toptan fiyatlara eriÅŸebilirsiniz.');
             benimBasvurulariGetir();
             document.getElementById('bayiForm').reset();
             document.getElementById('numaraTuruVkn').checked = true;
             numaraTuruDegistir();
           } else {
-            alert(data.message || 'Başvuru gönderilemedi.');
+            alert(data.message || 'BaÅŸvuru gÃ¶nderilemedi.');
           }
         } catch (err) {
-          alert('Bağlantı hatası. Tekrar deneyin.');
+          alert('BaÄŸlantÄ± hatasÄ±. Tekrar deneyin.');
         }
         submitBtn.disabled = false;
-        submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Başvuruyu Gönder';
+        submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> BaÅŸvuruyu GÃ¶nder';
       });
     })();
   </script>
   <script src="js/api-config.js"></script>
-<script src="js/corp-info.js?v=20261222"></script>
+<script src="js/corp-info.js?v=20261227"></script>
 <script src="js/cookie-consent.js"></script>
 <script src="js/main.js"></script>
 </body>

@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Ödeme - Kurumsal Tedarikçi</title>
+    <title>Ã–deme - Kurumsal TedarikÃ§i</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css?v=2">
 
@@ -63,7 +63,7 @@
             color: #1f2937;
         }
 
-        /* YENİ: Otomatik Adres Kartı */
+        /* YENÄ°: Otomatik Adres KartÄ± */
         .auto-address-card {
             background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
             border: 2px solid #86efac;
@@ -473,7 +473,7 @@
             font-size: 10px;
         }
 
-        /* Yasal Onay Kutuları */
+        /* Yasal Onay KutularÄ± */
         .legal-check-wrapper {
             margin: 20px 0;
             padding: 15px;
@@ -884,14 +884,14 @@
             font-weight: 600;
         }
     </style>
-    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/mobile.css?v=4">
 
     <!-- SEO & Social Meta Tags -->
-    <meta name="keywords" content="e-fatura, e-imza, mali mühür, e-defter, kep, e-dönüşüm, kurumsal tedarikçi">
-    <meta name="author" content="Kurumsal Tedarikçi">
+    <meta name="keywords" content="e-fatura, e-imza, mali mÃ¼hÃ¼r, e-defter, kep, e-dÃ¶nÃ¼ÅŸÃ¼m, kurumsal tedarikÃ§i">
+    <meta name="author" content="Kurumsal TedarikÃ§i">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Kurumsal Tedarikçi - Dijital Dönüşümde Güvenilir Çözüm Ortağınız">
-    <meta property="og:description" content="E-Fatura, E-İmza, Mali Mühür ve kurumsal IT çözümleriyle işletmenizi geleceğe taşıyoruz.">
+    <meta property="og:title" content="Kurumsal TedarikÃ§i - Dijital DÃ¶nÃ¼ÅŸÃ¼mde GÃ¼venilir Ã‡Ã¶zÃ¼m OrtaÄŸÄ±nÄ±z">
+    <meta property="og:description" content="E-Fatura, E-Ä°mza, Mali MÃ¼hÃ¼r ve kurumsal IT Ã§Ã¶zÃ¼mleriyle iÅŸletmenizi geleceÄŸe taÅŸÄ±yoruz.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.tedarikci.org.tr">
     <meta property="og:image" content="https://www.tedarikci.org.tr/kurumsal-tedarikci-logo.jpeg">
@@ -903,42 +903,42 @@
 <body>
 
 <nav class="navbar">
-<a class="logo" href="index.html">Kurumsal<span>Tedarikçi</span></a>
-<button aria-label="Menüyü Aç" class="mobile-menu-btn" onclick="toggleMenu()">
+<a class="logo" href="index.html">Kurumsal<span>TedarikÃ§i</span></a>
+<button aria-label="MenÃ¼yÃ¼ AÃ§" class="mobile-menu-btn" onclick="toggleMenu()">
 <i class="fas fa-bars" id="menuIcon"></i>
 </button>
 <ul class="nav-links" id="navLinks">
-<button aria-label="Menüyü Kapat" class="close-menu" onclick="toggleMenu()">
+<button aria-label="MenÃ¼yÃ¼ Kapat" class="close-menu" onclick="toggleMenu()">
 <i class="fas fa-times"></i>
 </button>
 <li><a href="index.html">Anasayfa</a></li>
 <li><a href="hizmetler.html">Hizmetler</a></li>
 <li><a href="paketler.html">Paketler</a></li>
 <li class="nav-item-dropdown" id="urunlerNavItem">
-<a href="urunler.html" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('urunlerDropdown'); return false;">Ürünler <i class="fas fa-chevron-down"></i></a>
+<a href="urunler.html" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('urunlerDropdown'); return false;">ÃœrÃ¼nler <i class="fas fa-chevron-down"></i></a>
 <div class="nav-dropdown-menu" id="urunlerDropdown">
-  <!-- JS tarafından dinamik olarak doldurulacak -->
-  <a href="urunler.html?kategori=e-imza"><i class="fas fa-pen-fancy"></i> Elektronik İmza (E-İmza)</a>
+  <!-- JS tarafÄ±ndan dinamik olarak doldurulacak -->
+  <a href="urunler.html?kategori=e-imza"><i class="fas fa-pen-fancy"></i> Elektronik Ä°mza (E-Ä°mza)</a>
   <a href="urunler.html?kategori=e-fatura"><i class="fas fa-file-invoice"></i> E-Fatura</a>
-  <a href="urunler.html"><i class="fas fa-th-list"></i> Tümünü göster</a>
+  <a href="urunler.html"><i class="fas fa-th-list"></i> TÃ¼mÃ¼nÃ¼ gÃ¶ster</a>
 </div>
 </li>
 <li class="nav-item-dropdown">
 <a href="#" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('kurumsalDropdown'); return false;">Kurumsal <i class="fas fa-chevron-down"></i></a>
 <div class="nav-dropdown-menu" id="kurumsalDropdown">
 <a href="referanslar.html"><i class="fas fa-handshake"></i> Referanslar</a>
-<a href="bayilik-basvuru.html"><i class="fas fa-file-signature"></i> Bayilik Başvurusu</a>
-<a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi Girişi</a>
-<a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> İletişim</a>
+<a href="bayilik-basvuru.html"><i class="fas fa-file-signature"></i> Bayilik BaÅŸvurusu</a>
+<a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi GiriÅŸi</a>
+<a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> Ä°letiÅŸim</a>
 </div>
 </li>
 
 <li><a href="teklif.html" style="color: #f59e0b; font-weight: 700;">Teklif Al</a></li>
 </ul>
 <div class="nav-right" id="navUserArea">
-  <!-- JS burayı dolduracak -->
-  <a class="login-btn" href="giris.html">Giriş Yap</a>
-  <a class="register-btn" href="kayit.html">Kayıt Ol</a>
+  <!-- JS burayÄ± dolduracak -->
+  <a class="login-btn" href="giris.html">GiriÅŸ Yap</a>
+  <a class="register-btn" href="kayit.html">KayÄ±t Ol</a>
   <a class="cart-btn" href="odeme.html">
     <i class="fas fa-shopping-cart"></i>
     <span class="cart-count" id="cart-count">0</span>
@@ -946,7 +946,7 @@
 </div>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="Menüyü Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a href="urunler.html">Ürünler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a href="bayilik-basvuru.html">Bayilik Başvurusu</a></li><li><a href="bayi-giris.html">Bayi Girişi</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div></div>
+<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="MenÃ¼yÃ¼ Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a href="urunler.html">ÃœrÃ¼nler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a href="bayilik-basvuru.html">Bayilik BaÅŸvurusu</a></li><li><a href="bayi-giris.html">Bayi GiriÅŸi</a></li><li><a href="iletisim.html">Ä°letiÅŸim</a></li></ul></div></div>
 
     <div class="container" style="margin-top: 20px;">
         <!-- Professional Checkout Steps -->
@@ -963,13 +963,13 @@
             <div class="step-line"></div>
             <div class="step">
                 <span class="step-number">3</span>
-                <span>Ödeme</span>
+                <span>Ã–deme</span>
             </div>
         </div>
 
         <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
             <a href="sepet.html" class="btn-back-nav">
-                <i class="fas fa-arrow-left"></i> Sepete Geri Dön
+                <i class="fas fa-arrow-left"></i> Sepete Geri DÃ¶n
             </a>
             <a href="index.html" class="btn-back-nav" style="background: none; border: 1px solid #e5e7eb;">
                 <i class="fas fa-home"></i> Anasayfa
@@ -986,21 +986,21 @@
                     <h2>Teslimat Adresi</h2>
                 </div>
 
-                <!-- YENİ: Otomatik Gelen Adres -->
+                <!-- YENÄ°: Otomatik Gelen Adres -->
                 <div id="autoTeslimatAdresi" class="auto-address-card" style="display:none;">
-                    <h4><i class="fas fa-home"></i> Kayıtlı Teslimat Adresiniz</h4>
+                    <h4><i class="fas fa-home"></i> KayÄ±tlÄ± Teslimat Adresiniz</h4>
                     <div class="address-content" id="teslimatAdresContent">
                         <!-- JS ile doldurulacak -->
                     </div>
                     <button class="edit-address-btn" onclick="toggleNewAddress()">
-                        <i class="fas fa-edit"></i> Değiştir
+                        <i class="fas fa-edit"></i> DeÄŸiÅŸtir
                     </button>
                 </div>
 
-                <!-- Manuel Adres Seçimi (Değiştir'e tıklanınca görünür) -->
+                <!-- Manuel Adres SeÃ§imi (DeÄŸiÅŸtir'e tÄ±klanÄ±nca gÃ¶rÃ¼nÃ¼r) -->
                 <div id="manualAddressSection">
                     <div class="address-selector" id="addressSelector">
-                        <p style="color:#6b7280;text-align:center;padding:20px;">Adresler yükleniyor...</p>
+                        <p style="color:#6b7280;text-align:center;padding:20px;">Adresler yÃ¼kleniyor...</p>
                     </div>
 
                     <button class="btn-add-address" onclick="toggleNewAddress()">
@@ -1011,7 +1011,7 @@
                         <div class="form-row">
                             <div class="form-group">
                                 <label>Ad Soyad *</label>
-                                <input type="text" id="newFullName" placeholder="Adınız Soyadınız">
+                                <input type="text" id="newFullName" placeholder="AdÄ±nÄ±z SoyadÄ±nÄ±z">
                             </div>
                             <div class="form-group">
                                 <label>Telefon *</label>
@@ -1020,32 +1020,32 @@
                         </div>
                         <div class="form-row">
                             <div class="form-group">
-                                <label>İl *</label>
+                                <label>Ä°l *</label>
                                 <select id="newCity" required onchange="odemeIlDegisti(this.value)">
-                                    <option value="">İl Seçiniz</option>
+                                    <option value="">Ä°l SeÃ§iniz</option>
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label>İlçe *</label>
+                                <label>Ä°lÃ§e *</label>
                                 <select id="newDistrict" required disabled>
-                                    <option value="">Önce İl Seçiniz</option>
+                                    <option value="">Ã–nce Ä°l SeÃ§iniz</option>
                                 </select>
                             </div>
                         </div>
                         <div class="form-row">
                             <div class="form-group">
                                 <label>Mahalle *</label>
-                                <input type="text" id="newMahalle" list="newMahalleList" placeholder="Mahalle adı veya listeden seçin" onfocus="odemeIlceDegisti()">
+                                <input type="text" id="newMahalle" list="newMahalleList" placeholder="Mahalle adÄ± veya listeden seÃ§in" onfocus="odemeIlceDegisti()">
                                 <datalist id="newMahalleList"></datalist>
                             </div>
                             <div class="form-group">
                                 <label>Sokak</label>
-                                <input type="text" id="newSokak" list="newSokakList" placeholder="Sokak, cadde veya listeden seçin" onfocus="odemeMahalleDegisti()">
+                                <input type="text" id="newSokak" list="newSokakList" placeholder="Sokak, cadde veya listeden seÃ§in" onfocus="odemeMahalleDegisti()">
                                 <datalist id="newSokakList"></datalist>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label>Açık Adres (Bina No, Daire No) *</label>
+                            <label>AÃ§Ä±k Adres (Bina No, Daire No) *</label>
                             <input type="text" id="newAddress" placeholder="Bina no, daire no, kat...">
                         </div>
                         <div class="form-group">
@@ -1053,15 +1053,15 @@
                             <input type="text" id="newPostalCode" maxlength="5" placeholder="34000">
                         </div>
                         <div class="form-group">
-                            <label>Adres Başlığı (Opsiyonel)</label>
-                            <input type="text" id="newAddressTitle" placeholder="Örn: İş Yeri, Ev">
+                            <label>Adres BaÅŸlÄ±ÄŸÄ± (Opsiyonel)</label>
+                            <input type="text" id="newAddressTitle" placeholder="Ã–rn: Ä°ÅŸ Yeri, Ev">
                         </div>
                         <div style="display:flex;gap:10px;">
                             <button type="button" class="btn-checkout btn-success" style="flex:1;margin-top:0;" onclick="saveNewAddress()">
                                 <i class="fas fa-save"></i> Kaydet
                             </button>
                             <button type="button" class="btn-checkout btn-secondary" style="flex:1;margin-top:0;" onclick="toggleNewAddress()">
-                                İptal
+                                Ä°ptal
                             </button>
                         </div>
                     </div>
@@ -1075,7 +1075,7 @@
                     <h2>Fatura Adresi</h2>
                 </div>
                 
-                <!-- YENİ: Otomatik Gelen Fatura Bilgisi -->
+                <!-- YENÄ°: Otomatik Gelen Fatura Bilgisi -->
                 <div id="autoFaturaAdresi" class="auto-address-card" style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; display:none;">
                     <h4 style="color: #1e40af;"><i class="fas fa-file-invoice"></i> Fatura Bilgileriniz</h4>
                     <div class="address-content" id="faturaAdresContent">
@@ -1088,7 +1088,7 @@
 
                 <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:15px;background:#f9fafb;border-radius:10px;margin-top:15px;">
                     <input type="checkbox" id="sameAddress" checked onchange="toggleInvoiceAddress()">
-                    <span>Fatura adresim teslimat adresiyle aynı</span>
+                    <span>Fatura adresim teslimat adresiyle aynÄ±</span>
                 </label>
 
                 <div id="invoiceAddressSection" style="display:none;margin-top:15px;">
@@ -1098,50 +1098,50 @@
                 </div>
             </div>
 
-            <!-- Ödeme Yöntemi -->
+            <!-- Ã–deme YÃ¶ntemi -->
             <div class="section-card">
                 <div class="section-header">
                     <i class="fas fa-credit-card"></i>
-                    <h2>Ödeme Yöntemi</h2>
+                    <h2>Ã–deme YÃ¶ntemi</h2>
                 </div>
 
                 <div class="payment-methods">
                     <p id="paymentRequiredHint" style="grid-column:1 / -1;font-size:13px;color:#4f46e5;font-weight:600;margin-bottom:4px;">
-                        <i class="fas fa-hand-pointer"></i> Devam etmek için lütfen aşağıdan bir ödeme yöntemi seçiniz:
+                        <i class="fas fa-hand-pointer"></i> Devam etmek iÃ§in lÃ¼tfen aÅŸaÄŸÄ±dan bir Ã¶deme yÃ¶ntemi seÃ§iniz:
                     </p>
                     <label class="payment-option" style="position:relative;" onclick="selectPayment('transfer', this)">
-                        <div class="promo-badge">ÖNERİLEN</div>
+                        <div class="promo-badge">Ã–NERÄ°LEN</div>
                         <input type="radio" name="payment" value="transfer">
                         <i class="fas fa-university"></i>
-                        <span>Banka Havalesi (Hızlı QR)</span>
+                        <span>Banka Havalesi (HÄ±zlÄ± QR)</span>
                     </label>
 
                     <label class="payment-option" style="position:relative;" onclick="selectPayment('card', this)">
                         <div class="promo-badge" style="background:#0f766e;">3D SECURE</div>
                         <input type="radio" name="payment" value="card">
                         <i class="fas fa-credit-card"></i>
-                        <span>Kredi / Banka Kartı</span>
+                        <span>Kredi / Banka KartÄ±</span>
                     </label>
                     
                     <div class="transfer-info" id="transferInfo">
-                        <h4 style="margin-bottom:15px;color:#1e40af;"><i class="fas fa-magic"></i> Akıllı QR Kod ile Hızlı Ödeme</h4>
+                        <h4 style="margin-bottom:15px;color:#1e40af;"><i class="fas fa-magic"></i> AkÄ±llÄ± QR Kod ile HÄ±zlÄ± Ã–deme</h4>
                         
                         <div class="bank-cards">
                             <div class="bank-card active" onclick="updateBank('TOM-BANK', 'TR69 0021 3000 0007 7934 7000 01', this)">
                                 <img src="https://logo.clearbit.com/tombank.com.tr" alt="TOM-BANK" onerror="this.style.display='none'">
                                 <div><strong>TOM-BANK</strong></div>
                             </div>
-                            <div class="bank-card" onclick="updateBank('KUVEYT TÜRK', 'TR39 0020 5000 0005 6901 4000 04', this)">
-                                <img src="https://logo.clearbit.com/kuveytturk.com.tr" alt="KUVEYT TÜRK" onerror="this.style.display='none'">
-                                <div><strong>KUVEYT TÜRK</strong></div>
+                            <div class="bank-card" onclick="updateBank('KUVEYT TÃœRK', 'TR39 0020 5000 0005 6901 4000 04', this)">
+                                <img src="https://logo.clearbit.com/kuveytturk.com.tr" alt="KUVEYT TÃœRK" onerror="this.style.display='none'">
+                                <div><strong>KUVEYT TÃœRK</strong></div>
                             </div>
                         </div>
 
                         <div class="qr-section" style="flex-direction:column; align-items:center; gap:10px; border:none; background:transparent;">
                             <img id="qrImage" src="images/tombank_hadi_qr.png" alt="Banka Havalesi QR">
                             <div class="qr-text">
-                                <h4>📱 Uygulamanızdan Bu QR'ı Taratın</h4>
-                                <p>Bankanın kendi QR kodu — doğrudan taratın, ödeme otomatik tanınır.</p>
+                                <h4>ğŸ“± UygulamanÄ±zdan Bu QR'Ä± TaratÄ±n</h4>
+                                <p>BankanÄ±n kendi QR kodu â€” doÄŸrudan taratÄ±n, Ã¶deme otomatik tanÄ±nÄ±r.</p>
                             </div>
                         </div>
 
@@ -1151,7 +1151,7 @@
                         </div>
                         <div class="bank-detail">
                             <span>Hesap Sahibi:</span>
-                            <strong>YILDIRIM AYLUÇTARHAN</strong>
+                            <strong>YILDIRIM AYLUÃ‡TARHAN</strong>
                         </div>
                         <div class="bank-detail">
                             <span>IBAN:</span>
@@ -1163,22 +1163,22 @@
 
                         <p style="margin-top:15px;font-size:12px;color:#1e40af; line-height: 1.4;">
                             <i class="fas fa-info-circle"></i> 
-                            Ödemenizi yaparken açıklama kısmına <strong>sipariş numaranızı</strong> veya <strong>adınızı</strong> yazmayı unutmayın. Siparişiniz <strong>Ödeme Bekleniyor</strong> olarak alınır; ödemeniz hesabımıza geçince onaylanıp hazırlanır.
+                            Ã–demenizi yaparken aÃ§Ä±klama kÄ±smÄ±na <strong>sipariÅŸ numaranÄ±zÄ±</strong> veya <strong>adÄ±nÄ±zÄ±</strong> yazmayÄ± unutmayÄ±n. SipariÅŸiniz <strong>Ã–deme Bekleniyor</strong> olarak alÄ±nÄ±r; Ã¶demeniz hesabÄ±mÄ±za geÃ§ince onaylanÄ±p hazÄ±rlanÄ±r.
                         </p>
                     </div>
 
                     <div class="cash-info" id="cardInfo" style="background:#f8fafc;border:1px solid #cbd5e1;">
                         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
-                            <h4 style="margin:0;color:#0f172a;"><i class="fas fa-lock" style="color:#0f766e;"></i> Kredi / Banka Kartı ile 3D Secure Ödeme</h4>
-                            <span id="payinallEnvBadge" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#e0f2fe;color:#0369a1;">256-bit SSL • 3D Secure</span>
+                            <h4 style="margin:0;color:#0f172a;"><i class="fas fa-lock" style="color:#0f766e;"></i> Kredi / Banka KartÄ± ile 3D Secure Ã–deme</h4>
+                            <span id="payinallEnvBadge" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#e0f2fe;color:#0369a1;">256-bit SSL â€¢ 3D Secure</span>
                         </div>
                         <div style="display:grid;grid-template-columns:1fr;gap:12px;">
                             <div>
-                                <label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">Kart Üzerindeki Ad Soyad *</label>
+                                <label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">Kart Ãœzerindeki Ad Soyad *</label>
                                 <input id="cardOwner" type="text" autocomplete="cc-name" placeholder="AD SOYAD" style="width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff;">
                             </div>
                             <div>
-                                <label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">Kart Numarası *</label>
+                                <label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">Kart NumarasÄ± *</label>
                                 <input id="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="0000 0000 0000 0000" oninput="onCardNumberInput(this)" style="width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:monospace;letter-spacing:1px;background:#fff;">
                                 <div id="binBankInfo" style="font-size:11.5px;color:#0369a1;margin-top:4px;display:none;"></div>
                             </div>
@@ -1193,9 +1193,9 @@
                                     </select>
                                 </div>
                                 <div>
-                                    <label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">Yıl *</label>
+                                    <label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">YÄ±l *</label>
                                     <select id="cardExpYear" autocomplete="cc-exp-year" style="width:100%;padding:10px 8px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff;">
-                                        <option value="">Yıl</option>
+                                        <option value="">YÄ±l</option>
                                         <option value="26">2026</option><option value="27">2027</option><option value="28">2028</option><option value="29">2029</option>
                                         <option value="30">2030</option><option value="31">2031</option><option value="32">2032</option><option value="33">2033</option>
                                         <option value="34">2034</option><option value="35">2035</option><option value="36">2036</option>
@@ -1207,13 +1207,13 @@
                                 </div>
                             </div>
                             <div>
-                                <label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">Taksit Seçeneği <span style="font-weight:400;color:#64748b;">(Tek çekim vade farksız, 2–12 taksit vade farklı)</span></label>
+                                <label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">Taksit SeÃ§eneÄŸi <span style="font-weight:400;color:#64748b;">(Tek Ã§ekim vade farksÄ±z, 2â€“12 taksit vade farklÄ±)</span></label>
                                 <select id="cardInstallment" onchange="updateTotals()" style="width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff;">
-                                    <option value="1">Tek Çekim (Vade Farksız)</option>
+                                    <option value="1">Tek Ã‡ekim (Vade FarksÄ±z)</option>
                                 </select>
                                 <div id="installmentSummaryHint" style="font-size:11.5px;color:#0f766e;font-weight:600;margin-top:5px;display:none;"></div>
                                 <div style="margin-top:10px;padding:8px 10px;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;">
-                                    <div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:6px;"><i class="fas fa-credit-card" style="color:#0f766e;"></i> Taksit Yapılan Kart Programları:</div>
+                                    <div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:6px;"><i class="fas fa-credit-card" style="color:#0f766e;"></i> Taksit YapÄ±lan Kart ProgramlarÄ±:</div>
                                     <div style="display:flex;flex-wrap:wrap;gap:5px;">
                                         <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;background:#fdf2f8;color:#be185d;border:1px solid #fbcfe8;">Maximum</span>
                                         <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;">Bonus</span>
@@ -1228,7 +1228,7 @@
                         </div>
                         <p style="margin-top:12px;font-size:11.5px;color:#475569;line-height:1.4;">
                             <i class="fas fa-shield-halved" style="color:#0f766e;"></i>
-                            Kart bilgileriniz sunucularımızda saklanmaz; ödeme işlemi <strong>256-bit SSL &amp; 3D Secure</strong> altyapısı üzerinden bankanızın SMS doğrulaması ile tamamlanır.
+                            Kart bilgileriniz sunucularÄ±mÄ±zda saklanmaz; Ã¶deme iÅŸlemi <strong>256-bit SSL &amp; 3D Secure</strong> altyapÄ±sÄ± Ã¼zerinden bankanÄ±zÄ±n SMS doÄŸrulamasÄ± ile tamamlanÄ±r.
                         </p>
                     </div>
                 </div>
@@ -1236,73 +1236,73 @@
 
         </div>
 
-        <!-- Sağ Taraf - Özet -->
+        <!-- SaÄŸ Taraf - Ã–zet -->
         <div class="order-summary">
             <div class="summary-card">
                 <div class="summary-header">
                     <i class="fas fa-shopping-bag" style="color:#6366f1;font-size:20px;"></i>
-                    <h3>Sipariş Özeti</h3>
+                    <h3>SipariÅŸ Ã–zeti</h3>
                 </div>
 
                 <div class="cart-items" id="cartItems">
-                    <!-- Sepet ürünleri JS ile doldurulacak -->
+                    <!-- Sepet Ã¼rÃ¼nleri JS ile doldurulacak -->
                 </div>
 
                 <div class="summary-totals">
                     <div class="total-row">
-                        <span>Ara Toplam (KDV Hariç)</span>
-                        <span id="subtotalWithoutKDV">₺0,00</span>
+                        <span>Ara Toplam (KDV HariÃ§)</span>
+                        <span id="subtotalWithoutKDV">â‚º0,00</span>
                     </div>
                     <div class="total-row kdv">
                         <span>KDV (%20) <span class="kdv-badge">KDV Dahil</span></span>
-                        <span id="kdvAmount">₺0,00</span>
+                        <span id="kdvAmount">â‚º0,00</span>
                     </div>
                     <div class="total-row">
                         <span>Ara Toplam (KDV Dahil)</span>
-                        <span id="subtotal">₺0,00</span>
+                        <span id="subtotal">â‚º0,00</span>
                     </div>
                     <div class="total-row">
                         <span>Kargo</span>
-                        <span id="shipping">₺0,00</span>
+                        <span id="shipping">â‚º0,00</span>
                     </div>
                     <div class="total-row" id="vadeFarkiRow" style="display:none;color:#b45309;font-weight:600;">
-                        <span id="vadeFarkiLabel">Taksit Vade Farkı</span>
-                        <span id="vadeFarkiAmount">₺0,00</span>
+                        <span id="vadeFarkiLabel">Taksit Vade FarkÄ±</span>
+                        <span id="vadeFarkiAmount">â‚º0,00</span>
                     </div>
                     <div class="total-row final">
                         <span>Toplam</span>
-                        <span id="total">₺0,00</span>
+                        <span id="total">â‚º0,00</span>
                     </div>
                 </div>
 
                 <div class="legal-check-wrapper">
                     <label class="legal-check-item">
                         <input type="checkbox" id="legalConfirm1" onchange="syncCheckoutButtonState()">
-                        <span><a href="javascript:void(0)" onclick="showLegalModal('onbilgi')" class="legal-link">Ön Bilgilendirme Formu</a>'nu okudum ve onaylıyorum.</span>
+                        <span><a href="javascript:void(0)" onclick="showLegalModal('onbilgi')" class="legal-link">Ã–n Bilgilendirme Formu</a>'nu okudum ve onaylÄ±yorum.</span>
                     </label>
                     <label class="legal-check-item">
                         <input type="checkbox" id="legalConfirm2" onchange="syncCheckoutButtonState()">
-                        <span><a href="javascript:void(0)" onclick="showLegalModal('mesafeli')" class="legal-link">Mesafeli Satış Sözleşmesi</a>'ni okudum ve onaylıyorum.</span>
+                        <span><a href="javascript:void(0)" onclick="showLegalModal('mesafeli')" class="legal-link">Mesafeli SatÄ±ÅŸ SÃ¶zleÅŸmesi</a>'ni okudum ve onaylÄ±yorum.</span>
                     </label>
                     <label class="legal-check-item">
                         <input type="checkbox" id="legalKvkk" onchange="syncCheckoutButtonState()">
-                        <span><a href="javascript:void(0)" onclick="showLegalModal('kvkk')" class="legal-link">KVKK Aydınlatma Metni</a>'ni okudum ve içeriğini anladım.</span>
+                        <span><a href="javascript:void(0)" onclick="showLegalModal('kvkk')" class="legal-link">KVKK AydÄ±nlatma Metni</a>'ni okudum ve iÃ§eriÄŸini anladÄ±m.</span>
                     </label>
                     <label class="legal-check-item">
                         <input type="checkbox" id="legalCancel" onchange="syncCheckoutButtonState()">
-                        <span><a href="iptal-ve-iade-kosullari.html" target="_blank" rel="noopener" class="legal-link">İptal ve İade Koşulları</a>'nı ve dijital/aktivasyonlu hizmetlerde cayma hakkı bilgilendirmesini okudum, onaylıyorum.</span>
+                        <span><a href="iptal-ve-iade-kosullari.html" target="_blank" rel="noopener" class="legal-link">Ä°ptal ve Ä°ade KoÅŸullarÄ±</a>'nÄ± ve dijital/aktivasyonlu hizmetlerde cayma hakkÄ± bilgilendirmesini okudum, onaylÄ±yorum.</span>
                     </label>
                 </div>
 
                 <button class="btn-checkout" id="completeOrderBtn" onclick="completeOrder()" disabled style="opacity:0.5;cursor:not-allowed;">
-                    <i class="fas fa-lock"></i> Siparişi Tamamla
+                    <i class="fas fa-lock"></i> SipariÅŸi Tamamla
                 </button>
                 <p id="legalLockHint" style="text-align:center;margin-top:8px;font-size:11.5px;color:#b45309;font-weight:600;">
-                    <i class="fas fa-info-circle"></i> Ödemeyi tamamlamak için yukarıdaki 4 onayı işaretleyiniz.
+                    <i class="fas fa-info-circle"></i> Ã–demeyi tamamlamak iÃ§in yukarÄ±daki 4 onayÄ± iÅŸaretleyiniz.
                 </p>
 
                 <p style="text-align:center;margin-top:15px;font-size:12px;color:#6b7280;">
-                    <i class="fas fa-shield-alt"></i> Bağlantınız SSL ile şifrelenir. Kredi kartı bilgileriniz yalnızca lisanslı ödeme kuruluşunda işlenir.
+                    <i class="fas fa-shield-alt"></i> BaÄŸlantÄ±nÄ±z SSL ile ÅŸifrelenir. Kredi kartÄ± bilgileriniz yalnÄ±zca lisanslÄ± Ã¶deme kuruluÅŸunda iÅŸlenir.
                 </p>
             </div>
         </div>
@@ -1316,23 +1316,23 @@
     <!-- Toast Notification -->
     <div class="toast" id="toast">
         <i class="fas fa-check-circle"></i>
-        <span id="toastMessage">İşlem başarılı!</span>
+        <span id="toastMessage">Ä°ÅŸlem baÅŸarÄ±lÄ±!</span>
     </div>
 
         </div>
     </div>
 
-    <!-- Yasal Metin Modalı -->
+    <!-- Yasal Metin ModalÄ± -->
     <div id="legalModal" class="legal-modal">
         <div class="legal-modal-content">
             <div class="legal-modal-header">
-                <h3 id="legalModalTitle">Sözleşme</h3>
+                <h3 id="legalModalTitle">SÃ¶zleÅŸme</h3>
                 <button onclick="hideLegalModal()" style="background:none; border:none; font-size:24px; cursor:pointer; color:#64748b;">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
             <div class="legal-modal-body" id="legalModalBody">
-                <!-- Dinamik içerik -->
+                <!-- Dinamik iÃ§erik -->
             </div>
             <div class="legal-modal-footer" style="padding: 15px; border-top: 1px solid #f1f5f9; text-align: right;">
                 <button onclick="hideLegalModal()" class="qty-btn" style="width:auto; padding:0 25px; border-color:#6366f1; color:#6366f1;">
@@ -1342,12 +1342,12 @@
         </div>
     </div>
 
-    <!-- Yasal Uyarı Modalı (Profesyonel) -->
+    <!-- Yasal UyarÄ± ModalÄ± (Profesyonel) -->
     <div id="agreementWarningModal" class="legal-modal">
         <div class="legal-modal-content" style="max-width: 450px;">
             <div class="legal-modal-header" style="background: #fffbeb; border-bottom: 1px solid #fef3c7;">
                 <h3 style="color: #92400e; display: flex; align-items: center; gap: 10px;">
-                    <i class="fas fa-exclamation-circle"></i> Hatırlatma
+                    <i class="fas fa-exclamation-circle"></i> HatÄ±rlatma
                 </h3>
                 <button onclick="closeWarningModal()" style="background:none; border:none; font-size:20px; cursor:pointer; color:#92400e;">
                     <i class="fas fa-times"></i>
@@ -1355,11 +1355,11 @@
             </div>
             <div class="legal-modal-body" style="text-align: center; padding: 40px 25px;">
                 <p style="font-size: 15px; color: #4b5563; line-height: 1.7; margin-bottom: 25px;">
-                    Devam edebilmek için lütfen <strong>Ön Bilgilendirme</strong>, <strong>Mesafeli Satış Sözleşmesi</strong> ve <strong>KVKK</strong> metinlerini okuyup onaylayınız.
+                    Devam edebilmek iÃ§in lÃ¼tfen <strong>Ã–n Bilgilendirme</strong>, <strong>Mesafeli SatÄ±ÅŸ SÃ¶zleÅŸmesi</strong> ve <strong>KVKK</strong> metinlerini okuyup onaylayÄ±nÄ±z.
                 </p>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <button onclick="closeWarningModal()" class="btn-checkout" style="margin-top:0; background: #6366f1;">
-                        Sözleşmeleri Onayla
+                        SÃ¶zleÅŸmeleri Onayla
                     </button>
                 </div>
             </div>
@@ -1369,11 +1369,11 @@
     <script src="js/api-config.js"></script>
     <script src="js/turkiye-adresler.js"></script>
     <script>
-        // ==================== DEĞİŞKENLER ====================
+        // ==================== DEÄÄ°ÅKENLER ====================
         const API_URL = window.KT_API_URL;
         window.ADRES_API_BASE = String(API_URL || '').replace(/\/api\/?$/, '') || window.location.origin;
 
-        // Türkiye il/ilçe - ödeme sayfası yeni adres formu
+        // TÃ¼rkiye il/ilÃ§e - Ã¶deme sayfasÄ± yeni adres formu
         async function initOdemeAdresDropdowns() {
             const citySelect = document.getElementById('newCity');
             if (!citySelect) return;
@@ -1381,7 +1381,7 @@
                 ? await getIllerAsync()
                 : (typeof getIller === 'function' ? getIller() : Object.keys(typeof TURKIYE_ADRESLER !== 'undefined' ? TURKIYE_ADRESLER : {}).sort());
             if (iller.length && citySelect.options.length <= 1) {
-                citySelect.innerHTML = '<option value="">İl Seçiniz</option>';
+                citySelect.innerHTML = '<option value="">Ä°l SeÃ§iniz</option>';
                 iller.forEach(il => {
                     const opt = document.createElement('option');
                     opt.value = il;
@@ -1393,7 +1393,7 @@
         async function odemeIlDegisti(ilAdi) {
             const districtSelect = document.getElementById('newDistrict');
             if (!districtSelect) return;
-            districtSelect.innerHTML = ilAdi ? '<option value="">İlçe Seçiniz</option>' : '<option value="">Önce İl Seçiniz</option>';
+            districtSelect.innerHTML = ilAdi ? '<option value="">Ä°lÃ§e SeÃ§iniz</option>' : '<option value="">Ã–nce Ä°l SeÃ§iniz</option>';
             districtSelect.disabled = !ilAdi;
             districtSelect.removeAttribute('onchange');
             if (ilAdi) districtSelect.setAttribute('onchange', 'odemeIlceDegisti()');
@@ -1443,9 +1443,9 @@
         const KDV_ORANI = 0.20;
         let currentUser = null;
         let authToken = null;
-        let userAddresses = null; // YENİ: Kullanıcı adresleri
+        let userAddresses = null; // YENÄ°: KullanÄ±cÄ± adresleri
 
-       // ==================== BAŞLANGIÇ ====================
+       // ==================== BAÅLANGIÃ‡ ====================
 document.addEventListener("DOMContentLoaded", async () => {
 
     authToken = localStorage.getItem("token") || sessionStorage.getItem("token");
@@ -1479,7 +1479,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             currentUser = JSON.parse(userStr);
         }
 
-        // YENİ: Önce kayıtlı adresleri çek, sonra listeyi yükle
+        // YENÄ°: Ã–nce kayÄ±tlÄ± adresleri Ã§ek, sonra listeyi yÃ¼kle
         await loadUserAddressesFromAuth();
         await loadAddresses();
         renderCart();
@@ -1493,7 +1493,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 });
 
-        // YENİ: Kullanıcı adreslerini /api/auth/adreslerim'den çek
+        // YENÄ°: KullanÄ±cÄ± adreslerini /api/auth/adreslerim'den Ã§ek
         async function loadUserAddressesFromAuth() {
             if (!authToken) return;
             
@@ -1504,23 +1504,23 @@ document.addEventListener("DOMContentLoaded", async () => {
                     }
                 });
                 
-                if (!response.ok) throw new Error('Adresler alınamadı');
+                if (!response.ok) throw new Error('Adresler alÄ±namadÄ±');
                 
                 const data = await response.json();
                 
                 if (data.success) {
                     userAddresses = data;
-                    console.log('Kullanıcı adresleri:', userAddresses);
+                    console.log('KullanÄ±cÄ± adresleri:', userAddresses);
                     
-                    // Otomatik adresleri göster
+                    // Otomatik adresleri gÃ¶ster
                     displayAutoAddresses();
                 }
             } catch (error) {
-                console.error('Adres yükleme hatası:', error);
+                console.error('Adres yÃ¼kleme hatasÄ±:', error);
             }
         }
 
-        // YENİ: Otomatik adresleri ekrana yaz
+        // YENÄ°: Otomatik adresleri ekrana yaz
         function displayAutoAddresses() {
             if (!userAddresses) return;
             initOdemeAdresDropdowns();
@@ -1535,11 +1535,11 @@ document.addEventListener("DOMContentLoaded", async () => {
                 const satir2 = [teslimat.ilce, teslimat.sehir, teslimat.postaKodu].filter(Boolean).join(' / ');
                 document.getElementById('teslimatAdresContent').innerHTML = `
                     <strong>${teslimat.baslik || 'Teslimat Adresi'}</strong><br>
-                    ${teslimatSatirlar || '—'}<br>
+                    ${teslimatSatirlar || 'â€”'}<br>
                     ${satir2}${currentUser?.telefon ? '<br><strong>Tel:</strong> ' + currentUser.telefon : ''}
                 `;
                 
-                // Formu da doldur (değiştirme için hazır olsun)
+                // Formu da doldur (deÄŸiÅŸtirme iÃ§in hazÄ±r olsun)
                 if (teslimat.sehir) {
                     document.getElementById('newCity').value = teslimat.sehir;
                     odemeIlDegisti(teslimat.sehir).then(() => {
@@ -1570,13 +1570,13 @@ document.addEventListener("DOMContentLoaded", async () => {
                 const satir2f = [fatura.ilce, fatura.sehir, fatura.postaKodu].filter(Boolean).join(' / ');
                 let faturaHTML = `
                     <strong>${fatura.baslik || 'Fatura Adresi'}</strong><br>
-                    ${faturaSatirlar || '—'}<br>
+                    ${faturaSatirlar || 'â€”'}<br>
                     ${satir2f}
                 `;
                 const faturaEl = document.getElementById('faturaAdresContent');
                 if (faturaEl) faturaEl.innerHTML = faturaHTML;
                 
-                // Vergi bilgileri — null-safe
+                // Vergi bilgileri â€” null-safe
                 let taxHTML = '';
                 if (faturaBilgi) {
                     if (faturaBilgi.firma) {
@@ -1607,14 +1607,14 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
         }
 
-        // YENİ: Adres değiştirme toggle
+        // YENÄ°: Adres deÄŸiÅŸtirme toggle
         function toggleNewAddress() {
             const form = document.getElementById('newAddressForm');
             const manualSection = document.getElementById('manualAddressSection');
             const autoCard = document.getElementById('autoTeslimatAdresi');
             
             if (form.classList.contains('show')) {
-                // İptal et, otomatik adresi göster
+                // Ä°ptal et, otomatik adresi gÃ¶ster
                 form.classList.remove('show');
                 editingAddressId = null;
                 if (userAddresses?.teslimatAdresi?.acikAdres) {
@@ -1622,7 +1622,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     manualSection.style.display = 'none';
                 }
             } else {
-                // Değiştir modu - il/ilçe dropdown'larını doldur
+                // DeÄŸiÅŸtir modu - il/ilÃ§e dropdown'larÄ±nÄ± doldur
                 initOdemeAdresDropdowns();
                 form.classList.add('show');
                 autoCard.style.display = 'none';
@@ -1634,24 +1634,24 @@ document.addEventListener("DOMContentLoaded", async () => {
             document.getElementById('addressSelector').innerHTML = `
                 <div class="login-prompt">
                     <i class="fas fa-user-lock"></i>
-                    <h3>Giriş Yapmanız Gerekiyor</h3>
-                    <p>Adreslerinizi görmek ve sipariş vermek için lütfen giriş yapın.</p>
-                    <a href="giris.html" class="btn-login">Giriş Yap</a>
+                    <h3>GiriÅŸ YapmanÄ±z Gerekiyor</h3>
+                    <p>Adreslerinizi gÃ¶rmek ve sipariÅŸ vermek iÃ§in lÃ¼tfen giriÅŸ yapÄ±n.</p>
+                    <a href="giris.html" class="btn-login">GiriÅŸ Yap</a>
                 </div>
             `;
             const addBtn = document.querySelector('.btn-add-address');
             if (addBtn) addBtn.style.display = 'none';
         }
 
-        // ==================== SEPET İŞLEMLERİ ====================
+        // ==================== SEPET Ä°ÅLEMLERÄ° ====================
         function loadCart() {
             try {
                 const legacy = JSON.parse(localStorage.getItem("kurumsalSepet") || "[]");
                 const modern = JSON.parse(localStorage.getItem("cart") || "[]");
                 cart = (Array.isArray(modern) && modern.length) ? modern : legacy;
-                console.log('Sepet yüklendi:', cart);
+                console.log('Sepet yÃ¼klendi:', cart);
             } catch (e) {
-                console.error('Sepet okuma hatası:', e);
+                console.error('Sepet okuma hatasÄ±:', e);
                 cart = [];
             }
             renderCart();
@@ -1663,7 +1663,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 container.innerHTML = `
                     <div class="empty-cart">
                         <i class="fas fa-shopping-cart"></i>
-                        <p>Sepetiniz boş</p>
+                        <p>Sepetiniz boÅŸ</p>
                         <a href="sepet.html" style="color:#6366f1;">Sepete Git</a>
                     </div>
                 `;
@@ -1679,9 +1679,9 @@ document.addEventListener("DOMContentLoaded", async () => {
                         <div class="item-image"><i class="fas fa-box"></i></div>
                         <div class="item-details">
                             <h4>${item.name || item.ad}</h4>
-                            <p>${adet} Adet x ₺${birimFiyat.toLocaleString('tr-TR')}</p>
+                            <p>${adet} Adet x â‚º${birimFiyat.toLocaleString('tr-TR')}</p>
                         </div>
-                        <div class="item-price">₺${(birimFiyat * adet).toLocaleString('tr-TR')}</div>
+                        <div class="item-price">â‚º${(birimFiyat * adet).toLocaleString('tr-TR')}</div>
                     </div>
                 `;
             }).join('');
@@ -1708,10 +1708,10 @@ document.addEventListener("DOMContentLoaded", async () => {
             const vadeFarki = selInst > 1 && rate > 0 ? Number(((baseTotal * rate) / 100).toFixed(2)) : 0;
             const genelToplam = Number((baseTotal + vadeFarki).toFixed(2));
 
-            document.getElementById('subtotalWithoutKDV').textContent = `₺${araToplamKDVsiz.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-            document.getElementById('kdvAmount').textContent = `₺${kdvTutari.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-            document.getElementById('subtotal').textContent = `₺${totalPrice.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-            document.getElementById('shipping').textContent = kargo === 0 ? 'Ücretsiz' : `₺${kargo.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            document.getElementById('subtotalWithoutKDV').textContent = `â‚º${araToplamKDVsiz.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            document.getElementById('kdvAmount').textContent = `â‚º${kdvTutari.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            document.getElementById('subtotal').textContent = `â‚º${totalPrice.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            document.getElementById('shipping').textContent = kargo === 0 ? 'Ãœcretsiz' : `â‚º${kargo.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
             const vfRow = document.getElementById('vadeFarkiRow');
             const vfLbl = document.getElementById('vadeFarkiLabel');
@@ -1720,8 +1720,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             if (vfRow && vfLbl && vfAmt) {
                 if (selInst > 1 && vadeFarki > 0) {
                     vfRow.style.display = 'flex';
-                    vfLbl.textContent = `${selInst} Taksit Vade Farkı (%${rate.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })})`;
-                    vfAmt.textContent = `+₺${vadeFarki.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                    vfLbl.textContent = `${selInst} Taksit Vade FarkÄ± (%${rate.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })})`;
+                    vfAmt.textContent = `+â‚º${vadeFarki.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
                 } else {
                     vfRow.style.display = 'none';
                 }
@@ -1729,35 +1729,35 @@ document.addEventListener("DOMContentLoaded", async () => {
             if (hintEl) {
                 if (selectedPayment === 'card' && selInst > 1) {
                     const monthly = genelToplam / selInst;
-                    hintEl.textContent = `${selInst} x ₺${monthly.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} = ₺${genelToplam.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                    hintEl.textContent = `${selInst} x â‚º${monthly.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} = â‚º${genelToplam.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
                     hintEl.style.display = 'block';
                 } else {
                     hintEl.style.display = 'none';
                 }
             }
 
-            document.getElementById('total').textContent = `₺${genelToplam.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            document.getElementById('total').textContent = `â‚º${genelToplam.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
         }
 
-        // ==================== ADRES İŞLEMLERİ ====================
+        // ==================== ADRES Ä°ÅLEMLERÄ° ====================
         async function loadAddresses() {
             if (!authToken) return;
             try {
-                // Not: /addresses diye bir route yok, /auth/adreslerim kullanılıyor
+                // Not: /addresses diye bir route yok, /auth/adreslerim kullanÄ±lÄ±yor
                 const response = await fetch(`${API_URL}/auth/adreslerim`, {
                     headers: { 'Authorization': `Bearer ${authToken}` }
                 });
                 const data = await response.json();
-                if (!response.ok) throw new Error(data.message || 'Adresler yüklenemedi');
+                if (!response.ok) throw new Error(data.message || 'Adresler yÃ¼klenemedi');
                 
-                // backend /auth/adreslerim formatına göre (success, addresses, faturaAdresi, teslimatAdresi)
+                // backend /auth/adreslerim formatÄ±na gÃ¶re (success, addresses, faturaAdresi, teslimatAdresi)
                 addresses = data.addresses || [];
-                userAddresses = data; // displayAutoAddresses için
+                userAddresses = data; // displayAutoAddresses iÃ§in
                 
                 renderAddresses();
                 displayAutoAddresses();
             } catch (error) {
-                console.error('Adres yükleme hatası:', error);
+                console.error('Adres yÃ¼kleme hatasÄ±:', error);
             }
         }
 
@@ -1765,7 +1765,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             const container = document.getElementById('addressSelector');
             if (!container) return;
             if (addresses.length === 0) {
-                container.innerHTML = '<p style="text-align:center;padding:20px;color:#64748b;">Kayıtlı adres seçiminiz bulunmuyor.</p>';
+                container.innerHTML = '<p style="text-align:center;padding:20px;color:#64748b;">KayÄ±tlÄ± adres seÃ§iminiz bulunmuyor.</p>';
                 selectedAddressId = null;
                 return;
             }
@@ -1781,7 +1781,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     <div class="address-info">
                         <h4>${title}</h4>
                         <p><strong>${adSoyad}</strong></p>
-                        <p>${satir1 || 'Adres detayı belirtilmemiş'}</p>
+                        <p>${satir1 || 'Adres detayÄ± belirtilmemiÅŸ'}</p>
                         <p style="font-size: 13px; color: #64748b;">${satir2}</p>
                     </div>
                 </div>
@@ -1803,7 +1803,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     <input type="radio" name="invoiceAddress" value="${index}" ${index === 0 ? 'checked' : ''} style="display:none;">
                     <div class="address-info">
                         <h4>${title}</h4>
-                        <p>${satir1 || 'Adres detayı belirtilmemiş'}</p>
+                        <p>${satir1 || 'Adres detayÄ± belirtilmemiÅŸ'}</p>
                         <p style="font-size: 13px; color: #64748b;">${satir2}</p>
                     </div>
                 </div>
@@ -1835,7 +1835,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
         }
 
-        // ==================== ÖDEME İŞLEMLERİ ====================
+        // ==================== Ã–DEME Ä°ÅLEMLERÄ° ====================
 
         function selectPayment(method, el) {
             selectedPayment = method;
@@ -1884,7 +1884,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         function resetInstallmentSelect() {
             binInstallmentRates = { 1: 0 };
             const sel = document.getElementById('cardInstallment');
-            if (sel) sel.innerHTML = '<option value="1">Tek Çekim (Vade Farksız)</option>';
+            if (sel) sel.innerHTML = '<option value="1">Tek Ã‡ekim (Vade FarksÄ±z)</option>';
             updateTotals();
         }
 
@@ -1919,7 +1919,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     const bankEl = document.getElementById('binBankInfo');
                     const sel = document.getElementById('cardInstallment');
                     if (data.success && data.card && bankEl) {
-                        const info = [data.card.bankName, data.card.scheme, data.card.type].filter(Boolean).join(' • ');
+                        const info = [data.card.bankName, data.card.scheme, data.card.type].filter(Boolean).join(' â€¢ ');
                         if (info) { bankEl.textContent = info; bankEl.style.display = 'block'; }
                     }
                     const cardTypeLow = String(data.card?.type || '').toLowerCase();
@@ -1942,12 +1942,12 @@ document.addEventListener("DOMContentLoaded", async () => {
                         const sorted = Object.keys(rateMap).map(Number).sort((a, b) => a - b);
                         sel.innerHTML = sorted.map(n => {
                             if (n === 1) {
-                                return `<option value="1">Tek Çekim (Vade Farksız) — ₺${baseTotal.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</option>`;
+                                return `<option value="1">Tek Ã‡ekim (Vade FarksÄ±z) â€” â‚º${baseTotal.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</option>`;
                             }
                             const rt = Number(rateMap[n] || 0);
                             const tot = Number((baseTotal * (1 + rt / 100)).toFixed(2));
                             const mon = tot / n;
-                            return `<option value="${n}">${n} Taksit (%${rt.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} vade farkı) — ${n} x ₺${mon.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} = ₺${tot.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</option>`;
+                            return `<option value="${n}">${n} Taksit (%${rt.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} vade farkÄ±) â€” ${n} x â‚º${mon.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} = â‚º${tot.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</option>`;
                         }).join('');
                         updateTotals();
                     } else {
@@ -1987,8 +1987,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             try {
                 const params = new URLSearchParams(window.location.search);
                 if (params.get('payment') === 'failed') {
-                    const reason = params.get('reason') || '3D Secure ödeme tamamlanamadı.';
-                    setTimeout(() => showToast('Ödeme Başarısız: ' + reason, 'error'), 400);
+                    const reason = params.get('reason') || '3D Secure Ã¶deme tamamlanamadÄ±.';
+                    setTimeout(() => showToast('Ã–deme BaÅŸarÄ±sÄ±z: ' + reason, 'error'), 400);
                 }
             } catch (_) {}
         })();
@@ -2003,11 +2003,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         function updateQR(bankName) {
             const name = bankName || document.getElementById('selectedBankName').innerText;
-            if (name === 'KUVEYT TÜRK') {
-                // Kuveyt Türk QR'ı statik (süresiz) TR Karekod
+            if (name === 'KUVEYT TÃœRK') {
+                // Kuveyt TÃ¼rk QR'Ä± statik (sÃ¼resiz) TR Karekod
                 document.getElementById('qrImage').src = 'images/kuveytturk_qr.png';
             } else {
-                // TOM-BANK için her açılışta +1 saat geçerli taze TCMB TR Karekod (CRC16 doğrulamalı)
+                // TOM-BANK iÃ§in her aÃ§Ä±lÄ±ÅŸta +1 saat geÃ§erli taze TCMB TR Karekod (CRC16 doÄŸrulamalÄ±)
                 document.getElementById('qrImage').src = `${API_URL}/public/bank-qr?bank=tombank&t=${Date.now()}`;
             }
         }
@@ -2015,22 +2015,22 @@ document.addEventListener("DOMContentLoaded", async () => {
         function copyIBAN() {
             const iban = document.getElementById('selectedIBAN').innerText;
             navigator.clipboard.writeText(iban).then(() => {
-                showToast("IBAN kopyalandı!");
+                showToast("IBAN kopyalandÄ±!");
             });
         }
 
         async function completeOrder() {
-            if (!authToken) { showToast("Lütfen önce giriş yapın", "error"); return; }
-            if (cart.length === 0) { showToast('Sepetiniz boş', 'error'); return; }
+            if (!authToken) { showToast("LÃ¼tfen Ã¶nce giriÅŸ yapÄ±n", "error"); return; }
+            if (cart.length === 0) { showToast('Sepetiniz boÅŸ', 'error'); return; }
 
             if (!selectedPayment) {
-                showToast('Lütfen önce ödeme yöntemini seçin (Banka Havalesi veya Kredi / Banka Kartı).', 'error');
+                showToast('LÃ¼tfen Ã¶nce Ã¶deme yÃ¶ntemini seÃ§in (Banka Havalesi veya Kredi / Banka KartÄ±).', 'error');
                 const pm = document.querySelector('.payment-methods');
                 if (pm) pm.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 return;
             }
 
-            // Yasal Onay Kontrolü (Profesyonel Uyarı)
+            // Yasal Onay KontrolÃ¼ (Profesyonel UyarÄ±)
             const c1 = document.getElementById('legalConfirm1');
             const c2 = document.getElementById('legalConfirm2');
             const kvkk = document.getElementById('legalKvkk');
@@ -2050,19 +2050,19 @@ document.addEventListener("DOMContentLoaded", async () => {
                 const installment = document.getElementById('cardInstallment')?.value || '1';
 
                 const ownerParts = owner.split(/\s+/).filter(Boolean);
-                if (ownerParts.length < 2 || owner.length < 4) { showToast('Lütfen kart sahibinin ad ve soyad bilgisini giriniz.', 'error'); return; }
-                if (!luhnValidClient(number)) { showToast('Lütfen geçerli bir kart numarası giriniz.', 'error'); return; }
-                if (!expireMonth || !expireYear) { showToast('Lütfen kartın son kullanma tarihini seçiniz.', 'error'); return; }
+                if (ownerParts.length < 2 || owner.length < 4) { showToast('LÃ¼tfen kart sahibinin ad ve soyad bilgisini giriniz.', 'error'); return; }
+                if (!luhnValidClient(number)) { showToast('LÃ¼tfen geÃ§erli bir kart numarasÄ± giriniz.', 'error'); return; }
+                if (!expireMonth || !expireYear) { showToast('LÃ¼tfen kartÄ±n son kullanma tarihini seÃ§iniz.', 'error'); return; }
                 const nowDate = new Date();
                 const curY2 = nowDate.getFullYear() % 100;
                 const curM = nowDate.getMonth() + 1;
                 const expYNum = parseInt(expireYear, 10);
                 const expMNum = parseInt(expireMonth, 10);
                 if (expYNum < curY2 || (expYNum === curY2 && expMNum < curM)) {
-                    showToast('Kartın son kullanma tarihi geçmiş.', 'error');
+                    showToast('KartÄ±n son kullanma tarihi geÃ§miÅŸ.', 'error');
                     return;
                 }
-                if (cvv.length < 3) { showToast('Lütfen kartın arkasındaki CVV güvenlik kodunu giriniz.', 'error'); return; }
+                if (cvv.length < 3) { showToast('LÃ¼tfen kartÄ±n arkasÄ±ndaki CVV gÃ¼venlik kodunu giriniz.', 'error'); return; }
 
                 showLoading(true);
                 try {
@@ -2080,13 +2080,13 @@ document.addEventListener("DOMContentLoaded", async () => {
                     });
                     const resData = await response.json().catch(() => ({}));
                     if (response.ok && resData.success && resData.secure3dUrl) {
-                        showToast('3D Secure banka doğrulama ekranına yönlendiriliyorsunuz...');
+                        showToast('3D Secure banka doÄŸrulama ekranÄ±na yÃ¶nlendiriliyorsunuz...');
                         window.location.href = resData.secure3dUrl;
                         return;
                     }
-                    throw new Error(resData.message || '3D ödeme başlatılamadı.');
+                    throw new Error(resData.message || '3D Ã¶deme baÅŸlatÄ±lamadÄ±.');
                 } catch (error) {
-                    showToast('Ödeme Hatası: ' + error.message, 'error');
+                    showToast('Ã–deme HatasÄ±: ' + error.message, 'error');
                 } finally {
                     showLoading(false);
                 }
@@ -2117,9 +2117,9 @@ document.addEventListener("DOMContentLoaded", async () => {
                 if (response.ok) {
                     const resData = await response.json().catch(() => ({}));
                     localStorage.removeItem('cart');
-                    const statusLabel = resData.status || 'Ödeme Bekleniyor';
+                    const statusLabel = resData.status || 'Ã–deme Bekleniyor';
                     const orderShort = resData.orderId ? String(resData.orderId).slice(-8).toUpperCase() : '';
-                    showToast(`Siparişiniz alındı (${statusLabel})!`);
+                    showToast(`SipariÅŸiniz alÄ±ndÄ± (${statusLabel})!`);
                     setTimeout(() => window.location.href = `siparisler.html?success=true&payment=transfer${orderShort ? '&order=' + encodeURIComponent(orderShort) : ''}`, 1200);
                 } else {
                     const res = await response.json();
@@ -2132,33 +2132,33 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
         }
 
-        // ==================== YARDIMCI FONKSİYONLAR ====================
+        // ==================== YARDIMCI FONKSÄ°YONLAR ====================
         function showLegalModal(type) {
             const modal = document.getElementById('legalModal');
             const body = document.getElementById('legalModalBody');
             const title = document.getElementById('legalModalTitle');
             modal.classList.add('show');
             if (!window.KT_LEGAL_CHECKOUT) {
-                body.innerHTML = '<p>Metin yükleniyor… <a href="on-bilgilendirme-formu.html">Ön bilgilendirme</a></p>';
+                body.innerHTML = '<p>Metin yÃ¼kleniyorâ€¦ <a href="on-bilgilendirme-formu.html">Ã–n bilgilendirme</a></p>';
                 return;
             }
             if (type === 'onbilgi') {
-                title.textContent = 'Ön Bilgilendirme Formu';
+                title.textContent = 'Ã–n Bilgilendirme Formu';
                 body.innerHTML = KT_LEGAL_CHECKOUT.onBilgiHtml();
             } else if (type === 'mesafeli') {
-                title.textContent = 'Mesafeli Satış Sözleşmesi';
+                title.textContent = 'Mesafeli SatÄ±ÅŸ SÃ¶zleÅŸmesi';
                 body.innerHTML = KT_LEGAL_CHECKOUT.mesafeliHtml();
             } else if (type === 'kvkk') {
-                title.textContent = 'KVKK Aydınlatma Metni';
+                title.textContent = 'KVKK AydÄ±nlatma Metni';
                 body.innerHTML = KT_LEGAL_CHECKOUT.kvkkHtml();
             } else {
-                title.textContent = 'Sözleşme';
-                body.innerHTML = '<p>Geçersiz metin türü.</p>';
+                title.textContent = 'SÃ¶zleÅŸme';
+                body.innerHTML = '<p>GeÃ§ersiz metin tÃ¼rÃ¼.</p>';
             }
         }
         function hideLegalModal() { document.getElementById('legalModal').classList.remove('show'); }
         
-        // Yeni: Uyarı Modalı Fonksiyonları
+        // Yeni: UyarÄ± ModalÄ± FonksiyonlarÄ±
         function showAgreementWarning() {
             document.getElementById('agreementWarningModal').classList.add('show');
         }
@@ -2178,18 +2178,18 @@ document.addEventListener("DOMContentLoaded", async () => {
   <div class="footer-bottom">
     <div class="container">
       <div class="etbis-footer-wrap">
-        <div class="etbis-footer-badge"><i class="fas fa-shield-halved"></i> ETBİS KAYITLI SİTE</div>
-        <p class="etbis-footer-text">Bu site, T.C. Ticaret Bakanlığı Elektronik Ticaret Bilgi Sistemi (ETBİS) kapsamında kayıtlı bir elektronik ticaret ortamıdır.</p>
+        <div class="etbis-footer-badge"><i class="fas fa-shield-halved"></i> ETBÄ°S KAYITLI SÄ°TE</div>
+        <p class="etbis-footer-text">Bu site, T.C. Ticaret BakanlÄ±ÄŸÄ± Elektronik Ticaret Bilgi Sistemi (ETBÄ°S) kapsamÄ±nda kayÄ±tlÄ± bir elektronik ticaret ortamÄ±dÄ±r.</p>
         <div class="legal-links">
           <a href="gizlilik-ve-guvenlik-politikasi.html">Gizlilik</a>
-          <a href="cerez-politikasi.html">Çerez</a>
-          <a href="on-bilgilendirme-formu.html">Ön Bilgilendirme</a>
-          <a href="mesafeli-satis-sozlesmesi.html">Mesafeli Satış</a>
-          <a href="iptal-ve-iade-kosullari.html">İade</a>
-          <a href="iletisim.html">İletişim</a>
+          <a href="cerez-politikasi.html">Ã‡erez</a>
+          <a href="on-bilgilendirme-formu.html">Ã–n Bilgilendirme</a>
+          <a href="mesafeli-satis-sozlesmesi.html">Mesafeli SatÄ±ÅŸ</a>
+          <a href="iptal-ve-iade-kosullari.html">Ä°ade</a>
+          <a href="iletisim.html">Ä°letiÅŸim</a>
         </div>
         <div data-corp-legal-block></div>
-        <p class="footer-copyright">© 2026 Kurumsal Tedarikçi</p>
+        <p class="footer-copyright">Â© 2026 Kurumsal TedarikÃ§i</p>
       </div>
     </div>
   </div>
@@ -2197,7 +2197,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     <script src="js/turkiye-adresler.js"></script>
     <script src="js/api-config.js"></script>
-    <script src="js/corp-info.js?v=20261222"></script>
+    <script src="js/corp-info.js?v=20261227"></script>
     <script src="js/legal-checkout.js"></script>
     <script src="js/cookie-consent.js"></script>
     <script src="js/main.js"></script>

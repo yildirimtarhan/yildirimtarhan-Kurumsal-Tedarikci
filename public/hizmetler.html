@@ -1,20 +1,20 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hizmetlerimiz | Kurumsal Tedarikçi</title>
-    <meta name="description" content="E-fatura, E-imza, pazaryeri entegrasyonları, kurumsal IT ve web çözümlerimizle işletmenizi dijitale taşıyoruz.">
+    <title>Hizmetlerimiz | Kurumsal TedarikÃ§i</title>
+    <meta name="description" content="E-fatura, E-imza, pazaryeri entegrasyonlarÄ±, kurumsal IT ve web Ã§Ã¶zÃ¼mlerimizle iÅŸletmenizi dijitale taÅŸÄ±yoruz.">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
     <link href="css/style.css?v=2" rel="stylesheet"/>
-    <link href="css/mobile.css?v=3" rel="stylesheet"/>
+    <link href="css/mobile.css?v=4" rel="stylesheet"/>
 
     <!-- SEO & Social Meta Tags -->
-    <meta name="keywords" content="e-fatura, e-imza, mali mühür, e-defter, kep, e-dönüşüm, kurumsal tedarikçi">
-    <meta name="author" content="Kurumsal Tedarikçi">
+    <meta name="keywords" content="e-fatura, e-imza, mali mÃ¼hÃ¼r, e-defter, kep, e-dÃ¶nÃ¼ÅŸÃ¼m, kurumsal tedarikÃ§i">
+    <meta name="author" content="Kurumsal TedarikÃ§i">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Kurumsal Tedarikçi - Dijital Dönüşümde Güvenilir Çözüm Ortağınız">
-    <meta property="og:description" content="E-Fatura, E-İmza, Mali Mühür ve kurumsal IT çözümleriyle işletmenizi geleceğe taşıyoruz.">
+    <meta property="og:title" content="Kurumsal TedarikÃ§i - Dijital DÃ¶nÃ¼ÅŸÃ¼mde GÃ¼venilir Ã‡Ã¶zÃ¼m OrtaÄŸÄ±nÄ±z">
+    <meta property="og:description" content="E-Fatura, E-Ä°mza, Mali MÃ¼hÃ¼r ve kurumsal IT Ã§Ã¶zÃ¼mleriyle iÅŸletmenizi geleceÄŸe taÅŸÄ±yoruz.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.tedarikci.org.tr">
     <meta property="og:image" content="https://www.tedarikci.org.tr/kurumsal-tedarikci-logo.jpeg">
@@ -27,9 +27,9 @@
 
 <!-- Navbar -->
 <nav class="navbar glass">
-    <a href="index.html" class="logo">Kurumsal<span>Tedarikçi</span></a>
+    <a href="index.html" class="logo">Kurumsal<span>TedarikÃ§i</span></a>
     
-    <button aria-label="Menüyü Aç" class="mobile-menu-btn" onclick="toggleMenu()">
+    <button aria-label="MenÃ¼yÃ¼ AÃ§" class="mobile-menu-btn" onclick="toggleMenu()">
         <i class="fas fa-bars" id="menuIcon"></i>
     </button>
     
@@ -37,103 +37,103 @@
         <li><a href="index.html">Anasayfa</a></li>
         <li><a href="hizmetler.html" class="active">Hizmetler</a></li>
         <li><a href="paketler.html">Paketler</a></li>
-        <li><a href="urunler.html">Ürünler</a></li>
+        <li><a href="urunler.html">ÃœrÃ¼nler</a></li>
         <li><a href="teklif.html" style="color: var(--accent); font-weight: 700;">Teklif Al</a></li>
     </ul>
     
     <div class="nav-right" id="navUserArea">
-        <a class="login-btn" href="giris.html">Giriş Yap</a>
-        <a class="register-btn" href="kayit.html">Kayıt Ol</a>
+        <a class="login-btn" href="giris.html">GiriÅŸ Yap</a>
+        <a class="register-btn" href="kayit.html">KayÄ±t Ol</a>
     </div>
 </nav>
 
 <section class="hizmetler-hero" style="background: var(--grad-primary); padding: 120px 20px 80px; text-align: center; color: white;">
     <h1 style="font-size: 2.8rem; margin-bottom: 20px; font-weight: 800;">Hizmetlerimiz</h1>
-    <p style="color: #cbd5e1; max-width: 600px; margin: 0 auto; font-size: 1.1rem; line-height: 1.6;">Tüm dijital dönüşüm ihtiyaçlarınız için tek adres: E-Fatura, pazaryeri yönetimi, web & yazılım ve kurumsal IT desteği.</p>
+    <p style="color: #cbd5e1; max-width: 600px; margin: 0 auto; font-size: 1.1rem; line-height: 1.6;">TÃ¼m dijital dÃ¶nÃ¼ÅŸÃ¼m ihtiyaÃ§larÄ±nÄ±z iÃ§in tek adres: E-Fatura, pazaryeri yÃ¶netimi, web & yazÄ±lÄ±m ve kurumsal IT desteÄŸi.</p>
 </section>
 
 
-<!-- Sekmeler ve İçerik -->
+<!-- Sekmeler ve Ä°Ã§erik -->
 <section style="padding: 60px 5%; max-width: 1200px; margin: 0 auto;">
-<!-- Sekme Butonları -->
-<div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 50px; flex-wrap: wrap;">
-<button class="service-tab active" id="tab-edonusum" onclick="sekmeDegistir('edonusum')">📋 E-Dönüşüm</button>
-<button class="service-tab" id="tab-pazaryeri" onclick="sekmeDegistir('pazaryeri')">🛒 Pazaryeri</button>
-<button class="service-tab" id="tab-it" onclick="sekmeDegistir('it')">💻 Kurumsal IT</button>
-<button class="service-tab" id="tab-tedarik" onclick="sekmeDegistir('tedarik')">🖥️ Donanım</button>
-<button class="service-tab" id="tab-web" onclick="sekmeDegistir('web')">🌐 Web &amp; Yazılım</button>
-<button class="service-tab" id="tab-eticaret" onclick="sekmeDegistir('eticaret')">🛍️ E-Ticaret</button>
+<!-- Sekme ButonlarÄ± -->
+<div class="service-tabs-wrap" style="display: flex; justify-content: center; gap: 10px; margin-bottom: 36px; flex-wrap: wrap;">
+<button class="service-tab active" id="tab-edonusum" onclick="sekmeDegistir('edonusum')">ğŸ“‹ E-DÃ¶nÃ¼ÅŸÃ¼m</button>
+<button class="service-tab" id="tab-pazaryeri" onclick="sekmeDegistir('pazaryeri')">ğŸ›’ Pazaryeri</button>
+<button class="service-tab" id="tab-it" onclick="sekmeDegistir('it')">ğŸ’» Kurumsal IT</button>
+<button class="service-tab" id="tab-tedarik" onclick="sekmeDegistir('tedarik')">ğŸ–¥ï¸ DonanÄ±m</button>
+<button class="service-tab" id="tab-web" onclick="sekmeDegistir('web')">ğŸŒ Web &amp; YazÄ±lÄ±m</button>
+<button class="service-tab" id="tab-eticaret" onclick="sekmeDegistir('eticaret')">ğŸ›ï¸ E-Ticaret</button>
 </div>
-<!-- İÇERİK 1: E-Dönüşüm -->
+<!-- Ä°Ã‡ERÄ°K 1: E-DÃ¶nÃ¼ÅŸÃ¼m -->
 <div class="service-content" id="icerik-edonusum" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px;">
 <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 30px; text-align: center; transition: transform 0.3s;">
-<div style="width: 70px; height: 70px; background: #ef4444; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;">📄</div>
+<div style="width: 70px; height: 70px; background: #ef4444; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;">ğŸ“„</div>
 <h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">E-Fatura</h3>
-<p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Gelir İdaresi Başkanlığı entegrasyonu ile kağıtsız fatura düzenleme, gönderme ve alma süreçlerinin yönetimi.</p>
-<a href="urunler.html" style="display: inline-block; margin-top: 15px; color: #6366f1; font-weight: 600; text-decoration: none;">Detaylı Bilgi →</a>
+<p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Gelir Ä°daresi BaÅŸkanlÄ±ÄŸÄ± entegrasyonu ile kaÄŸÄ±tsÄ±z fatura dÃ¼zenleme, gÃ¶nderme ve alma sÃ¼reÃ§lerinin yÃ¶netimi.</p>
+<a href="urunler.html" style="display: inline-block; margin-top: 15px; color: #6366f1; font-weight: 600; text-decoration: none;">DetaylÄ± Bilgi â†’</a>
 </div>
 <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 30px; text-align: center;">
-<div style="width: 70px; height: 70px; background: #ec4899; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;">📦</div>
-<h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">E-İrsaliye</h3>
-<p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Mal hareketlerinin dijital ortamda izlenmesini sağlayan, sevkiyat takibi ve teslimat yönetimi.</p>
-<a href="urunler.html" style="display: inline-block; margin-top: 15px; color: #6366f1; font-weight: 600; text-decoration: none;">Detaylı Bilgi →</a>
+<div style="width: 70px; height: 70px; background: #ec4899; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;">ğŸ“¦</div>
+<h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">E-Ä°rsaliye</h3>
+<p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Mal hareketlerinin dijital ortamda izlenmesini saÄŸlayan, sevkiyat takibi ve teslimat yÃ¶netimi.</p>
+<a href="urunler.html" style="display: inline-block; margin-top: 15px; color: #6366f1; font-weight: 600; text-decoration: none;">DetaylÄ± Bilgi â†’</a>
 </div>
 <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 30px; text-align: center;">
-<div style="width: 70px; height: 70px; background: #3b82f6; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;">📚</div>
+<div style="width: 70px; height: 70px; background: #3b82f6; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;">ğŸ“š</div>
 <h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">E-Defter</h3>
-<p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Yevmiye ve büyük defter kayıtlarının elektronik ortamda tutulması ve GİB standartlarında saklanması.</p>
-<a href="urunler.html" style="display: inline-block; margin-top: 15px; color: #6366f1; font-weight: 600; text-decoration: none;">Detaylı Bilgi →</a>
+<p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Yevmiye ve bÃ¼yÃ¼k defter kayÄ±tlarÄ±nÄ±n elektronik ortamda tutulmasÄ± ve GÄ°B standartlarÄ±nda saklanmasÄ±.</p>
+<a href="urunler.html" style="display: inline-block; margin-top: 15px; color: #6366f1; font-weight: 600; text-decoration: none;">DetaylÄ± Bilgi â†’</a>
 </div>
 <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 30px; text-align: center;">
-<div style="width: 70px; height: 70px; background: #6366f1; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;">✍️</div>
-<h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">Elektronik İmza</h3>
-<p style="color: #6b7280; line-height: 1.6; font-size: 14px;">5070 sayılı kanuna uygun, e-Devlet ve resmi kurumlarda kullanılan yasal dijital imza çözümleri.</p>
-<a href="urunler.html" style="display: inline-block; margin-top: 15px; color: #6366f1; font-weight: 600; text-decoration: none;">Detaylı Bilgi →</a>
+<div style="width: 70px; height: 70px; background: #6366f1; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;">âœï¸</div>
+<h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">Elektronik Ä°mza</h3>
+<p style="color: #6b7280; line-height: 1.6; font-size: 14px;">5070 sayÄ±lÄ± kanuna uygun, e-Devlet ve resmi kurumlarda kullanÄ±lan yasal dijital imza Ã§Ã¶zÃ¼mleri.</p>
+<a href="urunler.html" style="display: inline-block; margin-top: 15px; color: #6366f1; font-weight: 600; text-decoration: none;">DetaylÄ± Bilgi â†’</a>
 </div>
 <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 30px; text-align: center;">
-<div style="width: 70px; height: 70px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;">🔏</div>
-<h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">Mali Mühür</h3>
-<p style="color: #6b7280; line-height: 1.6; font-size: 14px;">E-fatura ve e-defter gibi mali belgelerin dijital ortamda güvenli imzalanmasını sağlayan sertifika.</p>
-<a href="urunler.html" style="display: inline-block; margin-top: 15px; color: #6366f1; font-weight: 600; text-decoration: none;">Detaylı Bilgi →</a>
+<div style="width: 70px; height: 70px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;">ğŸ”</div>
+<h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">Mali MÃ¼hÃ¼r</h3>
+<p style="color: #6b7280; line-height: 1.6; font-size: 14px;">E-fatura ve e-defter gibi mali belgelerin dijital ortamda gÃ¼venli imzalanmasÄ±nÄ± saÄŸlayan sertifika.</p>
+<a href="urunler.html" style="display: inline-block; margin-top: 15px; color: #6366f1; font-weight: 600; text-decoration: none;">DetaylÄ± Bilgi â†’</a>
 </div>
 <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 30px; text-align: center;">
-<div style="width: 70px; height: 70px; background: #8b5cf6; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;">📧</div>
+<div style="width: 70px; height: 70px; background: #8b5cf6; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;">ğŸ“§</div>
 <h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">KEP Adresi</h3>
-<p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Hukuki delil değeri taşıyan Kayıtlı Elektronik Posta başvuru ve yönetim hizmetleri.</p>
-<a href="urunler.html" style="display: inline-block; margin-top: 15px; color: #6366f1; font-weight: 600; text-decoration: none;">Detaylı Bilgi →</a>
+<p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Hukuki delil deÄŸeri taÅŸÄ±yan KayÄ±tlÄ± Elektronik Posta baÅŸvuru ve yÃ¶netim hizmetleri.</p>
+<a href="urunler.html" style="display: inline-block; margin-top: 15px; color: #6366f1; font-weight: 600; text-decoration: none;">DetaylÄ± Bilgi â†’</a>
 </div>
 </div>
-<!-- İÇERİK 2: Pazaryeri -->
+<!-- Ä°Ã‡ERÄ°K 2: Pazaryeri -->
 <div id="icerik-pazaryeri" style="display: none; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px;">
   <div style="background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 16px; text-align: center; box-shadow: 0 2px 12px rgba(15,23,42,0.04);">
     <img src="images/logos/trendyol-official.jpg" alt="Trendyol" style="height: 40px; width: 110px; object-fit: contain; margin: 0 auto 12px; display: block;">
     <h3 style="font-size: 17px; font-weight: 700; color: #0f172a;">Trendyol</h3>
-    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">Mağaza entegrasyonu, stok güncelleme, sipariş ve e-fatura takibi.</p>
+    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">MaÄŸaza entegrasyonu, stok gÃ¼ncelleme, sipariÅŸ ve e-fatura takibi.</p>
   </div>
   <div style="background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 16px; text-align: center; box-shadow: 0 2px 12px rgba(15,23,42,0.04);">
     <img src="images/logos/hepsiburada.png.png" alt="Hepsiburada" style="height: 40px; width: 110px; object-fit: contain; margin: 0 auto 12px; display: block;">
     <h3 style="font-size: 17px; font-weight: 700; color: #0f172a;">Hepsiburada</h3>
-    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">Fiyat/stok senkronizasyonu ve otomatik faturalandırma.</p>
+    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">Fiyat/stok senkronizasyonu ve otomatik faturalandÄ±rma.</p>
   </div>
   <div style="background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 16px; text-align: center; box-shadow: 0 2px 12px rgba(15,23,42,0.04);">
     <img src="images/logos/n11.png" alt="N11" style="height: 40px; width: 110px; object-fit: contain; margin: 0 auto 12px; display: block;">
     <h3 style="font-size: 17px; font-weight: 700; color: #0f172a;">N11</h3>
-    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">Toplu ürün yükleme ve sipariş otomasyonu.</p>
+    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">Toplu Ã¼rÃ¼n yÃ¼kleme ve sipariÅŸ otomasyonu.</p>
   </div>
   <div style="background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 16px; text-align: center; box-shadow: 0 2px 12px rgba(15,23,42,0.04);">
     <img src="images/logos/pazarama.jpg" alt="Pazarama" style="height: 40px; width: 110px; object-fit: contain; margin: 0 auto 12px; display: block;">
     <h3 style="font-size: 17px; font-weight: 700; color: #0f172a;">Pazarama</h3>
-    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">Katalog yönetimi ve kargo entegrasyonu.</p>
+    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">Katalog yÃ¶netimi ve kargo entegrasyonu.</p>
   </div>
   <div style="background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 16px; text-align: center; box-shadow: 0 2px 12px rgba(15,23,42,0.04);">
-    <img src="images/logos/ciceksepeti.png" alt="ÇiçekSepeti" style="height: 40px; width: 110px; object-fit: contain; margin: 0 auto 12px; display: block;">
-    <h3 style="font-size: 17px; font-weight: 700; color: #0f172a;">ÇiçekSepeti</h3>
-    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">Zamanlı teslimat takibi ve sipariş yönetimi.</p>
+    <img src="images/logos/ciceksepeti.png" alt="Ã‡iÃ§ekSepeti" style="height: 40px; width: 110px; object-fit: contain; margin: 0 auto 12px; display: block;">
+    <h3 style="font-size: 17px; font-weight: 700; color: #0f172a;">Ã‡iÃ§ekSepeti</h3>
+    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">ZamanlÄ± teslimat takibi ve sipariÅŸ yÃ¶netimi.</p>
   </div>
   <div style="background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 16px; text-align: center; box-shadow: 0 2px 12px rgba(15,23,42,0.04);">
-    <img src="images/logos/idefix.png" alt="İdefix" style="height: 40px; width: 110px; object-fit: contain; margin: 0 auto 12px; display: block;">
-    <h3 style="font-size: 17px; font-weight: 700; color: #0f172a;">İdefix</h3>
-    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">Otomatik sipariş çekme ve stok senkronizasyonu.</p>
+    <img src="images/logos/idefix.png" alt="Ä°defix" style="height: 40px; width: 110px; object-fit: contain; margin: 0 auto 12px; display: block;">
+    <h3 style="font-size: 17px; font-weight: 700; color: #0f172a;">Ä°defix</h3>
+    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">Otomatik sipariÅŸ Ã§ekme ve stok senkronizasyonu.</p>
   </div>
   <div style="background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 16px; text-align: center; box-shadow: 0 2px 12px rgba(15,23,42,0.04);">
     <img src="images/logos/pttavm.png" alt="PttAVM" style="height: 40px; width: 110px; object-fit: contain; margin: 0 auto 12px; display: block;">
@@ -143,134 +143,134 @@
   <div style="background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 16px; text-align: center; box-shadow: 0 2px 12px rgba(15,23,42,0.04);">
     <img src="images/logos/amazon.svg" alt="Amazon" style="height: 40px; width: 110px; object-fit: contain; margin: 0 auto 12px; display: block;">
     <h3 style="font-size: 17px; font-weight: 700; color: #0f172a;">Amazon</h3>
-    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">Global pazaryeri entegrasyonu ve FBA/FBM yönetimi.</p>
+    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">Global pazaryeri entegrasyonu ve FBA/FBM yÃ¶netimi.</p>
   </div>
   <div style="background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 16px; text-align: center; box-shadow: 0 2px 12px rgba(15,23,42,0.04);">
     <img src="images/logos/shopify.svg" alt="Shopify" style="height: 40px; width: 110px; object-fit: contain; margin: 0 auto 12px; display: block;">
     <h3 style="font-size: 17px; font-weight: 700; color: #0f172a;">Shopify</h3>
-    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">Özel e-ticaret mağazası, sipariş ve stok aktarımı.</p>
+    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">Ã–zel e-ticaret maÄŸazasÄ±, sipariÅŸ ve stok aktarÄ±mÄ±.</p>
   </div>
   <div style="background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 16px; text-align: center; box-shadow: 0 2px 12px rgba(15,23,42,0.04);">
     <img src="images/logos/shopier.svg" alt="Shopier" style="height: 40px; width: 110px; object-fit: contain; margin: 0 auto 12px; display: block;">
     <h3 style="font-size: 17px; font-weight: 700; color: #0f172a;">Shopier</h3>
-    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">Sosyal medya satışları ve otomatik fatura kesimi.</p>
+    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">Sosyal medya satÄ±ÅŸlarÄ± ve otomatik fatura kesimi.</p>
   </div>
   <div style="background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 16px; text-align: center; box-shadow: 0 2px 12px rgba(15,23,42,0.04);">
     <img src="images/logos/trendyol-yemek.webp" alt="Trendyol Yemek" style="height: 40px; width: 110px; object-fit: contain; margin: 0 auto 12px; display: block;">
     <h3 style="font-size: 17px; font-weight: 700; color: #0f172a;">Trendyol Yemek</h3>
-    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">Restoran ve kafe siparişleri tek ekranda.</p>
+    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">Restoran ve kafe sipariÅŸleri tek ekranda.</p>
   </div>
   <div style="background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 16px; text-align: center; box-shadow: 0 2px 12px rgba(15,23,42,0.04);">
     <img src="images/logos/getir.jpg" alt="Getir" style="height: 40px; width: 110px; object-fit: contain; margin: 0 auto 12px; display: block;">
     <h3 style="font-size: 17px; font-weight: 700; color: #0f172a;">Getir</h3>
-    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">Hızlı teslimat ve kurye sipariş entegrasyonu.</p>
+    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">HÄ±zlÄ± teslimat ve kurye sipariÅŸ entegrasyonu.</p>
   </div>
   <div style="background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 16px; text-align: center; box-shadow: 0 2px 12px rgba(15,23,42,0.04);">
     <img src="images/logos/yemeksepeti.webp" alt="Yemeksepeti" style="height: 40px; width: 110px; object-fit: contain; margin: 0 auto 12px; display: block;">
     <h3 style="font-size: 17px; font-weight: 700; color: #0f172a;">Yemeksepeti</h3>
-    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">Anlık sipariş alma ve mutfak ekranı aktarımı.</p>
+    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">AnlÄ±k sipariÅŸ alma ve mutfak ekranÄ± aktarÄ±mÄ±.</p>
   </div>
   <div style="background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 16px; text-align: center; box-shadow: 0 2px 12px rgba(15,23,42,0.04);">
     <img src="images/logos/migros-yemek.webp" alt="Migros Yemek" style="height: 40px; width: 110px; object-fit: contain; margin: 0 auto 12px; display: block;">
     <h3 style="font-size: 17px; font-weight: 700; color: #0f172a;">Migros Yemek</h3>
-    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">Merkezi sipariş yönetimi ve otomatik fiş/fatura.</p>
+    <p style="color: #64748b; font-size: 13px; margin-top: 8px;">Merkezi sipariÅŸ yÃ¶netimi ve otomatik fiÅŸ/fatura.</p>
   </div>
 </div>
-<!-- İÇERİK 3: Kurumsal IT -->
+<!-- Ä°Ã‡ERÄ°K 3: Kurumsal IT -->
 <div id="icerik-it" style="display: none; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px;">
 <div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
 <div style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); color: white; padding: 25px; text-align: center;">
-<div style="font-size: 40px; margin-bottom: 10px;">🔧</div>
-<h3 style="font-size: 20px; font-weight: 700; margin: 0;">Kurumsal Bakım</h3>
+<div style="font-size: 40px; margin-bottom: 10px;">ğŸ”§</div>
+<h3 style="font-size: 20px; font-weight: 700; margin: 0;">Kurumsal BakÄ±m</h3>
 </div>
 <div style="padding: 25px;">
-<p style="color: #6b7280; font-size: 14px; line-height: 1.6; margin-bottom: 15px;">BT altyapınızı proaktif yaklaşımla güvence altına alıyoruz.</p>
+<p style="color: #6b7280; font-size: 14px; line-height: 1.6; margin-bottom: 15px;">BT altyapÄ±nÄ±zÄ± proaktif yaklaÅŸÄ±mla gÃ¼vence altÄ±na alÄ±yoruz.</p>
 <ul style="list-style: none; padding: 0; font-size: 13px; color: #4b5563;">
-<li style="margin-bottom: 8px;">✓ Sunucu ve Ağ Yönetimi</li>
-<li style="margin-bottom: 8px;">✓ Veri Güvenliği ve Yedekleme</li>
-<li style="margin-bottom: 8px;">✓ 7/24 Teknik Destek</li>
+<li style="margin-bottom: 8px;">âœ“ Sunucu ve AÄŸ YÃ¶netimi</li>
+<li style="margin-bottom: 8px;">âœ“ Veri GÃ¼venliÄŸi ve Yedekleme</li>
+<li style="margin-bottom: 8px;">âœ“ 7/24 Teknik Destek</li>
 </ul>
 </div>
 </div>
 <div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
 <div style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 25px; text-align: center;">
-<div style="font-size: 40px; margin-bottom: 10px;">🌐</div>
-<h3 style="font-size: 20px; font-weight: 700; margin: 0;">Network Çözümleri</h3>
+<div style="font-size: 40px; margin-bottom: 10px;">ğŸŒ</div>
+<h3 style="font-size: 20px; font-weight: 700; margin: 0;">Network Ã‡Ã¶zÃ¼mleri</h3>
 </div>
 <div style="padding: 25px;">
-<p style="color: #6b7280; font-size: 14px; line-height: 1.6; margin-bottom: 15px;">Kesintisiz ve güvenli ağ altyapıları tasarlama.</p>
+<p style="color: #6b7280; font-size: 14px; line-height: 1.6; margin-bottom: 15px;">Kesintisiz ve gÃ¼venli aÄŸ altyapÄ±larÄ± tasarlama.</p>
 <ul style="list-style: none; padding: 0; font-size: 13px; color: #4b5563;">
-<li style="margin-bottom: 8px;">✓ Firewall ve Switch Kurulumu</li>
-<li style="margin-bottom: 8px;">✓ Kurumsal Wi-Fi Çözümleri</li>
-<li style="margin-bottom: 8px;">✓ Ağ Güvenliği Yönetimi</li>
+<li style="margin-bottom: 8px;">âœ“ Firewall ve Switch Kurulumu</li>
+<li style="margin-bottom: 8px;">âœ“ Kurumsal Wi-Fi Ã‡Ã¶zÃ¼mleri</li>
+<li style="margin-bottom: 8px;">âœ“ AÄŸ GÃ¼venliÄŸi YÃ¶netimi</li>
 </ul>
 </div>
 </div>
 <div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
 <div style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; padding: 25px; text-align: center;">
-<div style="font-size: 40px; margin-bottom: 10px;">💻</div>
-<h3 style="font-size: 20px; font-weight: 700; margin: 0;">Uzaktan Erişim</h3>
+<div style="font-size: 40px; margin-bottom: 10px;">ğŸ’»</div>
+<h3 style="font-size: 20px; font-weight: 700; margin: 0;">Uzaktan EriÅŸim</h3>
 </div>
 <div style="padding: 25px;">
-<p style="color: #6b7280; font-size: 14px; line-height: 1.6; margin-bottom: 15px;">Her yerden güvenli sistem erişimi çözümleri.</p>
+<p style="color: #6b7280; font-size: 14px; line-height: 1.6; margin-bottom: 15px;">Her yerden gÃ¼venli sistem eriÅŸimi Ã§Ã¶zÃ¼mleri.</p>
 <ul style="list-style: none; padding: 0; font-size: 13px; color: #4b5563;">
-<li style="margin-bottom: 8px;">✓ VPN Kurulum ve Yönetimi</li>
-<li style="margin-bottom: 8px;">✓ Çok Faktörlü Kimlik Doğrulama</li>
-<li style="margin-bottom: 8px;">✓ Bulut Entegrasyonu</li>
+<li style="margin-bottom: 8px;">âœ“ VPN Kurulum ve YÃ¶netimi</li>
+<li style="margin-bottom: 8px;">âœ“ Ã‡ok FaktÃ¶rlÃ¼ Kimlik DoÄŸrulama</li>
+<li style="margin-bottom: 8px;">âœ“ Bulut Entegrasyonu</li>
 </ul>
 </div>
 </div>
 </div>
-<!-- Diğer içerikler için özet -->
+<!-- DiÄŸer iÃ§erikler iÃ§in Ã¶zet -->
 <div id="icerik-tedarik" style="display: none; text-align: center; padding: 40px;">
-<h3 style="color: #1f2937; margin-bottom: 20px;">Kurumsal Donanım Çözümleri</h3>
-<p style="color: #6b7280; max-width: 600px; margin: 0 auto;">Dell, HP, Lenovo iş istasyonları, sunucular ve network donanımları için tedarik ve kurulum hizmetleri.</p>
-<a href="iletisim.html" style="display: inline-block; margin-top: 20px; padding: 12px 30px; background: #6366f1; color: white; border-radius: 25px; text-decoration: none;">Detaylı Bilgi Al</a>
+<h3 style="color: #1f2937; margin-bottom: 20px;">Kurumsal DonanÄ±m Ã‡Ã¶zÃ¼mleri</h3>
+<p style="color: #6b7280; max-width: 600px; margin: 0 auto;">Dell, HP, Lenovo iÅŸ istasyonlarÄ±, sunucular ve network donanÄ±mlarÄ± iÃ§in tedarik ve kurulum hizmetleri.</p>
+<a href="iletisim.html" style="display: inline-block; margin-top: 20px; padding: 12px 30px; background: #6366f1; color: white; border-radius: 25px; text-decoration: none;">DetaylÄ± Bilgi Al</a>
 </div>
 
 <div id="icerik-web" style="display: none; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px;">
     <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 30px; text-align: center;">
         <div style="width: 70px; height: 70px; background: #6366f1; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;"><i class="fas fa-robot"></i></div>
         <h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">Yapay Zeka Sekreteri</h3>
-        <p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Gelen aramaları karşılayan, randevu oluşturan ve müşterilerinize otomatik yanıt veren 7/24 sanal asistan.</p>
+        <p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Gelen aramalarÄ± karÅŸÄ±layan, randevu oluÅŸturan ve mÃ¼ÅŸterilerinize otomatik yanÄ±t veren 7/24 sanal asistan.</p>
     </div>
     <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 30px; text-align: center;">
         <div style="width: 70px; height: 70px; background: #22c55e; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;"><i class="fab fa-whatsapp"></i></div>
-        <h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">WhatsApp Otomasyonu & İçerik Üretimi</h3>
-        <p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Müşterilerinizle WhatsApp üzerinden otomatik etkileşim kuran ve marka kimliğinize uygun, satış artırıcı akıllı mesaj içerikleri hazırlayan sistem.</p>
+        <h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">WhatsApp Otomasyonu & Ä°Ã§erik Ãœretimi</h3>
+        <p style="color: #6b7280; line-height: 1.6; font-size: 14px;">MÃ¼ÅŸterilerinizle WhatsApp Ã¼zerinden otomatik etkileÅŸim kuran ve marka kimliÄŸinize uygun, satÄ±ÅŸ artÄ±rÄ±cÄ± akÄ±llÄ± mesaj iÃ§erikleri hazÄ±rlayan sistem.</p>
     </div>
     <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 30px; text-align: center;">
         <div style="width: 70px; height: 70px; background: #3b82f6; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;"><i class="fas fa-credit-card"></i></div>
         <h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">Sanal POS Entegrasyonu</h3>
-        <p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Sitenizden veya oluşturduğunuz ödeme linklerinden tüm kredi kartlarıyla güvenli tahsilat yapabilme altyapısı.</p>
+        <p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Sitenizden veya oluÅŸturduÄŸunuz Ã¶deme linklerinden tÃ¼m kredi kartlarÄ±yla gÃ¼venli tahsilat yapabilme altyapÄ±sÄ±.</p>
     </div>
     <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 30px; text-align: center;">
         <div style="width: 70px; height: 70px; background: #f59e0b; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;"><i class="fas fa-file-invoice-dollar"></i></div>
         <h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">Fatura Entegrasyonu</h3>
-        <p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Yaptığınız satışların otomatik olarak E-Fatura veya E-Arşiv olarak resmileştirilip müşteriye iletilmesi.</p>
+        <p style="color: #6b7280; line-height: 1.6; font-size: 14px;">YaptÄ±ÄŸÄ±nÄ±z satÄ±ÅŸlarÄ±n otomatik olarak E-Fatura veya E-ArÅŸiv olarak resmileÅŸtirilip mÃ¼ÅŸteriye iletilmesi.</p>
     </div>
     <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 30px; text-align: center;">
         <div style="width: 70px; height: 70px; background: #8b5cf6; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;"><i class="fas fa-globe"></i></div>
         <h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">Kurumsal Web Sitesi</h3>
-        <p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Markanıza özel, SEO uyumlu, hızlı ve tüm cihazlarda kusursuz çalışan profesyonel web tasarımı.</p>
+        <p style="color: #6b7280; line-height: 1.6; font-size: 14px;">MarkanÄ±za Ã¶zel, SEO uyumlu, hÄ±zlÄ± ve tÃ¼m cihazlarda kusursuz Ã§alÄ±ÅŸan profesyonel web tasarÄ±mÄ±.</p>
     </div>
     <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 30px; text-align: center;">
         <div style="width: 70px; height: 70px; background: #ef4444; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;"><i class="fas fa-envelope-open-text"></i></div>
         <h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">Kurumsal E-Posta</h3>
-        <p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Şirket adınıza özel (isim@sirketiniz.com) güvenli ve spam korumalı profesyonel e-posta hizmetleri.</p>
+        <p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Åirket adÄ±nÄ±za Ã¶zel (isim@sirketiniz.com) gÃ¼venli ve spam korumalÄ± profesyonel e-posta hizmetleri.</p>
     </div>
 
     <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 30px; text-align: center;">
         <div style="width: 70px; height: 70px; background: #ea4335; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;"><i class="fab fa-google"></i></div>
-        <h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">Google İşletme Yönetimi</h3>
-        <p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Google Haritalar kaydınızın SEO optimizasyonu, müşteri yorumlarının yönetilmesi ve yerel aramalarda üst sıralara çıkma garantisi.</p>
+        <h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">Google Ä°ÅŸletme YÃ¶netimi</h3>
+        <p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Google Haritalar kaydÄ±nÄ±zÄ±n SEO optimizasyonu, mÃ¼ÅŸteri yorumlarÄ±nÄ±n yÃ¶netilmesi ve yerel aramalarda Ã¼st sÄ±ralara Ã§Ä±kma garantisi.</p>
     </div>
 </div>
 
 <div id="icerik-eticaret" style="display: none; text-align: center; padding: 40px;">
-<h3 style="color: #1f2937; margin-bottom: 20px;">E-Ticaret Danışmanlığı</h3>
-<p style="color: #6b7280; max-width: 600px; margin: 0 auto;">E-ticaret altyapısı, pazaryeri stratejileri, operasyon yönetimi ve dijital pazarlama.</p>
-<a href="iletisim.html" style="display: inline-block; margin-top: 20px; padding: 12px 30px; background: #6366f1; color: white; border-radius: 25px; text-decoration: none;">Detaylı Bilgi Al</a>
+<h3 style="color: #1f2937; margin-bottom: 20px;">E-Ticaret DanÄ±ÅŸmanlÄ±ÄŸÄ±</h3>
+<p style="color: #6b7280; max-width: 600px; margin: 0 auto;">E-ticaret altyapÄ±sÄ±, pazaryeri stratejileri, operasyon yÃ¶netimi ve dijital pazarlama.</p>
+<a href="iletisim.html" style="display: inline-block; margin-top: 20px; padding: 12px 30px; background: #6366f1; color: white; border-radius: 25px; text-decoration: none;">DetaylÄ± Bilgi Al</a>
 </div>
 
 
@@ -279,8 +279,8 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-col footer-about">
-        <a href="index.html" class="logo">Kurumsal<span>Tedarikçi</span></a>
-        <p>İşletmenizi dijital dünyaya taşıyan güvenilir çözüm ortağınız. E-dönüşüm süreçlerinizde her zaman yanınızdayız.</p>
+        <a href="index.html" class="logo">Kurumsal<span>TedarikÃ§i</span></a>
+        <p>Ä°ÅŸletmenizi dijital dÃ¼nyaya taÅŸÄ±yan gÃ¼venilir Ã§Ã¶zÃ¼m ortaÄŸÄ±nÄ±z. E-dÃ¶nÃ¼ÅŸÃ¼m sÃ¼reÃ§lerinizde her zaman yanÄ±nÄ±zdayÄ±z.</p>
         <div class="footer-social">
           <a href="mailto:iletisim@tedarikci.org.tr" class="social-link"><i class="fas fa-envelope"></i></a>
           <a href="https://wa.me/905059112749" target="_blank" class="social-link" style="color:#25d366;"><i class="fab fa-whatsapp"></i></a>
@@ -290,12 +290,12 @@
       </div>
       
       <div class="footer-col">
-        <h4>Ürünlerimiz</h4>
+        <h4>ÃœrÃ¼nlerimiz</h4>
         <ul class="footer-links">
-          <li><a href="urunler.html?kategori=e-imza"><i class="fas fa-chevron-right"></i> Elektronik İmza</a></li>
+          <li><a href="urunler.html?kategori=e-imza"><i class="fas fa-chevron-right"></i> Elektronik Ä°mza</a></li>
           <li><a href="urunler.html?kategori=e-fatura"><i class="fas fa-chevron-right"></i> E-Fatura</a></li>
           <li><a href="urunler.html?kategori=kep"><i class="fas fa-chevron-right"></i> KEP Paketleri</a></li>
-          <li><a href="urunler.html?kategori=mali-muhur"><i class="fas fa-chevron-right"></i> Mali Mühür</a></li>
+          <li><a href="urunler.html?kategori=mali-muhur"><i class="fas fa-chevron-right"></i> Mali MÃ¼hÃ¼r</a></li>
         </ul>
       </div>
       
@@ -303,17 +303,17 @@
         <h4>Kurumsal</h4>
         <ul class="footer-links">
           <li><a href="referanslar.html"><i class="fas fa-chevron-right"></i> Referanslar</a></li>
-          <li><a href="bayilik-basvuru.html"><i class="fas fa-chevron-right"></i> Bayilik Başvurusu</a></li>
-          <li><a href="iletisim.html"><i class="fas fa-chevron-right"></i> İletişim</a></li>
+          <li><a href="bayilik-basvuru.html"><i class="fas fa-chevron-right"></i> Bayilik BaÅŸvurusu</a></li>
+          <li><a href="iletisim.html"><i class="fas fa-chevron-right"></i> Ä°letiÅŸim</a></li>
           <li><a href="teklif.html"><i class="fas fa-chevron-right"></i> Teklif Al</a></li>
         </ul>
       </div>
       
       <div class="footer-col">
-        <h4>İletişim</h4>
+        <h4>Ä°letiÅŸim</h4>
         <div class="footer-contact-item">
           <i class="fas fa-map-marker-alt"></i>
-          <span>Hacı Yusuf Mah. Eser Sokak No:4/10 Bandırma/Balıkesir</span>
+          <span>HacÄ± Yusuf Mah. Eser Sokak No:4/10 BandÄ±rma/BalÄ±kesir</span>
         </div>
         <div class="footer-contact-item">
           <i class="fas fa-phone"></i>
@@ -330,17 +330,17 @@
   <div class="footer-bottom">
     <div class="container">
       <div class="etbis-footer-wrap">
-        <div class="etbis-footer-badge"><i class="fas fa-shield-halved"></i> ETBİS KAYITLI SİTE</div>
-        <p class="etbis-footer-text">Bu site, T.C. Ticaret Bakanlığı Elektronik Ticaret Bilgi Sistemi (ETBİS) kapsamında kayıtlı bir elektronik ticaret ortamıdır.</p>
+        <div class="etbis-footer-badge"><i class="fas fa-shield-halved"></i> ETBÄ°S KAYITLI SÄ°TE</div>
+        <p class="etbis-footer-text">Bu site, T.C. Ticaret BakanlÄ±ÄŸÄ± Elektronik Ticaret Bilgi Sistemi (ETBÄ°S) kapsamÄ±nda kayÄ±tlÄ± bir elektronik ticaret ortamÄ±dÄ±r.</p>
         <div class="legal-links">
-          <a href="gizlilik-ve-guvenlik-politikasi.html">Gizlilik Politikası</a>
-          <a href="cerez-politikasi.html">Çerez Politikası</a>
-          <a href="mesafeli-satis-sozlesmesi.html">Mesafeli Satış Sözleşmesi</a>
-          <a href="iptal-ve-iade-kosullari.html">İade Koşulları</a>
-          <a href="kullanim-kosullari.html">Kullanım Şartları</a>
+          <a href="gizlilik-ve-guvenlik-politikasi.html">Gizlilik PolitikasÄ±</a>
+          <a href="cerez-politikasi.html">Ã‡erez PolitikasÄ±</a>
+          <a href="mesafeli-satis-sozlesmesi.html">Mesafeli SatÄ±ÅŸ SÃ¶zleÅŸmesi</a>
+          <a href="iptal-ve-iade-kosullari.html">Ä°ade KoÅŸullarÄ±</a>
+          <a href="kullanim-kosullari.html">KullanÄ±m ÅartlarÄ±</a>
         </div>
         <div data-corp-legal-block></div>
-        <p class="footer-copyright">© 2026 Kurumsal Tedarikçi. Tüm hakları saklıdır.</p>
+        <p class="footer-copyright">Â© 2026 Kurumsal TedarikÃ§i. TÃ¼m haklarÄ± saklÄ±dÄ±r.</p>
       </div>
     </div>
   </div>
@@ -409,7 +409,7 @@
 </script>
 <script src="js/auth.js"></script>
     <script src="js/api-config.js"></script>
-<script src="js/corp-info.js?v=20261222"></script>
+<script src="js/corp-info.js?v=20261227"></script>
 <script src="js/cookie-consent.js"></script>
 <script src="js/main.js"></script>
 </body>

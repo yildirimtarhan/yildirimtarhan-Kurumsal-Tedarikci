@@ -1,13 +1,13 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>İade ve İptal Koşulları - Kurumsal Tedarikçi</title>
+    <title>Ä°ade ve Ä°ptal KoÅŸullarÄ± - Kurumsal TedarikÃ§i</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
     <link href="css/style.css?v=2" rel="stylesheet"/>
-<link href="css/mobile.css" rel="stylesheet"/>
+<link href="css/mobile.css?v=4" rel="stylesheet"/>
     <style>
         .legal-content { padding: 120px 5% 80px; max-width: 1000px; margin: 0 auto; line-height: 1.8; color: var(--text-main); font-family: 'Inter', sans-serif; }
         .legal-content h1 { font-family: 'Outfit'; font-size: 2.5rem; margin-bottom: 2rem; color: var(--primary); text-align: center; }
@@ -17,11 +17,11 @@
     </style>
 
     <!-- SEO & Social Meta Tags -->
-    <meta name="keywords" content="e-fatura, e-imza, mali mühür, e-defter, kep, e-dönüşüm, kurumsal tedarikçi">
-    <meta name="author" content="Kurumsal Tedarikçi">
+    <meta name="keywords" content="e-fatura, e-imza, mali mÃ¼hÃ¼r, e-defter, kep, e-dÃ¶nÃ¼ÅŸÃ¼m, kurumsal tedarikÃ§i">
+    <meta name="author" content="Kurumsal TedarikÃ§i">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Kurumsal Tedarikçi - Dijital Dönüşümde Güvenilir Çözüm Ortağınız">
-    <meta property="og:description" content="E-Fatura, E-İmza, Mali Mühür ve kurumsal IT çözümleriyle işletmenizi geleceğe taşıyoruz.">
+    <meta property="og:title" content="Kurumsal TedarikÃ§i - Dijital DÃ¶nÃ¼ÅŸÃ¼mde GÃ¼venilir Ã‡Ã¶zÃ¼m OrtaÄŸÄ±nÄ±z">
+    <meta property="og:description" content="E-Fatura, E-Ä°mza, Mali MÃ¼hÃ¼r ve kurumsal IT Ã§Ã¶zÃ¼mleriyle iÅŸletmenizi geleceÄŸe taÅŸÄ±yoruz.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.tedarikci.org.tr">
     <meta property="og:image" content="https://www.tedarikci.org.tr/kurumsal-tedarikci-logo.jpeg">
@@ -33,42 +33,42 @@
 <body class="legal-page">
 
 <nav class="navbar">
-<a class="logo" href="index.html">Kurumsal<span>Tedarikçi</span></a>
-<button aria-label="Menüyü Aç" class="mobile-menu-btn" onclick="toggleMenu()">
+<a class="logo" href="index.html">Kurumsal<span>TedarikÃ§i</span></a>
+<button aria-label="MenÃ¼yÃ¼ AÃ§" class="mobile-menu-btn" onclick="toggleMenu()">
 <i class="fas fa-bars" id="menuIcon"></i>
 </button>
 <ul class="nav-links" id="navLinks">
-<button aria-label="Menüyü Kapat" class="close-menu" onclick="toggleMenu()">
+<button aria-label="MenÃ¼yÃ¼ Kapat" class="close-menu" onclick="toggleMenu()">
 <i class="fas fa-times"></i>
 </button>
 <li><a href="index.html">Anasayfa</a></li>
 <li><a href="hizmetler.html">Hizmetler</a></li>
 <li><a href="paketler.html">Paketler</a></li>
 <li class="nav-item-dropdown" id="urunlerNavItem">
-<a href="urunler.html" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('urunlerDropdown'); return false;">Ürünler <i class="fas fa-chevron-down"></i></a>
+<a href="urunler.html" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('urunlerDropdown'); return false;">ÃœrÃ¼nler <i class="fas fa-chevron-down"></i></a>
 <div class="nav-dropdown-menu" id="urunlerDropdown">
-  <!-- JS tarafından dinamik olarak doldurulacak -->
-  <a href="urunler.html?kategori=e-imza"><i class="fas fa-pen-fancy"></i> Elektronik İmza (E-İmza)</a>
+  <!-- JS tarafÄ±ndan dinamik olarak doldurulacak -->
+  <a href="urunler.html?kategori=e-imza"><i class="fas fa-pen-fancy"></i> Elektronik Ä°mza (E-Ä°mza)</a>
   <a href="urunler.html?kategori=e-fatura"><i class="fas fa-file-invoice"></i> E-Fatura</a>
-  <a href="urunler.html"><i class="fas fa-th-list"></i> Tümünü göster</a>
+  <a href="urunler.html"><i class="fas fa-th-list"></i> TÃ¼mÃ¼nÃ¼ gÃ¶ster</a>
 </div>
 </li>
 <li class="nav-item-dropdown">
 <a href="#" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('kurumsalDropdown'); return false;">Kurumsal <i class="fas fa-chevron-down"></i></a>
 <div class="nav-dropdown-menu" id="kurumsalDropdown">
 <a href="referanslar.html"><i class="fas fa-handshake"></i> Referanslar</a>
-<a href="bayilik-basvuru.html"><i class="fas fa-file-signature"></i> Bayilik Başvurusu</a>
-<a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi Girişi</a>
-<a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> İletişim</a>
+<a href="bayilik-basvuru.html"><i class="fas fa-file-signature"></i> Bayilik BaÅŸvurusu</a>
+<a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi GiriÅŸi</a>
+<a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> Ä°letiÅŸim</a>
 </div>
 </li>
 
 <li><a href="teklif.html" style="color: #f59e0b; font-weight: 700;">Teklif Al</a></li>
 </ul>
 <div class="nav-right" id="navUserArea">
-  <!-- JS burayı dolduracak -->
-  <a class="login-btn" href="giris.html">Giriş Yap</a>
-  <a class="register-btn" href="kayit.html">Kayıt Ol</a>
+  <!-- JS burayÄ± dolduracak -->
+  <a class="login-btn" href="giris.html">GiriÅŸ Yap</a>
+  <a class="register-btn" href="kayit.html">KayÄ±t Ol</a>
   <a class="cart-btn" href="odeme.html">
     <i class="fas fa-shopping-cart"></i>
     <span class="cart-count" id="cart-count">0</span>
@@ -76,39 +76,39 @@
 </div>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="Menüyü Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a href="urunler.html">Ürünler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a href="bayilik-basvuru.html">Bayilik Başvurusu</a></li><li><a href="bayi-giris.html">Bayi Girişi</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div></div>
+<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="MenÃ¼yÃ¼ Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a href="urunler.html">ÃœrÃ¼nler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a href="bayilik-basvuru.html">Bayilik BaÅŸvurusu</a></li><li><a href="bayi-giris.html">Bayi GiriÅŸi</a></li><li><a href="iletisim.html">Ä°letiÅŸim</a></li></ul></div></div>
 
 <div class="legal-content">
-    <h1>İptal ve İade Koşulları</h1>
+    <h1>Ä°ptal ve Ä°ade KoÅŸullarÄ±</h1>
     
-    <p>Kurumsal Tedarikçi üzerinden gerçekleştirdiğiniz alışverişlerde iptal, iade ve cayma hakları aşağıdaki kurallara tabidir.</p>
+    <p>Kurumsal TedarikÃ§i Ã¼zerinden gerÃ§ekleÅŸtirdiÄŸiniz alÄ±ÅŸveriÅŸlerde iptal, iade ve cayma haklarÄ± aÅŸaÄŸÄ±daki kurallara tabidir.</p>
 
-    <h2>1. SİPARİŞ İPTALİ</h2>
-    <p>Siparişinizi, ürün kargoya verilmeden veya dijital hizmet aktivasyonu henüz başlamadan önce aynı gün içerisinde <strong>0505 911 27 49</strong> numaralı hattımızdan veya web sitemiz üzerindeki panelden iptal edebilirsiniz. İptal edilen siparişlerin ücreti, bankanızın iade prosedürlerine bağlı olarak 3-7 iş günü içerisinde kartınıza/hesabınıza iade edilir.</p>
+    <h2>1. SÄ°PARÄ°Å Ä°PTALÄ°</h2>
+    <p>SipariÅŸinizi, Ã¼rÃ¼n kargoya verilmeden veya dijital hizmet aktivasyonu henÃ¼z baÅŸlamadan Ã¶nce aynÄ± gÃ¼n iÃ§erisinde <strong>0505 911 27 49</strong> numaralÄ± hattÄ±mÄ±zdan veya web sitemiz Ã¼zerindeki panelden iptal edebilirsiniz. Ä°ptal edilen sipariÅŸlerin Ã¼creti, bankanÄ±zÄ±n iade prosedÃ¼rlerine baÄŸlÄ± olarak 3-7 iÅŸ gÃ¼nÃ¼ iÃ§erisinde kartÄ±nÄ±za/hesabÄ±nÄ±za iade edilir.</p>
 
     <h2>2. CAYMA HAKKI (Genel Kurallar)</h2>
-    <p>Alıcı, satın aldığı malı teslim aldığı tarihten itibaren 14 gün içerisinde herhangi bir gerekçe göstermeksizin iade edebilir. İade edilecek ürünün ambalajı açılmamış, kullanılmamış ve yeniden satışa uygun durumda olması şarttır.</p>
+    <p>AlÄ±cÄ±, satÄ±n aldÄ±ÄŸÄ± malÄ± teslim aldÄ±ÄŸÄ± tarihten itibaren 14 gÃ¼n iÃ§erisinde herhangi bir gerekÃ§e gÃ¶stermeksizin iade edebilir. Ä°ade edilecek Ã¼rÃ¼nÃ¼n ambalajÄ± aÃ§Ä±lmamÄ±ÅŸ, kullanÄ±lmamÄ±ÅŸ ve yeniden satÄ±ÅŸa uygun durumda olmasÄ± ÅŸarttÄ±r.</p>
 
-    <h2>3. CAYMA HAKKI İSTİSNALARI (İadesi Olmayan Ürünler)</h2>
+    <h2>3. CAYMA HAKKI Ä°STÄ°SNALARI (Ä°adesi Olmayan ÃœrÃ¼nler)</h2>
     <div class="alert-box">
-        <strong>DİKKAT:</strong> Mesafeli Sözleşmeler Yönetmeliği uyarınca aşağıdaki ürün ve hizmetlerde cayma hakkı kullanılamaz:
+        <strong>DÄ°KKAT:</strong> Mesafeli SÃ¶zleÅŸmeler YÃ¶netmeliÄŸi uyarÄ±nca aÅŸaÄŸÄ±daki Ã¼rÃ¼n ve hizmetlerde cayma hakkÄ± kullanÄ±lamaz:
     </div>
     <ul>
-        <li>Tüketicinin özel istekleri doğrultusunda hazırlanan veya kişiselleştirilen ürünler.</li>
-        <li><strong>E-İmza sertifikaları (Kişiye özel üretildiği andan itibaren iadesi mümkün değildir).</strong></li>
-        <li><strong>E-Fatura, E-Arşiv, KEP ve benzeri kontör/kredi tanımlamaları (Aktivasyon sonrası kullanım başlamış sayılır).</strong></li>
-        <li>Mali Mühür sertifikaları (Kamu SM tarafından kişiye/kuruma özel üretildiği için).</li>
+        <li>TÃ¼keticinin Ã¶zel istekleri doÄŸrultusunda hazÄ±rlanan veya kiÅŸiselleÅŸtirilen Ã¼rÃ¼nler.</li>
+        <li><strong>E-Ä°mza sertifikalarÄ± (KiÅŸiye Ã¶zel Ã¼retildiÄŸi andan itibaren iadesi mÃ¼mkÃ¼n deÄŸildir).</strong></li>
+        <li><strong>E-Fatura, E-ArÅŸiv, KEP ve benzeri kontÃ¶r/kredi tanÄ±mlamalarÄ± (Aktivasyon sonrasÄ± kullanÄ±m baÅŸlamÄ±ÅŸ sayÄ±lÄ±r).</strong></li>
+        <li>Mali MÃ¼hÃ¼r sertifikalarÄ± (Kamu SM tarafÄ±ndan kiÅŸiye/kuruma Ã¶zel Ã¼retildiÄŸi iÃ§in).</li>
     </ul>
 
-    <h2>4. ARIZALI VEYA AYIPLI ÜRÜNLER</h2>
-    <p>Donanım ürünlerinde (kart okuyucu, token vb.) teslimat sırasında tespit edilen fiziksel hasarlar veya fabrikasyon arızalar durumunda, ürünün yenisi ile değişimi veya tam ücret iadesi Satıcı tarafından karşılanacaktır. Alıcı, ürünü teslim alırken kargo yetkilisi önünde kontrol etmeli, hasar varsa tutanak tutturmalıdır.</p>
+    <h2>4. ARIZALI VEYA AYIPLI ÃœRÃœNLER</h2>
+    <p>DonanÄ±m Ã¼rÃ¼nlerinde (kart okuyucu, token vb.) teslimat sÄ±rasÄ±nda tespit edilen fiziksel hasarlar veya fabrikasyon arÄ±zalar durumunda, Ã¼rÃ¼nÃ¼n yenisi ile deÄŸiÅŸimi veya tam Ã¼cret iadesi SatÄ±cÄ± tarafÄ±ndan karÅŸÄ±lanacaktÄ±r. AlÄ±cÄ±, Ã¼rÃ¼nÃ¼ teslim alÄ±rken kargo yetkilisi Ã¶nÃ¼nde kontrol etmeli, hasar varsa tutanak tutturmalÄ±dÄ±r.</p>
 
-    <h2>5. İADE SÜRECİ</h2>
-    <p>İade talebinizi ilettikten sonra, anlaşmalı kargo kodumuz ile ürünü tarafımıza göndermeniz gerekmektedir. İade kargo bedeli, cayma hakkı kapsamında Alıcı’ya (Tüketici) aittir (Ayıplı mal hariç).</p>
+    <h2>5. Ä°ADE SÃœRECÄ°</h2>
+    <p>Ä°ade talebinizi ilettikten sonra, anlaÅŸmalÄ± kargo kodumuz ile Ã¼rÃ¼nÃ¼ tarafÄ±mÄ±za gÃ¶ndermeniz gerekmektedir. Ä°ade kargo bedeli, cayma hakkÄ± kapsamÄ±nda AlÄ±cÄ±â€™ya (TÃ¼ketici) aittir (AyÄ±plÄ± mal hariÃ§).</p>
 
     <div style="text-align: center; margin-top: 4rem; padding: 2rem; border-top: 1px solid #eee;">
         <button onclick="window.close(); window.location.href='odeme.html';" style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); color: white; border: none; padding: 15px 40px; border-radius: 12px; font-weight: 700; cursor: pointer; font-family: 'Outfit'; box-shadow: 0 10px 20px rgba(99,102,241,0.2); transition: all 0.3s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
-            <i class="fas fa-arrow-left"></i> Ödeme Sayfasına Dön
+            <i class="fas fa-arrow-left"></i> Ã–deme SayfasÄ±na DÃ¶n
         </button>
     </div>
 </div>
@@ -117,8 +117,8 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-col footer-about">
-        <a href="index.html" class="logo">Kurumsal<span>Tedarikçi</span></a>
-        <p>İşletmenizi dijital dünyaya taşıyan güvenilir çözüm ortağınız. E-dönüşüm süreçlerinizde her zaman yanınızdayız.</p>
+        <a href="index.html" class="logo">Kurumsal<span>TedarikÃ§i</span></a>
+        <p>Ä°ÅŸletmenizi dijital dÃ¼nyaya taÅŸÄ±yan gÃ¼venilir Ã§Ã¶zÃ¼m ortaÄŸÄ±nÄ±z. E-dÃ¶nÃ¼ÅŸÃ¼m sÃ¼reÃ§lerinizde her zaman yanÄ±nÄ±zdayÄ±z.</p>
         <div class="footer-social">
           <a href="mailto:iletisim@tedarikci.org.tr" class="social-link"><i class="fas fa-envelope"></i></a>
           <a href="https://wa.me/905059112749" target="_blank" class="social-link" style="color:#25d366;"><i class="fab fa-whatsapp"></i></a>
@@ -128,12 +128,12 @@
       </div>
       
       <div class="footer-col">
-        <h4>Ürünlerimiz</h4>
+        <h4>ÃœrÃ¼nlerimiz</h4>
         <ul class="footer-links">
-          <li><a href="urunler.html?kategori=e-imza"><i class="fas fa-chevron-right"></i> Elektronik İmza</a></li>
+          <li><a href="urunler.html?kategori=e-imza"><i class="fas fa-chevron-right"></i> Elektronik Ä°mza</a></li>
           <li><a href="urunler.html?kategori=e-fatura"><i class="fas fa-chevron-right"></i> E-Fatura</a></li>
           <li><a href="urunler.html?kategori=kep"><i class="fas fa-chevron-right"></i> KEP Paketleri</a></li>
-          <li><a href="urunler.html?kategori=mali-muhur"><i class="fas fa-chevron-right"></i> Mali Mühür</a></li>
+          <li><a href="urunler.html?kategori=mali-muhur"><i class="fas fa-chevron-right"></i> Mali MÃ¼hÃ¼r</a></li>
         </ul>
       </div>
       
@@ -141,17 +141,17 @@
         <h4>Kurumsal</h4>
         <ul class="footer-links">
           <li><a href="referanslar.html"><i class="fas fa-chevron-right"></i> Referanslar</a></li>
-          <li><a href="bayilik-basvuru.html"><i class="fas fa-chevron-right"></i> Bayilik Başvurusu</a></li>
-          <li><a href="iletisim.html"><i class="fas fa-chevron-right"></i> İletişim</a></li>
+          <li><a href="bayilik-basvuru.html"><i class="fas fa-chevron-right"></i> Bayilik BaÅŸvurusu</a></li>
+          <li><a href="iletisim.html"><i class="fas fa-chevron-right"></i> Ä°letiÅŸim</a></li>
           <li><a href="teklif.html"><i class="fas fa-chevron-right"></i> Teklif Al</a></li>
         </ul>
       </div>
       
       <div class="footer-col">
-        <h4>İletişim</h4>
+        <h4>Ä°letiÅŸim</h4>
         <div class="footer-contact-item">
           <i class="fas fa-map-marker-alt"></i>
-          <span>Hacı Yusuf Mah. Eser Sokak No:4/10 Bandırma/Balıkesir</span>
+          <span>HacÄ± Yusuf Mah. Eser Sokak No:4/10 BandÄ±rma/BalÄ±kesir</span>
         </div>
         <div class="footer-contact-item">
           <i class="fas fa-phone"></i>
@@ -168,24 +168,24 @@
   <div class="footer-bottom">
     <div class="container">
       <div class="etbis-footer-wrap">
-        <div class="etbis-footer-badge"><i class="fas fa-shield-halved"></i> ETBİS KAYITLI SİTE</div>
-        <p class="etbis-footer-text">Bu site, T.C. Ticaret Bakanlığı Elektronik Ticaret Bilgi Sistemi (ETBİS) kapsamında kayıtlı bir elektronik ticaret ortamıdır.</p>
+        <div class="etbis-footer-badge"><i class="fas fa-shield-halved"></i> ETBÄ°S KAYITLI SÄ°TE</div>
+        <p class="etbis-footer-text">Bu site, T.C. Ticaret BakanlÄ±ÄŸÄ± Elektronik Ticaret Bilgi Sistemi (ETBÄ°S) kapsamÄ±nda kayÄ±tlÄ± bir elektronik ticaret ortamÄ±dÄ±r.</p>
         <div class="legal-links">
-          <a href="gizlilik-ve-guvenlik-politikasi.html">Gizlilik Politikası</a>
-          <a href="cerez-politikasi.html">Çerez Politikası</a>
-          <a href="mesafeli-satis-sozlesmesi.html">Mesafeli Satış Sözleşmesi</a>
-          <a href="iptal-ve-iade-kosullari.html">İade Koşulları</a>
-          <a href="kullanim-kosullari.html">Kullanım Şartları</a>
+          <a href="gizlilik-ve-guvenlik-politikasi.html">Gizlilik PolitikasÄ±</a>
+          <a href="cerez-politikasi.html">Ã‡erez PolitikasÄ±</a>
+          <a href="mesafeli-satis-sozlesmesi.html">Mesafeli SatÄ±ÅŸ SÃ¶zleÅŸmesi</a>
+          <a href="iptal-ve-iade-kosullari.html">Ä°ade KoÅŸullarÄ±</a>
+          <a href="kullanim-kosullari.html">KullanÄ±m ÅartlarÄ±</a>
         </div>
         <div data-corp-legal-block></div>
-        <p class="footer-copyright">© 2026 Kurumsal Tedarikçi. Tüm hakları saklıdır.</p>
+        <p class="footer-copyright">Â© 2026 Kurumsal TedarikÃ§i. TÃ¼m haklarÄ± saklÄ±dÄ±r.</p>
       </div>
     </div>
   </div>
 </footer>
 
 <script src="js/api-config.js"></script>
-<script src="js/corp-info.js?v=20261222"></script>
+<script src="js/corp-info.js?v=20261227"></script>
 <script src="js/cookie-consent.js"></script>
 <script src="js/main.js"></script>
 </body>
