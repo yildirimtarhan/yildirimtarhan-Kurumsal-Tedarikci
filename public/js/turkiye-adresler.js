@@ -179,6 +179,8 @@ const TURKIYE_SOKAKLAR = {
 function normalizeTrAdresKey(str) {
   return String(str || '')
     .trim()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
     .replace(/İ/g, 'i')
     .replace(/I/g, 'i')
     .replace(/ı/g, 'i')
@@ -281,7 +283,7 @@ async function getIlcelerAsync(ilAdi) {
     const base = getAdresApiBase();
     const res = await fetch(base + '/api/adres/ilceler?il=' + encodeURIComponent(ilAdi));
     const data = await res.json();
-    if (data.success && Array.isArray(data.ilceler)) return data.ilceler;
+    if (data.success && Array.isArray(data.ilceler) && data.ilceler.length > 0) return data.ilceler;
   } catch (e) { /* fallback */ }
   return getIlceler(ilAdi);
 }

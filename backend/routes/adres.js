@@ -12,13 +12,36 @@ const DATA_DIR = path.join(__dirname, '..', 'data');
 // Türkçe büyük harf (karşılaştırma için)
 function toUpperTR(s) {
   if (!s || typeof s !== 'string') return '';
-  return s.replace(/i/g, 'İ').replace(/ı/g, 'I').toUpperCase();
+  return s.normalize('NFC').replace(/[\u0300-\u036f]/g, '').toLocaleUpperCase('tr-TR').trim();
 }
 
-// Başlık formatı (ADANA -> Adana, İSTANBUL -> İstanbul)
+// Türkçe/ASCII duyarsız normalize anahtar (Balikesir <-> Balıkesir, Istanbul <-> İstanbul)
+function toFoldKey(s) {
+  if (!s || typeof s !== 'string') return '';
+  return s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/İ/g, 'i')
+    .replace(/I/g, 'i')
+    .replace(/ı/g, 'i')
+    .toLowerCase()
+    .replace(/ğ/g, 'g')
+    .replace(/ü/g, 'u')
+    .replace(/ş/g, 's')
+    .replace(/ö/g, 'o')
+    .replace(/ç/g, 'c')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// Başlık formatı (ADANA -> Adana, İSTANBUL -> İstanbul, BALIKESİR -> Balıkesir)
 function toTitleTR(s) {
   if (!s || typeof s !== 'string') return s;
-  return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+  return s
+    .trim()
+    .split(/\s+/)
+    .map((w) => (w ? w.charAt(0).toLocaleUpperCase('tr-TR') + w.slice(1).toLocaleLowerCase('tr-TR') : ''))
+    .join(' ');
 }
 
 // Cache - uygulama çalışırken bir kez yüklenir
@@ -50,8 +73,8 @@ function loadCache() {
         if (Array.isArray(arr)) {
           cache.mahalleler = cache.mahalleler.concat(arr);
           for (const m of arr) {
-            const sehir = toUpperTR((m.sehir_adi || '').trim());
-            const ilce = toUpperTR((m.ilce_adi || '').trim());
+            const sehir = toFoldKey((m.sehir_adi || '').trim());
+            const ilce = toFoldKey((m.ilce_adi || '').trim());
             const mah = (m.mahalle_adi || '').trim();
             if (!sehir || !ilce || !mah) continue;
             const key = `${sehir}|${ilce}`;
@@ -99,12 +122,12 @@ router.get('/ilceler', (req, res) => {
   if (!il) {
     return res.json({ success: true, ilceler: [] });
   }
-  const ilUpper = toUpperTR(il);
+  const ilFold = toFoldKey(il);
   if (!cache.ilceler || !Array.isArray(cache.ilceler)) {
     return res.json({ success: true, ilceler: [] });
   }
   const ilceler = cache.ilceler
-    .filter((c) => toUpperTR(c.sehir_adi) === ilUpper)
+    .filter((c) => toFoldKey(c.sehir_adi) === ilFold)
     .map((c) => toTitleTR((c.ilce_adi || '').trim()))
     .filter(Boolean)
     .sort((a, b) => a.localeCompare(b, 'tr'));
@@ -123,9 +146,9 @@ router.get('/mahalleler', (req, res) => {
   if (!il || !ilce) {
     return res.json({ success: true, mahalleler: [] });
   }
-  const ilUpper = toUpperTR(il);
-  const ilceUpper = toUpperTR(ilce);
-  const key = `${ilUpper}|${ilceUpper}`;
+  const ilFold = toFoldKey(il);
+  const ilceFold = toFoldKey(ilce);
+  const key = `${ilFold}|${ilceFold}`;
   let mahalleler = (cache.mahalleIndex && cache.mahalleIndex[key]) || [];
   if (Array.isArray(mahalleler)) {
     mahalleler = [...mahalleler].map((m) => toTitleTR(String(m))).sort((a, b) => a.localeCompare(b, 'tr'));
