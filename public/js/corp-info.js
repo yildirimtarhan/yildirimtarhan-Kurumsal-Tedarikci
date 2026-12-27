@@ -187,38 +187,63 @@
     });
   }
 
-  /** Boş (#) sosyal medya linklerini gizler; gerçek URL tanımlandığında otomatik aktifleştirir */
+  /** Doğrulanmış kurumsal sosyal medya hesapları (otonom Meta entegrasyonundan) */
   const SOCIAL_LINKS = {
-    instagram: '',
+    instagram: 'https://www.instagram.com/kurumsal.tedarikci/',
+    facebook: 'https://www.facebook.com/1460953260433186',
     linkedin: '',
-    facebook: '',
     youtube: '',
     x: '',
   };
 
-  function enhanceSocialLinks() {
-    document.querySelectorAll('.footer-social a.social-link').forEach(function (a) {
-      const href = (a.getAttribute('href') || '').trim();
-      const icon = a.querySelector('i');
-      const cls = icon ? icon.className : '';
-      let key = '';
-      if (cls.includes('fa-instagram')) key = 'instagram';
-      else if (cls.includes('fa-linkedin')) key = 'linkedin';
-      else if (cls.includes('fa-facebook')) key = 'facebook';
-      else if (cls.includes('fa-youtube')) key = 'youtube';
-      else if (cls.includes('fa-twitter') || cls.includes('fa-x-twitter')) key = 'x';
+  function injectSocialStyles() {
+    if (document.getElementById('kt-social-pro-style')) return;
+    const style = document.createElement('style');
+    style.id = 'kt-social-pro-style';
+    style.textContent =
+      '.footer-social{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;}' +
+      '.footer-social .social-link{width:40px;height:40px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;text-decoration:none;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.08);color:#e2e8f0 !important;}' +
+      '.footer-social .social-link:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,0.28);color:#ffffff !important;}' +
+      '.footer-social .social-link.kt-soc-ig:hover{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);border-color:transparent;}' +
+      '.footer-social .social-link.kt-soc-fb:hover{background:#1877f2;border-color:transparent;}' +
+      '.footer-social .social-link.kt-soc-wa:hover{background:#25d366;border-color:transparent;}' +
+      '.footer-social .social-link.kt-soc-mail:hover{background:#4f46e5;border-color:transparent;}' +
+      '.kt-drawer-social{margin-top:auto;padding-top:18px;border-top:1px solid #e2e8f0;}' +
+      '.kt-drawer-social-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin-bottom:10px;display:block;}' +
+      '.kt-drawer-social-row{display:flex;gap:10px;flex-wrap:wrap;}' +
+      '.kt-drawer-social-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none;color:#ffffff !important;transition:transform .15s ease;}' +
+      '.kt-drawer-social-btn:active{transform:scale(0.95);}' +
+      '.kt-drawer-social-btn.ig{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);}' +
+      '.kt-drawer-social-btn.fb{background:#1877f2;}' +
+      '.kt-drawer-social-btn.wa{background:#25d366;}';
+    document.head.appendChild(style);
+  }
 
-      if (key) {
-        if (SOCIAL_LINKS[key]) {
-          a.href = SOCIAL_LINKS[key];
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-          a.style.display = '';
-        } else if (href === '#' || href === '') {
-          a.style.display = 'none';
-        }
-      }
+  function enhanceSocialLinks() {
+    injectSocialStyles();
+    document.querySelectorAll('.footer-social').forEach(function (wrap) {
+      if (wrap.dataset.socialEnhanced) return;
+      wrap.dataset.socialEnhanced = '1';
+      wrap.innerHTML =
+        '<a href="' + SOCIAL_LINKS.instagram + '" target="_blank" rel="noopener noreferrer" class="social-link kt-soc-ig" title="Instagram — @kurumsal.tedarikci" aria-label="Instagram"><i class="fab fa-instagram"></i></a>' +
+        '<a href="' + SOCIAL_LINKS.facebook + '" target="_blank" rel="noopener noreferrer" class="social-link kt-soc-fb" title="Facebook — Kurumsal Tedarikçi" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>' +
+        '<a href="https://wa.me/905059112749" target="_blank" rel="noopener noreferrer" class="social-link kt-soc-wa" title="WhatsApp Destek" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>' +
+        '<a href="mailto:' + esc(corp.email) + '" class="social-link kt-soc-mail" title="E-posta Gönder" aria-label="E-posta"><i class="fas fa-envelope"></i></a>';
     });
+
+    // Mobil menü çekmecesine "Bizi Takip Edin" şeridi ekle
+    const panel = document.querySelector('#mobileMenu .mobile-menu-panel');
+    if (panel && !panel.querySelector('.kt-drawer-social')) {
+      const box = document.createElement('div');
+      box.className = 'kt-drawer-social';
+      box.innerHTML =
+        '<span class="kt-drawer-social-title">Bizi Takip Edin</span>' +
+        '<div class="kt-drawer-social-row">' +
+          '<a href="' + SOCIAL_LINKS.instagram + '" target="_blank" rel="noopener noreferrer" class="kt-drawer-social-btn ig"><i class="fab fa-instagram"></i> Instagram</a>' +
+          '<a href="' + SOCIAL_LINKS.facebook + '" target="_blank" rel="noopener noreferrer" class="kt-drawer-social-btn fb"><i class="fab fa-facebook-f"></i> Facebook</a>' +
+        '</div>';
+      panel.appendChild(box);
+    }
   }
 
   function replaceHardcodedNumbers() {
