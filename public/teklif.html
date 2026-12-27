@@ -1,12 +1,12 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Teklif Al | Kurumsal TedarikÃ§i</title>
+    <title>Teklif Al | Kurumsal Tedarikçi</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
     <link href="css/style.css?v=2" rel="stylesheet"/>
-    <link href="css/mobile.css?v=4" rel="stylesheet"/>
+    <link href="css/mobile.css?v=5" rel="stylesheet"/>
     <style>
         .teklif-hero {
             background: var(--grad-primary);
@@ -127,11 +127,11 @@
     </style>
 
     <!-- SEO & Social Meta Tags -->
-    <meta name="keywords" content="e-fatura, e-imza, mali mÃ¼hÃ¼r, e-defter, kep, e-dÃ¶nÃ¼ÅŸÃ¼m, kurumsal tedarikÃ§i">
-    <meta name="author" content="Kurumsal TedarikÃ§i">
+    <meta name="keywords" content="e-fatura, e-imza, mali mühür, e-defter, kep, e-dönüşüm, kurumsal tedarikçi">
+    <meta name="author" content="Kurumsal Tedarikçi">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Kurumsal TedarikÃ§i - Dijital DÃ¶nÃ¼ÅŸÃ¼mde GÃ¼venilir Ã‡Ã¶zÃ¼m OrtaÄŸÄ±nÄ±z">
-    <meta property="og:description" content="E-Fatura, E-Ä°mza, Mali MÃ¼hÃ¼r ve kurumsal IT Ã§Ã¶zÃ¼mleriyle iÅŸletmenizi geleceÄŸe taÅŸÄ±yoruz.">
+    <meta property="og:title" content="Kurumsal Tedarikçi - Dijital Dönüşümde Güvenilir Çözüm Ortağınız">
+    <meta property="og:description" content="E-Fatura, E-İmza, Mali Mühür ve kurumsal IT çözümleriyle işletmenizi geleceğe taşıyoruz.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.tedarikci.org.tr">
     <meta property="og:image" content="https://www.tedarikci.org.tr/kurumsal-tedarikci-logo.jpeg">
@@ -142,38 +142,38 @@
 </head>
 <body style="background: var(--bg-main);">
 
-<!-- Navbar Placeholder (YÃ¼klenecek) -->
+<!-- Navbar Placeholder (Yüklenecek) -->
 <nav class="navbar glass">
-    <a href="index.html" class="logo">Kurumsal<span>TedarikÃ§i</span></a>
+    <a href="index.html" class="logo">Kurumsal<span>Tedarikçi</span></a>
     <ul class="nav-links">
         <li><a href="index.html">Anasayfa</a></li>
         <li><a href="hizmetler.html">Hizmetler</a></li>
         <li><a href="paketler.html">Paketler</a></li>
-        <li><a href="urunler.html">ÃœrÃ¼nler</a></li>
+        <li><a href="urunler.html">Ürünler</a></li>
         <li><a href="teklif.html" style="color: var(--accent); font-weight: 700;">Teklif Al</a></li>
     </ul>
     <div class="nav-right">
-        <a href="giris.html" class="login-btn">GiriÅŸ Yap</a>
+        <a href="giris.html" class="login-btn">Giriş Yap</a>
     </div>
 </nav>
 
 <section class="teklif-hero">
-    <h1>Size Ã–zel Kurumsal Teklif</h1>
-    <p>Ä°ÅŸletmenizin dijital dÃ¶nÃ¼ÅŸÃ¼m ihtiyaÃ§larÄ±na yÃ¶nelik en uygun Ã¼rÃ¼n ve paketlerimiz iÃ§in formu doldurun, uzman ekibimiz en kÄ±sa sÃ¼rede size ulaÅŸsÄ±n.</p>
+    <h1>Size Özel Kurumsal Teklif</h1>
+    <p>İşletmenizin dijital dönüşüm ihtiyaçlarına yönelik en uygun ürün ve paketlerimiz için formu doldurun, uzman ekibimiz en kısa sürede size ulaşsın.</p>
 </section>
 
 <div class="teklif-container">
-    <h2 style="margin-bottom: 30px; color: var(--primary); text-align: center; font-size: 1.8rem;">Teklif Ä°stek Formu</h2>
+    <h2 style="margin-bottom: 30px; color: var(--primary); text-align: center; font-size: 1.8rem;">Teklif İstek Formu</h2>
     
     <form id="teklifForm" onsubmit="gonder(event)">
         <div class="form-grid">
             <div class="form-group">
-                <label>Firma AdÄ±</label>
-                <input type="text" id="firmaAdi" placeholder="Ã–rn: XYZ Teknoloji A.Å." required>
+                <label>Firma Adı</label>
+                <input type="text" id="firmaAdi" placeholder="Örn: XYZ Teknoloji A.Ş." required>
             </div>
             <div class="form-group">
                 <label>Yetkili Ad Soyad</label>
-                <input type="text" id="yetkiliAdi" placeholder="AdÄ±nÄ±z SoyadÄ±nÄ±z" required>
+                <input type="text" id="yetkiliAdi" placeholder="Adınız Soyadınız" required>
             </div>
             
             <div class="form-group">
@@ -181,42 +181,42 @@
                 <input type="email" id="email" placeholder="ornek@firma.com" required>
             </div>
             <div class="form-group">
-                <label>Telefon NumarasÄ±</label>
+                <label>Telefon Numarası</label>
                 <input type="tel" id="telefon" placeholder="05XX XXX XX XX" required>
             </div>
 
             <div class="form-group full-width">
-                <label>Ä°lgilendiÄŸiniz ÃœrÃ¼n/Hizmet Grubu</label>
+                <label>İlgilendiğiniz Ürün/Hizmet Grubu</label>
                 <select id="ilgiAlani" required>
-                    <option value="">SeÃ§iniz...</option>
-                    <option value="e-imza">Elektronik Ä°mza (E-Ä°mza)</option>
-                    <option value="mali-muhur">Mali MÃ¼hÃ¼r</option>
-                    <option value="e-fatura">E-Fatura / E-ArÅŸiv / KontÃ¶r</option>
-                    <option value="kep">KEP (KayÄ±tlÄ± Elektronik Posta)</option>
-                    <option value="kurumsal-yazilim">Kurumsal YazÄ±lÄ±m Ã‡Ã¶zÃ¼mleri</option>
-                    <option value="toplu-paket">Toplu Dijital DÃ¶nÃ¼ÅŸÃ¼m Paketi (Yeni Firma)</option>
-                    <option value="diger">DiÄŸer / Emin DeÄŸilim</option>
+                    <option value="">Seçiniz...</option>
+                    <option value="e-imza">Elektronik İmza (E-İmza)</option>
+                    <option value="mali-muhur">Mali Mühür</option>
+                    <option value="e-fatura">E-Fatura / E-Arşiv / Kontör</option>
+                    <option value="kep">KEP (Kayıtlı Elektronik Posta)</option>
+                    <option value="kurumsal-yazilim">Kurumsal Yazılım Çözümleri</option>
+                    <option value="toplu-paket">Toplu Dijital Dönüşüm Paketi (Yeni Firma)</option>
+                    <option value="diger">Diğer / Emin Değilim</option>
                 </select>
             </div>
             
             <div class="form-group full-width">
-                <label>Ã‡alÄ±ÅŸan SayÄ±sÄ± (Tahmini)</label>
+                <label>Çalışan Sayısı (Tahmini)</label>
                 <select id="calisanSayisi">
-                    <option value="1-5">1 - 5 Ã‡alÄ±ÅŸan</option>
-                    <option value="6-20">6 - 20 Ã‡alÄ±ÅŸan</option>
-                    <option value="21-50">21 - 50 Ã‡alÄ±ÅŸan</option>
-                    <option value="50+">50'den Fazla Ã‡alÄ±ÅŸan</option>
+                    <option value="1-5">1 - 5 Çalışan</option>
+                    <option value="6-20">6 - 20 Çalışan</option>
+                    <option value="21-50">21 - 50 Çalışan</option>
+                    <option value="50+">50'den Fazla Çalışan</option>
                 </select>
             </div>
 
             <div class="form-group full-width">
-                <label>Eklemek Ä°stedikleriniz / Proje DetaylarÄ±</label>
-                <textarea id="mesaj" rows="5" placeholder="Ä°htiyacÄ±nÄ±zÄ± kÄ±saca Ã¶zetleyebilirsiniz..."></textarea>
+                <label>Eklemek İstedikleriniz / Proje Detayları</label>
+                <textarea id="mesaj" rows="5" placeholder="İhtiyacınızı kısaca özetleyebilirsiniz..."></textarea>
             </div>
         </div>
 
         <button type="submit" class="btn-submit" id="submitBtn">
-            <i class="fas fa-paper-plane" style="margin-right: 8px;"></i> Teklif Ä°ste
+            <i class="fas fa-paper-plane" style="margin-right: 8px;"></i> Teklif İste
         </button>
         <p id="formStatus" style="text-align: center; margin-top: 15px; font-weight: 600;"></p>
     </form>
@@ -225,24 +225,24 @@
 <div class="features-grid">
     <div class="feature-box">
         <i class="fas fa-bolt"></i>
-        <h3>HÄ±zlÄ± Geri DÃ¶nÃ¼ÅŸ</h3>
-        <p>Talebiniz bize ulaÅŸtÄ±ktan sonra 24 saat iÃ§erisinde uzman satÄ±ÅŸ ekibimiz sizinle iletiÅŸime geÃ§er.</p>
+        <h3>Hızlı Geri Dönüş</h3>
+        <p>Talebiniz bize ulaştıktan sonra 24 saat içerisinde uzman satış ekibimiz sizinle iletişime geçer.</p>
     </div>
     <div class="feature-box">
         <i class="fas fa-bullseye"></i>
-        <h3>Nokta AtÄ±ÅŸÄ± Ã‡Ã¶zÃ¼m</h3>
-        <p>Ä°ÅŸletmenizin sektÃ¶rÃ¼ne, hacmine ve Ã§alÄ±ÅŸan sayÄ±sÄ±na en uygun fiyatlandÄ±rma ile teklif sunuyoruz.</p>
+        <h3>Nokta Atışı Çözüm</h3>
+        <p>İşletmenizin sektörüne, hacmine ve çalışan sayısına en uygun fiyatlandırma ile teklif sunuyoruz.</p>
     </div>
     <div class="feature-box">
         <i class="fas fa-handshake"></i>
-        <h3>GÃ¼venilir Partner</h3>
-        <p>Kurumsal kalitede destek hizmeti ve uzman ekibimizle dijital dÃ¶nÃ¼ÅŸÃ¼mÃ¼nÃ¼zÃ¼ gÃ¼venle tamamlayÄ±n.</p>
+        <h3>Güvenilir Partner</h3>
+        <p>Kurumsal kalitede destek hizmeti ve uzman ekibimizle dijital dönüşümünüzü güvenle tamamlayın.</p>
     </div>
 </div>
 
 <footer>
     <div style="text-align: center; padding: 40px; background: var(--primary); color: white;">
-        <p>Â© 2025 Kurumsal TedarikÃ§i. TÃ¼m haklarÄ± saklÄ±dÄ±r.</p>
+        <p>© 2025 Kurumsal Tedarikçi. Tüm hakları saklıdır.</p>
     </div>
 </footer>
 
@@ -254,7 +254,7 @@
         const status = document.getElementById('formStatus');
         
         btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> GÃ¶nderiliyor...';
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Gönderiliyor...';
         
         const payload = {
             firmaAdi: document.getElementById('firmaAdi').value,
@@ -278,21 +278,21 @@
             
             if(data.success) {
                 status.style.color = 'var(--success)';
-                status.innerText = "Talebiniz baÅŸarÄ±yla alÄ±ndÄ±! En kÄ±sa sÃ¼rede size ulaÅŸacaÄŸÄ±z.";
+                status.innerText = "Talebiniz başarıyla alındı! En kısa sürede size ulaşacağız.";
                 document.getElementById('teklifForm').reset();
             } else {
                 status.style.color = 'var(--error)';
-                status.innerText = "GÃ¶nderim baÅŸarÄ±sÄ±z: " + (data.message || 'Hata oluÅŸtu');
+                status.innerText = "Gönderim başarısız: " + (data.message || 'Hata oluştu');
             }
         } catch(err) {
             console.error(err);
-            // VarsayÄ±lan baÅŸarÄ±lÄ± senaryosu (API yoksa test amaÃ§lÄ±)
+            // Varsayılan başarılı senaryosu (API yoksa test amaçlı)
             status.style.color = 'var(--success)';
-            status.innerText = "Talebiniz baÅŸarÄ±yla alÄ±ndÄ±! Ekibimiz size dÃ¶necektir.";
+            status.innerText = "Talebiniz başarıyla alındı! Ekibimiz size dönecektir.";
             document.getElementById('teklifForm').reset();
         } finally {
             btn.disabled = false;
-            btn.innerHTML = '<i class="fas fa-paper-plane" style="margin-right: 8px;"></i> Teklif Ä°ste';
+            btn.innerHTML = '<i class="fas fa-paper-plane" style="margin-right: 8px;"></i> Teklif İste';
         }
     }
 </script>

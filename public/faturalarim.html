@@ -1,13 +1,13 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FaturalarÄ±m - Kurumsal TedarikÃ§i</title>
+    <title>Faturalarım - Kurumsal Tedarikçi</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css?v=2">
-    <link rel="stylesheet" href="css/mobile.css?v=4">
+    <link rel="stylesheet" href="css/mobile.css?v=5">
     <style>
         .sidebar { transition: all 0.3s; }
         .sidebar-collapsed { width: 70px; }
@@ -31,11 +31,11 @@
     </style>
 
     <!-- SEO & Social Meta Tags -->
-    <meta name="keywords" content="e-fatura, e-imza, mali mÃ¼hÃ¼r, e-defter, kep, e-dÃ¶nÃ¼ÅŸÃ¼m, kurumsal tedarikÃ§i">
-    <meta name="author" content="Kurumsal TedarikÃ§i">
+    <meta name="keywords" content="e-fatura, e-imza, mali mühür, e-defter, kep, e-dönüşüm, kurumsal tedarikçi">
+    <meta name="author" content="Kurumsal Tedarikçi">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Kurumsal TedarikÃ§i - Dijital DÃ¶nÃ¼ÅŸÃ¼mde GÃ¼venilir Ã‡Ã¶zÃ¼m OrtaÄŸÄ±nÄ±z">
-    <meta property="og:description" content="E-Fatura, E-Ä°mza, Mali MÃ¼hÃ¼r ve kurumsal IT Ã§Ã¶zÃ¼mleriyle iÅŸletmenizi geleceÄŸe taÅŸÄ±yoruz.">
+    <meta property="og:title" content="Kurumsal Tedarikçi - Dijital Dönüşümde Güvenilir Çözüm Ortağınız">
+    <meta property="og:description" content="E-Fatura, E-İmza, Mali Mühür ve kurumsal IT çözümleriyle işletmenizi geleceğe taşıyoruz.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.tedarikci.org.tr">
     <meta property="og:image" content="https://www.tedarikci.org.tr/kurumsal-tedarikci-logo.jpeg">
@@ -47,42 +47,42 @@
 <body class="bg-gray-50 font-sans">
     
 <nav class="navbar">
-<a class="logo" href="index.html">Kurumsal<span>TedarikÃ§i</span></a>
-<button aria-label="MenÃ¼yÃ¼ AÃ§" class="mobile-menu-btn" onclick="toggleMenu()">
+<a class="logo" href="index.html">Kurumsal<span>Tedarikçi</span></a>
+<button aria-label="Menüyü Aç" class="mobile-menu-btn" onclick="toggleMenu()">
 <i class="fas fa-bars" id="menuIcon"></i>
 </button>
 <ul class="nav-links" id="navLinks">
-<button aria-label="MenÃ¼yÃ¼ Kapat" class="close-menu" onclick="toggleMenu()">
+<button aria-label="Menüyü Kapat" class="close-menu" onclick="toggleMenu()">
 <i class="fas fa-times"></i>
 </button>
 <li><a href="index.html">Anasayfa</a></li>
 <li><a href="hizmetler.html">Hizmetler</a></li>
 <li><a href="paketler.html">Paketler</a></li>
 <li class="nav-item-dropdown" id="urunlerNavItem">
-<a href="urunler.html" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('urunlerDropdown'); return false;">ÃœrÃ¼nler <i class="fas fa-chevron-down"></i></a>
+<a href="urunler.html" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('urunlerDropdown'); return false;">Ürünler <i class="fas fa-chevron-down"></i></a>
 <div class="nav-dropdown-menu" id="urunlerDropdown">
-  <!-- JS tarafÄ±ndan dinamik olarak doldurulacak -->
-  <a href="urunler.html?kategori=e-imza"><i class="fas fa-pen-fancy"></i> Elektronik Ä°mza (E-Ä°mza)</a>
+  <!-- JS tarafından dinamik olarak doldurulacak -->
+  <a href="urunler.html?kategori=e-imza"><i class="fas fa-pen-fancy"></i> Elektronik İmza (E-İmza)</a>
   <a href="urunler.html?kategori=e-fatura"><i class="fas fa-file-invoice"></i> E-Fatura</a>
-  <a href="urunler.html"><i class="fas fa-th-list"></i> TÃ¼mÃ¼nÃ¼ gÃ¶ster</a>
+  <a href="urunler.html"><i class="fas fa-th-list"></i> Tümünü göster</a>
 </div>
 </li>
 <li class="nav-item-dropdown">
 <a href="#" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('kurumsalDropdown'); return false;">Kurumsal <i class="fas fa-chevron-down"></i></a>
 <div class="nav-dropdown-menu" id="kurumsalDropdown">
 <a href="referanslar.html"><i class="fas fa-handshake"></i> Referanslar</a>
-<a href="bayilik-basvuru.html"><i class="fas fa-file-signature"></i> Bayilik BaÅŸvurusu</a>
-<a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi GiriÅŸi</a>
-<a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> Ä°letiÅŸim</a>
+<a href="bayilik-basvuru.html"><i class="fas fa-file-signature"></i> Bayilik Başvurusu</a>
+<a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi Girişi</a>
+<a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> İletişim</a>
 </div>
 </li>
 
 <li><a href="teklif.html" style="color: #f59e0b; font-weight: 700;">Teklif Al</a></li>
 </ul>
 <div class="nav-right" id="navUserArea">
-  <!-- JS burayÄ± dolduracak -->
-  <a class="login-btn" href="giris.html">GiriÅŸ Yap</a>
-  <a class="register-btn" href="kayit.html">KayÄ±t Ol</a>
+  <!-- JS burayı dolduracak -->
+  <a class="login-btn" href="giris.html">Giriş Yap</a>
+  <a class="register-btn" href="kayit.html">Kayıt Ol</a>
   <a class="cart-btn" href="odeme.html">
     <i class="fas fa-shopping-cart"></i>
     <span class="cart-count" id="cart-count">0</span>
@@ -90,24 +90,24 @@
 </div>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="MenÃ¼yÃ¼ Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a href="urunler.html">ÃœrÃ¼nler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a href="bayilik-basvuru.html">Bayilik BaÅŸvurusu</a></li><li><a href="bayi-giris.html">Bayi GiriÅŸi</a></li><li><a href="iletisim.html">Ä°letiÅŸim</a></li></ul></div></div>
+<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="Menüyü Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a href="urunler.html">Ürünler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a href="bayilik-basvuru.html">Bayilik Başvurusu</a></li><li><a href="bayi-giris.html">Bayi Girişi</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div></div>
     <!-- Main Content -->
     <div id="content" class="container mx-auto p-6 pt-24">
         
         <!-- Header -->
         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6">
             <div>
-                <h1 class="text-2xl font-bold text-gray-800">FaturalarÄ±m</h1>
-                <p class="text-gray-500">Fatura gÃ¶rÃ¼ntÃ¼leme ve indirme</p>
+                <h1 class="text-2xl font-bold text-gray-800">Faturalarım</h1>
+                <p class="text-gray-500">Fatura görüntüleme ve indirme</p>
             </div>
             <div class="flex gap-3">
                 <button onclick="loadVadeYaklasan()" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
-                    <i class="fas fa-bell"></i> Vadesi YaklaÅŸanlar
+                    <i class="fas fa-bell"></i> Vadesi Yaklaşanlar
                 </button>
             </div>
         </div>
 
-        <!-- Ã–zet Kartlar -->
+        <!-- Özet Kartlar -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-6">
             <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
                 <div class="flex justify-between items-start">
@@ -123,7 +123,7 @@
             <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
                 <div class="flex justify-between items-start">
                     <div>
-                        <p class="text-gray-500 text-sm">Ã–denen</p>
+                        <p class="text-gray-500 text-sm">Ödenen</p>
                         <h3 class="text-xl font-bold text-green-600" id="odenenFatura">0</h3>
                     </div>
                     <div class="bg-green-100 p-2 rounded-lg">
@@ -145,7 +145,7 @@
             <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
                 <div class="flex justify-between items-start">
                     <div>
-                        <p class="text-gray-500 text-sm">Vadesi GeÃ§miÅŸ</p>
+                        <p class="text-gray-500 text-sm">Vadesi Geçmiş</p>
                         <h3 class="text-xl font-bold text-red-600" id="vadeGecmisFatura">0</h3>
                     </div>
                     <div class="bg-red-100 p-2 rounded-lg">
@@ -163,10 +163,10 @@
                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
                 </div>
                 <select id="durumFilter" onchange="loadFaturalar()" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
-                    <option value="">TÃ¼m Durumlar</option>
-                    <option value="odendi">Ã–dendi</option>
+                    <option value="">Tüm Durumlar</option>
+                    <option value="odendi">Ödendi</option>
                     <option value="bekliyor">Bekliyor</option>
-                    <option value="vade-gecti">Vadesi GeÃ§miÅŸ</option>
+                    <option value="vade-gecti">Vadesi Geçmiş</option>
                 </select>
                 <input type="date" id="startDate" onchange="loadFaturalar()" class="px-4 py-2 border border-gray-300 rounded-lg">
                 <input type="date" id="endDate" onchange="loadFaturalar()" class="px-4 py-2 border border-gray-300 rounded-lg">
@@ -175,7 +175,7 @@
 
         <!-- Fatura Listesi -->
         <div id="faturaListesi" class="space-y-4">
-            <!-- Dinamik iÃ§erik -->
+            <!-- Dinamik içerik -->
         </div>
 
         <!-- Pagination -->
@@ -188,18 +188,18 @@
     <div id="faturaDetayModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-xl w-full max-w-3xl max-h-[90vh] overflow-y-auto">
             <div class="p-6 border-b border-gray-200 flex justify-between items-center">
-                <h2 class="text-xl font-bold">Fatura DetayÄ±</h2>
+                <h2 class="text-xl font-bold">Fatura Detayı</h2>
                 <button onclick="closeModal('faturaDetayModal')" class="text-gray-400 hover:text-gray-600">
                     <i class="fas fa-times text-xl"></i>
                 </button>
             </div>
             <div id="faturaDetayContent" class="p-6">
-                <!-- Dinamik iÃ§erik -->
+                <!-- Dinamik içerik -->
             </div>
             <div class="p-6 border-t border-gray-200 flex justify-end gap-3">
                 <button onclick="closeModal('faturaDetayModal')" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">Kapat</button>
                 <button id="btnIndir" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2">
-                    <i class="fas fa-download"></i> PDF Ä°ndir
+                    <i class="fas fa-download"></i> PDF İndir
                 </button>
             </div>
         </div>
@@ -209,10 +209,10 @@
     <div id="pdfModal" class="pdf-modal">
         <div class="pdf-container">
             <div class="pdf-toolbar">
-                <span id="pdfTitle">Fatura GÃ¶rÃ¼ntÃ¼leyici</span>
+                <span id="pdfTitle">Fatura Görüntüleyici</span>
                 <div class="flex gap-3">
                     <button onclick="downloadCurrentPDF()" class="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded text-sm">
-                        <i class="fas fa-download"></i> Ä°ndir
+                        <i class="fas fa-download"></i> İndir
                     </button>
                     <button onclick="closePdfModal()" class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-sm">
                         <i class="fas fa-times"></i> Kapat
@@ -223,19 +223,19 @@
         </div>
     </div>
 
-    <!-- Vade YaklaÅŸanlar Modal -->
+    <!-- Vade Yaklaşanlar Modal -->
     <div id="vadeModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
             <div class="p-6 border-b border-gray-200 flex justify-between items-center bg-orange-50">
                 <h2 class="text-xl font-bold text-orange-800">
-                    <i class="fas fa-bell"></i> Vadesi YaklaÅŸan Faturalar
+                    <i class="fas fa-bell"></i> Vadesi Yaklaşan Faturalar
                 </h2>
                 <button onclick="closeModal('vadeModal')" class="text-gray-400 hover:text-gray-600">
                     <i class="fas fa-times text-xl"></i>
                 </button>
             </div>
             <div id="vadeContent" class="p-6">
-                <!-- Dinamik iÃ§erik -->
+                <!-- Dinamik içerik -->
             </div>
         </div>
     </div>
@@ -243,7 +243,7 @@
     <script src="js/api-config.js"></script>
     <script src="js/musteri-fatura-service.js"></script>
     <script src="js/api-config.js"></script>
-<script src="js/corp-info.js?v=20261227"></script>
+<script src="js/corp-info.js?v=20261227b"></script>
 <script src="js/cookie-consent.js"></script>
 <script src="js/main.js"></script>
     <script>
@@ -299,16 +299,16 @@
         }
 
         function getStatusText(durum, vadeTarihi) {
-            if (durum === 'odendi') return 'Ã–dendi';
+            if (durum === 'odendi') return 'Ödendi';
             if (vadeTarihi) {
                 const vade = new Date(vadeTarihi);
                 const today = new Date();
                 const diffDays = Math.ceil((vade - today) / (1000 * 60 * 60 * 24));
                 
-                if (diffDays < 0) return `Vadesi GeÃ§ti (${Math.abs(diffDays)} gÃ¼n)`;
-                if (diffDays <= 7) return `Vadeye ${diffDays} gÃ¼n`;
+                if (diffDays < 0) return `Vadesi Geçti (${Math.abs(diffDays)} gün)`;
+                if (diffDays <= 7) return `Vadeye ${diffDays} gün`;
             }
-            return 'Ã–deme Bekliyor';
+            return 'Ödeme Bekliyor';
         }
 
         async function loadFaturalar() {
@@ -328,13 +328,13 @@
                 updateStats(response.istatistikler || {});
                 renderPagination(response.toplamSayfa || 1);
             } catch (error) {
-                console.error('Fatura yÃ¼kleme hatasÄ±:', error);
+                console.error('Fatura yükleme hatası:', error);
                 const container = document.getElementById('faturaListesi');
                 container.innerHTML = `
                     <div class="text-center py-12 bg-white rounded-xl">
                         <i class="fas fa-exclamation-triangle text-4xl text-gray-300 mb-4"></i>
-                        <p class="text-gray-700 font-medium">Faturalar ÅŸu an yÃ¼klenemedi</p>
-                        <p class="text-gray-500 mt-1">LÃ¼tfen daha sonra tekrar deneyin.</p>
+                        <p class="text-gray-700 font-medium">Faturalar şu an yüklenemedi</p>
+                        <p class="text-gray-500 mt-1">Lütfen daha sonra tekrar deneyin.</p>
                     </div>
                 `;
             }
@@ -347,7 +347,7 @@
                 container.innerHTML = `
                     <div class="text-center py-12 bg-white rounded-xl">
                         <i class="fas fa-inbox text-4xl text-gray-300 mb-4"></i>
-                        <p class="text-gray-500">HenÃ¼z fatura bulunmuyor</p>
+                        <p class="text-gray-500">Henüz fatura bulunmuyor</p>
                     </div>
                 `;
                 return;
@@ -391,7 +391,7 @@
                                 <i class="fas fa-eye"></i> Detay
                             </button>
                             <button onclick="downloadPDF('${f._id}')" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center gap-2">
-                                <i class="fas fa-download"></i> Ä°ndir
+                                <i class="fas fa-download"></i> İndir
                             </button>
                         </div>
                     </div>
@@ -439,15 +439,15 @@
                                 <tr><td class="py-1 text-gray-500">Fatura No:</td><td class="py-1 font-medium">${fatura.faturaNo}</td></tr>
                                 <tr><td class="py-1 text-gray-500">Tarih:</td><td class="py-1">${formatDate(fatura.faturaTarihi)}</td></tr>
                                 <tr><td class="py-1 text-gray-500">Vade:</td><td class="py-1">${formatDate(fatura.vadeTarihi)}</td></tr>
-                                <tr><td class="py-1 text-gray-500">Tip:</td><td class="py-1">${fatura.tip === 'efatura' ? 'E-Fatura' : 'E-ArÅŸiv'}</td></tr>
+                                <tr><td class="py-1 text-gray-500">Tip:</td><td class="py-1">${fatura.tip === 'efatura' ? 'E-Fatura' : 'E-Arşiv'}</td></tr>
                             </table>
                         </div>
                         <div>
-                            <h4 class="font-semibold text-gray-700 mb-2">Ã–deme Bilgileri</h4>
+                            <h4 class="font-semibold text-gray-700 mb-2">Ödeme Bilgileri</h4>
                             <table class="w-full text-sm">
                                 <tr><td class="py-1 text-gray-500">Durum:</td><td class="py-1"><span class="${getStatusClass(fatura.odemeDurumu, fatura.vadeTarihi)} px-2 py-1 rounded">${getStatusText(fatura.odemeDurumu, fatura.vadeTarihi)}</span></td></tr>
                                 <tr><td class="py-1 text-gray-500">Toplam:</td><td class="py-1 font-bold">${formatMoney(fatura.genelToplam)}</td></tr>
-                                <tr><td class="py-1 text-gray-500">Ã–denen:</td><td class="py-1 text-green-600">${formatMoney(fatura.odenenTutar || 0)}</td></tr>
+                                <tr><td class="py-1 text-gray-500">Ödenen:</td><td class="py-1 text-green-600">${formatMoney(fatura.odenenTutar || 0)}</td></tr>
                                 <tr><td class="py-1 text-gray-500">Kalan:</td><td class="py-1 ${fatura.kalanTutar > 0 ? 'text-red-600' : 'text-green-600'}">${formatMoney(fatura.kalanTutar || 0)}</td></tr>
                             </table>
                         </div>
@@ -457,7 +457,7 @@
                     <table class="w-full text-sm border rounded-lg overflow-hidden">
                         <thead class="bg-gray-50">
                             <tr>
-                                <th class="px-3 py-2 text-left">ÃœrÃ¼n/Hizmet</th>
+                                <th class="px-3 py-2 text-left">Ürün/Hizmet</th>
                                 <th class="px-3 py-2 text-right">Miktar</th>
                                 <th class="px-3 py-2 text-right">Birim Fiyat</th>
                                 <th class="px-3 py-2 text-right">Toplam</th>
@@ -484,7 +484,7 @@
                 document.getElementById('btnIndir').onclick = () => downloadPDF(id);
                 openModal('faturaDetayModal');
             } catch (error) {
-                alert('Fatura detayÄ± yÃ¼klenemedi: ' + error.message);
+                alert('Fatura detayı yüklenemedi: ' + error.message);
             }
         }
 
@@ -492,7 +492,7 @@
             try {
                 await musteriFaturaService.downloadPDF(id);
             } catch (error) {
-                alert('PDF indirme hatasÄ±: ' + error.message);
+                alert('PDF indirme hatası: ' + error.message);
             }
         }
 
@@ -507,14 +507,14 @@
                     content.innerHTML = `
                         <div class="text-center py-8">
                             <i class="fas fa-check-circle text-4xl text-green-500 mb-4"></i>
-                            <p class="text-gray-600">Vadesi yaklaÅŸan fatura bulunmuyor. Tebrikler!</p>
+                            <p class="text-gray-600">Vadesi yaklaşan fatura bulunmuyor. Tebrikler!</p>
                         </div>
                     `;
                 } else {
                     content.innerHTML = `
                         <div class="mb-4 p-4 bg-orange-100 rounded-lg text-orange-800">
                             <i class="fas fa-info-circle"></i> 
-                            <strong>${faturalar.length} adet</strong> faturanÄ±zÄ±n vadesi yaklaÅŸÄ±yor veya geÃ§miÅŸ.
+                            <strong>${faturalar.length} adet</strong> faturanızın vadesi yaklaşıyor veya geçmiş.
                         </div>
                         <div class="space-y-3">
                             ${faturalar.map(f => {
@@ -530,13 +530,13 @@
                                                 <h4 class="font-bold ${isGecikme ? 'text-red-800' : 'text-yellow-800'}">${f.faturaNo}</h4>
                                                 <p class="text-sm text-gray-600">Vade: ${formatDate(f.vadeTarihi)}</p>
                                                 <p class="text-sm ${isGecikme ? 'text-red-600 font-bold' : 'text-yellow-700'}">
-                                                    ${isGecikme ? `âš ï¸ ${Math.abs(diffDays)} gÃ¼n gecikme` : `â° ${diffDays} gÃ¼n kaldÄ±`}
+                                                    ${isGecikme ? `⚠️ ${Math.abs(diffDays)} gün gecikme` : `⏰ ${diffDays} gün kaldı`}
                                                 </p>
                                             </div>
                                             <div class="text-right">
                                                 <p class="text-lg font-bold ${isGecikme ? 'text-red-600' : 'text-gray-800'}">${formatMoney(f.kalanTutar || f.genelToplam)}</p>
                                                 <button onclick="hatirlatmaGonder('${f._id}')" class="mt-2 text-sm text-blue-600 hover:text-blue-800 underline">
-                                                    <i class="fas fa-envelope"></i> HatÄ±rlatma GÃ¶nder
+                                                    <i class="fas fa-envelope"></i> Hatırlatma Gönder
                                                 </button>
                                             </div>
                                         </div>
@@ -549,25 +549,25 @@
                 
                 openModal('vadeModal');
             } catch (error) {
-                alert('Vade bilgisi yÃ¼klenemedi: ' + error.message);
+                alert('Vade bilgisi yüklenemedi: ' + error.message);
             }
         }
 
         async function hatirlatmaGonder(faturaId) {
             try {
                 await musteriFaturaService.odemeHatirlatmaGonder(faturaId);
-                alert('HatÄ±rlatma e-postasÄ± gÃ¶nderildi!');
+                alert('Hatırlatma e-postası gönderildi!');
             } catch (error) {
-                alert('HatÄ±rlatma gÃ¶nderilemedi: ' + error.message);
+                alert('Hatırlatma gönderilemedi: ' + error.message);
             }
         }
 
-        // Not: Daha Ã¶nce burada demo/mock fatura gÃ¶steriliyordu.
-        // TÃ¼m kullanÄ±cÄ±lar demo veri gÃ¶rmesin diye kaldÄ±rÄ±ldÄ±.
+        // Not: Daha önce burada demo/mock fatura gösteriliyordu.
+        // Tüm kullanıcılar demo veri görmesin diye kaldırıldı.
 
         // Initialize
         document.addEventListener('DOMContentLoaded', () => {
-            // VarsayÄ±lan tarih aralÄ±ÄŸÄ± (son 3 ay)
+            // Varsayılan tarih aralığı (son 3 ay)
             const end = new Date();
             const start = new Date();
             start.setMonth(start.getMonth() - 3);

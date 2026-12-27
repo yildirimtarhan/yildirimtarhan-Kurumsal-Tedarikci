@@ -1,12 +1,12 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>SipariÅŸlerim - Kurumsal TedarikÃ§i</title>
+    <title>Siparişlerim - Kurumsal Tedarikçi</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css?v=2">
-    <link rel="stylesheet" href="css/mobile.css?v=4">
+    <link rel="stylesheet" href="css/mobile.css?v=5">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         
@@ -82,7 +82,7 @@
             border-color: #6366f1;
         }
 
-        /* SipariÅŸ KartÄ± */
+        /* Sipariş Kartı */
         .order-card {
             background: white;
             border-radius: 16px;
@@ -152,7 +152,7 @@
             color: #991b1b;
         }
 
-        /* SipariÅŸ ÃœrÃ¼nleri */
+        /* Sipariş Ürünleri */
         .order-items {
             margin-bottom: 20px;
         }
@@ -203,7 +203,7 @@
             font-size: 15px;
         }
 
-        /* Kargo Bilgisi Kademeli GÃ¶rÃ¼nÃ¼m */
+        /* Kargo Bilgisi Kademeli Görünüm */
         .progressive-tracker {
             padding: 20px 10px;
             margin-bottom: 20px;
@@ -304,7 +304,7 @@
             100% { box-shadow: 0 0 0 0 rgba(99,102,241,0); }
         }
 
-        /* Yeni GeliÅŸmiÅŸ Kargo Kutusu */
+        /* Yeni Gelişmiş Kargo Kutusu */
         .adv-kargo-bilgisi {
             background: #fff;
             border: 1px solid #e2e8f0;
@@ -363,7 +363,7 @@
             display: inline-block;
         }
 
-        /* SipariÅŸ Alt Bilgi */
+        /* Sipariş Alt Bilgi */
         .order-footer {
             display: flex;
             justify-content: space-between;
@@ -420,7 +420,7 @@
             background: #e5e7eb;
         }
 
-        /* BoÅŸ Durum */
+        /* Boş Durum */
         .empty-state {
             text-align: center;
             padding: 60px 20px;
@@ -481,7 +481,7 @@
             to { transform: rotate(360deg); }
         }
 
-        /* CanlÄ± Kargo Takibi Timeline */
+        /* Canlı Kargo Takibi Timeline */
         .kargo-live-title { font-size: 14px; font-weight: 700; color: #1e293b; margin: 20px 0 12px 0; display: flex; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 1px dashed #e2e8f0; }
         .kargo-timeline { position: relative; padding-left: 25px; margin: 15px 0; }
         .kargo-timeline::before { content: ''; position: absolute; left: 5px; top: 5px; bottom: 5px; width: 2px; background: #e2e8f0; }
@@ -562,11 +562,11 @@
     </style>
 
     <!-- SEO & Social Meta Tags -->
-    <meta name="keywords" content="e-fatura, e-imza, mali mÃ¼hÃ¼r, e-defter, kep, e-dÃ¶nÃ¼ÅŸÃ¼m, kurumsal tedarikÃ§i">
-    <meta name="author" content="Kurumsal TedarikÃ§i">
+    <meta name="keywords" content="e-fatura, e-imza, mali mühür, e-defter, kep, e-dönüşüm, kurumsal tedarikçi">
+    <meta name="author" content="Kurumsal Tedarikçi">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Kurumsal TedarikÃ§i - Dijital DÃ¶nÃ¼ÅŸÃ¼mde GÃ¼venilir Ã‡Ã¶zÃ¼m OrtaÄŸÄ±nÄ±z">
-    <meta property="og:description" content="E-Fatura, E-Ä°mza, Mali MÃ¼hÃ¼r ve kurumsal IT Ã§Ã¶zÃ¼mleriyle iÅŸletmenizi geleceÄŸe taÅŸÄ±yoruz.">
+    <meta property="og:title" content="Kurumsal Tedarikçi - Dijital Dönüşümde Güvenilir Çözüm Ortağınız">
+    <meta property="og:description" content="E-Fatura, E-İmza, Mali Mühür ve kurumsal IT çözümleriyle işletmenizi geleceğe taşıyoruz.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.tedarikci.org.tr">
     <meta property="og:image" content="https://www.tedarikci.org.tr/kurumsal-tedarikci-logo.jpeg">
@@ -579,42 +579,42 @@
 
     <!-- Navbar -->
     <nav class="navbar">
-<a class="logo" href="index.html">Kurumsal<span>TedarikÃ§i</span></a>
-<button aria-label="MenÃ¼yÃ¼ AÃ§" class="mobile-menu-btn" onclick="toggleMenu()">
+<a class="logo" href="index.html">Kurumsal<span>Tedarikçi</span></a>
+<button aria-label="Menüyü Aç" class="mobile-menu-btn" onclick="toggleMenu()">
 <i class="fas fa-bars" id="menuIcon"></i>
 </button>
 <ul class="nav-links" id="navLinks">
-<button aria-label="MenÃ¼yÃ¼ Kapat" class="close-menu" onclick="toggleMenu()">
+<button aria-label="Menüyü Kapat" class="close-menu" onclick="toggleMenu()">
 <i class="fas fa-times"></i>
 </button>
 <li><a href="index.html">Anasayfa</a></li>
 <li><a href="hizmetler.html">Hizmetler</a></li>
 <li><a href="paketler.html">Paketler</a></li>
 <li class="nav-item-dropdown" id="urunlerNavItem">
-<a href="urunler.html" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('urunlerDropdown'); return false;">ÃœrÃ¼nler <i class="fas fa-chevron-down"></i></a>
+<a href="urunler.html" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('urunlerDropdown'); return false;">Ürünler <i class="fas fa-chevron-down"></i></a>
 <div class="nav-dropdown-menu" id="urunlerDropdown">
-  <!-- JS tarafÄ±ndan dinamik olarak doldurulacak -->
-  <a href="urunler.html?kategori=e-imza"><i class="fas fa-pen-fancy"></i> Elektronik Ä°mza (E-Ä°mza)</a>
+  <!-- JS tarafından dinamik olarak doldurulacak -->
+  <a href="urunler.html?kategori=e-imza"><i class="fas fa-pen-fancy"></i> Elektronik İmza (E-İmza)</a>
   <a href="urunler.html?kategori=e-fatura"><i class="fas fa-file-invoice"></i> E-Fatura</a>
-  <a href="urunler.html"><i class="fas fa-th-list"></i> TÃ¼mÃ¼nÃ¼ gÃ¶ster</a>
+  <a href="urunler.html"><i class="fas fa-th-list"></i> Tümünü göster</a>
 </div>
 </li>
 <li class="nav-item-dropdown">
 <a href="#" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('kurumsalDropdown'); return false;">Kurumsal <i class="fas fa-chevron-down"></i></a>
 <div class="nav-dropdown-menu" id="kurumsalDropdown">
 <a href="referanslar.html"><i class="fas fa-handshake"></i> Referanslar</a>
-<a href="bayilik-basvuru.html"><i class="fas fa-file-signature"></i> Bayilik BaÅŸvurusu</a>
-<a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi GiriÅŸi</a>
-<a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> Ä°letiÅŸim</a>
+<a href="bayilik-basvuru.html"><i class="fas fa-file-signature"></i> Bayilik Başvurusu</a>
+<a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi Girişi</a>
+<a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> İletişim</a>
 </div>
 </li>
 
 <li><a href="teklif.html" style="color: #f59e0b; font-weight: 700;">Teklif Al</a></li>
 </ul>
 <div class="nav-right" id="navUserArea">
-  <!-- JS burayÄ± dolduracak -->
-  <a class="login-btn" href="giris.html">GiriÅŸ Yap</a>
-  <a class="register-btn" href="kayit.html">KayÄ±t Ol</a>
+  <!-- JS burayı dolduracak -->
+  <a class="login-btn" href="giris.html">Giriş Yap</a>
+  <a class="register-btn" href="kayit.html">Kayıt Ol</a>
   <a class="cart-btn" href="odeme.html">
     <i class="fas fa-shopping-cart"></i>
     <span class="cart-count" id="cart-count">0</span>
@@ -622,7 +622,7 @@
 </div>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="MenÃ¼yÃ¼ Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a href="urunler.html">ÃœrÃ¼nler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a href="bayilik-basvuru.html">Bayilik BaÅŸvurusu</a></li><li><a href="bayi-giris.html">Bayi GiriÅŸi</a></li><li><a href="iletisim.html">Ä°letiÅŸim</a></li></ul></div></div>
+<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="Menüyü Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a href="urunler.html">Ürünler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a href="bayilik-basvuru.html">Bayilik Başvurusu</a></li><li><a href="bayi-giris.html">Bayi Girişi</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div></div>
 
     <!-- Container -->
     <div class="container">
@@ -638,23 +638,23 @@
         <div id="orderSuccessBanner" style="display:none;margin-bottom:24px;"></div>
 
         <div class="page-header">
-            <h1><i class="fas fa-box-open"></i> SipariÅŸlerim</h1>
-            <p>TÃ¼m sipariÅŸlerinizi buradan detaylÄ± olarak takip edebilirsiniz</p>
+            <h1><i class="fas fa-box-open"></i> Siparişlerim</h1>
+            <p>Tüm siparişlerinizi buradan detaylı olarak takip edebilirsiniz</p>
         </div>
 
         <!-- Filtreler -->
         <div class="filters">
-            <button class="filter-btn active" onclick="filterOrders('all')">TÃ¼mÃ¼</button>
+            <button class="filter-btn active" onclick="filterOrders('all')">Tümü</button>
             <button class="filter-btn" onclick="filterOrders('pending')">Beklemede</button>
-            <button class="filter-btn" onclick="filterOrders('processing')">Ä°ÅŸleniyor</button>
-            <button class="filter-btn" onclick="filterOrders('completed')">TamamlandÄ±</button>
+            <button class="filter-btn" onclick="filterOrders('processing')">İşleniyor</button>
+            <button class="filter-btn" onclick="filterOrders('completed')">Tamamlandı</button>
         </div>
 
-        <!-- SipariÅŸ Listesi -->
+        <!-- Sipariş Listesi -->
         <div id="ordersList">
             <div class="loading">
                 <i class="fas fa-spinner"></i>
-                <p>SipariÅŸler yÃ¼kleniyor...</p>
+                <p>Siparişler yükleniyor...</p>
             </div>
         </div>
     </div>
@@ -663,7 +663,7 @@
     <script>
         const API_URL = window.KT_API_URL;
 
-        // SipariÅŸ baÅŸarÄ± dÃ¶nÃ¼ÅŸ bilgisi
+        // Sipariş başarı dönüş bilgisi
         const returnParams = (() => {
             try {
                 const p = new URLSearchParams(window.location.search || '');
@@ -684,7 +684,7 @@
         })();
 
         function fmtTL(val) {
-            return 'â‚º' + Number(val || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            return '₺' + Number(val || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
 
         function renderSuccessBanner(orders) {
@@ -711,14 +711,14 @@
                 const qty = Number(it.adet || it.quantity || 1);
                 const prc = Number(it.fiyat || it.price || 0);
                 return `<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #bbf7d0;font-size:13.5px;">
-                    <span><strong>${it.ad || it.name || 'ÃœrÃ¼n / Paket'}</strong> Ã— ${qty}</span>
+                    <span><strong>${it.ad || it.name || 'Ürün / Paket'}</strong> × ${qty}</span>
                     <strong>${fmtTL(prc * qty)}</strong>
                 </div>`;
             }).join('');
 
             const instBadge = inst > 1
-                ? `${inst} Taksit (${inst} Ã— ${fmtTL(toplam / inst)})${vadeOran > 0 ? ' â€¢ %' + vadeOran.toLocaleString('tr-TR') + ' vade farkÄ±' : ''}`
-                : 'Tek Ã‡ekim (Vade FarksÄ±z)';
+                ? `${inst} Taksit (${inst} × ${fmtTL(toplam / inst)})${vadeOran > 0 ? ' • %' + vadeOran.toLocaleString('tr-TR') + ' vade farkı' : ''}`
+                : 'Tek Çekim (Vade Farksız)';
 
             el.style.display = 'block';
             el.innerHTML = `
@@ -729,59 +729,59 @@
                                 <i class="fas fa-check"></i>
                             </div>
                             <div>
-                                <h2 style="margin:0;font-size:1.25rem;color:#065f46;">SipariÅŸiniz BaÅŸarÄ±yla AlÄ±ndÄ±!</h2>
+                                <h2 style="margin:0;font-size:1.25rem;color:#065f46;">Siparişiniz Başarıyla Alındı!</h2>
                                 <p style="margin:2px 0 0;font-size:13px;color:#047857;">
-                                    ${sipNo ? `SipariÅŸ No: <strong>#${sipNo}</strong> â€¢ ` : ''}
-                                    ${isPaid ? 'Ã–demeniz baÅŸarÄ±yla onaylandÄ±, sipariÅŸiniz hazÄ±rlanÄ±yor.' : 'Havale / EFT Ã¶demeniz onaylandÄ±ÄŸÄ±nda sipariÅŸiniz hazÄ±rlanacaktÄ±r.'}
+                                    ${sipNo ? `Sipariş No: <strong>#${sipNo}</strong> • ` : ''}
+                                    ${isPaid ? 'Ödemeniz başarıyla onaylandı, siparişiniz hazırlanıyor.' : 'Havale / EFT ödemeniz onaylandığında siparişiniz hazırlanacaktır.'}
                                 </p>
                             </div>
                         </div>
-                        <button type="button" onclick="document.getElementById('orderSuccessBanner').style.display='none'" style="background:transparent;border:none;color:#047857;font-size:18px;cursor:pointer;" aria-label="Kapat">âœ•</button>
+                        <button type="button" onclick="document.getElementById('orderSuccessBanner').style.display='none'" style="background:transparent;border:none;color:#047857;font-size:18px;cursor:pointer;" aria-label="Kapat">✕</button>
                     </div>
                     ${target ? `
                         <div style="background:#ffffff;border:1px solid #d1fae5;border-radius:12px;padding:14px 16px;margin-top:10px;">
-                            <div style="font-size:12px;font-weight:700;color:#065f46;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;">SatÄ±n AlÄ±nan ÃœrÃ¼n &amp; Paketler</div>
-                            ${itemsHtml || '<div style="font-size:13px;color:#64748b;">SipariÅŸ detaylarÄ± aÅŸaÄŸÄ±da listelenmektedir.</div>'}
+                            <div style="font-size:12px;font-weight:700;color:#065f46;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;">Satın Alınan Ürün &amp; Paketler</div>
+                            ${itemsHtml || '<div style="font-size:13px;color:#64748b;">Sipariş detayları aşağıda listelenmektedir.</div>'}
                             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:13px;color:#334155;">
-                                <div><span style="color:#64748b;display:block;font-size:11px;">Ã–deme YÃ¶ntemi</span><strong>${target.paymentMethod || 'â€”'}</strong></div>
-                                <div><span style="color:#64748b;display:block;font-size:11px;">Taksit Bilgisi</span><strong>${target.paymentProvider === 'payinall' || String(target.paymentMethod || '').toLowerCase().includes('kart') ? instBadge : 'PeÅŸin / Havale'}</strong></div>
-                                ${vadeFarki > 0 ? `<div><span style="color:#64748b;display:block;font-size:11px;">Vade FarkÄ±</span><strong style="color:#b45309;">+${fmtTL(vadeFarki)}</strong></div>` : ''}
+                                <div><span style="color:#64748b;display:block;font-size:11px;">Ödeme Yöntemi</span><strong>${target.paymentMethod || '—'}</strong></div>
+                                <div><span style="color:#64748b;display:block;font-size:11px;">Taksit Bilgisi</span><strong>${target.paymentProvider === 'payinall' || String(target.paymentMethod || '').toLowerCase().includes('kart') ? instBadge : 'Peşin / Havale'}</strong></div>
+                                ${vadeFarki > 0 ? `<div><span style="color:#64748b;display:block;font-size:11px;">Vade Farkı</span><strong style="color:#b45309;">+${fmtTL(vadeFarki)}</strong></div>` : ''}
                                 <div><span style="color:#64748b;display:block;font-size:11px;">Genel Toplam</span><strong style="color:#065f46;font-size:15px;">${fmtTL(toplam)}</strong></div>
                             </div>
                         </div>
                     ` : ''}
                     <p style="margin:12px 0 0;font-size:12.5px;color:#047857;">
-                        <i class="fas fa-envelope-open-text"></i> SipariÅŸinizin her aÅŸamasÄ±nda e-posta (ve kayÄ±tlÄ± telefonunuza WhatsApp) ile bilgilendirme gÃ¶nderilecektir.
+                        <i class="fas fa-envelope-open-text"></i> Siparişinizin her aşamasında e-posta (ve kayıtlı telefonunuza WhatsApp) ile bilgilendirme gönderilecektir.
                     </p>
                 </div>
             `;
         }
 
-        // KullanÄ±cÄ± kontrolÃ¼
+        // Kullanıcı kontrolü
         const userData = localStorage.getItem('user') || sessionStorage.getItem('user');
         const token = localStorage.getItem('token') || sessionStorage.getItem('token');
 
         if (!userData || !token) {
-            alert('GiriÅŸ yapmanÄ±z gerekiyor!');
+            alert('Giriş yapmanız gerekiyor!');
             window.location.href = 'giris.html';
         }
 
         let allOrders = [];
 
-        // Kargo takip linki oluÅŸturucu
+        // Kargo takip linki oluşturucu
         function getTrackingUrl(firma, takipNo) {
             if (!takipNo) return null;
             const f = (firma || '').toLowerCase();
             if (f.includes('aras')) return `https://www.araskargo.com.tr/tuzel/kargo_takip/detay.aspx?s_kod=${takipNo}`;
-            if (f.includes('yurtici') || f.includes('yurtiÃ§i')) return `https://www.yurticikargo.com/tr/online-servisler/kargo-takip?code=${takipNo}`;
+            if (f.includes('yurtici') || f.includes('yurtiçi')) return `https://www.yurticikargo.com/tr/online-servisler/kargo-takip?code=${takipNo}`;
             if (f.includes('mng')) return `https://www.mngkargo.com.tr/kargotakip?takipno=${takipNo}`;
-            if (f.includes('surat') || f.includes('sÃ¼rat')) return `https://www.suratkargo.com.tr/kargotakip/?takipno=${takipNo}`;
+            if (f.includes('surat') || f.includes('sürat')) return `https://www.suratkargo.com.tr/kargotakip/?takipno=${takipNo}`;
             if (f.includes('hepsijet')) return `https://www.hepsijet.com/gonderi-takibi/${takipNo}`;
             if (f.includes('ptt')) return `https://gonderitakip.ptt.gov.tr/Track/PttTrackResult?barcode=${takipNo}`;
             return null;
         }
 
-        // SipariÅŸleri getir
+        // Siparişleri getir
         async function loadOrders() {
             const container = document.getElementById('ordersList');
             try {
@@ -801,7 +801,7 @@
                         window.location.href = 'giris.html';
                         return;
                     }
-                    throw new Error('SipariÅŸler alÄ±namadÄ±');
+                    throw new Error('Siparişler alınamadı');
                 }
 
                 const data = await response.json();
@@ -810,13 +810,13 @@
                 renderSuccessBanner(allOrders);
                 renderOrders(allOrders);
             } catch (error) {
-                console.error('SipariÅŸ yÃ¼kleme hatasÄ±:', error);
+                console.error('Sipariş yükleme hatası:', error);
                 if (container) {
                     container.innerHTML = `
                         <div class="empty-state">
                             <i class="fas fa-exclamation-circle" style="color:#ef4444;"></i>
-                            <h3>Bir hata oluÅŸtu</h3>
-                            <p>SipariÅŸleriniz yÃ¼klenirken bir sorun yaÅŸandÄ±. LÃ¼tfen sayfayÄ± yenileyiniz.</p>
+                            <h3>Bir hata oluştu</h3>
+                            <p>Siparişleriniz yüklenirken bir sorun yaşandı. Lütfen sayfayı yenileyiniz.</p>
                             <button onclick="location.reload()" class="btn-shop">Tekrar Dene</button>
                         </div>
                     `;
@@ -824,7 +824,7 @@
             }
         }
 
-        // SipariÅŸleri render et
+        // Siparişleri render et
         function renderOrders(orders) {
             const container = document.getElementById('ordersList');
             if (!container) return;
@@ -833,10 +833,10 @@
                 container.innerHTML = `
                     <div class="empty-state">
                         <i class="fas fa-shopping-bag"></i>
-                        <h3>HenÃ¼z sipariÅŸiniz yok</h3>
-                        <p>ÃœrÃ¼nleri keÅŸfedin ve ilk sipariÅŸinizi verin!</p>
+                        <h3>Henüz siparişiniz yok</h3>
+                        <p>Ürünleri keşfedin ve ilk siparişinizi verin!</p>
                         <a href="urunler.html" class="btn-shop">
-                            <i class="fas fa-shopping-cart"></i> AlÄ±ÅŸveriÅŸe BaÅŸla
+                            <i class="fas fa-shopping-cart"></i> Alışverişe Başla
                         </a>
                     </div>
                 `;
@@ -847,7 +847,7 @@
                 try {
                     const rawStatus = (order.status || 'pending').toLowerCase();
                     let normalizedStatus = 'pending';
-                    if (rawStatus.includes('hazir') || rawStatus.includes('process') || rawStatus.includes('iÅŸlen')) normalizedStatus = 'processing';
+                    if (rawStatus.includes('hazir') || rawStatus.includes('process') || rawStatus.includes('işlen')) normalizedStatus = 'processing';
                     else if (rawStatus.includes('tamam') || rawStatus.includes('complet') || rawStatus.includes('teslim')) normalizedStatus = 'completed';
                     else if (rawStatus.includes('iptal') || rawStatus.includes('cancel')) normalizedStatus = 'cancelled';
                     else if (rawStatus.includes('kargo') || rawStatus.includes('ship')) normalizedStatus = 'shipped';
@@ -859,7 +859,7 @@
                     <div class="order-card" data-status="${normalizedStatus}">
                         <div class="order-header">
                             <div class="order-info">
-                                <h3><i class="fas fa-hashtag"></i> SipariÅŸ #${order.orderNumber || (order._id ? order._id.slice(-6).toUpperCase() : '------')}</h3>
+                                <h3><i class="fas fa-hashtag"></i> Sipariş #${order.orderNumber || (order._id ? order._id.slice(-6).toUpperCase() : '------')}</h3>
                                 <p class="order-date">
                                     <i class="far fa-calendar"></i> ${order.createdAt ? new Date(order.createdAt).toLocaleDateString('tr-TR', {
                                         year: 'numeric',
@@ -875,18 +875,18 @@
                             </div>
                         </div>
 
-                        <!-- SipariÅŸ SÃ¼reÃ§ Takibi (5 Kademeli Sistem) -->
+                        <!-- Sipariş Süreç Takibi (5 Kademeli Sistem) -->
                         <div class="progressive-tracker">
                             ${(() => {
                                 let step1 = 'active', step2 = '', step3 = '', step4 = '', step5 = '';
-                                let t1 = 'AlÄ±ndÄ±', t2 = 'HazÄ±rlanÄ±yor', t3 = 'Kargoda', t4 = 'DaÄŸÄ±tÄ±mda', t5 = 'Teslimat';
+                                let t1 = 'Alındı', t2 = 'Hazırlanıyor', t3 = 'Kargoda', t4 = 'Dağıtımda', t5 = 'Teslimat';
                                 
                                 if (normalizedStatus === 'processing') {
                                     step1 = 'completed'; step2 = 'active';
                                 } else if (normalizedStatus === 'shipped' || hasKargo) {
                                     step1 = 'completed'; step2 = 'completed'; step3 = 'active';
                                     
-                                    if (cargoStatus.includes('dagitim') || cargoStatus.includes('daÄŸÄ±tÄ±m')) {
+                                    if (cargoStatus.includes('dagitim') || cargoStatus.includes('dağıtım')) {
                                         step3 = 'completed'; step4 = 'active';
                                     } else if (cargoStatus.includes('teslim') || normalizedStatus === 'completed') {
                                         step1 = 'completed'; step2 = 'completed'; step3 = 'completed'; step4 = 'completed'; step5 = 'completed';
@@ -896,7 +896,7 @@
                                 }
                                 
                                 if(normalizedStatus === 'cancelled') {
-                                    return `<div style="color:#ef4444; font-weight:bold; padding:15px; text-align:center;"><i class="fas fa-times-circle"></i> Bu sipariÅŸ iptal edilmiÅŸtir.</div>`;
+                                    return `<div style="color:#ef4444; font-weight:bold; padding:15px; text-align:center;"><i class="fas fa-times-circle"></i> Bu sipariş iptal edilmiştir.</div>`;
                                 }
 
                                 return `
@@ -930,7 +930,7 @@
                             })()}
                         </div>
 
-                        <!-- Detaylar (Gizli/AÃ§Ä±lÄ±r) -->
+                        <!-- Detaylar (Gizli/Açılır) -->
                         <div id="details-${order._id}" class="order-items-wrapper">
                             <div class="order-items">
                                 ${(order.items || []).map(item => `
@@ -939,12 +939,12 @@
                                             <i class="fas ${item.icon || 'fa-box'}"></i>
                                         </div>
                                         <div class="item-details">
-                                            <h4>${item.ad || item.name || 'Ä°simsiz ÃœrÃ¼n'}</h4>
+                                            <h4>${item.ad || item.name || 'İsimsiz Ürün'}</h4>
                                             <p>Adet: ${item.adet || item.quantity || 1}</p>
                                         </div>
-                                        <div class="item-price">â‚º${((item.fiyat || item.price || 0) * (item.adet || item.quantity || 1)).toLocaleString('tr-TR')}</div>
+                                        <div class="item-price">₺${((item.fiyat || item.price || 0) * (item.adet || item.quantity || 1)).toLocaleString('tr-TR')}</div>
                                         <div class="item-actions" style="margin-left: auto; padding-left: 15px;">
-                                            <button onclick="openReturnModal('${order._id}', '${item.ad || item.name}')" class="btn-return" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: bold;"><i class="fas fa-undo"></i> Ä°ade/Ä°ptal Et</button>
+                                            <button onclick="openReturnModal('${order._id}', '${item.ad || item.name}')" class="btn-return" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: bold;"><i class="fas fa-undo"></i> İade/İptal Et</button>
                                         </div>
                                     </div>
                                 `).join('')}
@@ -953,20 +953,20 @@
                             ${(order.kargoBilgisi?.takipNo || order.trackingNumber) ? `
                                 <div class="adv-kargo-bilgisi">
                                     <div class="adv-kargo-header">
-                                        <i class="fas fa-truck-loading"></i> Kargo DetaylarÄ±
+                                        <i class="fas fa-truck-loading"></i> Kargo Detayları
                                     </div>
                                     <div class="adv-kargo-grid">
                                         <div class="adv-k-item">
-                                            <span class="adv-k-label">TaÅŸÄ±yÄ±cÄ± Firma</span>
-                                            <span class="adv-k-val">${order.kargoBilgisi?.firma || order.cargoCompany || 'Kargo FirmasÄ±'}</span>
+                                            <span class="adv-k-label">Taşıyıcı Firma</span>
+                                            <span class="adv-k-val">${order.kargoBilgisi?.firma || order.cargoCompany || 'Kargo Firması'}</span>
                                         </div>
                                         <div class="adv-k-item">
-                                            <span class="adv-k-label">Takip NumarasÄ±</span>
+                                            <span class="adv-k-label">Takip Numarası</span>
                                             <span class="adv-k-val tracking-code">${order.kargoBilgisi?.takipNo || order.trackingNumber}</span>
                                         </div>
                                         <div class="adv-k-item">
-                                            <span class="adv-k-label">Son GÃ¼ncelleme</span>
-                                            <span class="adv-k-val">${order.kargoBilgisi?.tarih ? new Date(order.kargoBilgisi.tarih).toLocaleDateString('tr-TR', {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'}) : 'GÃ¼ncel'}</span>
+                                            <span class="adv-k-label">Son Güncelleme</span>
+                                            <span class="adv-k-val">${order.kargoBilgisi?.tarih ? new Date(order.kargoBilgisi.tarih).toLocaleDateString('tr-TR', {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'}) : 'Güncel'}</span>
                                         </div>
                                     </div>
 
@@ -976,20 +976,20 @@
                                         
                                         let html = '';
                                         if (trackingUrl) {
-                                            html += `<a href="${trackingUrl}" target="_blank" class="btn-track-external"><i class="fas fa-external-link-alt"></i> Kargo FirmasÄ± SayfasÄ±nda Takip Et</a>`;
+                                            html += `<a href="${trackingUrl}" target="_blank" class="btn-track-external"><i class="fas fa-external-link-alt"></i> Kargo Firması Sayfasında Takip Et</a>`;
                                         }
                                         
                                         if (hareketler.length > 0) {
-                                            html += `<div class="kargo-live-title"><i class="fas fa-history"></i> AnlÄ±k Hareketler</div>`;
+                                            html += `<div class="kargo-live-title"><i class="fas fa-history"></i> Anlık Hareketler</div>`;
                                             html += `<div class="kargo-timeline">`;
-                                            // Tersten sÄ±rala (en yeni en Ã¼stte)
+                                            // Tersten sırala (en yeni en üstte)
                                             [...hareketler].reverse().forEach((h, index) => {
                                                 const dateStr = h.tarih ? new Date(h.tarih).toLocaleDateString('tr-TR', {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'}) : '';
                                                 html += `
                                                 <div class="timeline-item ${index === 0 ? 'latest' : ''}">
                                                     <div class="timeline-content">
                                                         <div class="timeline-header">
-                                                            <span class="timeline-status">${h.durum || 'Ä°ÅŸlem GÃ¶rÃ¼yor'}</span>
+                                                            <span class="timeline-status">${h.durum || 'İşlem Görüyor'}</span>
                                                             <span class="timeline-date">${dateStr}</span>
                                                         </div>
                                                         ${h.aciklama ? `<div class="timeline-desc">${h.aciklama}</div>` : ''}
@@ -1013,16 +1013,16 @@
                                 <div style="font-size:12px;color:#475569;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
                                     <span><i class="fas fa-credit-card" style="color:#6366f1;"></i> ${order.paymentMethod || 'Banka Havalesi / EFT'}</span>
                                     ${Number(order.paymentInstallment || 1) > 1 ? `<span style="background:#eef2ff;color:#4338ca;padding:2px 8px;border-radius:999px;font-weight:700;">${order.paymentInstallment} Taksit</span>` : ''}
-                                    ${Number(order.vadeFarki || 0) > 0 ? `<span style="color:#b45309;font-weight:600;">Vade FarkÄ±: +${fmtTL(order.vadeFarki)}</span>` : ''}
-                                    ${order.paymentStatus === 'paid' ? `<span style="background:#d1fae5;color:#065f46;padding:2px 8px;border-radius:999px;font-weight:700;">âœ“ Ã–dendi</span>` : (order.paymentStatus === 'failed' ? `<span style="background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:999px;font-weight:700;">Ã–deme BaÅŸarÄ±sÄ±z</span>` : '')}
+                                    ${Number(order.vadeFarki || 0) > 0 ? `<span style="color:#b45309;font-weight:600;">Vade Farkı: +${fmtTL(order.vadeFarki)}</span>` : ''}
+                                    ${order.paymentStatus === 'paid' ? `<span style="background:#d1fae5;color:#065f46;padding:2px 8px;border-radius:999px;font-weight:700;">✓ Ödendi</span>` : (order.paymentStatus === 'failed' ? `<span style="background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:999px;font-weight:700;">Ödeme Başarısız</span>` : '')}
                                 </div>
                             </div>
                             <div class="order-actions">
-                                <a href="https://wa.me/905059112749?text=${encodeURIComponent('Merhaba, #' + (order._id || '').toString().slice(-8).toUpperCase() + ' nolu sipariÅŸim hakkÄ±nda bilgi/dekont paylaÅŸmak istiyorum.')}" target="_blank" rel="noopener" class="btn-action" style="background:#25d366; color:white; text-decoration:none; display:inline-flex; align-items:center; gap:5px;">
+                                <a href="https://wa.me/905059112749?text=${encodeURIComponent('Merhaba, #' + (order._id || '').toString().slice(-8).toUpperCase() + ' nolu siparişim hakkında bilgi/dekont paylaşmak istiyorum.')}" target="_blank" rel="noopener" class="btn-action" style="background:#25d366; color:white; text-decoration:none; display:inline-flex; align-items:center; gap:5px;">
                                     <i class="fab fa-whatsapp"></i> WhatsApp
                                 </a>
                                 <a href="destek-sorularim.html?orderId=${order._id}" class="btn-action" style="background:#f59e0b; color:white; text-decoration:none; display:inline-flex; align-items:center; gap:5px;">
-                                    <i class="fas fa-headset"></i> Destek Ä°ste
+                                    <i class="fas fa-headset"></i> Destek İste
                                 </a>
                                 <button class="btn-action btn-secondary" onclick="viewOrderDetails('${order._id}', this)">
                                     <i class="fas fa-chevron-down"></i> Detay
@@ -1038,7 +1038,7 @@
                     `;
                 } catch (e) {
                     console.error("Order render error:", e, order);
-                    return `<div class="order-card" style="border:1px dashed #ef4444; padding:15px; color:#ef4444;">Bu sipariÅŸ verisi yÃ¼klenirken bir hata oluÅŸtu.</div>`;
+                    return `<div class="order-card" style="border:1px dashed #ef4444; padding:15px; color:#ef4444;">Bu sipariş verisi yüklenirken bir hata oluştu.</div>`;
                 }
             }).join('');
         }
@@ -1047,12 +1047,12 @@
         function getStatusText(status) {
             const texts = {
                 'pending': 'Beklemede',
-                'processing': 'Ä°ÅŸleniyor',
+                'processing': 'İşleniyor',
                 'shipped': 'Kargoda',
-                'completed': 'TamamlandÄ±',
-                'cancelled': 'Ä°ptal Edildi'
+                'completed': 'Tamamlandı',
+                'cancelled': 'İptal Edildi'
             };
-            return texts[status] || 'TamamlandÄ±';
+            return texts[status] || 'Tamamlandı';
         }
 
         // Filtrele
@@ -1074,7 +1074,7 @@
             }
         }
 
-        // SipariÅŸ detayÄ± gÃ¶rÃ¼ntÃ¼le
+        // Sipariş detayı görüntüle
         function viewOrderDetails(orderId, btnElement) {
             const detailsDiv = document.getElementById('details-' + orderId);
             const icon = btnElement.querySelector('i');
@@ -1088,7 +1088,7 @@
             }
         }
 
-        // SipariÅŸi tekrarla
+        // Siparişi tekrarla
         function reorder(orderId) {
             const order = allOrders.find(o => o._id === orderId);
             if (order && order.items) {
@@ -1097,42 +1097,42 @@
             }
         }
 
-        // Sayfa yÃ¼klendiÄŸinde
+        // Sayfa yüklendiğinde
         loadOrders();
     </script>
 
     <script src="js/api-config.js"></script>
-<script src="js/corp-info.js?v=20261227"></script>
+<script src="js/corp-info.js?v=20261227b"></script>
 <script src="js/cookie-consent.js"></script>
 <script src="js/main.js"></script>
 
 <!-- RETURN MODAL -->
 <div id="returnModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 10000; align-items: center; justify-content: center;">
     <div style="background: white; padding: 25px; border-radius: 12px; max-width: 400px; width: 90%;">
-        <h3 style="margin-top: 0;">Ä°ade / Ä°ptal Talebi OluÅŸtur</h3>
+        <h3 style="margin-top: 0;">İade / İptal Talebi Oluştur</h3>
         <p id="returnProductName" style="color: #64748b; font-size: 14px;"></p>
         <div style="margin-top: 15px;">
-            <label style="display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px;">Talep TÃ¼rÃ¼:</label>
+            <label style="display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px;">Talep Türü:</label>
             <select id="returnType" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;">
-                <option value="return">ÃœrÃ¼n Ä°adesi</option>
-                <option value="cancellation">SipariÅŸ Ä°ptali</option>
+                <option value="return">Ürün İadesi</option>
+                <option value="cancellation">Sipariş İptali</option>
             </select>
         </div>
         <div style="margin-top: 15px;">
-            <label style="display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px;">AÃ§Ä±klama / Neden:</label>
-            <textarea id="returnReason" rows="3" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; resize: vertical;" placeholder="LÃ¼tfen nedenini kÄ±saca belirtin..."></textarea>
+            <label style="display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px;">Açıklama / Neden:</label>
+            <textarea id="returnReason" rows="3" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; resize: vertical;" placeholder="Lütfen nedenini kısaca belirtin..."></textarea>
         </div>
         <input type="hidden" id="returnOrderId">
         <div style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px;">
-            <button onclick="closeReturnModal()" style="padding: 10px 15px; border-radius: 8px; border: 1px solid #e2e8f0; background: white; cursor: pointer;">VazgeÃ§</button>
-            <button onclick="submitReturnRequest()" style="padding: 10px 15px; border-radius: 8px; border: none; background: #ef4444; color: white; cursor: pointer; font-weight: bold;">Talebi GÃ¶nder</button>
+            <button onclick="closeReturnModal()" style="padding: 10px 15px; border-radius: 8px; border: 1px solid #e2e8f0; background: white; cursor: pointer;">Vazgeç</button>
+            <button onclick="submitReturnRequest()" style="padding: 10px 15px; border-radius: 8px; border: none; background: #ef4444; color: white; cursor: pointer; font-weight: bold;">Talebi Gönder</button>
         </div>
     </div>
 </div>
 <script>
 function openReturnModal(orderId, productName) {
     document.getElementById('returnOrderId').value = orderId;
-    document.getElementById('returnProductName').textContent = "ÃœrÃ¼n: " + productName;
+    document.getElementById('returnProductName').textContent = "Ürün: " + productName;
     document.getElementById('returnModal').style.display = 'flex';
 }
 function closeReturnModal() {
@@ -1144,7 +1144,7 @@ async function submitReturnRequest() {
     const requestType = document.getElementById('returnType').value;
     const reason = document.getElementById('returnReason').value;
 
-    if(!reason) { alert("LÃ¼tfen aÃ§Ä±klama giriniz."); return; }
+    if(!reason) { alert("Lütfen açıklama giriniz."); return; }
 
     const token = localStorage.getItem("token") || sessionStorage.getItem("token");
     try {
@@ -1155,14 +1155,14 @@ async function submitReturnRequest() {
         });
         const data = await res.json();
         if(data.success) {
-            alert("Talebiniz baÅŸarÄ±yla alÄ±ndÄ±.");
+            alert("Talebiniz başarıyla alındı.");
             closeReturnModal();
         } else {
-            alert(data.message || "Hata oluÅŸtu.");
+            alert(data.message || "Hata oluştu.");
         }
     } catch(err) {
         console.error(err);
-        alert("Bir hata oluÅŸtu.");
+        alert("Bir hata oluştu.");
     }
 }
 </script>

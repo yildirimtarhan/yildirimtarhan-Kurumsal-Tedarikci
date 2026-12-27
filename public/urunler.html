@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 
 <html lang="tr">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>ÃœrÃ¼nler - Kurumsal TedarikÃ§i</title>
+<title>Ürünler - Kurumsal Tedarikçi</title>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
 <link href="css/style.css?v=2" rel="stylesheet"/>
 <style>
@@ -32,7 +32,7 @@
             margin: 0 auto;
         }
         
-        /* Kategorilere gÃ¶re bÃ¶lÃ¼mler (gÃ¶rseldeki gibi) */
+        /* Kategorilere göre bölümler (görseldeki gibi) */
         .urunler-icerik {
             padding: 60px 5%;
             max-width: 1200px;
@@ -75,7 +75,7 @@
         }
         .urun-kart { cursor: pointer; }
 
-        /* ÃœrÃ¼nler: Paket kategorisi accordion (tÄ±klanÄ±nca altÄ±nda iÃ§erik Ã§Ä±kar) */
+        /* Ürünler: Paket kategorisi accordion (tıklanınca altında içerik çıkar) */
         .paket-accordion { margin-bottom: 0; }
         .paket-kategori-item { background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); margin-bottom: 12px; overflow: hidden; border: 2px solid #e5e7eb; }
         .paket-kategori-item.acik { border-color: #6366f1; box-shadow: 0 4px 20px rgba(99,102,241,0.15); }
@@ -88,7 +88,7 @@
         .paket-kategori-item.acik .paket-kategori-icerik { display: block; }
         .paket-kategori-icerik .urun-grid-tek { margin-top: 8px; }
         
-        /* ÃœrÃ¼n detay modal - navbar Ã¼stÃ¼nde gÃ¶rÃ¼nsÃ¼n */
+        /* Ürün detay modal - navbar üstünde görünsün */
         .urun-modal-overlay {
             display: none;
             position: fixed;
@@ -193,7 +193,7 @@
             font-weight: 700;
         }
         
-        /* Butonlar - DÃ¼zeltilmiÅŸ */
+        /* Butonlar - Düzeltilmiş */
         .btn-group {
             display: flex;
             gap: 10px;
@@ -302,14 +302,14 @@
         /* Mobil */
 
     </style>
-    <link href="css/mobile.css?v=4" rel="stylesheet"/>
+    <link href="css/mobile.css?v=5" rel="stylesheet"/>
 
     <!-- SEO & Social Meta Tags -->
-    <meta name="keywords" content="e-fatura, e-imza, mali mÃ¼hÃ¼r, e-defter, kep, e-dÃ¶nÃ¼ÅŸÃ¼m, kurumsal tedarikÃ§i">
-    <meta name="author" content="Kurumsal TedarikÃ§i">
+    <meta name="keywords" content="e-fatura, e-imza, mali mühür, e-defter, kep, e-dönüşüm, kurumsal tedarikçi">
+    <meta name="author" content="Kurumsal Tedarikçi">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Kurumsal TedarikÃ§i - Dijital DÃ¶nÃ¼ÅŸÃ¼mde GÃ¼venilir Ã‡Ã¶zÃ¼m OrtaÄŸÄ±nÄ±z">
-    <meta property="og:description" content="E-Fatura, E-Ä°mza, Mali MÃ¼hÃ¼r ve kurumsal IT Ã§Ã¶zÃ¼mleriyle iÅŸletmenizi geleceÄŸe taÅŸÄ±yoruz.">
+    <meta property="og:title" content="Kurumsal Tedarikçi - Dijital Dönüşümde Güvenilir Çözüm Ortağınız">
+    <meta property="og:description" content="E-Fatura, E-İmza, Mali Mühür ve kurumsal IT çözümleriyle işletmenizi geleceğe taşıyoruz.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.tedarikci.org.tr">
     <meta property="og:image" content="https://www.tedarikci.org.tr/kurumsal-tedarikci-logo.jpeg">
@@ -320,45 +320,45 @@
 </head>
 <body>
 <nav class="navbar">
-<a class="logo" href="index.html">Kurumsal<span>TedarikÃ§i</span></a>
-<button aria-label="MenÃ¼yÃ¼ AÃ§" class="mobile-menu-btn" onclick="toggleMenu()">
+<a class="logo" href="index.html">Kurumsal<span>Tedarikçi</span></a>
+<button aria-label="Menüyü Aç" class="mobile-menu-btn" onclick="toggleMenu()">
 <i class="fas fa-bars" id="menuIcon"></i>
 </button>
 <ul class="nav-links" id="navLinks">
-<button aria-label="MenÃ¼yÃ¼ Kapat" class="close-menu" onclick="toggleMenu()">
+<button aria-label="Menüyü Kapat" class="close-menu" onclick="toggleMenu()">
 <i class="fas fa-times"></i>
 </button>
 <li><a href="index.html">Anasayfa</a></li>
 <li><a href="hizmetler.html">Hizmetler</a></li>
 <li><a href="paketler.html">Paketler</a></li>
 <li class="nav-item-dropdown" id="urunlerNavItem">
-<a href="urunler.html" class="nav-link-dropdown active" onclick="event.preventDefault(); toggleDropdown('urunlerDropdown'); return false;">ÃœrÃ¼nler <i class="fas fa-chevron-down"></i></a>
+<a href="urunler.html" class="nav-link-dropdown active" onclick="event.preventDefault(); toggleDropdown('urunlerDropdown'); return false;">Ürünler <i class="fas fa-chevron-down"></i></a>
 <div class="nav-dropdown-menu" id="urunlerDropdown">
-  <!-- JS tarafÄ±ndan dinamik olarak doldurulacak -->
-  <a href="urunler.html?kategori=e-imza"><i class="fas fa-pen-fancy"></i> Elektronik Ä°mza (E-Ä°mza)</a>
+  <!-- JS tarafından dinamik olarak doldurulacak -->
+  <a href="urunler.html?kategori=e-imza"><i class="fas fa-pen-fancy"></i> Elektronik İmza (E-İmza)</a>
   <a href="urunler.html?kategori=e-fatura"><i class="fas fa-file-invoice"></i> E-Fatura</a>
-  <a href="urunler.html?kategori=e-irsaliye"><i class="fas fa-truck-loading"></i> E-Ä°rsaliye</a>
+  <a href="urunler.html?kategori=e-irsaliye"><i class="fas fa-truck-loading"></i> E-İrsaliye</a>
   <a href="urunler.html?kategori=e-smm"><i class="fas fa-receipt"></i> E-SMM (Serbest Meslek)</a>
-  <a href="urunler.html?kategori=e-mmm"><i class="fas fa-seedling"></i> E-MMM (MÃ¼stahsil)</a>
-  <a href="urunler.html"><i class="fas fa-th-list"></i> TÃ¼mÃ¼nÃ¼ gÃ¶ster</a>
+  <a href="urunler.html?kategori=e-mmm"><i class="fas fa-seedling"></i> E-MMM (Müstahsil)</a>
+  <a href="urunler.html"><i class="fas fa-th-list"></i> Tümünü göster</a>
 </div>
 </li>
 <li class="nav-item-dropdown">
 <a href="#" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('kurumsalDropdown'); return false;">Kurumsal <i class="fas fa-chevron-down"></i></a>
 <div class="nav-dropdown-menu" id="kurumsalDropdown">
 <a href="referanslar.html"><i class="fas fa-handshake"></i> Referanslar</a>
-<a href="bayilik-basvuru.html"><i class="fas fa-file-signature"></i> Bayilik BaÅŸvurusu</a>
-<a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi GiriÅŸi</a>
-<a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> Ä°letiÅŸim</a>
+<a href="bayilik-basvuru.html"><i class="fas fa-file-signature"></i> Bayilik Başvurusu</a>
+<a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi Girişi</a>
+<a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> İletişim</a>
 </div>
 </li>
 
 <li><a href="teklif.html" style="color: #f59e0b; font-weight: 700;">Teklif Al</a></li>
 </ul>
 <div class="nav-right" id="navUserArea">
-  <!-- JS burayÄ± dolduracak -->
-  <a class="login-btn" href="giris.html">GiriÅŸ Yap</a>
-  <a class="register-btn" href="kayit.html">KayÄ±t Ol</a>
+  <!-- JS burayı dolduracak -->
+  <a class="login-btn" href="giris.html">Giriş Yap</a>
+  <a class="register-btn" href="kayit.html">Kayıt Ol</a>
   <a class="cart-btn" href="odeme.html">
     <i class="fas fa-shopping-cart"></i>
     <span class="cart-count" id="cart-count">0</span>
@@ -366,25 +366,25 @@
 </div>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="MenÃ¼yÃ¼ Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a class="active" href="urunler.html">ÃœrÃ¼nler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a href="bayilik-basvuru.html">Bayilik BaÅŸvurusu</a></li><li><a href="bayi-giris.html">Bayi GiriÅŸi</a></li><li><a href="iletisim.html">Ä°letiÅŸim</a></li></ul></div></div>
+<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="Menüyü Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a class="active" href="urunler.html">Ürünler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a href="bayilik-basvuru.html">Bayilik Başvurusu</a></li><li><a href="bayi-giris.html">Bayi Girişi</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div></div>
 <!-- Hero -->
 <section class="urunler-hero">
-<h1>E-DÃ¶nÃ¼ÅŸÃ¼m ÃœrÃ¼nleri</h1>
-<p>Ä°ÅŸletmenizi dijitalleÅŸtiren tÃ¼m yazÄ±lÄ±m ve entegrasyon Ã§Ã¶zÃ¼mleri. E-fatura, e-arÅŸiv, e-irsaliye ve daha fazlasÄ±.</p>
+<h1>E-Dönüşüm Ürünleri</h1>
+<p>İşletmenizi dijitalleştiren tüm yazılım ve entegrasyon çözümleri. E-fatura, e-arşiv, e-irsaliye ve daha fazlası.</p>
 </section>
-<!-- ÃœrÃ¼nler: Ã–nce paket kategorileri listelenir, tÄ±klanÄ±nca altÄ±nda iÃ§erik (Ã¼rÃ¼nler) aÃ§Ä±lÄ±r -->
+<!-- Ürünler: Önce paket kategorileri listelenir, tıklanınca altında içerik (ürünler) açılır -->
 <section class="urunler-icerik">
-<p style="margin-bottom: 1rem; color: #6b7280; font-size: 0.95rem;">Paket kategorisine tÄ±klayÄ±n, iÃ§eriÄŸindeki Ã¼rÃ¼nler listelensin.</p>
+<p style="margin-bottom: 1rem; color: #6b7280; font-size: 0.95rem;">Paket kategorisine tıklayın, içeriğindeki ürünler listelensin.</p>
 <div id="paketAccordion" class="paket-accordion">
-<p style="text-align:center;color:#6b7280;padding:40px;">ÃœrÃ¼nler yÃ¼kleniyor...</p>
+<p style="text-align:center;color:#6b7280;padding:40px;">Ürünler yükleniyor...</p>
 </div>
 </section>
 
-<!-- ÃœrÃ¼n detay modal (tÄ±klanÄ±nca ayrÄ± aÃ§Ä±lÄ±r) -->
+<!-- Ürün detay modal (tıklanınca ayrı açılır) -->
 <div class="urun-modal-overlay" id="urunModal" onclick="if(event.target===this) closeUrunModal()">
 <div class="urun-modal" onclick="event.stopPropagation()">
 <div class="urun-modal-header">
-<h2 id="urunModalTitle">ÃœrÃ¼n</h2>
+<h2 id="urunModalTitle">Ürün</h2>
 <button type="button" class="urun-modal-close" onclick="closeUrunModal()" aria-label="Kapat">&times;</button>
 </div>
 <div class="urun-modal-body">
@@ -417,7 +417,7 @@
 
 <!-- Footer -->
 <footer>
-<p>Â© 2025 Kurumsal TedarikÃ§i. TÃ¼m haklarÄ± saklÄ±dÄ±r.</p>
+<p>© 2025 Kurumsal Tedarikçi. Tüm hakları saklıdır.</p>
 </footer>
 <!-- Sepet JS -->
 <script src="js/api-config.js"></script>
@@ -426,69 +426,69 @@
         const API_URL = window.KT_API_URL;
 
         const STATIK_URUNLER = [
-            { name: 'E-Fatura ModÃ¼lÃ¼', price: 899, category: 'E-Fatura', description: 'Gelen ve giden efatura yÃ¶netimi, otomatik kontrol, raporlama ve entegrasyon Ã¶zellikleri.', icon: 'ğŸ“„', birim: '/yÄ±l' },
-            { name: 'E-Ä°rsaliye Ã‡Ã¶zÃ¼mÃ¼', price: 649, category: 'E-Ä°rsaliye', description: 'Sevkiyat takibi, dijital irsaliye oluÅŸturma ve faturala ile entegre Ã§alÄ±ÅŸan sistem.', icon: 'ğŸ“¦', birim: '/yÄ±l' },
-            { name: 'Gelir Gider Raporlama', price: 1299, category: 'Raporlama', description: 'DetaylÄ± finansal raporlar, grafiksel analizler ve vergi optimizasyon Ã¶nerileri.', icon: 'ğŸ“Š', birim: '/yÄ±l' },
-            { name: 'Mali MÃ¼hÃ¼r Entegrasyonu', price: 450, category: 'Entegrasyon', description: 'E-imza ve mali mÃ¼hÃ¼r kurulumu, yÃ¶netimi ve teknik destek hizmeti.', icon: 'ğŸ”', birim: '/bir defalÄ±k' },
-            { name: 'Trendyol Entegrasyonu', price: 1599, category: 'Pazaryeri', description: 'Trendyol sipariÅŸlerinizi otomatik faturalandÄ±rÄ±n, stok takibini kolaylaÅŸtÄ±rÄ±n.', icon: 'ğŸ›’', birim: '/yÄ±l' },
-            { name: 'Bulut Yedekleme', price: 399, category: 'Yedekleme', description: 'TÃ¼m finansal verilerinizin gÃ¼nlÃ¼k otomatik yedeklemesi ve 7 yÄ±l saklama.', icon: 'â˜ï¸', birim: '/yÄ±l' }
+            { name: 'E-Fatura Modülü', price: 899, category: 'E-Fatura', description: 'Gelen ve giden efatura yönetimi, otomatik kontrol, raporlama ve entegrasyon özellikleri.', icon: '📄', birim: '/yıl' },
+            { name: 'E-İrsaliye Çözümü', price: 649, category: 'E-İrsaliye', description: 'Sevkiyat takibi, dijital irsaliye oluşturma ve faturala ile entegre çalışan sistem.', icon: '📦', birim: '/yıl' },
+            { name: 'Gelir Gider Raporlama', price: 1299, category: 'Raporlama', description: 'Detaylı finansal raporlar, grafiksel analizler ve vergi optimizasyon önerileri.', icon: '📊', birim: '/yıl' },
+            { name: 'Mali Mühür Entegrasyonu', price: 450, category: 'Entegrasyon', description: 'E-imza ve mali mühür kurulumu, yönetimi ve teknik destek hizmeti.', icon: '🔐', birim: '/bir defalık' },
+            { name: 'Trendyol Entegrasyonu', price: 1599, category: 'Pazaryeri', description: 'Trendyol siparişlerinizi otomatik faturalandırın, stok takibini kolaylaştırın.', icon: '🛒', birim: '/yıl' },
+            { name: 'Bulut Yedekleme', price: 399, category: 'Yedekleme', description: 'Tüm finansal verilerinizin günlük otomatik yedeklemesi ve 7 yıl saklama.', icon: '☁️', birim: '/yıl' }
         ];
 
-        // Stok YÃ¶netimi ile aynÄ± sÄ±ra: mÃ¼ÅŸteri sayfasÄ±nda kategoriler bu ÅŸekilde gÃ¶rÃ¼nÃ¼r
+        // Stok Yönetimi ile aynı sıra: müşteri sayfasında kategoriler bu şekilde görünür
             const KATEGORI_SIRASI = [
-                'E-DÃ¶nÃ¼ÅŸÃ¼m (E-Fatura KÃ¶ntÃ¶rÃ¼) Paketleri',
-                'E-Ä°mza Paketleri',
-                'E-Ä°rsaliye Paketleri',
+                'E-Dönüşüm (E-Fatura Köntörü) Paketleri',
+                'E-İmza Paketleri',
+                'E-İrsaliye Paketleri',
                 'E-Defter Paketleri',
                 'KEP Paketleri',
-                'Mali MÃ¼hÃ¼r Paketleri',
-                'Zaman DamgasÄ± Paketleri',
-                'DiÄŸer',
+                'Mali Mühür Paketleri',
+                'Zaman Damgası Paketleri',
+                'Diğer',
                 'E-Fatura',
-                'E-Ä°rsaliye',
+                'E-İrsaliye',
                 'E-Defter',
-                'Mali MÃ¼hÃ¼r'
+                'Mali Mühür'
             ];
             const KATEGORI_ICON = {
-                'E-DÃ¶nÃ¼ÅŸÃ¼m (E-Fatura KÃ¶ntÃ¶rÃ¼) Paketleri': 'ğŸ“„',
-                'E-Ä°mza Paketleri': 'âœ’ï¸',
-                'E-Ä°rsaliye Paketleri': 'ğŸ“¦',
-                'E-Defter Paketleri': 'ğŸ“‹',
-                'KEP Paketleri': 'ğŸ“§',
-                'Mali MÃ¼hÃ¼r Paketleri': 'ğŸ”',
-                'Zaman DamgasÄ± Paketleri': 'â±ï¸',
-                'E-SMM Paketleri': 'ğŸ§¾',
-                'E-MMM Paketleri': 'ğŸŒ¾',
-                'DiÄŸer': 'ğŸ“¦',
-                'E-Fatura': 'ğŸ“„', 'E-Ä°rsaliye': 'ğŸ“¦', 'Mali MÃ¼hÃ¼r': 'ğŸ”', 'E-Defter': 'ğŸ“‹',
-                'Raporlama': 'ğŸ“Š', 'Entegrasyon': 'ğŸ”', 'Pazaryeri': 'ğŸ›’', 'Yedekleme': 'â˜ï¸'
+                'E-Dönüşüm (E-Fatura Köntörü) Paketleri': '📄',
+                'E-İmza Paketleri': '✒️',
+                'E-İrsaliye Paketleri': '📦',
+                'E-Defter Paketleri': '📋',
+                'KEP Paketleri': '📧',
+                'Mali Mühür Paketleri': '🔐',
+                'Zaman Damgası Paketleri': '⏱️',
+                'E-SMM Paketleri': '🧾',
+                'E-MMM Paketleri': '🌾',
+                'Diğer': '📦',
+                'E-Fatura': '📄', 'E-İrsaliye': '📦', 'Mali Mühür': '🔐', 'E-Defter': '📋',
+                'Raporlama': '📊', 'Entegrasyon': '🔐', 'Pazaryeri': '🛒', 'Yedekleme': '☁️'
             };
-            // ÃœrÃ¼nler: Paket kategorileri (tÄ±klanÄ±nca altÄ±nda iÃ§erik aÃ§Ä±lÄ±r) - sÄ±ra ve baÅŸlÄ±k
+            // Ürünler: Paket kategorileri (tıklanınca altında içerik açılır) - sıra ve başlık
             const PAKET_KATEGORI_SIRASI = [
-                { key: 'E-Ä°mza Paketleri', baslik: 'Elektronik Ä°mza (E-Ä°mza) Paketleri', aliases: ['E-Ä°mza', 'Electronic Signature', 'E imza', 'E-imza Paketleri', 'Elektronik Ä°mza Paketleri', 'E-Ä°mza Paketleri'] },
-                { key: 'E-DÃ¶nÃ¼ÅŸÃ¼m (E-Fatura KÃ¶ntÃ¶rÃ¼) Paketleri', baslik: 'E-Fatura (E Fatura KÃ¶ntÃ¶rÃ¼)', aliases: ['E-Fatura (KÃ¶ntÃ¶rÃ¼)', 'E-Fatura KÃ¶ntÃ¶rÃ¼', 'E Fatura KontÃ¶rÃ¼', 'E-Fatura', 'E-Fatura KontÃ¶rleri', 'E-Fatura KÃ¶ntÃ¶rleri', 'Fatura Paketleri'] },
-                { key: 'KEP Paketleri', baslik: 'KEP Paketleri', aliases: ['KEP', 'KayÄ±tlÄ± Elektronik Posta'] },
-                { key: 'Mali MÃ¼hÃ¼r Paketleri', baslik: 'Mali MÃ¼hÃ¼r Paketleri', aliases: ['Mali MÃ¼hÃ¼r', 'Mali MÃ¼hÃ¼r Paketleri'] },
-                { key: 'Zaman DamgasÄ± Paketleri', baslik: 'Zaman DamgasÄ± Paketleri', aliases: ['Zaman DamgasÄ±', 'Zaman DamgasÄ± Paketleri'] },
-                { key: 'E-Ä°rsaliye Paketleri', baslik: 'E-Ä°rsaliye Paketleri', aliases: ['E-Ä°rsaliye', 'e-Ä°rsaliye', 'E-irsaliye', 'E Ä°rsaliye', 'Irsaliye', 'E-Ä°rsaliye Paketleri', 'E-Irsaliye Paketleri'] },
+                { key: 'E-İmza Paketleri', baslik: 'Elektronik İmza (E-İmza) Paketleri', aliases: ['E-İmza', 'Electronic Signature', 'E imza', 'E-imza Paketleri', 'Elektronik İmza Paketleri', 'E-İmza Paketleri'] },
+                { key: 'E-Dönüşüm (E-Fatura Köntörü) Paketleri', baslik: 'E-Fatura (E Fatura Köntörü)', aliases: ['E-Fatura (Köntörü)', 'E-Fatura Köntörü', 'E Fatura Kontörü', 'E-Fatura', 'E-Fatura Kontörleri', 'E-Fatura Köntörleri', 'Fatura Paketleri'] },
+                { key: 'KEP Paketleri', baslik: 'KEP Paketleri', aliases: ['KEP', 'Kayıtlı Elektronik Posta'] },
+                { key: 'Mali Mühür Paketleri', baslik: 'Mali Mühür Paketleri', aliases: ['Mali Mühür', 'Mali Mühür Paketleri'] },
+                { key: 'Zaman Damgası Paketleri', baslik: 'Zaman Damgası Paketleri', aliases: ['Zaman Damgası', 'Zaman Damgası Paketleri'] },
+                { key: 'E-İrsaliye Paketleri', baslik: 'E-İrsaliye Paketleri', aliases: ['E-İrsaliye', 'e-İrsaliye', 'E-irsaliye', 'E İrsaliye', 'Irsaliye', 'E-İrsaliye Paketleri', 'E-Irsaliye Paketleri'] },
                 { key: 'E-Defter Paketleri', baslik: 'E-Defter Paketleri', aliases: ['E-Defter', 'E Defter', 'Defter', 'E-Defter Paketleri'] },
                 { key: 'E-SMM Paketleri', baslik: 'E-SMM (Serbest Meslek Makbuzu)', aliases: ['E-SMM', 'e-smm', 'E SMM', 'Serbest Meslek Makbuzu', 'E-SM', 'ESMM', 'ESM', 'E-SMM Paketleri'] },
-                { key: 'E-MMM Paketleri', baslik: 'E-MMM (MÃ¼stahsil Makbuzu)', aliases: ['E-MMM', 'e-mmm', 'E MMM', 'MÃ¼stahsil Makbuzu', 'E-MM', 'EMMM', 'EMM', 'E-MMM Paketleri', 'E-MM Paketleri'] },
-                { key: 'DiÄŸer', baslik: 'DiÄŸer ÃœrÃ¼nler', aliases: ['Genel', 'DiÄŸer'] }
+                { key: 'E-MMM Paketleri', baslik: 'E-MMM (Müstahsil Makbuzu)', aliases: ['E-MMM', 'e-mmm', 'E MMM', 'Müstahsil Makbuzu', 'E-MM', 'EMMM', 'EMM', 'E-MMM Paketleri', 'E-MM Paketleri'] },
+                { key: 'Diğer', baslik: 'Diğer Ürünler', aliases: ['Genel', 'Diğer'] }
             ];
 
-            // Global normalize fonksiyonu - TÃ¼rkÃ§e karakterleri ve vurgulama iÅŸaretlerini temizler
+            // Global normalize fonksiyonu - Türkçe karakterleri ve vurgulama işaretlerini temizler
             window.normalizeText = function(str) {
                 if (!str) return '';
                 return String(str)
-                          .replace(/\u0130/g, 'i')   // Ä° (capital)
-                          .replace(/\u0307/g, '')    // Combining dot above (Ä°.toLowerCase() kalÄ±ntÄ±sÄ±)
-                          .replace(/Ä±/g, 'i')
-                          .replace(/ÄŸ/g, 'g')
-                          .replace(/Ã¼/g, 'u')
-                          .replace(/ÅŸ/g, 's')
-                          .replace(/Ã¶/g, 'o')
-                          .replace(/Ã§/g, 'c')
+                          .replace(/\u0130/g, 'i')   // İ (capital)
+                          .replace(/\u0307/g, '')    // Combining dot above (İ.toLowerCase() kalıntısı)
+                          .replace(/ı/g, 'i')
+                          .replace(/ğ/g, 'g')
+                          .replace(/ü/g, 'u')
+                          .replace(/ş/g, 's')
+                          .replace(/ö/g, 'o')
+                          .replace(/ç/g, 'c')
                           .replace(/[-\s()]/g, '')
                           .toLowerCase();
             };
@@ -508,26 +508,26 @@
             }
 
         function urunKartiHTML(p, id, index) {
-            const icon = p.icon || KATEGORI_ICON[p.category] || 'ğŸ“¦';
+            const icon = p.icon || KATEGORI_ICON[p.category] || '📦';
             const imgSrc = (p.image && String(p.image).trim()) ? (p.image.startsWith('http') ? p.image : (p.image.startsWith('/') ? p.image : '/' + p.image)).replace(/"/g, '&quot;') : '';
             const gorselHtml = imgSrc ? '<img src="' + imgSrc + '" alt="" style="width:100%;height:100%;object-fit:contain;">' : icon;
             const birim = p.birim || '/' + (p.unit || 'Adet');
             const fiyat = (p.effectivePrice != null ? p.effectivePrice : p.price) || 0;
             const toptanEtiket = (p.isWholesale === true) ? '<span class="toptan-badge">Toptan</span>' : '';
-            const name = (p.name || 'ÃœrÃ¼n').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            const name = (p.name || 'Ürün').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
             const idStr = String(id).replace(/'/g, "\\'");
             const bayiExtra = (window.isBayi) ? ', 5, \'product\'' : '';
             return `
 <div class="urun-kart" data-urun-index="${index}">
 <div class="urun-gorsel">${gorselHtml}</div>
 <div class="urun-icerik">
-<div class="urun-kategori">${(p.category || 'DiÄŸer').replace(/</g,'&lt;')} ${toptanEtiket}</div>
-<h3 class="urun-baslik">${(p.name || 'ÃœrÃ¼n').replace(/</g,'&lt;')}</h3>
+<div class="urun-kategori">${(p.category || 'Diğer').replace(/</g,'&lt;')} ${toptanEtiket}</div>
+<h3 class="urun-baslik">${(p.name || 'Ürün').replace(/</g,'&lt;')}</h3>
 <p class="urun-aciklama">${(p.description || '').replace(/</g,'&lt;')}</p>
-<div class="urun-fiyat">â‚º${parseFloat(fiyat).toLocaleString('tr-TR')} <span class="kdv-notice">+ KDV</span> <span>${birim}</span></div>
+<div class="urun-fiyat">₺${parseFloat(fiyat).toLocaleString('tr-TR')} <span class="kdv-notice">+ KDV</span> <span>${birim}</span></div>
 <div class="btn-group" onclick="event.stopPropagation()">
 <button class="btn-sepet" onclick="sepeteEkle('${name}', ${fiyat}, '${idStr}'${bayiExtra})"><i class="fas fa-cart-plus"></i> Sepete Ekle</button>
-<button class="btn-hemen" onclick="hemenSatÄ±nAl('${name}', ${fiyat}, '${idStr}'${bayiExtra})"><i class="fas fa-bolt"></i> Hemen Al</button>
+<button class="btn-hemen" onclick="hemenSatınAl('${name}', ${fiyat}, '${idStr}'${bayiExtra})"><i class="fas fa-bolt"></i> Hemen Al</button>
 </div>
 </div>
 </div>`;
@@ -537,9 +537,9 @@
         window.paketListesi = [];
 
         const STATIK_PAKETLER = [
-            { name: 'BaÅŸlangÄ±Ã§', subtitle: 'KÃ¼Ã§Ã¼k iÅŸletmeler iÃ§in ideal', price: 749, period: 'ay', accentColor: '#6b7280', features: ['100 E-Fatura/ay', 'E-Ä°rsaliye (50 adet)', 'E-Defter (AylÄ±k)', 'Teknik Destek (HaftaiÃ§i)'], featuresExcluded: ['Mali MÃ¼hÃ¼r'], isPopular: false },
-            { name: 'Profesyonel', subtitle: 'Orta Ã¶lÃ§ekli iÅŸletmeler iÃ§in', price: 1499, period: 'ay', accentColor: '#6366f1', features: ['SÄ±nÄ±rsÄ±z E-Fatura', 'E-Ä°rsaliye (SÄ±nÄ±rsÄ±z)', 'E-Defter + ArÅŸiv', '7/24 Teknik Destek', '1 Adet Mali MÃ¼hÃ¼r'], featuresExcluded: [], isPopular: true },
-            { name: 'Kurumsal', subtitle: 'BÃ¼yÃ¼k iÅŸletmeler iÃ§in', price: 2999, period: 'ay', accentColor: '#f59e0b', features: ['Her Åey Dahil (SÄ±nÄ±rsÄ±z)', 'Ã–zel Entegrasyonlar', 'Ã–ncelikli Destek', '3 Mali MÃ¼hÃ¼r', 'API EriÅŸimi'], featuresExcluded: [], isPopular: false }
+            { name: 'Başlangıç', subtitle: 'Küçük işletmeler için ideal', price: 749, period: 'ay', accentColor: '#6b7280', features: ['100 E-Fatura/ay', 'E-İrsaliye (50 adet)', 'E-Defter (Aylık)', 'Teknik Destek (Haftaiçi)'], featuresExcluded: ['Mali Mühür'], isPopular: false },
+            { name: 'Profesyonel', subtitle: 'Orta ölçekli işletmeler için', price: 1499, period: 'ay', accentColor: '#6366f1', features: ['Sınırsız E-Fatura', 'E-İrsaliye (Sınırsız)', 'E-Defter + Arşiv', '7/24 Teknik Destek', '1 Adet Mali Mühür'], featuresExcluded: [], isPopular: true },
+            { name: 'Kurumsal', subtitle: 'Büyük işletmeler için', price: 2999, period: 'ay', accentColor: '#f59e0b', features: ['Her Şey Dahil (Sınırsız)', 'Özel Entegrasyonlar', 'Öncelikli Destek', '3 Mali Mühür', 'API Erişimi'], featuresExcluded: [], isPopular: false }
         ];
 
         function paketKartiHTML(p, index) {
@@ -548,16 +548,16 @@
             var priceVal = parseFloat(p.effectivePrice != null ? p.effectivePrice : p.price) || 0;
             var toptanBadge = (p.isWholesale === true) ? '<span style="display:inline-block;background:#059669;color:white;font-size:10px;padding:2px 8px;border-radius:10px;margin-left:6px;">Toptan</span>' : '';
             var borderStyle = p.isPopular ? 'border: 3px solid ' + accent + '; position: relative; transform: scale(1.02);' : 'border: 2px solid #e5e7eb;';
-            var badge = p.isPopular ? '<div style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: ' + accent + '; color: white; padding: 4px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;">En PopÃ¼ler</div>' : '';
+            var badge = p.isPopular ? '<div style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: ' + accent + '; color: white; padding: 4px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;">En Popüler</div>' : '';
             var featuresHtml = (p.features || []).map(function(f) { return '<li style="padding: 8px 0; border-bottom: 1px solid #f3f4f6; color: #4b5563;"><i class="fas fa-check" style="color: #10b981; margin-right: 10px;"></i> ' + (f || '').replace(/</g,'&lt;') + '</li>'; }).join('');
             var excludedHtml = (p.featuresExcluded || []).map(function(f) { return '<li style="padding: 8px 0; color: #9ca3af;"><i class="fas fa-times" style="margin-right: 10px;"></i> ' + (f || '').replace(/</g,'&lt;') + '</li>'; }).join('');
             var cartName = (p.name || 'Paket') + ' Paketi';
             var artiKdv = (p.kdvDahil !== true);
             var kdvHtml = artiKdv ? '<div style="font-size: 0.85rem; color: #059669; font-weight: 600; margin-top: 4px;">+ KDV</div>' : '';
             return '<div class="urun-kart paket-kart" data-paket-index="' + index + '" onclick="openPaketModal(' + index + ')" style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); ' + borderStyle + ' text-align: center; cursor: pointer;">' + badge +
-                '<div class="urun-gorsel" style="height: 120px; font-size: 2.5rem;">ğŸ“¦</div><div class="urun-icerik" style="padding: 24px;">' +
+                '<div class="urun-gorsel" style="height: 120px; font-size: 2.5rem;">📦</div><div class="urun-icerik" style="padding: 24px;">' +
                 '<h3 style="color: ' + accent + '; font-size: 1.15rem; margin-bottom: 8px;">' + (p.name || 'Paket').replace(/</g,'&lt;') + toptanBadge + '</h3>' +
-                '<div style="font-size: 1.75rem; font-weight: 800; color: #1f2937; margin-bottom: 4px;">â‚º' + priceVal.toLocaleString('tr-TR') + '<span style="font-size: 0.9rem; color: #6b7280; font-weight: 400;">/' + per + '</span></div>' + kdvHtml +
+                '<div style="font-size: 1.75rem; font-weight: 800; color: #1f2937; margin-bottom: 4px;">₺' + priceVal.toLocaleString('tr-TR') + '<span style="font-size: 0.9rem; color: #6b7280; font-weight: 400;">/' + per + '</span></div>' + kdvHtml +
                 '<p style="color: #6b7280; font-size: 0.9rem; margin: 12px 0 16px;">' + (p.subtitle || '').replace(/</g,'&lt;') + '</p>' +
                 '<ul style="list-style: none; padding: 0; margin: 0 0 20px; text-align: left; font-size: 0.9rem;">' + featuresHtml + excludedHtml + '</ul>' +
                 '<div onclick="event.stopPropagation()"><button type="button" onclick="addToCart({name: \'' + cartName.replace(/'/g,"\\'") + '\', price: ' + priceVal + (window.isBayi ? ', qty: 3, itemType: \'package\'' : '') + '})" style="width: 100%; padding: 12px; background: ' + accent + '; color: white; border: none; border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer;"><i class="fas fa-cart-plus"></i> Sepete Ekle</button></div></div></div>';
@@ -573,7 +573,7 @@
             currentProductId = p._id;
             if(typeof fetchReviews === "function" && currentProductId) fetchReviews(currentProductId);
             document.getElementById('paketModalSubtitle').textContent = p.subtitle || '';
-            document.getElementById('paketModalFiyat').innerHTML = 'â‚º' + priceVal.toLocaleString('tr-TR') + ' <span style="font-size: 1rem; color: #6b7280;">/' + per + '</span>' + (p.kdvDahil !== true ? ' <span style="font-size: 0.9rem; color: #059669; font-weight: 600;">+ KDV</span>' : '') + (p.isWholesale ? ' <span style="display:inline-block;background:#059669;color:white;font-size:10px;padding:2px 8px;border-radius:10px;margin-left:6px;">Toptan</span>' : '');
+            document.getElementById('paketModalFiyat').innerHTML = '₺' + priceVal.toLocaleString('tr-TR') + ' <span style="font-size: 1rem; color: #6b7280;">/' + per + '</span>' + (p.kdvDahil !== true ? ' <span style="font-size: 0.9rem; color: #059669; font-weight: 600;">+ KDV</span>' : '') + (p.isWholesale ? ' <span style="display:inline-block;background:#059669;color:white;font-size:10px;padding:2px 8px;border-radius:10px;margin-left:6px;">Toptan</span>' : '');
             var ul = document.getElementById('paketModalFeatures');
             ul.innerHTML = '';
             (p.features || []).forEach(function(f) { var li = document.createElement('li'); li.style.cssText = 'padding: 8px 0; border-bottom: 1px solid #f3f4f6; color: #4b5563;'; li.innerHTML = '<i class="fas fa-check" style="color: #10b981; margin-right: 10px;"></i> ' + (f || ''); ul.appendChild(li); });
@@ -599,7 +599,7 @@
                     grid.innerHTML = data.packages.map(function(p, i) { return paketKartiHTML(p, i); }).join('');
                     return;
                 }
-            } catch (e) { console.warn('Paket API yÃ¼klenemedi, varsayÄ±lan gÃ¶steriliyor.'); }
+            } catch (e) { console.warn('Paket API yüklenemedi, varsayılan gösteriliyor.'); }
             window.paketListesi = STATIK_PAKETLER;
             grid.innerHTML = STATIK_PAKETLER.map(function(p, i) { return paketKartiHTML(p, i); }).join('');
         }
@@ -609,15 +609,15 @@
             if (!list || typeof index !== 'number' || isNaN(index) || !list[index]) return;
             const p = list[index];
             
-            // EÄŸer paketse, paket modalÄ±nÄ± aÃ§alÄ±m
+            // Eğer paketse, paket modalını açalım
             if (p.isPackage || p.features) {
-                // Paket modalÄ±nÄ± hazÄ±rlayalÄ±m
+                // Paket modalını hazırlayalım
                 var priceVal = parseFloat(p.effectivePrice != null ? p.effectivePrice : p.price) || 0;
                 var per = p.period || 'Adet';
                 
                 document.getElementById('paketModalTitle').textContent = p.name || 'Paket';
                 document.getElementById('paketModalSubtitle').textContent = p.subtitle || p.description || '';
-                document.getElementById('paketModalFiyat').innerHTML = 'â‚º' + priceVal.toLocaleString('tr-TR') + ' <span style="font-size: 1rem; color: #6b7280;">/' + per + '</span>' + (p.kdvDahil !== true ? ' <span style="font-size: 0.9rem; color: #059669; font-weight: 600;">+ KDV</span>' : '');
+                document.getElementById('paketModalFiyat').innerHTML = '₺' + priceVal.toLocaleString('tr-TR') + ' <span style="font-size: 1rem; color: #6b7280;">/' + per + '</span>' + (p.kdvDahil !== true ? ' <span style="font-size: 0.9rem; color: #059669; font-weight: 600;">+ KDV</span>' : '');
                 
                 var ul = document.getElementById('paketModalFeatures');
                 ul.innerHTML = '';
@@ -639,8 +639,8 @@
 
             const id = p._id || p.sku || p.name || ('urun-' + index);
             const birim = p.birim || '/' + (p.unit || 'Adet');
-            const name = (p.name || 'ÃœrÃ¼n').replace(/"/g, '&quot;');
-            document.getElementById('urunModalTitle').textContent = p.name || 'ÃœrÃ¼n';
+            const name = (p.name || 'Ürün').replace(/"/g, '&quot;');
+            document.getElementById('urunModalTitle').textContent = p.name || 'Ürün';
             currentProductId = p._id;
             if(typeof fetchReviews === "function" && currentProductId) fetchReviews(currentProductId);
             var modalImg = document.getElementById('urunModalImage');
@@ -651,16 +651,16 @@
                     modalImg.style.display = '';
                 } else { modalImg.innerHTML = ''; modalImg.style.display = 'none'; }
             }
-            document.getElementById('urunModalKategori').textContent = (p.category || 'DiÄŸer').toUpperCase();
+            document.getElementById('urunModalKategori').textContent = (p.category || 'Diğer').toUpperCase();
             document.getElementById('urunModalAciklama').textContent = p.description || '';
             const fiyat = (p.effectivePrice != null ? p.effectivePrice : p.price) || 0;
-            document.getElementById('urunModalFiyat').innerHTML = 'â‚º' + parseFloat(fiyat).toLocaleString('tr-TR') + ' <span class="kdv-notice">+ KDV</span> <span>' + birim + '</span>' + (p.isWholesale ? ' <span class="toptan-badge">Toptan</span>' : '');
+            document.getElementById('urunModalFiyat').innerHTML = '₺' + parseFloat(fiyat).toLocaleString('tr-TR') + ' <span class="kdv-notice">+ KDV</span> <span>' + birim + '</span>' + (p.isWholesale ? ' <span class="toptan-badge">Toptan</span>' : '');
             const btnSepet = document.getElementById('urunModalBtnSepet');
             const btnHemen = document.getElementById('urunModalBtnHemen');
             var adet = (window.isBayi) ? 5 : 1;
             var tip = (window.isBayi) ? 'product' : null;
-            btnSepet.onclick = function() { sepeteEkle(p.name || 'ÃœrÃ¼n', fiyat, id, adet, tip); closeUrunModal(); };
-            btnHemen.onclick = function() { sepeteEkle(p.name || 'ÃœrÃ¼n', fiyat, id, adet, tip); closeUrunModal(); setTimeout(function() { window.location.href = 'odeme.html'; }, 300); };
+            btnSepet.onclick = function() { sepeteEkle(p.name || 'Ürün', fiyat, id, adet, tip); closeUrunModal(); };
+            btnHemen.onclick = function() { sepeteEkle(p.name || 'Ürün', fiyat, id, adet, tip); closeUrunModal(); setTimeout(function() { window.location.href = 'odeme.html'; }, 300); };
             document.getElementById('urunModal').classList.add('active');
         }
         function closeUrunModal() {
@@ -673,9 +673,9 @@
             
             const params = new URLSearchParams(window.location.search);
             let urlKategori = params.get('kategori');
-            let urlPaket = params.get('paket'); // Yeni: Paket adÄ± parametresi
+            let urlPaket = params.get('paket'); // Yeni: Paket adı parametresi
 
-            // Hero bÃ¶lÃ¼mÃ¼nÃ¼ gÃ¼ncelle
+            // Hero bölümünü güncelle
             const heroH1 = document.querySelector('.urunler-hero h1');
             const heroP = document.querySelector('.urunler-hero p');
             
@@ -685,24 +685,24 @@
                 
                 if (urlKategori) {
                     const catMap = {
-                        'e-imza': 'Elektronik Ä°mza (E-Ä°mza)',
-                        'e-fatura': 'E-Fatura Ã‡Ã¶zÃ¼mleri',
-                        'kep': 'KayÄ±tlÄ± Elektronik Posta (KEP)',
-                        'mali-muhur': 'Mali MÃ¼hÃ¼r Paketleri',
-                        'zaman-damgasi': 'Zaman DamgasÄ±',
-                        'e-irsaliye': 'E-Ä°rsaliye Paketleri',
+                        'e-imza': 'Elektronik İmza (E-İmza)',
+                        'e-fatura': 'E-Fatura Çözümleri',
+                        'kep': 'Kayıtlı Elektronik Posta (KEP)',
+                        'mali-muhur': 'Mali Mühür Paketleri',
+                        'zaman-damgasi': 'Zaman Damgası',
+                        'e-irsaliye': 'E-İrsaliye Paketleri',
                         'e-defter': 'E-Defter Paketleri',
                         'e-smm': 'E-SMM (Serbest Meslek Makbuzu)',
-                        'e-mmm': 'E-MMM (MÃ¼stahsil Makbuzu)',
-                        'diger': 'DiÄŸer ÃœrÃ¼nler'
+                        'e-mmm': 'E-MMM (Müstahsil Makbuzu)',
+                        'diger': 'Diğer Ürünler'
                     };
                     displayTitle = catMap[urlKategori.toLowerCase()] || urlKategori;
-                    displayDesc = displayTitle + ' ile ilgili tÃ¼m Ã¼rÃ¼n ve paketler aÅŸaÄŸÄ±da listelenmiÅŸtir.';
+                    displayDesc = displayTitle + ' ile ilgili tüm ürün ve paketler aşağıda listelenmiştir.';
                 }
                 
                 if (urlPaket) {
                     displayTitle = urlPaket;
-                    displayDesc = urlPaket + ' iÃ§eriÄŸi ve detaylÄ± Ã¼rÃ¼n listesi.';
+                    displayDesc = urlPaket + ' içeriği ve detaylı ürün listesi.';
                 }
 
                 if (heroH1) heroH1.textContent = displayTitle;
@@ -715,7 +715,7 @@
             const headers = token ? { Authorization: 'Bearer ' + token } : {};
             
             try {
-                // Hem Ã¼rÃ¼nleri hem paketleri Ã§ekelim
+                // Hem ürünleri hem paketleri çekelim
                 const [prodRes, packRes] = await Promise.all([
                     fetch(API_URL + '/products/public', { headers }),
                     fetch(API_URL + '/packages/public', { headers })
@@ -729,27 +729,27 @@
                 
                 window.isBayi = (prodData.isBayi === true || packData.isBayi === true);
             } catch (e) { 
-                console.warn('Veriler yÃ¼klenirken hata oluÅŸtu, statik veriler gÃ¶sterilecek.', e); 
+                console.warn('Veriler yüklenirken hata oluştu, statik veriler gösterilecek.', e); 
             }
 
-            // Paket ismine gÃ¶re akÄ±llÄ± kategori tahmini (DB'de category alanÄ± olmayanlar iÃ§in)
+            // Paket ismine göre akıllı kategori tahmini (DB'de category alanı olmayanlar için)
             function paketKategorisiTahminEt(pkg) {
-                if (pkg.category && pkg.category !== 'Paketler' && pkg.category !== 'DiÄŸer') return pkg.category;
+                if (pkg.category && pkg.category !== 'Paketler' && pkg.category !== 'Diğer') return pkg.category;
                 var isim = window.normalizeText(pkg.name || '');
-                if (isim.includes('irsaliye'))  return 'E-Ä°rsaliye Paketleri';
+                if (isim.includes('irsaliye'))  return 'E-İrsaliye Paketleri';
                 if (isim.includes('smm') || isim.includes('serbest') || isim.includes('meslek')) return 'E-SMM Paketleri';
                 if (isim.includes('mmm') || isim.includes('mustahsil') ||
                     (isim.includes('emm') && !isim.includes('esmm'))) return 'E-MMM Paketleri';
                 if (isim.includes('defter'))    return 'E-Defter Paketleri';
                 if (isim.includes('kep') || isim.includes('kayitli')) return 'KEP Paketleri';
-                if (isim.includes('muhur'))     return 'Mali MÃ¼hÃ¼r Paketleri';
-                if (isim.includes('damga'))     return 'Zaman DamgasÄ± Paketleri';
-                if (isim.includes('fatura') || isim.includes('kontor') || isim.includes('arsiv')) return 'E-DÃ¶nÃ¼ÅŸÃ¼m (E-Fatura KÃ¶ntÃ¶rÃ¼) Paketleri';
-                if (isim.includes('imza'))      return 'E-Ä°mza Paketleri';
-                return 'DiÄŸer';
+                if (isim.includes('muhur'))     return 'Mali Mühür Paketleri';
+                if (isim.includes('damga'))     return 'Zaman Damgası Paketleri';
+                if (isim.includes('fatura') || isim.includes('kontor') || isim.includes('arsiv')) return 'E-Dönüşüm (E-Fatura Köntörü) Paketleri';
+                if (isim.includes('imza'))      return 'E-İmza Paketleri';
+                return 'Diğer';
             }
 
-            // TÃ¼m Ã¶ÄŸeleri birleÅŸtirelim (Paketleri de Ã¼rÃ¼n gibi gÃ¶sterelim)
+            // Tüm öğeleri birleştirelim (Paketleri de ürün gibi gösterelim)
             let allItems = [...products, ...packages.map(p => ({
                 ...p,
                 category: paketKategorisiTahminEt(p),
@@ -758,7 +758,7 @@
 
             if (allItems.length === 0) allItems = STATIK_URUNLER;
 
-            // ÃœrÃ¼nleri paket kategorisine eÅŸleÅŸtir
+            // Ürünleri paket kategorisine eşleştir
             const kategoriUrunleri = {};
             PAKET_KATEGORI_SIRASI.forEach(function(item) { kategoriUrunleri[item.key] = []; });
 
@@ -771,7 +771,7 @@
                         break;
                     }
                 }
-                if (!atanacak) atanacak = 'DiÄŸer';
+                if (!atanacak) atanacak = 'Diğer';
                 if (!kategoriUrunleri[atanacak]) kategoriUrunleri[atanacak] = [];
                 kategoriUrunleri[atanacak].push(p);
             });
@@ -779,8 +779,8 @@
             const flatList = [];
             var globalIndex = 0;
             var slugs = ['e-imza','e-fatura','kep','mali-muhur','zaman-damgasi','e-irsaliye','e-defter', 'e-smm', 'e-mmm', 'diger'];
-            // urlKategori'yi toLowerCase ile Ã¶nceden iÅŸleme - KALDIRILDI (TÃ¼rkÃ§e Ä° sorunu)
-            // normalizeText iÃ§inde yapÄ±lÄ±yor
+            // urlKategori'yi toLowerCase ile önceden işleme - KALDIRILDI (Türkçe İ sorunu)
+            // normalizeText içinde yapılıyor
             var accordionHtml = '';
             
             PAKET_KATEGORI_SIRASI.forEach(function(item, idx) {
@@ -788,8 +788,8 @@
                 var urlEslesiyor = false;
                 
                 if (urlKategori) {
-                    // urlKategori'yi normalizeText ile karÅŸÄ±laÅŸtÄ±r (toLowerCase() Ã¶nce uygulanmaz
-                    // Ã§Ã¼nkÃ¼ TÃ¼rkÃ§e 'Ä°'.toLowerCase() â†’ combining char bÄ±rakÄ±r ve eÅŸleÅŸme bozulur)
+                    // urlKategori'yi normalizeText ile karşılaştır (toLowerCase() önce uygulanmaz
+                    // çünkü Türkçe 'İ'.toLowerCase() → combining char bırakır ve eşleşme bozulur)
                     const normalizedUrlCat = window.normalizeText(urlKategori);
                     const normalizedKey = window.normalizeText(item.key);
                     const normalizedSlug = window.normalizeText(slug);
@@ -806,7 +806,7 @@
                 if (urlKategori && !urlEslesiyor) return;
 
                 var list = kategoriUrunleri[item.key] || [];
-                var icon = KATEGORI_ICON[item.key] || 'ğŸ“¦';
+                var icon = KATEGORI_ICON[item.key] || '📦';
                 var baslikEsc = (item.baslik || item.key).replace(/</g, '&lt;');
                 var cards = '';
                 if (list.length > 0) {
@@ -816,10 +816,10 @@
                         globalIndex++;
                     });
                 } else if (urlKategori) {
-                    cards = '<p style="padding: 24px; text-align: center; color: #9ca3af;">Bu kategoride henÃ¼z Ã¼rÃ¼n yok.</p>';
+                    cards = '<p style="padding: 24px; text-align: center; color: #9ca3af;">Bu kategoride henüz ürün yok.</p>';
                 } else {
                     if (idx !== 0) return;
-                    cards = '<p style="padding: 24px; text-align: center; color: #9ca3af;">Bu kategoride henÃ¼z Ã¼rÃ¼n yok.</p>';
+                    cards = '<p style="padding: 24px; text-align: center; color: #9ca3af;">Bu kategoride henüz ürün yok.</p>';
                 }
 
                 if (urlKategori && urlEslesiyor) {
@@ -864,7 +864,7 @@
         });
         document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { closeUrunModal(); closePaketModal(); } });
 
-        // Sepet sayÄ±sÄ±nÄ± gÃ¼ncelle
+        // Sepet sayısını güncelle
 function updateCartCount() {
     const cart = JSON.parse(localStorage.getItem('cart')) || [];
     const toplamAdet = cart.reduce((sum, item) => sum + (item.qty || item.adet || 1), 0);
@@ -876,8 +876,8 @@ function updateCartCount() {
 }
 updateCartCount();
 
-// Hemen satÄ±n al fonksiyonu (bayi: 5 adet Ã¼rÃ¼n)
-function hemenSatÄ±nAl(name, price, id, adet, itemType) {
+// Hemen satın al fonksiyonu (bayi: 5 adet ürün)
+function hemenSatınAl(name, price, id, adet, itemType) {
     sepeteEkle(name, price, id, adet != null ? adet : 1, itemType || null);
     setTimeout(() => {
         window.location.href = 'odeme.html';
@@ -924,7 +924,7 @@ function hemenSatÄ±nAl(name, price, id, adet, itemType) {
 })();
 </script>
 <script src="js/api-config.js"></script>
-<script src="js/corp-info.js?v=20261227"></script>
+<script src="js/corp-info.js?v=20261227b"></script>
 <script src="js/cookie-consent.js"></script>
 <script src="js/main.js"></script>
 
@@ -933,35 +933,35 @@ let currentProductId = null;
 
 async function fetchReviews(productId) {
     const listContainer = document.getElementById('urunReviewsList');
-    listContainer.innerHTML = '<p style="color: #64748b; font-size: 13px;">Yorumlar yÃ¼kleniyor...</p>';
+    listContainer.innerHTML = '<p style="color: #64748b; font-size: 13px;">Yorumlar yükleniyor...</p>';
     try {
         const res = await fetch("/api/reviews/product/" + productId);
         const data = await res.json();
         
         if(!data.reviews || data.reviews.length === 0) {
-            listContainer.innerHTML = '<p style="color: #64748b; font-size: 13px;">Bu Ã¼rÃ¼ne henÃ¼z yorum yapÄ±lmamÄ±ÅŸ. Ä°lk yorumu siz yapÄ±n!</p>';
+            listContainer.innerHTML = '<p style="color: #64748b; font-size: 13px;">Bu ürüne henüz yorum yapılmamış. İlk yorumu siz yapın!</p>';
             return;
         }
 
         listContainer.innerHTML = data.reviews.map(r => {
-            const stars = 'â­'.repeat(r.rating);
-            const user = r.userId?.ad || 'Ä°simsiz KullanÄ±cÄ±';
+            const stars = '⭐'.repeat(r.rating);
+            const user = r.userId?.ad || 'İsimsiz Kullanıcı';
             return '<div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 10px;">' +
                    '<div style="display: flex; justify-content: space-between; margin-bottom: 5px;">' +
-                   '<strong>' + user + (r.isVerifiedBuyer ? ' <span style="color:#10b981; font-size:11px;"><i class="fas fa-check-circle"></i> SatÄ±n AldÄ±</span>' : '') + '</strong>' +
+                   '<strong>' + user + (r.isVerifiedBuyer ? ' <span style="color:#10b981; font-size:11px;"><i class="fas fa-check-circle"></i> Satın Aldı</span>' : '') + '</strong>' +
                    '<span style="font-size: 12px;">' + stars + '</span></div>' +
                    '<p style="margin: 0; font-size: 13px; color: #475569;">' + r.comment + '</p>' +
                    '</div>';
         }).join('');
     } catch(err) {
-        listContainer.innerHTML = '<p style="color: red; font-size: 13px;">Yorumlar yÃ¼klenemedi.</p>';
+        listContainer.innerHTML = '<p style="color: red; font-size: 13px;">Yorumlar yüklenemedi.</p>';
     }
 }
 
 async function submitReview() {
     const rating = document.getElementById('reviewRating').value;
     const comment = document.getElementById('reviewComment').value;
-    if(!comment) { alert('LÃ¼tfen yorumunuzu yazÄ±n.'); return; }
+    if(!comment) { alert('Lütfen yorumunuzu yazın.'); return; }
     if(!currentProductId) return;
 
     const token = localStorage.getItem("token") || sessionStorage.getItem("token");
@@ -972,12 +972,12 @@ async function submitReview() {
             body: JSON.stringify({ productId: currentProductId, rating, comment })
         });
         const data = await res.json();
-        alert(data.message || (data.success ? 'Yorumunuz alÄ±ndÄ±.' : 'Hata oluÅŸtu.'));
+        alert(data.message || (data.success ? 'Yorumunuz alındı.' : 'Hata oluştu.'));
         if(data.success) {
             document.getElementById('reviewComment').value = '';
         }
     } catch (err) {
-        alert('Bir hata oluÅŸtu.');
+        alert('Bir hata oluştu.');
     }
 }
 

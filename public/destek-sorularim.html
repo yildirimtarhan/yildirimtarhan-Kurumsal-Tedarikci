@@ -1,12 +1,12 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Destek SorularÄ±m - Kurumsal TedarikÃ§i</title>
+    <title>Destek Sorularım - Kurumsal Tedarikçi</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css?v=2">
-    <link rel="stylesheet" href="css/mobile.css?v=4">
+    <link rel="stylesheet" href="css/mobile.css?v=5">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Inter', system-ui, sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%); min-height: 100vh; padding-top: 80px; }
@@ -50,7 +50,7 @@
         .btn-submit { width: 100%; padding: 14px; background: #6366f1; color: white; border: none; border-radius: 10px; font-weight: 700; font-size: 16px; cursor: pointer; transition: background 0.3s; }
         .btn-submit:hover { background: #4f46e5; }
 
-        /* Detay gÃ¶rÃ¼nÃ¼mÃ¼ */
+        /* Detay görünümü */
         .detail-view { display: none; }
         .detail-view.active { display: block; }
         .list-view { display: block; }
@@ -63,11 +63,11 @@
     </style>
 
     <!-- SEO & Social Meta Tags -->
-    <meta name="keywords" content="e-fatura, e-imza, mali mÃ¼hÃ¼r, e-defter, kep, e-dÃ¶nÃ¼ÅŸÃ¼m, kurumsal tedarikÃ§i">
-    <meta name="author" content="Kurumsal TedarikÃ§i">
+    <meta name="keywords" content="e-fatura, e-imza, mali mühür, e-defter, kep, e-dönüşüm, kurumsal tedarikçi">
+    <meta name="author" content="Kurumsal Tedarikçi">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Kurumsal TedarikÃ§i - Dijital DÃ¶nÃ¼ÅŸÃ¼mde GÃ¼venilir Ã‡Ã¶zÃ¼m OrtaÄŸÄ±nÄ±z">
-    <meta property="og:description" content="E-Fatura, E-Ä°mza, Mali MÃ¼hÃ¼r ve kurumsal IT Ã§Ã¶zÃ¼mleriyle iÅŸletmenizi geleceÄŸe taÅŸÄ±yoruz.">
+    <meta property="og:title" content="Kurumsal Tedarikçi - Dijital Dönüşümde Güvenilir Çözüm Ortağınız">
+    <meta property="og:description" content="E-Fatura, E-İmza, Mali Mühür ve kurumsal IT çözümleriyle işletmenizi geleceğe taşıyoruz.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.tedarikci.org.tr">
     <meta property="og:image" content="https://www.tedarikci.org.tr/kurumsal-tedarikci-logo.jpeg">
@@ -79,42 +79,42 @@
 <body>
 
 <nav class="navbar">
-<a class="logo" href="index.html">Kurumsal<span>TedarikÃ§i</span></a>
-<button aria-label="MenÃ¼yÃ¼ AÃ§" class="mobile-menu-btn" onclick="toggleMenu()">
+<a class="logo" href="index.html">Kurumsal<span>Tedarikçi</span></a>
+<button aria-label="Menüyü Aç" class="mobile-menu-btn" onclick="toggleMenu()">
 <i class="fas fa-bars" id="menuIcon"></i>
 </button>
 <ul class="nav-links" id="navLinks">
-<button aria-label="MenÃ¼yÃ¼ Kapat" class="close-menu" onclick="toggleMenu()">
+<button aria-label="Menüyü Kapat" class="close-menu" onclick="toggleMenu()">
 <i class="fas fa-times"></i>
 </button>
 <li><a href="index.html">Anasayfa</a></li>
 <li><a href="hizmetler.html">Hizmetler</a></li>
 <li><a href="paketler.html">Paketler</a></li>
 <li class="nav-item-dropdown" id="urunlerNavItem">
-<a href="urunler.html" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('urunlerDropdown'); return false;">ÃœrÃ¼nler <i class="fas fa-chevron-down"></i></a>
+<a href="urunler.html" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('urunlerDropdown'); return false;">Ürünler <i class="fas fa-chevron-down"></i></a>
 <div class="nav-dropdown-menu" id="urunlerDropdown">
-  <!-- JS tarafÄ±ndan dinamik olarak doldurulacak -->
-  <a href="urunler.html?kategori=e-imza"><i class="fas fa-pen-fancy"></i> Elektronik Ä°mza (E-Ä°mza)</a>
+  <!-- JS tarafından dinamik olarak doldurulacak -->
+  <a href="urunler.html?kategori=e-imza"><i class="fas fa-pen-fancy"></i> Elektronik İmza (E-İmza)</a>
   <a href="urunler.html?kategori=e-fatura"><i class="fas fa-file-invoice"></i> E-Fatura</a>
-  <a href="urunler.html"><i class="fas fa-th-list"></i> TÃ¼mÃ¼nÃ¼ gÃ¶ster</a>
+  <a href="urunler.html"><i class="fas fa-th-list"></i> Tümünü göster</a>
 </div>
 </li>
 <li class="nav-item-dropdown">
 <a href="#" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('kurumsalDropdown'); return false;">Kurumsal <i class="fas fa-chevron-down"></i></a>
 <div class="nav-dropdown-menu" id="kurumsalDropdown">
 <a href="referanslar.html"><i class="fas fa-handshake"></i> Referanslar</a>
-<a href="bayilik-basvuru.html"><i class="fas fa-file-signature"></i> Bayilik BaÅŸvurusu</a>
-<a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi GiriÅŸi</a>
-<a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> Ä°letiÅŸim</a>
+<a href="bayilik-basvuru.html"><i class="fas fa-file-signature"></i> Bayilik Başvurusu</a>
+<a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi Girişi</a>
+<a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> İletişim</a>
 </div>
 </li>
 
 <li><a href="teklif.html" style="color: #f59e0b; font-weight: 700;">Teklif Al</a></li>
 </ul>
 <div class="nav-right" id="navUserArea">
-  <!-- JS burayÄ± dolduracak -->
-  <a class="login-btn" href="giris.html">GiriÅŸ Yap</a>
-  <a class="register-btn" href="kayit.html">KayÄ±t Ol</a>
+  <!-- JS burayı dolduracak -->
+  <a class="login-btn" href="giris.html">Giriş Yap</a>
+  <a class="register-btn" href="kayit.html">Kayıt Ol</a>
   <a class="cart-btn" href="odeme.html">
     <i class="fas fa-shopping-cart"></i>
     <span class="cart-count" id="cart-count">0</span>
@@ -122,34 +122,34 @@
 </div>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="MenÃ¼yÃ¼ Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a href="urunler.html">ÃœrÃ¼nler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a href="bayilik-basvuru.html">Bayilik BaÅŸvurusu</a></li><li><a href="bayi-giris.html">Bayi GiriÅŸi</a></li><li><a href="iletisim.html">Ä°letiÅŸim</a></li></ul></div></div>
+<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="Menüyü Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a href="urunler.html">Ürünler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a href="bayilik-basvuru.html">Bayilik Başvurusu</a></li><li><a href="bayi-giris.html">Bayi Girişi</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div></div>
 
     <div class="container">
         <div class="page-header">
-            <h1><i class="fas fa-headset"></i> Destek SorularÄ±m</h1>
-            <p>SorularÄ±nÄ±zÄ± buradan takip edebilir, yeni destek talebi oluÅŸturabilirsiniz</p>
+            <h1><i class="fas fa-headset"></i> Destek Sorularım</h1>
+            <p>Sorularınızı buradan takip edebilir, yeni destek talebi oluşturabilirsiniz</p>
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px;">
             <a href="https://wa.me/905059112749?text=Merhaba%2C%20destek%20almak%20istiyorum." target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; background:#25d366; color:#ffffff; padding:12px 20px; border-radius:10px; font-weight:700; text-decoration:none; box-shadow:0 4px 12px rgba(37,211,102,0.28);">
-                <i class="fab fa-whatsapp" style="font-size:18px;"></i> WhatsApp CanlÄ± Destek
+                <i class="fab fa-whatsapp" style="font-size:18px;"></i> WhatsApp Canlı Destek
             </a>
         </div>
         <button class="btn-yeni" onclick="openYeniTalepModal()">
             <i class="fas fa-plus"></i> Yeni Destek Talebi
         </button>
 
-        <!-- Liste gÃ¶rÃ¼nÃ¼mÃ¼ -->
+        <!-- Liste görünümü -->
         <div id="listView" class="list-view">
             <div id="ticketList">
-                <div class="loading"><i class="fas fa-spinner"></i><p>YÃ¼kleniyor...</p></div>
+                <div class="loading"><i class="fas fa-spinner"></i><p>Yükleniyor...</p></div>
             </div>
         </div>
 
-        <!-- Detay gÃ¶rÃ¼nÃ¼mÃ¼ -->
+        <!-- Detay görünümü -->
         <div id="detailView" class="detail-view">
             <button class="btn-yeni" style="background:#6b7280;margin-bottom:15px;" onclick="showList()">
-                <i class="fas fa-arrow-left"></i> Listeye DÃ¶n
+                <i class="fas fa-arrow-left"></i> Listeye Dön
             </button>
             <div id="ticketDetail"></div>
         </div>
@@ -166,19 +166,19 @@
                 <form id="yeniTalepForm" onsubmit="submitYeniTalep(event)">
                     <div class="form-group">
                         <label>Konu *</label>
-                        <input type="text" id="talepKonu" placeholder="Ã–rn: SipariÅŸim hakkÄ±nda soru" required>
+                        <input type="text" id="talepKonu" placeholder="Örn: Siparişim hakkında soru" required>
                     </div>
                     <div class="form-group">
-                        <label>SipariÅŸ No (opsiyonel)</label>
+                        <label>Sipariş No (opsiyonel)</label>
                         <select id="talepSiparisNo" style="width: 100%; border: 2px solid #e5e7eb; padding: 12px 16px; border-radius: 10px; font-size: 15px; outline: none;">
-                            <option value="">Genel Konu / SipariÅŸ Yok</option>
+                            <option value="">Genel Konu / Sipariş Yok</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>MesajÄ±nÄ±z *</label>
-                        <textarea id="talepMesaj" placeholder="Sorunuzu veya talebinizi detaylÄ± yazÄ±n..." required></textarea>
+                        <label>Mesajınız *</label>
+                        <textarea id="talepMesaj" placeholder="Sorunuzu veya talebinizi detaylı yazın..." required></textarea>
                     </div>
-                    <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> GÃ¶nder</button>
+                    <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Gönder</button>
                 </form>
             </div>
         </div>
@@ -190,12 +190,12 @@
         const token = localStorage.getItem('token') || sessionStorage.getItem('token');
 
         if (!token) {
-            alert('GiriÅŸ yapmanÄ±z gerekiyor!');
+            alert('Giriş yapmanız gerekiyor!');
             window.location.href = 'giris.html';
         }
 
         let tickets = [];
-        let userOrders = []; // SipariÅŸ listesini tutmak iÃ§in
+        let userOrders = []; // Sipariş listesini tutmak için
 
         async function initPage() {
             await loadTickets();
@@ -217,16 +217,16 @@
                 if (data.success && data.orders) {
                     userOrders = data.orders;
                     const selectEl = document.getElementById('talepSiparisNo');
-                    selectEl.innerHTML = '<option value="">Genel Konu / SipariÅŸ Yok</option>';
+                    selectEl.innerHTML = '<option value="">Genel Konu / Sipariş Yok</option>';
                     userOrders.forEach(order => {
                         const opt = document.createElement('option');
                         opt.value = order.orderNumber || order._id;
-                        opt.textContent = `SipariÅŸ #${order.orderNumber || order._id.slice(-6).toUpperCase()} - ${new Date(order.createdAt).toLocaleDateString('tr-TR')}`;
+                        opt.textContent = `Sipariş #${order.orderNumber || order._id.slice(-6).toUpperCase()} - ${new Date(order.createdAt).toLocaleDateString('tr-TR')}`;
                         selectEl.appendChild(opt);
                     });
                 }
             } catch (err) {
-                console.warn('Aktif sipariÅŸler yÃ¼klenemedi:', err);
+                console.warn('Aktif siparişler yüklenemedi:', err);
             }
         }
 
@@ -237,11 +237,11 @@
                     headers: { 'Authorization': 'Bearer ' + token }
                 });
                 const data = await res.json();
-                if (!res.ok) throw new Error(data.message || 'YÃ¼klenemedi');
+                if (!res.ok) throw new Error(data.message || 'Yüklenemedi');
                 tickets = data.tickets || [];
                 renderList();
             } catch (e) {
-                container.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><h3>YÃ¼klenemedi</h3><p>' + (e.message || 'BaÄŸlantÄ± hatasÄ±') + '</p></div>';
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><h3>Yüklenemedi</h3><p>' + (e.message || 'Bağlantı hatası') + '</p></div>';
             }
         }
 
@@ -251,14 +251,14 @@
                 container.innerHTML = `
                     <div class="empty-state">
                         <i class="fas fa-comments"></i>
-                        <h3>HenÃ¼z destek talebiniz yok</h3>
-                        <p>SorularÄ±nÄ±z iÃ§in yeni bir destek talebi oluÅŸturun</p>
+                        <h3>Henüz destek talebiniz yok</h3>
+                        <p>Sorularınız için yeni bir destek talebi oluşturun</p>
                         <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px;">
             <a href="https://wa.me/905059112749?text=Merhaba%2C%20destek%20almak%20istiyorum." target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; background:#25d366; color:#ffffff; padding:12px 20px; border-radius:10px; font-weight:700; text-decoration:none; box-shadow:0 4px 12px rgba(37,211,102,0.28);">
-                <i class="fab fa-whatsapp" style="font-size:18px;"></i> WhatsApp CanlÄ± Destek
+                <i class="fab fa-whatsapp" style="font-size:18px;"></i> WhatsApp Canlı Destek
             </a>
         </div>
-        <button class="btn-yeni" onclick="openYeniTalepModal()"><i class="fas fa-plus"></i> Yeni Talep OluÅŸtur</button>
+        <button class="btn-yeni" onclick="openYeniTalepModal()"><i class="fas fa-plus"></i> Yeni Talep Oluştur</button>
                     </div>`;
                 return;
             }
@@ -266,11 +266,11 @@
                 <div class="ticket-card" onclick="showDetail('${t._id}')">
                     <div class="ticket-header">
                         <span class="ticket-konu">${escapeHtml(t.konu)}</span>
-                        <span class="badge badge-${t.durum === 'aÃ§Ä±k' ? 'acik' : t.durum === 'cevaplandÄ±' ? 'cevaplandi' : 'kapali'}">${t.durum}</span>
+                        <span class="badge badge-${t.durum === 'açık' ? 'acik' : t.durum === 'cevaplandı' ? 'cevaplandi' : 'kapali'}">${t.durum}</span>
                     </div>
                     <div class="ticket-meta">
                         <span><i class="far fa-calendar"></i> ${new Date(t.createdAt).toLocaleDateString('tr-TR', { day:'numeric', month:'short', year:'numeric' })}</span>
-                        ${t.siparisNo ? '<span><i class="fas fa-box"></i> SipariÅŸ: ' + escapeHtml(t.siparisNo) + '</span>' : ''}
+                        ${t.siparisNo ? '<span><i class="fas fa-box"></i> Sipariş: ' + escapeHtml(t.siparisNo) + '</span>' : ''}
                     </div>
                 </div>
             `).join('');
@@ -282,20 +282,20 @@
                     headers: { 'Authorization': 'Bearer ' + token }
                 });
                 const data = await res.json();
-                if (!res.ok) throw new Error(data.message || 'YÃ¼klenemedi');
+                if (!res.ok) throw new Error(data.message || 'Yüklenemedi');
                 renderDetail(data.ticket);
                 document.getElementById('listView').classList.add('hidden');
                 document.getElementById('detailView').classList.add('active');
             } catch (e) {
-                alert(e.message || 'Talep yÃ¼klenemedi');
+                alert(e.message || 'Talep yüklenemedi');
             }
         }
 
         function renderDetail(t) {
-            const durumClass = t.durum === 'aÃ§Ä±k' ? 'acik' : t.durum === 'cevaplandÄ±' ? 'cevaplandi' : 'kapali';
+            const durumClass = t.durum === 'açık' ? 'acik' : t.durum === 'cevaplandı' ? 'cevaplandi' : 'kapali';
             const mesajlarHtml = (t.mesajlar || []).map(m => `
                 <div class="mesaj mesaj-${m.from}">
-                    <div class="mesaj-meta">${m.from === 'kullanici' ? 'Siz' : 'Destek'} â€Â¢ ${new Date(m.createdAt).toLocaleString('tr-TR')}</div>
+                    <div class="mesaj-meta">${m.from === 'kullanici' ? 'Siz' : 'Destek'} ”¢ ${new Date(m.createdAt).toLocaleString('tr-TR')}</div>
                     <div>${escapeHtml(m.text).replace(/\n/g, '<br>')}</div>
                 </div>
             `).join('');
@@ -308,16 +308,16 @@
                     </div>
                     <div class="ticket-meta" style="margin-bottom:20px;">
                         <span><i class="far fa-calendar"></i> ${new Date(t.createdAt).toLocaleDateString('tr-TR')}</span>
-                        ${t.siparisNo ? '<span><i class="fas fa-box"></i> SipariÅŸ: ' + escapeHtml(t.siparisNo) + '</span>' : ''}
+                        ${t.siparisNo ? '<span><i class="fas fa-box"></i> Sipariş: ' + escapeHtml(t.siparisNo) + '</span>' : ''}
                     </div>
-                    <div class="mesaj-kutusu">${mesajlarHtml || '<p style="color:#6b7280;">HenÃ¼z mesaj yok.</p>'}</div>
-                    ${t.durum !== 'kapalÄ±' ? `
+                    <div class="mesaj-kutusu">${mesajlarHtml || '<p style="color:#6b7280;">Henüz mesaj yok.</p>'}</div>
+                    ${t.durum !== 'kapalı' ? `
                         <form onsubmit="submitMesaj(event, '${t._id}')">
                             <div class="form-group">
-                                <label>YanÄ±t ekle</label>
-                                <textarea id="replyMesaj" placeholder="MesajÄ±nÄ±zÄ± yazÄ±n..." rows="3" required></textarea>
+                                <label>Yanıt ekle</label>
+                                <textarea id="replyMesaj" placeholder="Mesajınızı yazın..." rows="3" required></textarea>
                             </div>
-                            <button type="submit" class="btn-submit"><i class="fas fa-reply"></i> GÃ¶nder</button>
+                            <button type="submit" class="btn-submit"><i class="fas fa-reply"></i> Gönder</button>
                         </form>
                     ` : ''}
                 </div>
@@ -334,26 +334,26 @@
             document.getElementById('yeniTalepModal').classList.add('active');
             document.getElementById('yeniTalepForm').reset();
             
-            // EÄŸer sipariÅŸler dolmadÄ±ysa yÃ¼kle
+            // Eğer siparişler dolmadıysa yükle
             if (userOrders.length === 0) {
                 await loadUserOrders();
             }
             
             if (preselectOrderId) {
                 const selectEl = document.getElementById('talepSiparisNo');
-                // Backend'den Ã§ekilen _id veya orderNumber olabilir. Her ikisini de try etmek mantÄ±klÄ±.
+                // Backend'den çekilen _id veya orderNumber olabilir. Her ikisini de try etmek mantıklı.
                 const relatedOrder = userOrders.find(o => o._id === preselectOrderId || o.orderNumber === preselectOrderId);
                 if (relatedOrder) {
                     selectEl.value = relatedOrder.orderNumber || relatedOrder._id;
-                    document.getElementById('talepKonu').value = `SipariÅŸ #${relatedOrder.orderNumber || relatedOrder._id.slice(-6).toUpperCase()} Ä°le Ä°lgili`;
+                    document.getElementById('talepKonu').value = `Sipariş #${relatedOrder.orderNumber || relatedOrder._id.slice(-6).toUpperCase()} İle İlgili`;
                 } else {
-                    // EÄŸer orderId listedee yoksa text olarak value atayalÄ±m.
+                    // Eğer orderId listedee yoksa text olarak value atayalım.
                     const opt = document.createElement('option');
                     opt.value = preselectOrderId;
-                    opt.textContent = `SipariÅŸ #${preselectOrderId.slice(-6).toUpperCase()}`;
+                    opt.textContent = `Sipariş #${preselectOrderId.slice(-6).toUpperCase()}`;
                     selectEl.appendChild(opt);
                     selectEl.value = preselectOrderId;
-                    document.getElementById('talepKonu').value = `SipariÅŸ #${preselectOrderId.slice(-6).toUpperCase()} Ä°le Ä°lgili`;
+                    document.getElementById('talepKonu').value = `Sipariş #${preselectOrderId.slice(-6).toUpperCase()} İle İlgili`;
                 }
             }
         }
@@ -375,12 +375,12 @@
                     body: JSON.stringify({ konu, mesaj, siparisNo })
                 });
                 const data = await res.json();
-                if (!res.ok) throw new Error(data.message || 'GÃ¶nderilemedi');
-                alert('Destek talebiniz alÄ±ndÄ±. En kÄ±sa sÃ¼rede size dÃ¶nÃ¼ÅŸ yapacaÄŸÄ±z.');
+                if (!res.ok) throw new Error(data.message || 'Gönderilemedi');
+                alert('Destek talebiniz alındı. En kısa sürede size dönüş yapacağız.');
                 closeYeniTalepModal();
                 loadTickets();
             } catch (err) {
-                alert(err.message || 'Bir hata oluÅŸtu');
+                alert(err.message || 'Bir hata oluştu');
             }
         }
 
@@ -395,10 +395,10 @@
                     body: JSON.stringify({ mesaj })
                 });
                 const data = await res.json();
-                if (!res.ok) throw new Error(data.message || 'GÃ¶nderilemedi');
+                if (!res.ok) throw new Error(data.message || 'Gönderilemedi');
                 showDetail(ticketId);
             } catch (err) {
-                alert(err.message || 'Bir hata oluÅŸtu');
+                alert(err.message || 'Bir hata oluştu');
             }
         }
 
@@ -416,7 +416,7 @@
         loadTickets();
     </script>
     <script src="js/api-config.js"></script>
-<script src="js/corp-info.js?v=20261227"></script>
+<script src="js/corp-info.js?v=20261227b"></script>
 <script src="js/cookie-consent.js"></script>
 <script src="js/main.js"></script>
 </body>

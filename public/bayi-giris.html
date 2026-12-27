@@ -1,12 +1,12 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bayi GiriÅŸi - Kurumsal TedarikÃ§i</title>
+    <title>Bayi Girişi - Kurumsal Tedarikçi</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css?v=2">
-    <link rel="stylesheet" href="css/mobile.css?v=4">
+    <link rel="stylesheet" href="css/mobile.css?v=5">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Inter', system-ui, sans-serif; background: linear-gradient(135deg, #047857 0%, #059669 50%, #10b981 100%); min-height: 100vh; padding-top: 100px; padding-bottom: 40px; }
@@ -87,11 +87,11 @@
     </style>
 
     <!-- SEO & Social Meta Tags -->
-    <meta name="keywords" content="e-fatura, e-imza, mali mÃ¼hÃ¼r, e-defter, kep, e-dÃ¶nÃ¼ÅŸÃ¼m, kurumsal tedarikÃ§i">
-    <meta name="author" content="Kurumsal TedarikÃ§i">
+    <meta name="keywords" content="e-fatura, e-imza, mali mühür, e-defter, kep, e-dönüşüm, kurumsal tedarikçi">
+    <meta name="author" content="Kurumsal Tedarikçi">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Kurumsal TedarikÃ§i - Dijital DÃ¶nÃ¼ÅŸÃ¼mde GÃ¼venilir Ã‡Ã¶zÃ¼m OrtaÄŸÄ±nÄ±z">
-    <meta property="og:description" content="E-Fatura, E-Ä°mza, Mali MÃ¼hÃ¼r ve kurumsal IT Ã§Ã¶zÃ¼mleriyle iÅŸletmenizi geleceÄŸe taÅŸÄ±yoruz.">
+    <meta property="og:title" content="Kurumsal Tedarikçi - Dijital Dönüşümde Güvenilir Çözüm Ortağınız">
+    <meta property="og:description" content="E-Fatura, E-İmza, Mali Mühür ve kurumsal IT çözümleriyle işletmenizi geleceğe taşıyoruz.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.tedarikci.org.tr">
     <meta property="og:image" content="https://www.tedarikci.org.tr/kurumsal-tedarikci-logo.jpeg">
@@ -103,42 +103,42 @@
 <body>
 
 <nav class="navbar">
-<a class="logo" href="index.html">Kurumsal<span>TedarikÃ§i</span></a>
-<button aria-label="MenÃ¼yÃ¼ AÃ§" class="mobile-menu-btn" onclick="toggleMenu()">
+<a class="logo" href="index.html">Kurumsal<span>Tedarikçi</span></a>
+<button aria-label="Menüyü Aç" class="mobile-menu-btn" onclick="toggleMenu()">
 <i class="fas fa-bars" id="menuIcon"></i>
 </button>
 <ul class="nav-links" id="navLinks">
-<button aria-label="MenÃ¼yÃ¼ Kapat" class="close-menu" onclick="toggleMenu()">
+<button aria-label="Menüyü Kapat" class="close-menu" onclick="toggleMenu()">
 <i class="fas fa-times"></i>
 </button>
 <li><a href="index.html">Anasayfa</a></li>
 <li><a href="hizmetler.html">Hizmetler</a></li>
 <li><a href="paketler.html">Paketler</a></li>
 <li class="nav-item-dropdown" id="urunlerNavItem">
-<a href="urunler.html" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('urunlerDropdown'); return false;">ÃœrÃ¼nler <i class="fas fa-chevron-down"></i></a>
+<a href="urunler.html" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('urunlerDropdown'); return false;">Ürünler <i class="fas fa-chevron-down"></i></a>
 <div class="nav-dropdown-menu" id="urunlerDropdown">
-  <!-- JS tarafÄ±ndan dinamik olarak doldurulacak -->
-  <a href="urunler.html?kategori=e-imza"><i class="fas fa-pen-fancy"></i> Elektronik Ä°mza (E-Ä°mza)</a>
+  <!-- JS tarafından dinamik olarak doldurulacak -->
+  <a href="urunler.html?kategori=e-imza"><i class="fas fa-pen-fancy"></i> Elektronik İmza (E-İmza)</a>
   <a href="urunler.html?kategori=e-fatura"><i class="fas fa-file-invoice"></i> E-Fatura</a>
-  <a href="urunler.html"><i class="fas fa-th-list"></i> TÃ¼mÃ¼nÃ¼ gÃ¶ster</a>
+  <a href="urunler.html"><i class="fas fa-th-list"></i> Tümünü göster</a>
 </div>
 </li>
 <li class="nav-item-dropdown">
 <a href="#" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('kurumsalDropdown'); return false;">Kurumsal <i class="fas fa-chevron-down"></i></a>
 <div class="nav-dropdown-menu" id="kurumsalDropdown">
 <a href="referanslar.html"><i class="fas fa-handshake"></i> Referanslar</a>
-<a href="bayilik-basvuru.html"><i class="fas fa-file-signature"></i> Bayilik BaÅŸvurusu</a>
-<a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi GiriÅŸi</a>
-<a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> Ä°letiÅŸim</a>
+<a href="bayilik-basvuru.html"><i class="fas fa-file-signature"></i> Bayilik Başvurusu</a>
+<a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi Girişi</a>
+<a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> İletişim</a>
 </div>
 </li>
 
 <li><a href="teklif.html" style="color: #f59e0b; font-weight: 700;">Teklif Al</a></li>
 </ul>
 <div class="nav-right" id="navUserArea">
-  <!-- JS burayÄ± dolduracak -->
-  <a class="login-btn" href="giris.html">GiriÅŸ Yap</a>
-  <a class="register-btn" href="kayit.html">KayÄ±t Ol</a>
+  <!-- JS burayı dolduracak -->
+  <a class="login-btn" href="giris.html">Giriş Yap</a>
+  <a class="register-btn" href="kayit.html">Kayıt Ol</a>
   <a class="cart-btn" href="odeme.html">
     <i class="fas fa-shopping-cart"></i>
     <span class="cart-count" id="cart-count">0</span>
@@ -146,13 +146,13 @@
 </div>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="MenÃ¼yÃ¼ Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a href="urunler.html">ÃœrÃ¼nler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a href="bayilik-basvuru.html">Bayilik BaÅŸvurusu</a></li><li><a href="bayi-giris.html">Bayi GiriÅŸi</a></li><li><a href="iletisim.html">Ä°letiÅŸim</a></li></ul></div></div>
+<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="Menüyü Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a href="urunler.html">Ürünler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a href="bayilik-basvuru.html">Bayilik Başvurusu</a></li><li><a href="bayi-giris.html">Bayi Girişi</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div></div>
 
     <div class="container-login">
         <div class="card">
         <div class="card-header">
-            <h1><i class="fas fa-store"></i> Bayi GiriÅŸi</h1>
-            <p>Toptan (B2B) fiyatlardan yararlanmak iÃ§in giriÅŸ yapÄ±n</p>
+            <h1><i class="fas fa-store"></i> Bayi Girişi</h1>
+            <p>Toptan (B2B) fiyatlardan yararlanmak için giriş yapın</p>
         </div>
         <div class="card-body">
             <div id="alertBox" class="alert"></div>
@@ -162,28 +162,28 @@
                     <input type="email" id="email" required placeholder="ornek@firma.com" autocomplete="email">
                 </div>
                 <div class="form-group">
-                    <label for="password">Åifre</label>
-                    <input type="password" id="password" required placeholder="Åifreniz" autocomplete="current-password">
+                    <label for="password">Şifre</label>
+                    <input type="password" id="password" required placeholder="Şifreniz" autocomplete="current-password">
                 </div>
                 <div class="form-group">
                     <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
                         <input type="checkbox" id="rememberMe">
-                        <span>Beni hatÄ±rla</span>
+                        <span>Beni hatırla</span>
                     </label>
                 </div>
-                <button type="submit" class="btn" id="submitBtn"><i class="fas fa-sign-in-alt"></i> Bayi GiriÅŸi</button>
+                <button type="submit" class="btn" id="submitBtn"><i class="fas fa-sign-in-alt"></i> Bayi Girişi</button>
             </form>
             <div class="links">
-                <a href="bayilik-basvuru.html">Bayilik baÅŸvurusu yap</a>
+                <a href="bayilik-basvuru.html">Bayilik başvurusu yap</a>
                 <span class="sep">|</span>
-                <a href="giris.html">Normal mÃ¼ÅŸteri giriÅŸi</a>
+                <a href="giris.html">Normal müşteri girişi</a>
             </div>
         </div>
     </div>
 
     <script src="js/api-config.js"></script>
     <script src="js/api-config.js"></script>
-<script src="js/corp-info.js?v=20261227"></script>
+<script src="js/corp-info.js?v=20261227b"></script>
 <script src="js/cookie-consent.js"></script>
 <script src="js/main.js"></script>
     <script>
@@ -207,7 +207,7 @@
                 const rememberMe = document.getElementById('rememberMe').checked;
                 const btn = document.getElementById('submitBtn');
                 btn.disabled = true;
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> GiriÅŸ yapÄ±lÄ±yor...';
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Giriş yapılıyor...';
                 try {
                     const res = await fetch(API_URL + '/auth/login', {
                         method: 'POST',
@@ -216,9 +216,9 @@
                     });
                     const data = await res.json();
                     if (!res.ok || !data.token) {
-                        showAlert(data.message || 'E-posta veya ÅŸifre hatalÄ±.', 'error');
+                        showAlert(data.message || 'E-posta veya şifre hatalı.', 'error');
                         btn.disabled = false;
-                        btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Bayi GiriÅŸi';
+                        btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Bayi Girişi';
                         return;
                     }
                     const storage = rememberMe ? localStorage : sessionStorage;
@@ -226,19 +226,19 @@
                     storage.setItem('user', JSON.stringify(data.user));
                     const rol = (data.user && data.user.rol) ? data.user.rol : 'user';
                     if (rol === 'bayi') {
-                        showAlert('GiriÅŸ baÅŸarÄ±lÄ±. YÃ¶nlendiriliyorsunuz...', 'info');
+                        showAlert('Giriş başarılı. Yönlendiriliyorsunuz...', 'info');
                         setTimeout(function() {
                             window.location.href = 'urunler.html';
                         }, 400);
                     } else {
-                        showAlert('Bu sayfa sadece bayiler iÃ§indir. HesabÄ±nÄ±z henÃ¼z bayi olarak onaylanmamÄ±ÅŸ olabilir. Normal giriÅŸ iÃ§in giris.html sayfasÄ±nÄ± kullanabilir veya bayilik baÅŸvurusu yapabilirsiniz.', 'error');
+                        showAlert('Bu sayfa sadece bayiler içindir. Hesabınız henüz bayi olarak onaylanmamış olabilir. Normal giriş için giris.html sayfasını kullanabilir veya bayilik başvurusu yapabilirsiniz.', 'error');
                         btn.disabled = false;
-                        btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Bayi GiriÅŸi';
+                        btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Bayi Girişi';
                     }
                 } catch (err) {
-                    showAlert('BaÄŸlantÄ± hatasÄ±. LÃ¼tfen tekrar deneyin.', 'error');
+                    showAlert('Bağlantı hatası. Lütfen tekrar deneyin.', 'error');
                     btn.disabled = false;
-                    btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Bayi GiriÅŸi';
+                    btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Bayi Girişi';
                 }
             });
         })();

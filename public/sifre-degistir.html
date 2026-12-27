@@ -1,12 +1,12 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Åifre DeÄŸiÅŸtir - Kurumsal TedarikÃ§i</title>
+    <title>Şifre Değiştir - Kurumsal Tedarikçi</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css?v=2">
-    <link rel="stylesheet" href="css/mobile.css?v=4">
+    <link rel="stylesheet" href="css/mobile.css?v=5">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         
@@ -243,11 +243,11 @@
     </style>
 
     <!-- SEO & Social Meta Tags -->
-    <meta name="keywords" content="e-fatura, e-imza, mali mÃ¼hÃ¼r, e-defter, kep, e-dÃ¶nÃ¼ÅŸÃ¼m, kurumsal tedarikÃ§i">
-    <meta name="author" content="Kurumsal TedarikÃ§i">
+    <meta name="keywords" content="e-fatura, e-imza, mali mühür, e-defter, kep, e-dönüşüm, kurumsal tedarikçi">
+    <meta name="author" content="Kurumsal Tedarikçi">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Kurumsal TedarikÃ§i - Dijital DÃ¶nÃ¼ÅŸÃ¼mde GÃ¼venilir Ã‡Ã¶zÃ¼m OrtaÄŸÄ±nÄ±z">
-    <meta property="og:description" content="E-Fatura, E-Ä°mza, Mali MÃ¼hÃ¼r ve kurumsal IT Ã§Ã¶zÃ¼mleriyle iÅŸletmenizi geleceÄŸe taÅŸÄ±yoruz.">
+    <meta property="og:title" content="Kurumsal Tedarikçi - Dijital Dönüşümde Güvenilir Çözüm Ortağınız">
+    <meta property="og:description" content="E-Fatura, E-İmza, Mali Mühür ve kurumsal IT çözümleriyle işletmenizi geleceğe taşıyoruz.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.tedarikci.org.tr">
     <meta property="og:image" content="https://www.tedarikci.org.tr/kurumsal-tedarikci-logo.jpeg">
@@ -259,42 +259,42 @@
 <body>
 
 <nav class="navbar">
-<a class="logo" href="index.html">Kurumsal<span>TedarikÃ§i</span></a>
-<button aria-label="MenÃ¼yÃ¼ AÃ§" class="mobile-menu-btn" onclick="toggleMenu()">
+<a class="logo" href="index.html">Kurumsal<span>Tedarikçi</span></a>
+<button aria-label="Menüyü Aç" class="mobile-menu-btn" onclick="toggleMenu()">
 <i class="fas fa-bars" id="menuIcon"></i>
 </button>
 <ul class="nav-links" id="navLinks">
-<button aria-label="MenÃ¼yÃ¼ Kapat" class="close-menu" onclick="toggleMenu()">
+<button aria-label="Menüyü Kapat" class="close-menu" onclick="toggleMenu()">
 <i class="fas fa-times"></i>
 </button>
 <li><a href="index.html">Anasayfa</a></li>
 <li><a href="hizmetler.html">Hizmetler</a></li>
 <li><a href="paketler.html">Paketler</a></li>
 <li class="nav-item-dropdown" id="urunlerNavItem">
-<a href="urunler.html" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('urunlerDropdown'); return false;">ÃœrÃ¼nler <i class="fas fa-chevron-down"></i></a>
+<a href="urunler.html" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('urunlerDropdown'); return false;">Ürünler <i class="fas fa-chevron-down"></i></a>
 <div class="nav-dropdown-menu" id="urunlerDropdown">
-  <!-- JS tarafÄ±ndan dinamik olarak doldurulacak -->
-  <a href="urunler.html?kategori=e-imza"><i class="fas fa-pen-fancy"></i> Elektronik Ä°mza (E-Ä°mza)</a>
+  <!-- JS tarafından dinamik olarak doldurulacak -->
+  <a href="urunler.html?kategori=e-imza"><i class="fas fa-pen-fancy"></i> Elektronik İmza (E-İmza)</a>
   <a href="urunler.html?kategori=e-fatura"><i class="fas fa-file-invoice"></i> E-Fatura</a>
-  <a href="urunler.html"><i class="fas fa-th-list"></i> TÃ¼mÃ¼nÃ¼ gÃ¶ster</a>
+  <a href="urunler.html"><i class="fas fa-th-list"></i> Tümünü göster</a>
 </div>
 </li>
 <li class="nav-item-dropdown">
 <a href="#" class="nav-link-dropdown" onclick="event.preventDefault(); toggleDropdown('kurumsalDropdown'); return false;">Kurumsal <i class="fas fa-chevron-down"></i></a>
 <div class="nav-dropdown-menu" id="kurumsalDropdown">
 <a href="referanslar.html"><i class="fas fa-handshake"></i> Referanslar</a>
-<a href="bayilik-basvuru.html"><i class="fas fa-file-signature"></i> Bayilik BaÅŸvurusu</a>
-<a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi GiriÅŸi</a>
-<a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> Ä°letiÅŸim</a>
+<a href="bayilik-basvuru.html"><i class="fas fa-file-signature"></i> Bayilik Başvurusu</a>
+<a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi Girişi</a>
+<a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> İletişim</a>
 </div>
 </li>
 
 <li><a href="teklif.html" style="color: #f59e0b; font-weight: 700;">Teklif Al</a></li>
 </ul>
 <div class="nav-right" id="navUserArea">
-  <!-- JS burayÄ± dolduracak -->
-  <a class="login-btn" href="giris.html">GiriÅŸ Yap</a>
-  <a class="register-btn" href="kayit.html">KayÄ±t Ol</a>
+  <!-- JS burayı dolduracak -->
+  <a class="login-btn" href="giris.html">Giriş Yap</a>
+  <a class="register-btn" href="kayit.html">Kayıt Ol</a>
   <a class="cart-btn" href="odeme.html">
     <i class="fas fa-shopping-cart"></i>
     <span class="cart-count" id="cart-count">0</span>
@@ -302,22 +302,22 @@
 </div>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="MenÃ¼yÃ¼ Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a href="urunler.html">ÃœrÃ¼nler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a href="bayilik-basvuru.html">Bayilik BaÅŸvurusu</a></li><li><a href="bayi-giris.html">Bayi GiriÅŸi</a></li><li><a href="iletisim.html">Ä°letiÅŸim</a></li></ul></div></div>
+<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="Menüyü Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a href="urunler.html">Ürünler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a href="bayilik-basvuru.html">Bayilik Başvurusu</a></li><li><a href="bayi-giris.html">Bayi Girişi</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div></div>
         <div class="card">
             <div class="header">
                 <i class="fas fa-lock"></i>
-                <h1>Åifre DeÄŸiÅŸtir</h1>
-                <p>Hesap gÃ¼venliÄŸiniz iÃ§in dÃ¼zenli ÅŸifre deÄŸiÅŸtirmenizi Ã¶neririz</p>
+                <h1>Şifre Değiştir</h1>
+                <p>Hesap güvenliğiniz için düzenli şifre değiştirmenizi öneririz</p>
             </div>
 
             <div id="alertBox" class="alert"></div>
 
             <form id="passwordForm" onsubmit="changePassword(event)">
                 <div class="form-group">
-                    <label>Mevcut Åifre</label>
+                    <label>Mevcut Şifre</label>
                     <div class="input-wrapper">
                         <i class="fas fa-key"></i>
-                        <input type="password" id="currentPassword" placeholder="Mevcut ÅŸifrenizi girin" required>
+                        <input type="password" id="currentPassword" placeholder="Mevcut şifrenizi girin" required>
                         <button type="button" class="password-toggle" onclick="togglePassword('currentPassword')">
                             <i class="fas fa-eye"></i>
                         </button>
@@ -325,10 +325,10 @@
                 </div>
 
                 <div class="form-group">
-                    <label>Yeni Åifre</label>
+                    <label>Yeni Şifre</label>
                     <div class="input-wrapper">
                         <i class="fas fa-lock"></i>
-                        <input type="password" id="newPassword" placeholder="Yeni ÅŸifrenizi girin" required minlength="8" oninput="checkStrength()">
+                        <input type="password" id="newPassword" placeholder="Yeni şifrenizi girin" required minlength="8" oninput="checkStrength()">
                         <button type="button" class="password-toggle" onclick="togglePassword('newPassword')">
                             <i class="fas fa-eye"></i>
                         </button>
@@ -336,14 +336,14 @@
                     <div class="password-strength">
                         <div class="password-strength-bar" id="strengthBar"></div>
                     </div>
-                    <div class="strength-text" id="strengthText">En az 8 karakter, bÃ¼yÃ¼k harf, rakam ve Ã¶zel karakter</div>
+                    <div class="strength-text" id="strengthText">En az 8 karakter, büyük harf, rakam ve özel karakter</div>
                 </div>
 
                 <div class="form-group">
-                    <label>Yeni Åifre (Tekrar)</label>
+                    <label>Yeni Şifre (Tekrar)</label>
                     <div class="input-wrapper">
                         <i class="fas fa-check-circle"></i>
-                        <input type="password" id="confirmPassword" placeholder="Yeni ÅŸifrenizi tekrar girin" required>
+                        <input type="password" id="confirmPassword" placeholder="Yeni şifrenizi tekrar girin" required>
                         <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">
                             <i class="fas fa-eye"></i>
                         </button>
@@ -351,7 +351,7 @@
                 </div>
 
                 <button type="submit" class="btn-submit" id="submitBtn">
-                    <i class="fas fa-save"></i> Åifreyi GÃ¼ncelle
+                    <i class="fas fa-save"></i> Şifreyi Güncelle
                 </button>
             </form>
 
@@ -360,20 +360,20 @@
 
     <script src="js/api-config.js"></script>
     <script src="js/api-config.js"></script>
-<script src="js/corp-info.js?v=20261227"></script>
+<script src="js/corp-info.js?v=20261227b"></script>
 <script src="js/cookie-consent.js"></script>
 <script src="js/main.js"></script>
     <script>
         const API_URL = window.KT_API_URL;
 
-        // KullanÄ±cÄ± kontrolÃ¼ (hem localStorage hem sessionStorage - Beni hatÄ±rla iÅŸaretlenmemiÅŸse sessionStorage kullanÄ±lÄ±r)
+        // Kullanıcı kontrolü (hem localStorage hem sessionStorage - Beni hatırla işaretlenmemişse sessionStorage kullanılır)
         const token = localStorage.getItem('token') || sessionStorage.getItem('token');
         if (!token) {
-            alert('GiriÅŸ yapmanÄ±z gerekiyor!');
+            alert('Giriş yapmanız gerekiyor!');
             window.location.href = 'giris.html';
         }
 
-        // Åifre gÃ¶ster/gizle
+        // Şifre göster/gizle
         function togglePassword(inputId) {
             const input = document.getElementById(inputId);
             const icon = event.currentTarget.querySelector('i');
@@ -387,7 +387,7 @@
             }
         }
 
-        // Åifre gÃ¼cÃ¼ kontrolÃ¼
+        // Şifre gücü kontrolü
         function checkStrength() {
             const password = document.getElementById('newPassword').value;
             const bar = document.getElementById('strengthBar');
@@ -403,7 +403,7 @@
             
             if (strength <= 1) {
                 bar.classList.add('strength-weak');
-                text.textContent = 'ZayÄ±f - Daha gÃ¼Ã§lÃ¼ bir ÅŸifre seÃ§in';
+                text.textContent = 'Zayıf - Daha güçlü bir şifre seçin';
                 text.style.color = '#ef4444';
             } else if (strength === 2) {
                 bar.classList.add('strength-medium');
@@ -411,12 +411,12 @@
                 text.style.color = '#f59e0b';
             } else {
                 bar.classList.add('strength-strong');
-                text.textContent = 'GÃ¼Ã§lÃ¼ - MÃ¼kemmel!';
+                text.textContent = 'Güçlü - Mükemmel!';
                 text.style.color = '#10b981';
             }
         }
 
-        // Alert gÃ¶ster
+        // Alert göster
         function showAlert(message, type) {
             const alert = document.getElementById('alertBox');
             alert.textContent = message;
@@ -424,7 +424,7 @@
             setTimeout(() => alert.className = 'alert', 5000);
         }
 
-        // Åifre deÄŸiÅŸtir
+        // Şifre değiştir
         async function changePassword(e) {
             e.preventDefault();
 
@@ -433,18 +433,18 @@
             const confirm = document.getElementById('confirmPassword').value;
 
             if (newPass !== confirm) {
-                showAlert('Yeni ÅŸifreler uyuÅŸmuyor!', 'error');
+                showAlert('Yeni şifreler uyuşmuyor!', 'error');
                 return;
             }
 
             if (newPass.length < 8) {
-                showAlert('Yeni ÅŸifre en az 8 karakter olmalÄ±!', 'error');
+                showAlert('Yeni şifre en az 8 karakter olmalı!', 'error');
                 return;
             }
 
             const btn = document.getElementById('submitBtn');
             btn.disabled = true;
-            btn.innerHTML = '<span class="spinner"></span> GÃ¼ncelleniyor...';
+            btn.innerHTML = '<span class="spinner"></span> Güncelleniyor...';
 
             try {
                 const response = await fetch(`${API_URL}/auth/change-password`, {
@@ -462,7 +462,7 @@
                 const data = await response.json();
 
                 if (response.ok) {
-                    showAlert('Åifreniz baÅŸarÄ±yla gÃ¼ncellendi!', 'success');
+                    showAlert('Şifreniz başarıyla güncellendi!', 'success');
                     document.getElementById('passwordForm').reset();
                     document.getElementById('strengthBar').className = 'password-strength-bar';
                     
@@ -470,16 +470,16 @@
                         window.location.href = 'profil.html';
                     }, 2000);
                 } else {
-                    showAlert(data.message || 'Mevcut ÅŸifre hatalÄ±!', 'error');
+                    showAlert(data.message || 'Mevcut şifre hatalı!', 'error');
                 }
             } catch (error) {
-                console.error('Åifre deÄŸiÅŸtirme hatasÄ±:', error);
+                console.error('Şifre değiştirme hatası:', error);
                 // Demo mod
-                showAlert('Åifreniz baÅŸarÄ±yla gÃ¼ncellendi! (Demo)', 'success');
+                showAlert('Şifreniz başarıyla güncellendi! (Demo)', 'success');
                 setTimeout(() => window.location.href = 'profil.html', 1500);
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = '<i class="fas fa-save"></i> Åifreyi GÃ¼ncelle';
+                btn.innerHTML = '<i class="fas fa-save"></i> Şifreyi Güncelle';
             }
         }
     </script>
