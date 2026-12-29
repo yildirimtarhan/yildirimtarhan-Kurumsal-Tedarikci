@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Müşteri İletişim &amp; Prospekt Merkezi - Kurumsal Tedarikçi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    @media (max-width: 1024px) {
+      .sidebar { transform: translateX(-100%); transition: transform 0.25s ease; }
+      .sidebar.mobile-open { transform: translateX(0); }
+      main { margin-left: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen">
+
+  <!-- Mobil Menü Butonu -->
+  <button onclick="document.querySelector('.sidebar').classList.toggle('mobile-open')"
+    class="lg:hidden fixed top-4 left-4 z-50 w-10 h-10 rounded-xl bg-slate-900 text-white shadow-lg flex items-center justify-center">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <!-- Sidebar -->
+  <aside class="sidebar fixed left-0 top-0 h-full w-[260px] bg-slate-900 text-white z-40 flex flex-col">
+    <div class="p-5 flex items-center justify-between border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 bg-indigo-600 rounded-xl flex items-center justify-center font-extrabold text-white">KT</div>
+        <div>
+          <div class="font-bold text-sm leading-tight">Kurumsal Tedarikçi</div>
+          <div class="text-[11px] text-slate-400">www.tedarikci.org.tr</div>
+        </div>
+      </div>
+    </div>
+    <nav class="flex-1 overflow-y-auto p-3"></nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="ml-[260px] p-5 lg:p-8 max-w-[1480px] pt-16 lg:pt-8 space-y-6">
+
+    <!-- Header -->
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="ai-ajans.html" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 flex items-center justify-center text-slate-600 transition">
+          <i class="fas fa-arrow-left"></i>
+        </a>
+        <div>
+          <h1 class="text-2xl lg:text-3xl font-extrabold text-slate-900">Müşteri İletişim &amp; Prospekt Merkezi</h1>
+          <p class="text-slate-500 text-sm">Mevcut Cari müşteriler ve yeni adaylarla AI E-posta, WhatsApp ve Sesli Arama üzerinden tek ekrandan iletişime geçin.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleExcelImport(event)" />
+        <button onclick="document.getElementById('excelFileInput').click()"
+          class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs flex items-center gap-2 shadow-sm transition">
+          <i class="fas fa-file-excel text-emerald-600 text-sm"></i> Excel / CSV İçe Aktar
+        </button>
+        <button onclick="openNewLeadModal()"
+          class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center gap-2 shadow-md shadow-indigo-500/20 transition">
+          <i class="fas fa-user-plus"></i> Yeni Aday Ekle
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast / Alert -->
+    <div id="toastBar" class="hidden px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-between shadow-sm"></div>
+
+    <!-- Tabs & Filters -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+      <div class="flex items-center gap-2">
+        <button id="tabMevcut" onclick="switchTab('mevcut')"
+          class="px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white flex items-center gap-2 transition">
+          <i class="fas fa-building"></i> Mevcut Müşteriler (<span id="countCari">0</span>)
+        </button>
+        <button id="tabYeni" onclick="switchTab('yeni')"
+          class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center gap-2 transition">
+          <i class="fas fa-user-plus"></i> Yeni Adaylar / Prospekt (<span id="countLeads">0</span>)
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 flex-1 max-w-xl justify-end">
+        <div class="relative flex-1 min-w-[200px]">
+          <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <input type="text" id="searchInput" oninput="renderList()" placeholder="Firma, yetkili, telefon veya e-posta ara..."
+            class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500" />
+        </div>
+        <select id="statusFilter" onchange="renderList()" class="hidden px-3 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 bg-white">
+          <option value="all">Tüm Durumlar</option>
+          <option value="yeni">Yeni</option>
+          <option value="ilk_temas">İlk Temas</option>
+          <option value="takipte">Takipte</option>
+          <option value="teklif_gonderildi">Teklif Gönderildi</option>
+          <option value="randevu_planli">Randevu Planlı</option>
+          <option value="olumlu">Olumlu</option>
+          <option value="olumsuz">Olumsuz</option>
+        </select>
+        <button onclick="refreshCurrentTab()" class="w-9 h-9 rounded-xl border border-slate-200 hover:bg-slate-50 flex items-center justify-center text-slate-600" title="Yenile">
+          <i class="fas fa-sync-alt"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2-Column Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left: List -->
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div id="listContainer" class="divide-y divide-slate-100 max-h-[680px] overflow-y-auto">
+          <div class="p-10 text-center text-slate-400 text-sm">
+            <i class="fas fa-spinner fa-spin text-xl mb-2 block"></i> Yükleniyor...
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Detail & Outreach Actions -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 min-h-[540px]" id="detailPanel">
+        <div class="h-full min-h-[460px] flex flex-col items-center justify-center text-center text-slate-400 space-y-3">
+          <div class="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center text-2xl text-slate-400">
+            <i class="fas fa-hand-pointer"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-700">Bir Müşteri veya Aday Seçin</h3>
+          <p class="text-sm max-w-md">
+            Sol listeden bir kayıt seçerek AI ile kurumsal teklif e-postası gönderebilir, WhatsApp mesajı atabilir, sesli arama başlatabilir veya Cari Hesaba dönüştürebilirsiniz.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Yeni Aday Ekle Modal -->
+  <div id="newLeadModal" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-extrabold text-slate-800"><i class="fas fa-user-plus text-indigo-600 mr-2"></i>Yeni Prospekt / Aday Ekle</h3>
+        <button onclick="closeNewLeadModal()" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
+      </div>
+      <form id="newLeadForm" onsubmit="createNewLead(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Firma Adı *</label>
+          <input type="text" id="nlFirma" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" placeholder="Örn: ABC Lojistik Ltd. Şti." />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Yetkili Ad Soyad</label>
+            <input type="text" id="nlYetkili" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" placeholder="Ahmet Yılmaz" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Sektör</label>
+            <input type="text" id="nlSektor" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" placeholder="E-Ticaret, İnşaat, Sağlık..." />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">E-posta *</label>
+            <input type="email" id="nlEmail" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" placeholder="info@firma.com" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Telefon</label>
+            <input type="tel" id="nlTelefon" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" placeholder="05XX XXX XX XX" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Not / İhtiyaç</label>
+          <textarea id="nlNot" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" placeholder="e-İmza, Mali Mühür, KEP, Sanal POS ihtiyacı..."></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeNewLeadModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">Vazgeç</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/api-config.js"></script>
+  <script src="admin-menu.js?v=7"></script>
+  <script>
+    const API_URL = window.KT_API_URL || "/api";
+    const token = localStorage.getItem("adminToken") || localStorage.getItem("token");
+    const authHeaders = {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`
+    };
+
+    let activeTab = "mevcut";
+    let cariList = [];
+    let leadList = [];
+    let selectedItem = null;
+
+    const STAGE_LABELS = {
+      yeni: { text: "Yeni", cls: "bg-slate-100 text-slate-700" },
+      ilk_temas: { text: "İlk Temas", cls: "bg-sky-100 text-sky-700" },
+      takipte: { text: "Takipte", cls: "bg-amber-100 text-amber-800" },
+      teklif_hazirlandi: { text: "Teklif Hazır", cls: "bg-indigo-100 text-indigo-700" },
+      teklif_gonderildi: { text: "Teklif Gönderildi", cls: "bg-blue-100 text-blue-700" },
+      cevap_alindi: { text: "Cevap Alındı", cls: "bg-purple-100 text-purple-700" },
+      randevu_planli: { text: "Randevu Planlı", cls: "bg-orange-100 text-orange-700" },
+      gorusme_yapildi: { text: "Görüşüldü", cls: "bg-teal-100 text-teal-700" },
+      olumlu: { text: "Olumlu", cls: "bg-emerald-100 text-emerald-700" },
+      olumsuz: { text: "Olumsuz", cls: "bg-red-100 text-red-700" },
+      pasif: { text: "Pasif", cls: "bg-gray-100 text-gray-500" }
+    };
+
+    function esc(s) {
+      const d = document.createElement("div");
+      d.textContent = s == null ? "" : String(s);
+      return d.innerHTML;
+    }
+
+    function showToast(msg, type = "success") {
+      const box = document.getElementById("toastBar");
+      box.className = "px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-between shadow-sm " +
+        (type === "error"
+          ? "bg-red-50 text-red-700 border border-red-200"
+          : type === "info"
+            ? "bg-blue-50 text-blue-700 border border-blue-200"
+            : "bg-emerald-50 text-emerald-700 border border-emerald-200");
+      box.innerHTML = `<span>${esc(msg)}</span><button onclick="this.parentElement.classList.add('hidden')" class="ml-3 text-lg leading-none">&times;</button>`;
+      box.classList.remove("hidden");
+    }
+
+    async function fetchCari() {
+      try {
+        const res = await fetch(`${API_URL}/cari/list?limit=200`, { headers: authHeaders });
+        const data = await res.json();
+        cariList = Array.isArray(data.data) ? data.data : (Array.isArray(data) ? data : []);
+        document.getElementById("countCari").textContent = cariList.length;
+      } catch (e) {
+        showToast("Cari müşteriler yüklenemedi.", "error");
+      }
+    }
+
+    async function fetchLeads() {
+      try {
+        const res = await fetch(`${API_URL}/marketing/leads`, { headers: authHeaders });
+        const data = await res.json();
+        leadList = Array.isArray(data.leads) ? data.leads : [];
+        document.getElementById("countLeads").textContent = leadList.length;
+      } catch (e) {
+        showToast("Aday listesi yüklenemedi.", "error");
+      }
+    }
+
+    async function refreshCurrentTab() {
+      await Promise.all([fetchCari(), fetchLeads()]);
+      renderList();
+      if (selectedItem) {
+        const pool = activeTab === "mevcut" ? cariList : leadList;
+        const fresh = pool.find((x) => x._id === selectedItem._id);
+        if (fresh) selectItem(fresh._id);
+      }
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      selectedItem = null;
+      const btnM = document.getElementById("tabMevcut");
+      const btnY = document.getElementById("tabYeni");
+      const sf = document.getElementById("statusFilter");
+      if (tab === "mevcut") {
+        btnM.className = "px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white flex items-center gap-2 transition";
+        btnY.className = "px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center gap-2 transition";
+        sf.classList.add("hidden");
+      } else {
+        btnY.className = "px-4 py-2 rounded-xl text-sm font-bold bg-emerald-600 text-white flex items-center gap-2 transition";
+        btnM.className = "px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center gap-2 transition";
+        sf.classList.remove("hidden");
+      }
+      renderList();
+    }
+
+    function renderList() {
+      const container = document.getElementById("listContainer");
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const st = document.getElementById("statusFilter").value;
+
+      const source = activeTab === "mevcut" ? cariList : leadList;
+      const filtered = source.filter((item) => {
+        if (activeTab === "yeni" && st !== "all" && item.durum !== st) return false;
+        if (!q) return true;
+        const hay = [
+          item.firmaUnvan, item.firmaAdi, item.yetkiliAdSoyad,
+          item.email, item.telefon, item.sektor, item.vknTckn
+        ].filter(Boolean).join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="p-10 text-center text-slate-400 text-sm">Kayıt bulunamadı.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((item) => {
+        const title = activeTab === "mevcut" ? (item.firmaUnvan || item.yetkiliAdSoyad || "Cari") : (item.firmaAdi || "Aday");
+        const sub = item.yetkiliAdSoyad || item.sektor || "";
+        const phone = item.telefon || "";
+        const email = item.email || "";
+        const isSel = selectedItem && selectedItem._id === item._id;
+        const stage = STAGE_LABELS[item.durum] || { text: item.durum || "Aktif", cls: "bg-emerald-50 text-emerald-700" };
+
+        return `
+          <div onclick="selectItem('${item._id}')"
+            class="p-4 cursor-pointer transition ${isSel ? 'bg-indigo-50/70 border-l-4 border-l-indigo-600' : 'hover:bg-slate-50'}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-bold text-sm text-slate-900 truncate">${esc(title)}</div>
+                ${sub ? `<div class="text-xs text-slate-500 truncate">${esc(sub)}</div>` : ""}
+              </div>
+              <span class="shrink-0 text-[11px] font-bold px-2.5 py-0.5 rounded-full ${stage.cls}">${esc(stage.text)}</span>
+            </div>
+            <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
+              ${phone ? `<span><i class="fas fa-phone text-slate-400 mr-1"></i>${esc(phone)}</span>` : ""}
+              ${email ? `<span class="truncate"><i class="fas fa-envelope text-slate-400 mr-1"></i>${esc(email)}</span>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectItem(id) {
+      const pool = activeTab === "mevcut" ? cariList : leadList;
+      selectedItem = pool.find((x) => x._id === id) || null;
+      renderList();
+      renderDetail();
+    }
+
+    function buildWhatsAppLink(phone, name, company) {
+      const digits = String(phone || "").replace(/\D/g, "");
+      if (!digits) return null;
+      const intl = digits.startsWith("90") ? digits : (digits.startsWith("0") ? "90" + digits.slice(1) : "90" + digits);
+      const text = `Merhaba ${name || ""}, Kurumsal Tedarikçi ekibinden ulaşıyoruz. ${company || "İşletmeniz"} için e-İmza, Mali Mühür, KEP, e-Fatura ve Sanal POS çözümlerimizde aynı gün kurulum avantajlarımız hakkında bilgi paylaşmak isteriz. Detaylar: https://www.tedarikci.org.tr`;
+      return `https://wa.me/${intl}?text=${encodeURIComponent(text)}`;
+    }
+
+    function renderDetail() {
+      const panel = document.getElementById("detailPanel");
+      if (!selectedItem) return;
+      const isLead = activeTab === "yeni";
+      const title = isLead ? (selectedItem.firmaAdi || "Aday") : (selectedItem.firmaUnvan || selectedItem.yetkiliAdSoyad || "Cari");
+      const name = selectedItem.yetkiliAdSoyad || "";
+      const phone = selectedItem.telefon || "";
+      const email = selectedItem.email || "";
+      const sector = selectedItem.sektor || "Kurumsal";
+      const waLink = buildWhatsAppLink(phone, name, title);
+
+      const activities = Array.isArray(selectedItem.aktiviteler) ? [...selectedItem.aktiviteler].reverse() : [];
+
+      panel.innerHTML = `
+        <div class="space-y-5">
+          <!-- Top Info -->
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${isLead ? 'bg-emerald-50 text-emerald-700' : 'bg-indigo-50 text-indigo-700'}">
+                ${isLead ? 'Prospekt / Lead' : 'Kayıtlı Cari Müşteri'}
+              </span>
+              <h2 class="text-xl font-extrabold text-slate-900 mt-1.5">${esc(title)}</h2>
+              <div class="flex flex-wrap gap-4 mt-2 text-xs text-slate-600 font-medium">
+                ${name ? `<span><i class="fas fa-user text-slate-400 mr-1"></i>${esc(name)}</span>` : ""}
+                ${phone ? `<span><i class="fas fa-phone text-slate-400 mr-1"></i>${esc(phone)}</span>` : ""}
+                ${email ? `<span><i class="fas fa-envelope text-slate-400 mr-1"></i>${esc(email)}</span>` : ""}
+                ${sector ? `<span><i class="fas fa-tag text-slate-400 mr-1"></i>${esc(sector)}</span>` : ""}
+              </div>
+            </div>
+
+            ${isLead ? `
+              <div class="flex items-center gap-2">
+                <select onchange="updateLeadStage('${selectedItem._id}', this.value)"
+                  class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 bg-slate-50">
+                  ${Object.entries(STAGE_LABELS).map(([k, v]) => `<option value="${k}" ${selectedItem.durum === k ? 'selected' : ''}>${v.text}</option>`).join("")}
+                </select>
+                <button onclick="deleteLead('${selectedItem._id}')" class="w-8 h-8 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 flex items-center justify-center" title="Adayı Sil">
+                  <i class="fas fa-trash text-xs"></i>
+                </button>
+              </div>
+            ` : ""}
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button onclick="sendQuickEmail(true)" id="btnAiEmail"
+              class="px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition">
+              <i class="fas fa-wand-magic-sparkles"></i> AI Teklif Maili Gönder
+            </button>
+
+            ${waLink ? `
+              <a href="${waLink}" target="_blank" rel="noopener"
+                class="px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition">
+                <i class="fab fa-whatsapp text-base"></i> WhatsApp Mesaj At
+              </a>
+            ` : `
+              <button disabled class="px-4 py-3 rounded-xl bg-slate-100 text-slate-400 font-bold text-xs flex items-center justify-center gap-2 cursor-not-allowed">
+                <i class="fab fa-whatsapp"></i> Telefon Yok
+              </button>
+            `}
+
+            ${isLead ? `
+              <button onclick="convertToCari('${selectedItem._id}')"
+                class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition">
+                <i class="fas fa-building-circle-check"></i> Cari Hesaba Aktar
+              </button>
+            ` : `
+              <a href="cari-detay.html?id=${selectedItem._id}"
+                class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition">
+                <i class="fas fa-file-invoice"></i> Cari Detayına Git
+              </a>
+            `}
+          </div>
+
+          <!-- Custom Email Composer -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200/80 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+                <i class="fas fa-envelope text-indigo-500 mr-1.5"></i> Özel Kurumsal E-posta (destek@tedarikci.org.tr)
+              </h4>
+              ${isLead && phone ? `
+                <button onclick="triggerVoiceCall('${selectedItem._id}')"
+                  class="px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-[11px] flex items-center gap-1.5 transition">
+                  <i class="fas fa-phone-volume"></i> AI Sesli Arama Başlat
+                </button>
+              ` : ""}
+            </div>
+            <input type="text" id="customEmailSubject"
+              value="${esc(`Kurumsal Tedarikçi — ${title} İçin E-Dönüşüm & Dijital Çözümler`)}"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold" />
+            <textarea id="customEmailBody" rows="4"
+              placeholder="Özel mesajınızı yazın (boş bırakırsanız AI otomatik kurumsal teklif metni üretir)..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs">${esc(selectedItem.sonTeklifMetni || "")}</textarea>
+            <div class="flex justify-end">
+              <button onclick="sendQuickEmail(false)" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center gap-1.5">
+                <i class="fas fa-paper-plane"></i> Bu Metni Gönder
+              </button>
+            </div>
+          </div>
+
+          ${isLead ? `
+            <!-- Activity History -->
+            <div class="space-y-2.5">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Görüşme &amp; İşlem Geçmişi (${activities.length})</h4>
+              <div class="flex gap-2">
+                <input type="text" id="quickNoteInput" placeholder="Görüşme notu ekle..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+                <button onclick="addLeadNote('${selectedItem._id}')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs">Not Ekle</button>
+              </div>
+              <div class="space-y-2 max-h-48 overflow-y-auto">
+                ${activities.length ? activities.map((a) => `
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                    <div class="flex justify-between font-bold text-slate-700">
+                      <span>${esc(a.baslik || a.tip || "Not")}</span>
+                      <span class="text-slate-400 font-normal">${a.createdAt ? new Date(a.createdAt).toLocaleString("tr-TR") : ""}</span>
+                    </div>
+                    ${a.not ? `<p class="text-slate-500 mt-1">${esc(a.not)}</p>` : ""}
+                  </div>
+                `).join("") : `<div class="text-xs text-slate-400 italic">Henüz işlem kaydı yok.</div>`}
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    async function sendQuickEmail(useAi) {
+      if (!selectedItem || !selectedItem.email) return showToast("Bu kaydın e-posta adresi yok.", "error");
+      const subject = document.getElementById("customEmailSubject")?.value || "";
+      const customBody = useAi ? "" : (document.getElementById("customEmailBody")?.value || "");
+      showToast(useAi ? "AI kurumsal e-postayı hazırlayıp gönderiyor..." : "E-posta gönderiliyor...", "info");
+      try {
+        const res = await fetch(`${API_URL}/marketing/quick-email`, {
+          method: "POST",
+          headers: authHeaders,
+          body: JSON.stringify({
+            to: selectedItem.email,
+            name: selectedItem.yetkiliAdSoyad || "",
+            company: selectedItem.firmaAdi || selectedItem.firmaUnvan || "",
+            sector: selectedItem.sektor || "Kurumsal",
+            subject,
+            customBody,
+            useAi,
+            leadId: activeTab === "yeni" ? selectedItem._id : null
+          })
+        });
+        const data = await res.json();
+        if (!data.success) return showToast(data.message || "E-posta gönderilemedi.", "error");
+        showToast("E-posta başarıyla gönderildi! (" + selectedItem.email + ")", "success");
+        if (activeTab === "yeni") await refreshCurrentTab();
+      } catch (e) {
+        showToast("Gönderim hatası: " + e.message, "error");
+      }
+    }
+
+    async function triggerVoiceCall(leadId) {
+      showToast("AI sesli arama başlatılıyor...", "info");
+      try {
+        const res = await fetch(`${API_URL}/marketing/leads/${leadId}/voice-call`, {
+          method: "POST",
+          headers: authHeaders,
+          body: JSON.stringify({ tur: "tanitim" })
+        });
+        const data = await res.json();
+        if (!data.success) return showToast(data.message || "Sesli arama başlatılamadı.", "error");
+        showToast("Sesli arama kuyruğa alındı!", "success");
+        await refreshCurrentTab();
+      } catch (e) {
+        showToast("Arama hatası: " + e.message, "error");
+      }
+    }
+
+    async function convertToCari(leadId) {
+      try {
+        const res = await fetch(`${API_URL}/marketing/leads/${leadId}/convert-cari`, {
+          method: "POST",
+          headers: authHeaders
+        });
+        const data = await res.json();
+        if (!data.success) return showToast(data.message || "Cari aktarım hatası.", "error");
+        showToast(data.message, "success");
+        await refreshCurrentTab();
+      } catch (e) {
+        showToast("Cari aktarım hatası: " + e.message, "error");
+      }
+    }
+
+    async function updateLeadStage(leadId, durum) {
+      try {
+        const res = await fetch(`${API_URL}/marketing/leads/${leadId}`, {
+          method: "PATCH",
+          headers: authHeaders,
+          body: JSON.stringify({ durum })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast("Aday durumu güncellendi.", "success");
+          await refreshCurrentTab();
+        }
+      } catch (e) {
+        showToast("Durum güncellenemedi.", "error");
+      }
+    }
+
+    async function addLeadNote(leadId) {
+      const inp = document.getElementById("quickNoteInput");
+      const not = (inp?.value || "").trim();
+      if (!not) return;
+      try {
+        const res = await fetch(`${API_URL}/marketing/leads/${leadId}/activity`, {
+          method: "POST",
+          headers: authHeaders,
+          body: JSON.stringify({ tip: "not", baslik: "Görüşme Notu", not })
+        });
+        const data = await res.json();
+        if (data.success) {
+          inp.value = "";
+          showToast("Not eklendi.", "success");
+          await refreshCurrentTab();
+        }
+      } catch (e) {
+        showToast("Not eklenemedi.", "error");
+      }
+    }
+
+    async function deleteLead(leadId) {
+      if (!confirm("Bu aday kalıcı olarak silinsin mi?")) return;
+      try {
+        const res = await fetch(`${API_URL}/marketing/leads/${leadId}`, {
+          method: "DELETE",
+          headers: authHeaders
+        });
+        const data = await res.json();
+        if (data.success) {
+          selectedItem = null;
+          showToast("Aday silindi.", "success");
+          await refreshCurrentTab();
+        }
+      } catch (e) {
+        showToast("Silinemedi.", "error");
+      }
+    }
+
+    function openNewLeadModal() { document.getElementById("newLeadModal").classList.remove("hidden"); }
+    function closeNewLeadModal() { document.getElementById("newLeadModal").classList.add("hidden"); }
+
+    async function createNewLead(e) {
+      e.preventDefault();
+      try {
+        const res = await fetch(`${API_URL}/marketing/leads`, {
+          method: "POST",
+          headers: authHeaders,
+          body: JSON.stringify({
+            firmaAdi: document.getElementById("nlFirma").value.trim(),
+            yetkiliAdSoyad: document.getElementById("nlYetkili").value.trim(),
+            sektor: document.getElementById("nlSektor").value.trim(),
+            email: document.getElementById("nlEmail").value.trim(),
+            telefon: document.getElementById("nlTelefon").value.trim(),
+            aiNotlari: document.getElementById("nlNot").value.trim(),
+            durum: "yeni"
+          })
+        });
+        const data = await res.json();
+        if (!data.success) return showToast(data.message || "Eklenemedi.", "error");
+        closeNewLeadModal();
+        document.getElementById("newLeadForm").reset();
+        switchTab("yeni");
+        await refreshCurrentTab();
+        showToast("Yeni aday başarıyla eklendi!", "success");
+      } catch (err) {
+        showToast("Hata: " + err.message, "error");
+      }
+    }
+
+    async function handleExcelImport(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const buf = await file.arrayBuffer();
+        const wb = XLSX.read(buf, { type: "array" });
+        const ws = wb.Sheets[wb.SheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(ws, { defval: "" });
+        const mapped = rows.map((r) => ({
+          firmaAdi: r["Firma"] || r["Firma Adı"] || r["firmaAdi"] || r["company"] || r["Ad"] || "",
+          yetkiliAdSoyad: r["Yetkili"] || r["Ad Soyad"] || r["yetkiliAdSoyad"] || r["name"] || "",
+          email: r["Email"] || r["E-posta"] || r["email"] || "",
+          telefon: r["Telefon"] || r["telefon"] || r["phone"] || "",
+          sektor: r["Sektör"] || r["sektor"] || r["sector"] || ""
+        }));
+        const res = await fetch(`${API_URL}/marketing/leads/import`, {
+          method: "POST",
+          headers: authHeaders,
+          body: JSON.stringify({ leads: mapped })
+        });
+        const data = await res.json();
+        if (!data.success) return showToast(data.message || "İçe aktarma başarısız.", "error");
+        switchTab("yeni");
+        await refreshCurrentTab();
+        showToast(data.message, "success");
+      } catch (err) {
+        showToast("Excel okuma hatası: " + err.message, "error");
+      } finally {
+        event.target.value = "";
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      await Promise.all([fetchCari(), fetchLeads()]);
+      renderList();
+    });
+  </script>
+</body>
+</html>

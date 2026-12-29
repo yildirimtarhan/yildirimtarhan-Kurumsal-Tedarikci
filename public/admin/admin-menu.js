@@ -41,9 +41,14 @@
         { href: "raporlar.html", icon: "fa-chart-bar", label: "Raporlar" }
     ]},
 
-    { type: "dropdown", label: "Sistem & Ayarlar", icon: "fa-cogs", open: false, children: [
+    { type: "dropdown", label: "AI Ajans & İletişim", icon: "fa-robot", open: false, children: [
+        { href: "ai-ajans.html", icon: "fa-wand-magic-sparkles", label: "AI Ajans Merkezi" },
+        { href: "musteri-iletisim.html", icon: "fa-headset", label: "İletişim & Prospekt" },
         { href: "sosyal-medya.html", icon: "fa-share-alt", label: "Otonom Sosyal Medya" },
-        { href: "pazarlama.html", icon: "fa-robot", label: "AI Pazarlama" },
+        { href: "pazarlama.html", icon: "fa-funnel-dollar", label: "AI Satış Hunisi" }
+    ]},
+
+    { type: "dropdown", label: "Sistem & Ayarlar", icon: "fa-cogs", open: false, children: [
         { href: "veri-aktar.html", icon: "fa-cloud-upload-alt", label: "Veri İçe Aktarma" },
         { href: "yasal-loglar.html", icon: "fa-shield-alt", label: "Yasal Onay & IP Logları" }
     ]}

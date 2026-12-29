@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Pazarlama Ajansı - Kurumsal Tedarikçi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    @media (max-width: 1024px) {
+      .sidebar { transform: translateX(-100%); transition: transform 0.25s ease; }
+      .sidebar.mobile-open { transform: translateX(0); }
+      main { margin-left: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen">
+
+  <!-- Mobil Menü Açma Butonu -->
+  <button onclick="document.querySelector('.sidebar').classList.toggle('mobile-open')"
+    class="lg:hidden fixed top-4 left-4 z-50 w-10 h-10 rounded-xl bg-slate-900 text-white shadow-lg flex items-center justify-center">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <!-- Sidebar (admin-menu.js tarafından doldurulur) -->
+  <aside class="sidebar fixed left-0 top-0 h-full w-[260px] bg-slate-900 text-white z-40 flex flex-col">
+    <div class="p-5 flex items-center justify-between border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 bg-indigo-600 rounded-xl flex items-center justify-center font-extrabold text-white">KT</div>
+        <div>
+          <div class="font-bold text-sm leading-tight">Kurumsal Tedarikçi</div>
+          <div class="text-[11px] text-slate-400">www.tedarikci.org.tr</div>
+        </div>
+      </div>
+    </div>
+    <nav class="flex-1 overflow-y-auto p-3"></nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="ml-[260px] p-5 lg:p-8 max-w-[1440px] space-y-8 pt-16 lg:pt-8">
+
+    <!-- Hero Banner -->
+    <div class="bg-gradient-to-r from-slate-900 via-indigo-900 to-violet-900 rounded-[2rem] p-7 lg:p-10 text-white shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="absolute inset-0 opacity-10 pointer-events-none"
+        style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 24px 24px;"></div>
+
+      <div class="relative z-10 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="bg-white/15 text-white text-[11px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full inline-flex items-center gap-1.5">
+            <i class="fas fa-sparkles text-amber-300"></i> Gemini &amp; Meta &amp; Zoho Destekli
+          </span>
+          <span id="metaLivePill" class="bg-slate-800/80 text-slate-300 text-[11px] font-bold px-3 py-1 rounded-full inline-flex items-center gap-1.5">
+            <i class="fas fa-circle text-[8px] text-slate-400"></i> Meta kontrol ediliyor...
+          </span>
+        </div>
+        <h1 class="text-3xl md:text-4xl font-extrabold leading-tight">
+          Kurumsal Tedarikçi<br/>AI Pazarlama Ajansı
+        </h1>
+        <p class="text-indigo-200 text-sm max-w-2xl font-medium">
+          e-İmza, Mali Mühür, KEP, e-Fatura, Sanal POS ve Kurumsal IT satışlarınızı büyütmek için çalışan otonom merkez.
+          Tüm metrikler canlı MongoDB veritabanınızdan anlık hesaplanır.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="musteri-iletisim.html" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 inline-flex items-center gap-2 transition">
+            <i class="fas fa-headset"></i> Müşteri İletişim &amp; Prospekt
+          </a>
+          <a href="sosyal-medya.html" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm inline-flex items-center gap-2 transition">
+            <i class="fab fa-instagram"></i> Sosyal Medya Stüdyosu
+          </a>
+        </div>
+      </div>
+
+      <div class="relative z-10 shrink-0 text-indigo-300/70 hidden md:flex items-center justify-center w-32 h-32 rounded-3xl bg-white/5 border border-white/10">
+        <i class="fas fa-robot text-6xl"></i>
+      </div>
+    </div>
+
+    <!-- Live Quick Stats Grid (100% Real DB Data) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm">
+        <div class="flex justify-between items-start mb-4">
+          <div class="w-12 h-12 bg-pink-50 text-pink-600 rounded-2xl flex items-center justify-center text-xl">
+            <i class="fab fa-instagram"></i>
+          </div>
+          <span id="statReelsBadge" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">0 Reels</span>
+        </div>
+        <h3 id="statSocialPosts" class="text-3xl font-extrabold text-slate-800">—</h3>
+        <p class="text-xs font-bold text-slate-400 uppercase tracking-wide mt-1">Yayınlanan Sosyal Post</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm">
+        <div class="flex justify-between items-start mb-4">
+          <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center text-xl">
+            <i class="fas fa-user-plus"></i>
+          </div>
+          <span id="statHotBadge" class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full">0 Aktif</span>
+        </div>
+        <h3 id="statLeadsTotal" class="text-3xl font-extrabold text-slate-800">—</h3>
+        <p class="text-xs font-bold text-slate-400 uppercase tracking-wide mt-1">Prospekt / Lead Havuzu</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm">
+        <div class="flex justify-between items-start mb-4">
+          <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-xl">
+            <i class="fas fa-envelope-open-text"></i>
+          </div>
+          <span id="statCariBadge" class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full">0 Cari</span>
+        </div>
+        <h3 id="statEmailsSent" class="text-3xl font-extrabold text-slate-800">—</h3>
+        <p class="text-xs font-bold text-slate-400 uppercase tracking-wide mt-1">Gönderilen Teklif / Mail</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm">
+        <div class="flex justify-between items-start mb-4">
+          <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center text-xl">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <span id="statOrdersBadge" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">0 Sipariş</span>
+        </div>
+        <h3 id="statRevenue" class="text-3xl font-extrabold text-slate-800">—</h3>
+        <p class="text-xs font-bold text-slate-400 uppercase tracking-wide mt-1">Toplam Sipariş Hacmi</p>
+      </div>
+    </div>
+
+    <!-- Action Modules Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+
+      <a href="sosyal-medya.html" class="group block">
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 h-full transition duration-300 hover:shadow-lg hover:border-pink-200 flex flex-col items-center text-center space-y-4">
+          <div class="w-20 h-20 bg-gradient-to-tr from-pink-500 to-orange-400 text-white rounded-3xl flex items-center justify-center text-3xl rotate-3 group-hover:rotate-6 transition duration-300 shadow-md">
+            <i class="fab fa-instagram"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-800">Sosyal Medya &amp; Reels</h3>
+            <p class="text-sm text-slate-500 mt-2 font-medium">
+              Otonom HD görsel ve sesli Reels üretimi; resmi Instagram (@kurumsal.tedarikci) ve Facebook sayfanızda otomatik yayın.
+            </p>
+          </div>
+          <div class="mt-auto pt-4 text-xs font-extrabold text-pink-600 uppercase tracking-widest flex items-center gap-1.5">
+            Stüdyoya Git <i class="fas fa-arrow-up-right-from-square"></i>
+          </div>
+        </div>
+      </a>
+
+      <a href="musteri-iletisim.html" class="group block">
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 h-full transition duration-300 hover:shadow-lg hover:border-emerald-200 flex flex-col items-center text-center space-y-4">
+          <div class="w-20 h-20 bg-gradient-to-tr from-emerald-500 to-teal-400 text-white rounded-3xl flex items-center justify-center text-3xl -rotate-3 group-hover:-rotate-6 transition duration-300 shadow-md">
+            <i class="fas fa-headset"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-800">İletişim &amp; Prospekt</h3>
+            <p class="text-sm text-slate-500 mt-2 font-medium">
+              Mevcut Cari müşteriler ve yeni adaylar; Excel içe aktarma, AI soğuk e-posta, WhatsApp mesajı ve AI sesli arama.
+            </p>
+          </div>
+          <div class="mt-auto pt-4 text-xs font-extrabold text-emerald-600 uppercase tracking-widest flex items-center gap-1.5">
+            Merkeze Git <i class="fas fa-arrow-up-right-from-square"></i>
+          </div>
+        </div>
+      </a>
+
+      <a href="pazarlama.html" class="group block">
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 h-full transition duration-300 hover:shadow-lg hover:border-blue-200 flex flex-col items-center text-center space-y-4">
+          <div class="w-20 h-20 bg-gradient-to-tr from-blue-500 to-cyan-400 text-white rounded-3xl flex items-center justify-center text-3xl rotate-3 group-hover:rotate-6 transition duration-300 shadow-md">
+            <i class="fas fa-funnel-dollar"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-800">Satış Hunisi &amp; Teklif</h3>
+            <p class="text-sm text-slate-500 mt-2 font-medium">
+              Gemini ile sektöre özel B2B teklif metinleri oluşturun, takip tarihlerini ve randevuları tek ekrandan yönetin.
+            </p>
+          </div>
+          <div class="mt-auto pt-4 text-xs font-extrabold text-blue-600 uppercase tracking-widest flex items-center gap-1.5">
+            Huniye Git <i class="fas fa-arrow-up-right-from-square"></i>
+          </div>
+        </div>
+      </a>
+
+      <a href="cari-yonetim.html" class="group block">
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 h-full transition duration-300 hover:shadow-lg hover:border-indigo-200 flex flex-col items-center text-center space-y-4">
+          <div class="w-20 h-20 bg-gradient-to-tr from-indigo-600 to-violet-600 text-white rounded-3xl flex items-center justify-center text-3xl -rotate-3 group-hover:-rotate-6 transition duration-300 shadow-md">
+            <i class="fas fa-building"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-800">Cari &amp; CRM Yönetimi</h3>
+            <p class="text-sm text-slate-500 mt-2 font-medium">
+              Dönüşen adayları cari hesaplara aktarın, fatura/tahsilat geçmişini ve kurumsal müşteri bakiyelerini izleyin.
+            </p>
+          </div>
+          <div class="mt-auto pt-4 text-xs font-extrabold text-indigo-600 uppercase tracking-widest flex items-center gap-1.5">
+            Carilere Git <i class="fas fa-arrow-up-right-from-square"></i>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </main>
+
+  <script src="../js/api-config.js"></script>
+  <script src="admin-menu.js?v=7"></script>
+  <script>
+    const API_URL = window.KT_API_URL || "/api";
+    const token = localStorage.getItem("adminToken") || localStorage.getItem("token");
+
+    async function loadAjansStats() {
+      try {
+        const res = await fetch(`${API_URL}/marketing/ai-ajans/stats`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        const data = await res.json();
+        if (!data.success || !data.stats) return;
+        const s = data.stats;
+
+        document.getElementById("statSocialPosts").textContent = (s.socialPostsTotal || 0).toLocaleString("tr-TR");
+        document.getElementById("statReelsBadge").textContent = `${s.socialReelsTotal || 0} Reels`;
+
+        document.getElementById("statLeadsTotal").textContent = (s.leadsTotal || 0).toLocaleString("tr-TR");
+        document.getElementById("statHotBadge").textContent = `${s.leadsHot || 0} Aktif`;
+
+        document.getElementById("statEmailsSent").textContent = (s.emailsSentCount || 0).toLocaleString("tr-TR");
+        document.getElementById("statCariBadge").textContent = `${s.cariTotal || 0} Cari`;
+
+        document.getElementById("statRevenue").textContent =
+          "₺" + Number(s.ordersRevenue || 0).toLocaleString("tr-TR", { maximumFractionDigits: 0 });
+        document.getElementById("statOrdersBadge").textContent = `${s.ordersCount || 0} Sipariş`;
+
+        const pill = document.getElementById("metaLivePill");
+        if (s.meta && s.meta.connected) {
+          pill.className = "bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-[11px] font-bold px-3 py-1 rounded-full inline-flex items-center gap-1.5";
+          pill.innerHTML = `<i class="fas fa-circle text-[8px] text-emerald-400"></i> Meta Bağlı: @${s.meta.instagramUsername || "kurumsal.tedarikci"}`;
+        } else {
+          pill.innerHTML = `<i class="fas fa-circle text-[8px] text-amber-400"></i> Meta Bağlantısı Bekleniyor`;
+        }
+      } catch (err) {
+        console.error("AI Ajans istatistik hatası:", err);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", loadAjansStats);
+  </script>
+</body>
+</html>

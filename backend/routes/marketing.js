@@ -532,4 +532,229 @@ router.post('/social/:id/publish', adminOnly, async (req, res) => {
   }
 });
 
+// ==========================================
+// AI PAZARLAMA AJANSI & MÜŞTERİ İLETİŞİM MERKEZİ
+// ==========================================
+
+// 1) Canlı MongoDB İstatistikleri (sıfır sahte veri)
+router.get('/ai-ajans/stats', async (req, res) => {
+  try {
+    const mongoose = require('mongoose');
+    const db = mongoose.connection.db;
+    const Order = require('../models/Order');
+    const CariHesap = require('../models/CariHesap');
+
+    const now = new Date();
+    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+
+    const [
+      socialPostsTotal,
+      socialPostsThisMonth,
+      socialReelsTotal,
+      leadsTotal,
+      leadsHot,
+      leadsWithEmail,
+      cariTotal,
+      ordersAgg,
+      metaDoc,
+    ] = await Promise.all([
+      db.collection('socialmediaposts').countDocuments({ status: 'published' }).catch(() => 0),
+      db.collection('socialmediaposts').countDocuments({ status: 'published', createdAt: { $gte: monthStart } }).catch(() => 0),
+      db.collection('socialmediaposts').countDocuments({ status: 'published', videoUrl: { $exists: true, $ne: '' } }).catch(() => 0),
+      MarketingLead.countDocuments().catch(() => 0),
+      MarketingLead.countDocuments({ durum: { $in: ['olumlu', 'takipte', 'teklif_gonderildi', 'randevu_planli', 'cevap_alindi'] } }).catch(() => 0),
+      MarketingLead.aggregate([
+        { $unwind: { path: '$aktiviteler', preserveNullAndEmptyArrays: false } },
+        { $match: { 'aktiviteler.tip': 'email' } },
+        { $count: 'cnt' }
+      ]).catch(() => []),
+      CariHesap.countDocuments().catch(() => 0),
+      Order.aggregate([
+        { $match: { durum: { $nin: ['İptal Edildi', 'iptal', 'İade Edildi'] } } },
+        { $group: { _id: null, count: { $sum: 1 }, revenue: { $sum: { $ifNull: ['$toplamTutar', { $ifNull: ['$toplam', 0] }] } } } }
+      ]).catch(() => []),
+      db.collection('metaintegrations').findOne({}, { projection: { status: 1, instagramUsername: 1, facebookPageName: 1, autoPostEnabled: 1 } }).catch(() => null),
+    ]);
+
+    const emailsSentCount = (leadsWithEmail && leadsWithEmail[0] && leadsWithEmail[0].cnt) || 0;
+    const orderStats = (ordersAgg && ordersAgg[0]) || { count: 0, revenue: 0 };
+
+    res.json({
+      success: true,
+      stats: {
+        socialPostsTotal,
+        socialPostsThisMonth,
+        socialReelsTotal,
+        leadsTotal,
+        leadsHot,
+        emailsSentCount,
+        cariTotal,
+        ordersCount: orderStats.count || 0,
+        ordersRevenue: Number(orderStats.revenue || 0),
+        meta: metaDoc ? {
+          connected: metaDoc.status === 'connected',
+          instagramUsername: metaDoc.instagramUsername || '',
+          facebookPageName: metaDoc.facebookPageName || '',
+          autoPostEnabled: Boolean(metaDoc.autoPostEnabled),
+        } : { connected: false }
+      }
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+// 2) Excel / CSV Toplu Lead İçe Aktarma
+router.post('/leads/import', async (req, res) => {
+  try {
+    const rows = Array.isArray(req.body?.leads) ? req.body.leads : [];
+    if (!rows.length) {
+      return res.status(400).json({ success: false, message: 'İçe aktarılacak aday listesi boş.' });
+    }
+    let inserted = 0;
+    let skipped = 0;
+    for (const r of rows.slice(0, 500)) {
+      const firmaAdi = String(r.firmaAdi || r.company || r.ad || '').trim();
+      const email = String(r.email || '').trim().toLowerCase();
+      const telefon = String(r.telefon || r.phone || '').trim();
+      if (!firmaAdi || !email) { skipped++; continue; }
+
+      const exists = await MarketingLead.findOne({ email });
+      if (exists) { skipped++; continue; }
+
+      await MarketingLead.create({
+        firmaAdi,
+        yetkiliAdSoyad: String(r.yetkiliAdSoyad || r.name || '').trim(),
+        email,
+        telefon,
+        sektor: String(r.sektor || r.sector || '').trim(),
+        webSitesi: String(r.webSitesi || r.website || '').trim(),
+        aiNotlari: String(r.aiNotlari || r.note || 'Toplu Excel/CSV içe aktarım').trim(),
+        durum: 'yeni',
+        emailOnay: Boolean(r.emailOnay),
+        smsOnay: Boolean(r.smsOnay),
+      });
+      inserted++;
+    }
+    res.json({ success: true, inserted, skipped, message: `${inserted} aday eklendi, ${skipped} kayıt atlandı.` });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+// 3) Hızlı Kurumsal E-posta Gönder (Mevcut Cari veya Aday — Zoho SMTP destek@tedarikci.org.tr)
+router.post('/quick-email', async (req, res) => {
+  try {
+    const { to, name, company, sector, subject, customBody, useAi, leadId } = req.body || {};
+    const targetEmail = String(to || '').trim();
+    if (!targetEmail || !targetEmail.includes('@')) {
+      return res.status(400).json({ success: false, message: 'Geçerli bir e-posta adresi gerekli.' });
+    }
+
+    const firma = String(company || name || 'Değerli İş Ortağımız').trim();
+    const yetkili = String(name || 'Yetkili').trim();
+    let finalSubject = String(subject || `Kurumsal Tedarikçi — ${firma} İçin E-Dönüşüm & Dijital Çözümler`).trim();
+    let bodyText = String(customBody || '').trim();
+
+    if (useAi || !bodyText) {
+      try {
+        bodyText = await generateBusinessProposal({
+          firmaAdi: firma,
+          yetkiliAdSoyad: yetkili,
+          sektor: sector || 'Kurumsal',
+          email: targetEmail
+        });
+      } catch (_) {
+        bodyText = `Sayın ${yetkili},\n\n${firma} olarak e-İmza, Mali Mühür, KEP, e-Fatura/e-Arşiv, Sanal POS ve Pazaryeri entegrasyonu süreçlerinizde aynı gün uzaktan kurulum ve 7/24 teknik destekle yanınızdayız.\n\nSize özel avantajlı kurumsal paketlerimiz hakkında kısa bir görüşme planlamak ister misiniz?\n\nSaygılarımızla,\nKurumsal Tedarikçi Ekibi\nwww.tedarikci.org.tr | 0505 911 27 49`;
+      }
+    }
+
+    const safeHtml = bodyText
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/\n/g, '<br>');
+
+    const htmlContent = `
+      <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 620px; margin: 0 auto; color: #0f172a; line-height: 1.65; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden;">
+        <div style="background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #ffffff; padding: 22px 28px;">
+          <div style="font-size: 18px; font-weight: 800;">Kurumsal Tedarikçi</div>
+          <div style="font-size: 12px; opacity: 0.85;">5070 Sayılı Kanun &amp; GİB Uyumlu Dijital Dönüşüm Çözümleri</div>
+        </div>
+        <div style="padding: 26px 28px; font-size: 14.5px; color: #334155;">
+          ${safeHtml}
+          <div style="margin-top: 26px; padding-top: 18px; border-top: 1px solid #e2e8f0;">
+            <a href="https://www.tedarikci.org.tr/paketler.html" style="display:inline-block; padding: 11px 22px; background: #1e40af; color: #ffffff; text-decoration: none; border-radius: 10px; font-weight: 700; font-size: 13.5px;">Paketleri İncele</a>
+            <a href="https://wa.me/905059112749" style="display:inline-block; margin-left: 8px; padding: 11px 20px; background: #10b981; color: #ffffff; text-decoration: none; border-radius: 10px; font-weight: 700; font-size: 13.5px;">WhatsApp Destek</a>
+          </div>
+        </div>
+        <div style="background: #f8fafc; padding: 14px 28px; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0;">
+          Kurumsal Tedarikçi · www.tedarikci.org.tr · 0505 911 27 49 · ETBİS Kayıtlı
+        </div>
+      </div>
+    `;
+
+    await emailService.send({
+      to: targetEmail,
+      subject: finalSubject,
+      htmlContent
+    });
+
+    if (leadId) {
+      await MarketingLead.findByIdAndUpdate(leadId, {
+        $set: { durum: 'teklif_gonderildi', gonderimTarihi: new Date(), sonTeklifMetni: bodyText },
+        $push: {
+          aktiviteler: {
+            tip: 'email',
+            baslik: finalSubject,
+            not: bodyText.slice(0, 240),
+            olusturan: 'admin',
+            createdAt: new Date()
+          }
+        }
+      }).catch(() => {});
+    }
+
+    res.json({ success: true, message: 'E-posta başarıyla gönderildi!', preview: bodyText });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+// 4) Adayı Tek Tıkla Cari Hesaba Dönüştür
+router.post('/leads/:id/convert-cari', async (req, res) => {
+  try {
+    const CariHesap = require('../models/CariHesap');
+    const lead = await MarketingLead.findById(req.params.id);
+    if (!lead) return res.status(404).json({ success: false, message: 'Aday bulunamadı.' });
+
+    const existing = await CariHesap.findOne({ email: lead.email });
+    if (existing) {
+      return res.json({ success: true, alreadyExists: true, cari: existing, message: 'Bu e-posta zaten Cari Hesaplar listesinde kayıtlı.' });
+    }
+
+    const cari = await CariHesap.create({
+      firmaUnvan: lead.firmaAdi,
+      yetkiliAdSoyad: lead.yetkiliAdSoyad || lead.firmaAdi,
+      email: lead.email,
+      telefon: lead.telefon || '',
+      durum: 'AKTİF',
+      notlar: `AI İletişim Merkezi'nden aktarıldı. Sektör: ${lead.sektor || '-'}`
+    });
+
+    lead.durum = 'olumlu';
+    lead.aktiviteler.push({
+      tip: 'not',
+      baslik: 'Cari Hesap oluşturuldu',
+      not: `Cari ID: ${cari._id}`,
+      olusturan: 'admin'
+    });
+    await lead.save();
+
+    res.json({ success: true, cari, message: 'Aday başarıyla Cari Hesap olarak kaydedildi!' });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
 module.exports = router;
