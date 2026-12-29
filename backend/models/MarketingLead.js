@@ -66,6 +66,14 @@ const MarketingLeadSchema = new mongoose.Schema({
 
   aiNotlari: { type: String, default: '' },
   sonTeklifMetni: { type: String, default: '' },
+  kaynak: { type: String, default: 'Manuel Giriş' },
+  iletisimDurum: {
+    type: String,
+    enum: ['bekliyor', 'arandı', 'ulaşılamadı', 'ilgileniyor', 'reddetti'],
+    default: 'bekliyor'
+  },
+  aramaSayisi: { type: Number, default: 0 },
+  sonAramaTarihi: { type: Date },
 
   gonderimTarihi: { type: Date },
   createdAt: { type: Date, default: Date.now },

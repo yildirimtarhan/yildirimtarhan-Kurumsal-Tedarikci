@@ -174,7 +174,11 @@ const PATCHABLE_LEAD = new Set([
   'randevuKanal',
   'emailOnay',
   'smsOnay',
-  'aiNotlari'
+  'aiNotlari',
+  'kaynak',
+  'iletisimDurum',
+  'aramaSayisi',
+  'sonAramaTarihi'
 ]);
 
 function parseDateInput(v) {
@@ -347,6 +351,9 @@ router.post('/leads/:id/voice-call', async (req, res) => {
       sonuc: 'geri_donulecek',
       olusturan: 'sistem'
     });
+    lead.aramaSayisi = (lead.aramaSayisi || 0) + 1;
+    lead.sonAramaTarihi = new Date();
+    lead.iletisimDurum = 'arandı';
     await lead.save();
 
     res.json({
@@ -752,6 +759,93 @@ router.post('/leads/:id/convert-cari', async (req, res) => {
     await lead.save();
 
     res.json({ success: true, cari, message: 'Aday başarıyla Cari Hesap olarak kaydedildi!' });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+// 5) Payinall Canlı Ödeme Linkleri (Listele / Oluştur / İptal)
+router.get('/payment-links', async (req, res) => {
+  try {
+    const mongoose = require('mongoose');
+    const col = mongoose.connection.db.collection('paymentlinks');
+    const query = {};
+    if (req.query.targetId) query.targetId = String(req.query.targetId);
+    const links = await col.find(query).sort({ createdAt: -1 }).limit(50).toArray();
+    res.json({ success: true, links });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+router.post('/payment-links', async (req, res) => {
+  try {
+    const mongoose = require('mongoose');
+    const payinallService = require('../services/payinallService');
+    const { targetId, targetType, firmaAdi, email, telefon, amount, maxInstallment, description } = req.body || {};
+    const parsedAmount = Number(amount);
+    if (!parsedAmount || parsedAmount <= 0) {
+      return res.status(400).json({ success: false, message: 'Geçerli bir tutar (TL) giriniz.' });
+    }
+
+    const baseUrl = process.env.PUBLIC_URL || 'https://www.tedarikci.org.tr';
+    const backrefUrl = `${baseUrl}/api/payinall/callback`;
+
+    const payRes = await payinallService.createPayLink({ backrefUrl });
+    if (!payRes || !payRes.success || !payRes.paymentUrl) {
+      return res.status(400).json({
+        success: false,
+        message: (payRes && (payRes.message || payRes.UserMessage)) || 'Payinall ödeme linki oluşturulamadı.'
+      });
+    }
+
+    const doc = {
+      targetId: String(targetId || ''),
+      targetType: String(targetType || 'lead'),
+      firmaAdi: String(firmaAdi || '').trim(),
+      email: String(email || '').trim(),
+      telefon: String(telefon || '').trim(),
+      amount: parsedAmount,
+      currency: 'TRY',
+      maxInstallment: Number(maxInstallment || 12),
+      description: String(description || 'Kurumsal Tedarikçi Ödeme Linki').trim(),
+      paymentUrl: payRes.paymentUrl,
+      linkId: payRes.linkId || '',
+      status: 'bekliyor',
+      createdAt: new Date()
+    };
+
+    const col = mongoose.connection.db.collection('paymentlinks');
+    const ins = await col.insertOne(doc);
+    doc._id = ins.insertedId;
+
+    if (targetId && targetType === 'lead') {
+      await MarketingLead.findByIdAndUpdate(targetId, {
+        $push: {
+          aktiviteler: {
+            tip: 'teklif',
+            baslik: `Payinall ödeme linki oluşturuldu (${parsedAmount.toLocaleString('tr-TR')} TL)`,
+            not: payRes.paymentUrl,
+            olusturan: 'admin',
+            createdAt: new Date()
+          }
+        }
+      }).catch(() => {});
+    }
+
+    res.json({ success: true, link: doc, message: 'Payinall ödeme linki başarıyla oluşturuldu!' });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+router.patch('/payment-links/:id/cancel', async (req, res) => {
+  try {
+    const mongoose = require('mongoose');
+    const col = mongoose.connection.db.collection('paymentlinks');
+    const _id = new mongoose.Types.ObjectId(req.params.id);
+    await col.updateOne({ _id }, { $set: { status: 'iptal', cancelledAt: new Date() } });
+    res.json({ success: true, message: 'Ödeme linki iptal olarak işaretlendi.' });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }

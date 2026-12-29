@@ -40,109 +40,107 @@
   </aside>
 
   <!-- Main Content -->
-  <main class="ml-[260px] p-5 lg:p-8 max-w-[1480px] pt-16 lg:pt-8 space-y-6">
+  <main class="ml-[260px] p-4 lg:p-6 max-w-[1520px] pt-16 lg:pt-6 space-y-4">
 
-    <!-- Header -->
-    <div class="flex flex-wrap items-center justify-between gap-4">
+    <!-- Top Breadcrumb Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <a href="ai-ajans.html" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 flex items-center justify-center text-slate-600 transition">
-          <i class="fas fa-arrow-left"></i>
+        <a href="ai-ajans.html" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-bold inline-flex items-center gap-1.5 transition">
+          <i class="fas fa-arrow-left"></i> Geri
         </a>
-        <div>
-          <h1 class="text-2xl lg:text-3xl font-extrabold text-slate-900">Müşteri İletişim &amp; Prospekt Merkezi</h1>
-          <p class="text-slate-500 text-sm">Mevcut Cari müşteriler ve yeni adaylarla AI E-posta, WhatsApp ve Sesli Arama üzerinden tek ekrandan iletişime geçin.</p>
-        </div>
+        <div class="text-sm font-bold text-slate-700">Panel / admin / ai-ajans / <span class="text-indigo-600">musteri-iletisim</span></div>
       </div>
-
-      <div class="flex flex-wrap items-center gap-2.5">
-        <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleExcelImport(event)" />
-        <button onclick="document.getElementById('excelFileInput').click()"
-          class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs flex items-center gap-2 shadow-sm transition">
-          <i class="fas fa-file-excel text-emerald-600 text-sm"></i> Excel / CSV İçe Aktar
+      <div class="flex items-center gap-2">
+        <button id="tabYeni" onclick="switchTab('yeni')"
+          class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition">
+          Prospekt / Lead (<span id="countLeads">0</span>)
         </button>
-        <button onclick="openNewLeadModal()"
-          class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center gap-2 shadow-md shadow-indigo-500/20 transition">
-          <i class="fas fa-user-plus"></i> Yeni Aday Ekle
+        <button id="tabMevcut" onclick="switchTab('mevcut')"
+          class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">
+          Mevcut Cariler (<span id="countCari">0</span>)
+        </button>
+        <button onclick="refreshAll()" class="w-8 h-8 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 flex items-center justify-center" title="Yenile">
+          <i class="fas fa-sync-alt text-xs"></i>
         </button>
       </div>
     </div>
 
-    <!-- Toast / Alert -->
+    <!-- Toast -->
     <div id="toastBar" class="hidden px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-between shadow-sm"></div>
 
-    <!-- Tabs & Filters -->
-    <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-      <div class="flex items-center gap-2">
-        <button id="tabMevcut" onclick="switchTab('mevcut')"
-          class="px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white flex items-center gap-2 transition">
-          <i class="fas fa-building"></i> Mevcut Müşteriler (<span id="countCari">0</span>)
-        </button>
-        <button id="tabYeni" onclick="switchTab('yeni')"
-          class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center gap-2 transition">
-          <i class="fas fa-user-plus"></i> Yeni Adaylar / Prospekt (<span id="countLeads">0</span>)
-        </button>
-      </div>
+    <!-- 2-Column Executive Layout (SatışTakip ile birebir) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-      <div class="flex flex-wrap items-center gap-2.5 flex-1 max-w-xl justify-end">
-        <div class="relative flex-1 min-w-[200px]">
-          <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-          <input type="text" id="searchInput" oninput="renderList()" placeholder="Firma, yetkili, telefon veya e-posta ara..."
-            class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500" />
+      <!-- LEFT COLUMN: Search + Filters + Cards + Bottom Action Buttons -->
+      <div class="lg:col-span-4 bg-white rounded-3xl border border-slate-200/90 shadow-sm p-4 flex flex-col min-h-[700px] max-h-[82vh]">
+        <!-- Search -->
+        <div class="relative mb-3">
+          <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input type="text" id="searchInput" oninput="renderList()" placeholder="Firma, isim, tel ara..."
+            class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-xs font-medium focus:outline-none focus:border-indigo-500 focus:bg-white" />
         </div>
-        <select id="statusFilter" onchange="renderList()" class="hidden px-3 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 bg-white">
-          <option value="all">Tüm Durumlar</option>
-          <option value="yeni">Yeni</option>
-          <option value="ilk_temas">İlk Temas</option>
-          <option value="takipte">Takipte</option>
-          <option value="teklif_gonderildi">Teklif Gönderildi</option>
-          <option value="randevu_planli">Randevu Planlı</option>
-          <option value="olumlu">Olumlu</option>
-          <option value="olumsuz">Olumsuz</option>
-        </select>
-        <button onclick="refreshCurrentTab()" class="w-9 h-9 rounded-xl border border-slate-200 hover:bg-slate-50 flex items-center justify-center text-slate-600" title="Yenile">
-          <i class="fas fa-sync-alt"></i>
-        </button>
-      </div>
-    </div>
 
-    <!-- 2-Column Workspace -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Status Filter -->
+        <div id="leadFilterRow" class="mb-3">
+          <select id="statusFilter" onchange="renderList()"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 bg-white focus:outline-none focus:border-emerald-500">
+            <option value="all">Tüm Durumlar</option>
+            <option value="bekliyor">🕐 Bekliyor</option>
+            <option value="arandı">✅ Arandı</option>
+            <option value="ulaşılamadı">❌ Ulaşılamadı</option>
+            <option value="ilgileniyor">🔥 İlgileniyor</option>
+            <option value="reddetti">🚫 Reddetti</option>
+          </select>
+        </div>
 
-      <!-- Left: List -->
-      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div id="listContainer" class="divide-y divide-slate-100 max-h-[680px] overflow-y-auto">
-          <div class="p-10 text-center text-slate-400 text-sm">
-            <i class="fas fa-spinner fa-spin text-xl mb-2 block"></i> Yükleniyor...
+        <!-- Cards List -->
+        <div id="listContainer" class="flex-1 overflow-y-auto space-y-2.5 pr-1">
+          <div class="py-12 text-center text-slate-400 text-xs">
+            <i class="fas fa-spinner fa-spin text-lg mb-2 block"></i> Yükleniyor...
           </div>
         </div>
+
+        <!-- Pinned Bottom Buttons (Exact Match to Screenshot) -->
+        <div class="pt-3 mt-3 border-t border-slate-100 space-y-2">
+          <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleExcelImport(event)" />
+          <button onclick="openNewLeadModal()"
+            class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition">
+            <i class="fas fa-user-plus"></i> Manuel Lead Ekle
+          </button>
+          <button onclick="document.getElementById('excelFileInput').click()"
+            class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition">
+            <i class="fas fa-upload"></i> Excel / CSV Yükle
+          </button>
+        </div>
       </div>
 
-      <!-- Right: Detail & Outreach Actions -->
-      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 min-h-[540px]" id="detailPanel">
-        <div class="h-full min-h-[460px] flex flex-col items-center justify-center text-center text-slate-400 space-y-3">
+      <!-- RIGHT COLUMN: Selected Detail + AI Call + Status Pills + Payinall Links -->
+      <div class="lg:col-span-8 space-y-4" id="detailPanel">
+        <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-12 min-h-[540px] flex flex-col items-center justify-center text-center text-slate-400 space-y-3">
           <div class="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center text-2xl text-slate-400">
-            <i class="fas fa-hand-pointer"></i>
+            <i class="fas fa-headset"></i>
           </div>
-          <h3 class="text-lg font-bold text-slate-700">Bir Müşteri veya Aday Seçin</h3>
+          <h3 class="text-lg font-extrabold text-slate-700">Bir Müşteri veya Lead Seçin</h3>
           <p class="text-sm max-w-md">
-            Sol listeden bir kayıt seçerek AI ile kurumsal teklif e-postası gönderebilir, WhatsApp mesajı atabilir, sesli arama başlatabilir veya Cari Hesaba dönüştürebilirsiniz.
+            Sol listeden bir kayıt seçerek Yapay Zeka araması başlatabilir, AI kurumsal teklif maili atabilir, WhatsApp'tan ulaşabilir veya Payinall ödeme linki oluşturabilirsiniz.
           </p>
         </div>
       </div>
+
     </div>
   </main>
 
-  <!-- Yeni Aday Ekle Modal -->
+  <!-- Manuel Lead Ekle Modal -->
   <div id="newLeadModal" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="text-lg font-extrabold text-slate-800"><i class="fas fa-user-plus text-indigo-600 mr-2"></i>Yeni Prospekt / Aday Ekle</h3>
+        <h3 class="text-lg font-extrabold text-slate-800"><i class="fas fa-user-plus text-blue-600 mr-2"></i>Manuel Lead Ekle</h3>
         <button onclick="closeNewLeadModal()" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
       </div>
       <form id="newLeadForm" onsubmit="createNewLead(event)" class="space-y-3">
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">Firma Adı *</label>
-          <input type="text" id="nlFirma" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" placeholder="Örn: ABC Lojistik Ltd. Şti." />
+          <input type="text" id="nlFirma" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" placeholder="Örn: Tarhan Gıda Ltd. Şti." />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -151,7 +149,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Sektör</label>
-            <input type="text" id="nlSektor" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" placeholder="E-Ticaret, İnşaat, Sağlık..." />
+            <input type="text" id="nlSektor" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" placeholder="E-Ticaret, Yazılım, Sağlık..." />
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -165,12 +163,12 @@
           </div>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Not / İhtiyaç</label>
-          <textarea id="nlNot" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" placeholder="e-İmza, Mali Mühür, KEP, Sanal POS ihtiyacı..."></textarea>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Kaynak</label>
+          <input type="text" id="nlKaynak" value="Manuel Giriş" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeNewLeadModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">Vazgeç</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Kaydet</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">Kaydet</button>
         </div>
       </form>
     </div>
@@ -186,24 +184,21 @@
       Authorization: `Bearer ${token}`
     };
 
-    let activeTab = "mevcut";
+    const QUICK_STATUSES = [
+      { value: "bekliyor",    label: "🕐 Bekliyor",    cls: "bg-slate-100 text-slate-700" },
+      { value: "arandı",      label: "✅ Arandı",      cls: "bg-emerald-100 text-emerald-800" },
+      { value: "ulaşılamadı", label: "❌ Ulaşılamadı", cls: "bg-red-100 text-red-700" },
+      { value: "ilgileniyor", label: "🔥 İlgileniyor", cls: "bg-amber-100 text-amber-800" },
+      { value: "reddetti",    label: "🚫 Reddetti",    cls: "bg-gray-100 text-gray-600" }
+    ];
+
+    let activeTab = "yeni";
     let cariList = [];
     let leadList = [];
     let selectedItem = null;
-
-    const STAGE_LABELS = {
-      yeni: { text: "Yeni", cls: "bg-slate-100 text-slate-700" },
-      ilk_temas: { text: "İlk Temas", cls: "bg-sky-100 text-sky-700" },
-      takipte: { text: "Takipte", cls: "bg-amber-100 text-amber-800" },
-      teklif_hazirlandi: { text: "Teklif Hazır", cls: "bg-indigo-100 text-indigo-700" },
-      teklif_gonderildi: { text: "Teklif Gönderildi", cls: "bg-blue-100 text-blue-700" },
-      cevap_alindi: { text: "Cevap Alındı", cls: "bg-purple-100 text-purple-700" },
-      randevu_planli: { text: "Randevu Planlı", cls: "bg-orange-100 text-orange-700" },
-      gorusme_yapildi: { text: "Görüşüldü", cls: "bg-teal-100 text-teal-700" },
-      olumlu: { text: "Olumlu", cls: "bg-emerald-100 text-emerald-700" },
-      olumsuz: { text: "Olumsuz", cls: "bg-red-100 text-red-700" },
-      pasif: { text: "Pasif", cls: "bg-gray-100 text-gray-500" }
-    };
+    let paymentLinks = [];
+    let selectedScenario = "kurumsal_edonusum";
+    let customCallNote = "";
 
     function esc(s) {
       const d = document.createElement("div");
@@ -211,15 +206,27 @@
       return d.innerHTML;
     }
 
+    function getLeadStatus(lead) {
+      if (lead.iletisimDurum) return lead.iletisimDurum;
+      if (lead.durum === "olumlu" || lead.durum === "randevu_planli") return "ilgileniyor";
+      if (lead.durum === "olumsuz") return "reddetti";
+      if (lead.durum === "ilk_temas" || lead.durum === "gorusme_yapildi") return "arandı";
+      return "bekliyor";
+    }
+
+    function getStatusMeta(val) {
+      return QUICK_STATUSES.find((s) => s.value === val) || QUICK_STATUSES[0];
+    }
+
     function showToast(msg, type = "success") {
       const box = document.getElementById("toastBar");
-      box.className = "px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-between shadow-sm " +
+      box.className = "px-4 py-3 rounded-xl text-xs font-bold flex items-center justify-between shadow-sm " +
         (type === "error"
           ? "bg-red-50 text-red-700 border border-red-200"
           : type === "info"
             ? "bg-blue-50 text-blue-700 border border-blue-200"
             : "bg-emerald-50 text-emerald-700 border border-emerald-200");
-      box.innerHTML = `<span>${esc(msg)}</span><button onclick="this.parentElement.classList.add('hidden')" class="ml-3 text-lg leading-none">&times;</button>`;
+      box.innerHTML = `<span>${esc(msg)}</span><button onclick="this.parentElement.classList.add('hidden')" class="ml-3 text-base leading-none">&times;</button>`;
       box.classList.remove("hidden");
     }
 
@@ -229,9 +236,7 @@
         const data = await res.json();
         cariList = Array.isArray(data.data) ? data.data : (Array.isArray(data) ? data : []);
         document.getElementById("countCari").textContent = cariList.length;
-      } catch (e) {
-        showToast("Cari müşteriler yüklenemedi.", "error");
-      }
+      } catch (_) {}
     }
 
     async function fetchLeads() {
@@ -240,35 +245,48 @@
         const data = await res.json();
         leadList = Array.isArray(data.leads) ? data.leads : [];
         document.getElementById("countLeads").textContent = leadList.length;
-      } catch (e) {
-        showToast("Aday listesi yüklenemedi.", "error");
+      } catch (_) {}
+    }
+
+    async function fetchPaymentLinks(targetId) {
+      try {
+        const res = await fetch(`${API_URL}/marketing/payment-links?targetId=${encodeURIComponent(targetId)}`, { headers: authHeaders });
+        const data = await res.json();
+        paymentLinks = Array.isArray(data.links) ? data.links : [];
+      } catch (_) {
+        paymentLinks = [];
       }
     }
 
-    async function refreshCurrentTab() {
+    async function refreshAll() {
       await Promise.all([fetchCari(), fetchLeads()]);
       renderList();
       if (selectedItem) {
         const pool = activeTab === "mevcut" ? cariList : leadList;
         const fresh = pool.find((x) => x._id === selectedItem._id);
-        if (fresh) selectItem(fresh._id);
+        if (fresh) {
+          selectedItem = fresh;
+          await fetchPaymentLinks(fresh._id);
+          renderDetail();
+        }
       }
     }
 
     function switchTab(tab) {
       activeTab = tab;
       selectedItem = null;
-      const btnM = document.getElementById("tabMevcut");
+      paymentLinks = [];
       const btnY = document.getElementById("tabYeni");
-      const sf = document.getElementById("statusFilter");
-      if (tab === "mevcut") {
-        btnM.className = "px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white flex items-center gap-2 transition";
-        btnY.className = "px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center gap-2 transition";
-        sf.classList.add("hidden");
+      const btnM = document.getElementById("tabMevcut");
+      const fRow = document.getElementById("leadFilterRow");
+      if (tab === "yeni") {
+        btnY.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition";
+        btnM.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition";
+        fRow.classList.remove("hidden");
       } else {
-        btnY.className = "px-4 py-2 rounded-xl text-sm font-bold bg-emerald-600 text-white flex items-center gap-2 transition";
-        btnM.className = "px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center gap-2 transition";
-        sf.classList.remove("hidden");
+        btnM.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition";
+        btnY.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition";
+        fRow.classList.add("hidden");
       }
       renderList();
     }
@@ -277,10 +295,10 @@
       const container = document.getElementById("listContainer");
       const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
       const st = document.getElementById("statusFilter").value;
-
       const source = activeTab === "mevcut" ? cariList : leadList;
+
       const filtered = source.filter((item) => {
-        if (activeTab === "yeni" && st !== "all" && item.durum !== st) return false;
+        if (activeTab === "yeni" && st !== "all" && getLeadStatus(item) !== st) return false;
         if (!q) return true;
         const hay = [
           item.firmaUnvan, item.firmaAdi, item.yetkiliAdSoyad,
@@ -290,182 +308,343 @@
       });
 
       if (!filtered.length) {
-        container.innerHTML = `<div class="p-10 text-center text-slate-400 text-sm">Kayıt bulunamadı.</div>`;
+        container.innerHTML = `<div class="py-12 text-center text-slate-400 text-xs">Kayıt bulunamadı.</div>`;
         return;
       }
 
       container.innerHTML = filtered.map((item) => {
         const title = activeTab === "mevcut" ? (item.firmaUnvan || item.yetkiliAdSoyad || "Cari") : (item.firmaAdi || "Aday");
-        const sub = item.yetkiliAdSoyad || item.sektor || "";
-        const phone = item.telefon || "";
-        const email = item.email || "";
+        const sub = [item.yetkiliAdSoyad, item.sektor].filter(Boolean).join(" · ");
         const isSel = selectedItem && selectedItem._id === item._id;
-        const stage = STAGE_LABELS[item.durum] || { text: item.durum || "Aktif", cls: "bg-emerald-50 text-emerald-700" };
+        const stMeta = activeTab === "yeni" ? getStatusMeta(getLeadStatus(item)) : { label: "Cari", cls: "bg-indigo-100 text-indigo-700" };
 
         return `
           <div onclick="selectItem('${item._id}')"
-            class="p-4 cursor-pointer transition ${isSel ? 'bg-indigo-50/70 border-l-4 border-l-indigo-600' : 'hover:bg-slate-50'}">
+            class="p-3.5 rounded-2xl border-2 cursor-pointer transition ${isSel ? 'border-emerald-500 bg-emerald-50/40 shadow-sm' : 'border-slate-100 hover:border-slate-200 bg-white'}">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
-                <div class="font-bold text-sm text-slate-900 truncate">${esc(title)}</div>
-                ${sub ? `<div class="text-xs text-slate-500 truncate">${esc(sub)}</div>` : ""}
+                <div class="font-extrabold text-sm text-slate-900 truncate">${esc(title)}</div>
+                <div class="text-[11px] text-slate-500 truncate mt-0.5">${esc(sub || item.telefon || item.email || "—")}</div>
               </div>
-              <span class="shrink-0 text-[11px] font-bold px-2.5 py-0.5 rounded-full ${stage.cls}">${esc(stage.text)}</span>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-md ${stMeta.cls}">${stMeta.label}</span>
             </div>
-            <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
-              ${phone ? `<span><i class="fas fa-phone text-slate-400 mr-1"></i>${esc(phone)}</span>` : ""}
-              ${email ? `<span class="truncate"><i class="fas fa-envelope text-slate-400 mr-1"></i>${esc(email)}</span>` : ""}
+            <div class="mt-2 flex items-center gap-2">
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-100/80 text-emerald-800">
+                🏢 Kurumsal Tedarikçi
+              </span>
             </div>
           </div>
         `;
       }).join("");
     }
 
-    function selectItem(id) {
+    async function selectItem(id) {
       const pool = activeTab === "mevcut" ? cariList : leadList;
       selectedItem = pool.find((x) => x._id === id) || null;
       renderList();
-      renderDetail();
+      if (selectedItem) {
+        await fetchPaymentLinks(selectedItem._id);
+        renderDetail();
+      }
     }
 
-    function buildWhatsAppLink(phone, name, company) {
+    function buildWhatsAppUrl(phone, text) {
       const digits = String(phone || "").replace(/\D/g, "");
       if (!digits) return null;
       const intl = digits.startsWith("90") ? digits : (digits.startsWith("0") ? "90" + digits.slice(1) : "90" + digits);
-      const text = `Merhaba ${name || ""}, Kurumsal Tedarikçi ekibinden ulaşıyoruz. ${company || "İşletmeniz"} için e-İmza, Mali Mühür, KEP, e-Fatura ve Sanal POS çözümlerimizde aynı gün kurulum avantajlarımız hakkında bilgi paylaşmak isteriz. Detaylar: https://www.tedarikci.org.tr`;
       return `https://wa.me/${intl}?text=${encodeURIComponent(text)}`;
     }
 
     function renderDetail() {
       const panel = document.getElementById("detailPanel");
       if (!selectedItem) return;
+
       const isLead = activeTab === "yeni";
       const title = isLead ? (selectedItem.firmaAdi || "Aday") : (selectedItem.firmaUnvan || selectedItem.yetkiliAdSoyad || "Cari");
-      const name = selectedItem.yetkiliAdSoyad || "";
+      const name = selectedItem.yetkiliAdSoyad || "—";
       const phone = selectedItem.telefon || "";
       const email = selectedItem.email || "";
-      const sector = selectedItem.sektor || "Kurumsal";
-      const waLink = buildWhatsAppLink(phone, name, title);
-
-      const activities = Array.isArray(selectedItem.aktiviteler) ? [...selectedItem.aktiviteler].reverse() : [];
+      const sector = selectedItem.sektor || "—";
+      const source = selectedItem.kaynak || "Manuel Giriş";
+      const callCount = selectedItem.aramaSayisi || 0;
+      const lastCall = selectedItem.sonAramaTarihi ? new Date(selectedItem.sonAramaTarihi).toLocaleDateString("tr-TR") : "Henüz aranmadı";
+      const curStatus = isLead ? getLeadStatus(selectedItem) : "arandı";
+      const waDefault = buildWhatsAppUrl(
+        phone,
+        `Merhaba ${name !== "—" ? name : ""}, Kurumsal Tedarikçi ekibinden ulaşıyoruz. ${title} için e-İmza, Mali Mühür, KEP, e-Fatura ve Sanal POS çözümlerimiz hakkında bilgi paylaşmak isteriz. https://www.tedarikci.org.tr`
+      );
 
       panel.innerHTML = `
-        <div class="space-y-5">
-          <!-- Top Info -->
-          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
-            <div>
-              <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${isLead ? 'bg-emerald-50 text-emerald-700' : 'bg-indigo-50 text-indigo-700'}">
-                ${isLead ? 'Prospekt / Lead' : 'Kayıtlı Cari Müşteri'}
-              </span>
-              <h2 class="text-xl font-extrabold text-slate-900 mt-1.5">${esc(title)}</h2>
-              <div class="flex flex-wrap gap-4 mt-2 text-xs text-slate-600 font-medium">
-                ${name ? `<span><i class="fas fa-user text-slate-400 mr-1"></i>${esc(name)}</span>` : ""}
-                ${phone ? `<span><i class="fas fa-phone text-slate-400 mr-1"></i>${esc(phone)}</span>` : ""}
-                ${email ? `<span><i class="fas fa-envelope text-slate-400 mr-1"></i>${esc(email)}</span>` : ""}
-                ${sector ? `<span><i class="fas fa-tag text-slate-400 mr-1"></i>${esc(sector)}</span>` : ""}
-              </div>
+        <!-- 1. TOP ACTION HEADER CARD (Exact match to screenshot) -->
+        <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">${esc(title)}</h2>
+            <div class="flex flex-wrap items-center gap-3 mt-1 text-xs text-slate-500 font-semibold">
+              <span><i class="fas fa-user text-slate-400 mr-1"></i>${esc(name)}</span>
+              ${phone ? `<span><i class="fas fa-phone text-slate-400 mr-1"></i>${esc(phone)}</span>` : ""}
+              ${email ? `<span><i class="fas fa-envelope text-slate-400 mr-1"></i>${esc(email)}</span>` : ""}
             </div>
+            <div class="mt-2">
+              <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800">
+                🏢 Kurumsal Tedarikçi
+              </span>
+            </div>
+          </div>
 
-            ${isLead ? `
-              <div class="flex items-center gap-2">
-                <select onchange="updateLeadStage('${selectedItem._id}', this.value)"
-                  class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 bg-slate-50">
-                  ${Object.entries(STAGE_LABELS).map(([k, v]) => `<option value="${k}" ${selectedItem.durum === k ? 'selected' : ''}>${v.text}</option>`).join("")}
-                </select>
-                <button onclick="deleteLead('${selectedItem._id}')" class="w-8 h-8 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 flex items-center justify-center" title="Adayı Sil">
-                  <i class="fas fa-trash text-xs"></i>
-                </button>
-              </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="triggerVoiceCall()"
+              class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center gap-2 shadow-md shadow-indigo-500/25 transition">
+              <i class="fas fa-phone-volume"></i> Yapay Zeka Arasın
+            </button>
+            <button onclick="sendQuickEmail(true)"
+              class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-800 font-bold text-xs flex items-center gap-2 transition">
+              <i class="fas fa-envelope"></i> AI Mail At
+            </button>
+            ${waDefault ? `
+              <a href="${waDefault}" target="_blank" rel="noopener"
+                class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs flex items-center gap-2 transition">
+                <i class="fab fa-whatsapp text-sm"></i> WhatsApp
+              </a>
             ` : ""}
           </div>
+        </div>
 
-          <!-- Quick Action Buttons -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <button onclick="sendQuickEmail(true)" id="btnAiEmail"
-              class="px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition">
-              <i class="fas fa-wand-magic-sparkles"></i> AI Teklif Maili Gönder
-            </button>
-
-            ${waLink ? `
-              <a href="${waLink}" target="_blank" rel="noopener"
-                class="px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition">
-                <i class="fab fa-whatsapp text-base"></i> WhatsApp Mesaj At
-              </a>
-            ` : `
-              <button disabled class="px-4 py-3 rounded-xl bg-slate-100 text-slate-400 font-bold text-xs flex items-center justify-center gap-2 cursor-not-allowed">
-                <i class="fab fa-whatsapp"></i> Telefon Yok
-              </button>
-            `}
-
-            ${isLead ? `
-              <button onclick="convertToCari('${selectedItem._id}')"
-                class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition">
-                <i class="fas fa-building-circle-check"></i> Cari Hesaba Aktar
-              </button>
-            ` : `
-              <a href="cari-detay.html?id=${selectedItem._id}"
-                class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition">
-                <i class="fas fa-file-invoice"></i> Cari Detayına Git
-              </a>
-            `}
+        <!-- 2. LEAD DETAYLARI & DURUM + CANLI SESLİ AI SENARYOSU -->
+        <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-5 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="font-extrabold text-slate-800 text-sm flex items-center gap-2">
+              <i class="fas fa-filter text-emerald-500"></i> ${isLead ? 'Lead Detayları &amp; Durum' : 'Cari Müşteri Detayları'}
+            </h3>
+            <div class="flex items-center gap-2">
+              ${isLead ? `
+                <button onclick="convertToCari('${selectedItem._id}')" class="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-[11px] flex items-center gap-1.5">
+                  <i class="fas fa-building"></i> Cariye Aktar
+                </button>
+                <button onclick="deleteLead('${selectedItem._id}')" class="text-red-400 hover:text-red-600 p-1.5" title="Adayı Sil">
+                  <i class="fas fa-trash text-sm"></i>
+                </button>
+              ` : `
+                <a href="cari-detay.html?id=${selectedItem._id}" class="px-3 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-[11px]">Cari Detay →</a>
+              `}
+            </div>
           </div>
 
-          <!-- Custom Email Composer -->
-          <div class="bg-slate-50 rounded-2xl border border-slate-200/80 p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">
-                <i class="fas fa-envelope text-indigo-500 mr-1.5"></i> Özel Kurumsal E-posta (destek@tedarikci.org.tr)
-              </h4>
-              ${isLead && phone ? `
-                <button onclick="triggerVoiceCall('${selectedItem._id}')"
-                  class="px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-[11px] flex items-center gap-1.5 transition">
-                  <i class="fas fa-phone-volume"></i> AI Sesli Arama Başlat
-                </button>
-              ` : ""}
+          <!-- 2x2 Metadata Grid -->
+          <div class="grid grid-cols-2 gap-4 text-sm">
+            <div>
+              <span class="text-[11px] font-bold text-slate-400 uppercase block">Sektör</span>
+              <span class="font-semibold text-slate-800">${esc(sector)}</span>
             </div>
-            <input type="text" id="customEmailSubject"
-              value="${esc(`Kurumsal Tedarikçi — ${title} İçin E-Dönüşüm & Dijital Çözümler`)}"
-              class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold" />
-            <textarea id="customEmailBody" rows="4"
-              placeholder="Özel mesajınızı yazın (boş bırakırsanız AI otomatik kurumsal teklif metni üretir)..."
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs">${esc(selectedItem.sonTeklifMetni || "")}</textarea>
-            <div class="flex justify-end">
-              <button onclick="sendQuickEmail(false)" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center gap-1.5">
-                <i class="fas fa-paper-plane"></i> Bu Metni Gönder
-              </button>
+            <div>
+              <span class="text-[11px] font-bold text-slate-400 uppercase block">Kaynak</span>
+              <span class="font-semibold text-slate-800">${esc(source)}</span>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold text-slate-400 uppercase block">Arama Sayısı</span>
+              <span class="font-semibold text-slate-800">${callCount}</span>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold text-slate-400 uppercase block">Son Arama</span>
+              <span class="font-semibold text-slate-800">${esc(lastCall)}</span>
             </div>
           </div>
 
           ${isLead ? `
-            <!-- Activity History -->
-            <div class="space-y-2.5">
-              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Görüşme &amp; İşlem Geçmişi (${activities.length})</h4>
-              <div class="flex gap-2">
-                <input type="text" id="quickNoteInput" placeholder="Görüşme notu ekle..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs" />
-                <button onclick="addLeadNote('${selectedItem._id}')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs">Not Ekle</button>
+            <!-- 5 One-Click Visual Status Pills -->
+            <div>
+              <div class="text-[11px] font-bold text-slate-500 uppercase mb-2 flex items-center gap-1.5">
+                <i class="fas fa-tag"></i> Durum Güncelle
               </div>
-              <div class="space-y-2 max-h-48 overflow-y-auto">
-                ${activities.length ? activities.map((a) => `
-                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs">
-                    <div class="flex justify-between font-bold text-slate-700">
-                      <span>${esc(a.baslik || a.tip || "Not")}</span>
-                      <span class="text-slate-400 font-normal">${a.createdAt ? new Date(a.createdAt).toLocaleString("tr-TR") : ""}</span>
-                    </div>
-                    ${a.not ? `<p class="text-slate-500 mt-1">${esc(a.not)}</p>` : ""}
-                  </div>
-                `).join("") : `<div class="text-xs text-slate-400 italic">Henüz işlem kaydı yok.</div>`}
+              <div class="flex flex-wrap gap-2">
+                ${QUICK_STATUSES.map((s) => `
+                  <button onclick="updateQuickStatus('${selectedItem._id}', '${s.value}')"
+                    class="text-xs font-bold px-3 py-1.5 rounded-xl border-2 transition ${curStatus === s.value ? 'border-emerald-500 ' + s.cls : 'border-transparent ' + s.cls + ' opacity-65 hover:opacity-100'}">
+                    ${s.label}
+                  </button>
+                `).join("")}
               </div>
             </div>
           ` : ""}
+
+          <!-- Canlı Sesli AI Dış Arama Senaryosu Box -->
+          <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 space-y-2.5">
+            <h4 class="font-extrabold text-emerald-900 text-xs flex items-center gap-1.5">
+              <i class="fas fa-sparkles text-emerald-600"></i> Pelin (Canlı Sesli AI) Dış Arama Senaryosu
+            </h4>
+            <select id="callScenarioSelect" onchange="selectedScenario = this.value"
+              class="w-full rounded-xl border border-emerald-300 bg-white px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none">
+              <option value="kurumsal_edonusum" ${selectedScenario === 'kurumsal_edonusum' ? 'selected' : ''}>Kurumsal Tedarikçi — e-İmza, Mali Mühür &amp; KEP Tanıtım</option>
+              <option value="efatura_pazaryeri" ${selectedScenario === 'efatura_pazaryeri' ? 'selected' : ''}>Kurumsal Tedarikçi — e-Fatura &amp; Pazaryeri Entegrasyonu</option>
+              <option value="sanal_pos_ai" ${selectedScenario === 'sanal_pos_ai' ? 'selected' : ''}>Kurumsal Tedarikçi — Sanal POS &amp; Yapay Zeka Asistanı</option>
+              <option value="teklif_takip" ${selectedScenario === 'teklif_takip' ? 'selected' : ''}>Teklif Takip &amp; Randevu Hatırlatma</option>
+              <option value="ozel" ${selectedScenario === 'ozel' ? 'selected' : ''}>Özel Konu (Aşağıdaki Nota Göre)</option>
+            </select>
+            <input type="text" id="callCustomNoteInput" value="${esc(customCallNote)}" oninput="customCallNote = this.value"
+              placeholder="Opsiyonel özel not (Örn: Dün gönderdiğimiz teklifi takip et...)"
+              class="w-full rounded-xl border border-emerald-200 bg-white px-3 py-2 text-xs text-slate-700 focus:outline-none" />
+          </div>
+
+          <!-- 3. GÖNDERİLEN ÖDEME LİNKLERİ (Payinall Canlı Link ile Ödeme) -->
+          <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-extrabold text-slate-800 text-xs flex items-center gap-2">
+                <span>💳</span> Gönderilen Ödeme Linkleri (${paymentLinks.length})
+              </h4>
+              <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Payinall Canlı POS</span>
+            </div>
+
+            <!-- Inline Create Payinall Payment Link -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <input type="number" step="0.01" min="1" id="payLinkAmount" placeholder="Tutar (TRY)"
+                class="sm:col-span-3 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold" />
+              <select id="payLinkInst" class="sm:col-span-3 px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700">
+                <option value="12">Maks. 12T</option>
+                <option value="9">Maks. 9T</option>
+                <option value="6">Maks. 6T</option>
+                <option value="3">Maks. 3T</option>
+                <option value="1">Tek Çekim</option>
+              </select>
+              <input type="text" id="payLinkDesc" placeholder="Açıklama (Örn: 3 Yıllık e-İmza)"
+                class="sm:col-span-4 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs" />
+              <button onclick="createPayinallLink()" id="btnCreatePayLink"
+                class="sm:col-span-2 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition">
+                + Oluştur
+              </button>
+            </div>
+
+            <!-- Sent Links List -->
+            <div class="space-y-2 max-h-56 overflow-y-auto">
+              ${paymentLinks.length ? paymentLinks.map((lnk) => {
+                const isCancelled = lnk.status === "iptal";
+                const waPay = buildWhatsAppUrl(phone, `Merhaba ${name !== "—" ? name : ""}, ${title} için ${Number(lnk.amount).toLocaleString("tr-TR")} TL tutarındaki güvenli Payinall ödeme linkiniz: ${lnk.paymentUrl}`);
+                return `
+                  <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-extrabold text-slate-900">${Number(lnk.amount || 0).toLocaleString("tr-TR")} TRY</span>
+                      <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${isCancelled ? 'bg-red-50 text-red-600' : 'bg-amber-50 text-amber-700'}">
+                        ${isCancelled ? '🚫 İptal' : '⏳ Bekliyor'}
+                      </span>
+                      <span class="text-[11px] text-slate-500">Maks. ${lnk.maxInstallment || 12}T · ${esc(lnk.description || "")}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <button onclick="copyText('${esc(lnk.paymentUrl)}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px]">Kopyala</button>
+                      ${waPay && !isCancelled ? `<a href="${waPay}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-[11px]">WA</a>` : ""}
+                      ${!isCancelled ? `<button onclick="cancelPayinallLink('${lnk._id}')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold text-[11px]">İptal</button>` : ""}
+                    </div>
+                  </div>
+                `;
+              }).join("") : `<div class="text-xs text-slate-400 italic py-1">Bu kayıt için henüz ödeme linki oluşturulmadı.</div>`}
+            </div>
+          </div>
         </div>
       `;
     }
 
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => showToast("Ödeme linki panoya kopyalandı!", "success"));
+    }
+
+    async function createPayinallLink() {
+      if (!selectedItem) return;
+      const amount = Number(document.getElementById("payLinkAmount")?.value || 0);
+      const maxInstallment = Number(document.getElementById("payLinkInst")?.value || 12);
+      const description = (document.getElementById("payLinkDesc")?.value || "").trim();
+      if (!amount || amount <= 0) return showToast("Lütfen geçerli bir tutar (TRY) girin.", "error");
+
+      const btn = document.getElementById("btnCreatePayLink");
+      if (btn) { btn.disabled = true; btn.textContent = "..."; }
+      try {
+        const res = await fetch(`${API_URL}/marketing/payment-links`, {
+          method: "POST",
+          headers: authHeaders,
+          body: JSON.stringify({
+            targetId: selectedItem._id,
+            targetType: activeTab === "yeni" ? "lead" : "cari",
+            firmaAdi: selectedItem.firmaAdi || selectedItem.firmaUnvan || "",
+            email: selectedItem.email || "",
+            telefon: selectedItem.telefon || "",
+            amount,
+            maxInstallment,
+            description: description || `${selectedItem.firmaAdi || selectedItem.firmaUnvan || "Kurumsal"} Ödeme`
+          })
+        });
+        const data = await res.json();
+        if (!data.success) return showToast(data.message || "Link oluşturulamadı.", "error");
+        showToast("Payinall ödeme linki oluşturuldu!", "success");
+        await fetchPaymentLinks(selectedItem._id);
+        renderDetail();
+      } catch (e) {
+        showToast("Bağlantı hatası: " + e.message, "error");
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "+ Oluştur"; }
+      }
+    }
+
+    async function cancelPayinallLink(linkId) {
+      if (!confirm("Bu ödeme linki iptal olarak işaretlensin mi?")) return;
+      try {
+        const res = await fetch(`${API_URL}/marketing/payment-links/${linkId}/cancel`, {
+          method: "PATCH",
+          headers: authHeaders
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast("Ödeme linki iptal edildi.", "success");
+          await fetchPaymentLinks(selectedItem._id);
+          renderDetail();
+        }
+      } catch (_) {
+        showToast("İptal işlemi başarısız.", "error");
+      }
+    }
+
+    async function updateQuickStatus(leadId, iletisimDurum) {
+      try {
+        const mapDurum = {
+          bekliyor: "yeni",
+          "arandı": "ilk_temas",
+          "ulaşılamadı": "takipte",
+          ilgileniyor: "olumlu",
+          reddetti: "olumsuz"
+        };
+        const res = await fetch(`${API_URL}/marketing/leads/${leadId}`, {
+          method: "PATCH",
+          headers: authHeaders,
+          body: JSON.stringify({ iletisimDurum, durum: mapDurum[iletisimDurum] || "takipte" })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast("Durum güncellendi: " + getStatusMeta(iletisimDurum).label, "success");
+          await refreshAll();
+        }
+      } catch (_) {
+        showToast("Durum güncellenemedi.", "error");
+      }
+    }
+
+    async function triggerVoiceCall() {
+      if (!selectedItem) return;
+      if (activeTab !== "yeni") return showToast("Sesli AI araması için kaydı önce Lead olarak ekleyin veya Prospekt sekmesinden arayın.", "info");
+      if (!selectedItem.telefon) return showToast("Telefon numarası kayıtlı değil.", "error");
+      showToast("Yapay zeka araması başlatılıyor...", "info");
+      try {
+        const res = await fetch(`${API_URL}/marketing/leads/${selectedItem._id}/voice-call`, {
+          method: "POST",
+          headers: authHeaders,
+          body: JSON.stringify({ tur: selectedScenario, ozelMetin: customCallNote })
+        });
+        const data = await res.json();
+        if (!data.success) return showToast(data.message || "Arama başlatılamadı.", "error");
+        showToast("Sesli AI araması kuyruğa alındı!", "success");
+        await refreshAll();
+      } catch (e) {
+        showToast("Arama hatası: " + e.message, "error");
+      }
+    }
+
     async function sendQuickEmail(useAi) {
-      if (!selectedItem || !selectedItem.email) return showToast("Bu kaydın e-posta adresi yok.", "error");
-      const subject = document.getElementById("customEmailSubject")?.value || "";
-      const customBody = useAi ? "" : (document.getElementById("customEmailBody")?.value || "");
-      showToast(useAi ? "AI kurumsal e-postayı hazırlayıp gönderiyor..." : "E-posta gönderiliyor...", "info");
+      if (!selectedItem || !selectedItem.email) return showToast("Bu kaydın e-posta adresi bulunamadı.", "error");
+      showToast("AI kurumsal e-postayı hazırlayıp gönderiyor...", "info");
       try {
         const res = await fetch(`${API_URL}/marketing/quick-email`, {
           method: "POST",
@@ -475,35 +654,16 @@
             name: selectedItem.yetkiliAdSoyad || "",
             company: selectedItem.firmaAdi || selectedItem.firmaUnvan || "",
             sector: selectedItem.sektor || "Kurumsal",
-            subject,
-            customBody,
             useAi,
             leadId: activeTab === "yeni" ? selectedItem._id : null
           })
         });
         const data = await res.json();
         if (!data.success) return showToast(data.message || "E-posta gönderilemedi.", "error");
-        showToast("E-posta başarıyla gönderildi! (" + selectedItem.email + ")", "success");
-        if (activeTab === "yeni") await refreshCurrentTab();
+        showToast("AI E-posta başarıyla gönderildi! (" + selectedItem.email + ")", "success");
+        await refreshAll();
       } catch (e) {
         showToast("Gönderim hatası: " + e.message, "error");
-      }
-    }
-
-    async function triggerVoiceCall(leadId) {
-      showToast("AI sesli arama başlatılıyor...", "info");
-      try {
-        const res = await fetch(`${API_URL}/marketing/leads/${leadId}/voice-call`, {
-          method: "POST",
-          headers: authHeaders,
-          body: JSON.stringify({ tur: "tanitim" })
-        });
-        const data = await res.json();
-        if (!data.success) return showToast(data.message || "Sesli arama başlatılamadı.", "error");
-        showToast("Sesli arama kuyruğa alındı!", "success");
-        await refreshCurrentTab();
-      } catch (e) {
-        showToast("Arama hatası: " + e.message, "error");
       }
     }
 
@@ -516,52 +676,14 @@
         const data = await res.json();
         if (!data.success) return showToast(data.message || "Cari aktarım hatası.", "error");
         showToast(data.message, "success");
-        await refreshCurrentTab();
+        await refreshAll();
       } catch (e) {
         showToast("Cari aktarım hatası: " + e.message, "error");
       }
     }
 
-    async function updateLeadStage(leadId, durum) {
-      try {
-        const res = await fetch(`${API_URL}/marketing/leads/${leadId}`, {
-          method: "PATCH",
-          headers: authHeaders,
-          body: JSON.stringify({ durum })
-        });
-        const data = await res.json();
-        if (data.success) {
-          showToast("Aday durumu güncellendi.", "success");
-          await refreshCurrentTab();
-        }
-      } catch (e) {
-        showToast("Durum güncellenemedi.", "error");
-      }
-    }
-
-    async function addLeadNote(leadId) {
-      const inp = document.getElementById("quickNoteInput");
-      const not = (inp?.value || "").trim();
-      if (!not) return;
-      try {
-        const res = await fetch(`${API_URL}/marketing/leads/${leadId}/activity`, {
-          method: "POST",
-          headers: authHeaders,
-          body: JSON.stringify({ tip: "not", baslik: "Görüşme Notu", not })
-        });
-        const data = await res.json();
-        if (data.success) {
-          inp.value = "";
-          showToast("Not eklendi.", "success");
-          await refreshCurrentTab();
-        }
-      } catch (e) {
-        showToast("Not eklenemedi.", "error");
-      }
-    }
-
     async function deleteLead(leadId) {
-      if (!confirm("Bu aday kalıcı olarak silinsin mi?")) return;
+      if (!confirm("Bu lead kalıcı olarak silinsin mi?")) return;
       try {
         const res = await fetch(`${API_URL}/marketing/leads/${leadId}`, {
           method: "DELETE",
@@ -570,10 +692,11 @@
         const data = await res.json();
         if (data.success) {
           selectedItem = null;
-          showToast("Aday silindi.", "success");
-          await refreshCurrentTab();
+          paymentLinks = [];
+          showToast("Lead silindi.", "success");
+          await refreshAll();
         }
-      } catch (e) {
+      } catch (_) {
         showToast("Silinemedi.", "error");
       }
     }
@@ -593,7 +716,8 @@
             sektor: document.getElementById("nlSektor").value.trim(),
             email: document.getElementById("nlEmail").value.trim(),
             telefon: document.getElementById("nlTelefon").value.trim(),
-            aiNotlari: document.getElementById("nlNot").value.trim(),
+            kaynak: document.getElementById("nlKaynak").value.trim() || "Manuel Giriş",
+            iletisimDurum: "bekliyor",
             durum: "yeni"
           })
         });
@@ -602,8 +726,9 @@
         closeNewLeadModal();
         document.getElementById("newLeadForm").reset();
         switchTab("yeni");
-        await refreshCurrentTab();
-        showToast("Yeni aday başarıyla eklendi!", "success");
+        await refreshAll();
+        if (data.lead && data.lead._id) await selectItem(data.lead._id);
+        showToast("Yeni lead eklendi!", "success");
       } catch (err) {
         showToast("Hata: " + err.message, "error");
       }
@@ -632,7 +757,7 @@
         const data = await res.json();
         if (!data.success) return showToast(data.message || "İçe aktarma başarısız.", "error");
         switchTab("yeni");
-        await refreshCurrentTab();
+        await refreshAll();
         showToast(data.message, "success");
       } catch (err) {
         showToast("Excel okuma hatası: " + err.message, "error");
@@ -644,6 +769,7 @@
     document.addEventListener("DOMContentLoaded", async () => {
       await Promise.all([fetchCari(), fetchLeads()]);
       renderList();
+      if (leadList.length) await selectItem(leadList[0]._id);
     });
   </script>
 </body>
