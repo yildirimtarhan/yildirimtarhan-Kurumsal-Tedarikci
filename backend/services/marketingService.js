@@ -1,7 +1,28 @@
 const { GoogleGenerativeAI } = require("@google/generative-ai");
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+const MODEL_CANDIDATES = [
+  process.env.GEMINI_MODEL || "gemini-2.5-flash",
+  "gemini-2.0-flash",
+  "gemini-flash-latest"
+];
+
+async function generateWithFallback(prompt) {
+  let lastErr = null;
+  for (const modelName of MODEL_CANDIDATES) {
+    try {
+      const m = genAI.getGenerativeModel({ model: modelName });
+      const result = await m.generateContent(prompt);
+      const response = await result.response;
+      const text = response.text();
+      if (text && text.trim()) return text.trim();
+    } catch (err) {
+      lastErr = err;
+      console.warn(`Gemini model (${modelName}) başarısız:`, err?.status || err?.message);
+    }
+  }
+  throw lastErr || new Error("Gemini modeli yanıt vermedi.");
+}
 
 /**
  * Firmaya özel teklif metni üretir
@@ -9,35 +30,34 @@ const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
 async function generateBusinessProposal(leadData) {
   const prompt = `
     Sen profesyonel bir B2B Satış ve Pazarlama Uzmanısın. 
-    "Kurumsal Tedarikçi" isimli bir firma adına çalışıyorsun.
-    Aşağıdaki firma bilgilerine dayanarak, onlara neden bizimle çalışmaları gerektiğini anlatan, ikna edici ve samimi bir satış teklifi maili yaz.
+    "Kurumsal Tedarikçi" (www.tedarikci.org.tr) isimli firma adına çalışıyorsun.
+    Aşağıdaki firma bilgilerine dayanarak, onlara neden bizimle çalışmaları gerektiğini anlatan, ikna edici ve profesyonel bir kurumsal satış teklifi e-postası yaz.
     
     KURUMSAL TEDARİKÇİ HAKKINDA:
-    - Ofis kırtasiye, temizlik ürünleri, teknoloji malzemeleri ve gıda tedariği yapıyoruz.
-    - Online sipariş portalı, anlık bakiye takibi, fatura yönetimi ve kapıya teslimat gibi avantajlarımız var.
-    - ERP entegrasyonu sayesinde büyük firmaların satın alma süreçlerini kolaylaştırıyoruz.
+    - 5070 Sayılı Kanun & GİB Uyumlu, ETBİS Kayıtlı kurumsal e-Dönüşüm ve IT çözüm ortağıyız.
+    - Hizmetlerimiz: 1-2-3 yıllık Nitelikli e-İmza, Mali Mühür, e-Fatura, e-Arşiv, e-Defter, KEP, Sanal POS Entegrasyonu, Pazaryeri & Bulut ERP Entegrasyonu, Yapay Zeka Asistanı ve Kurumsal Sunucu/Donanım Tedariği.
+    - Aynı gün uzaktan kurulum ve 7/24 teknik destek sunuyoruz.
+    - Web: www.tedarikci.org.tr | Telefon/WhatsApp: 0505 911 27 49
     
     HEDEF FİRMA BİLGİLERİ:
     Firma Adı: ${leadData.firmaAdi}
     Sektör: ${leadData.sektor || 'Genel'}
-    Yetkili: ${leadData.yetkiliAdSoyad || 'Satın Alma Yöneticisi'}
+    Yetkili: ${leadData.yetkiliAdSoyad || 'Sayın Yetkili'}
     Web Sitesi: ${leadData.webSitesi || 'Belirtilmedi'}
     
     YAZIM KURALLARI:
     1. Konu başlığı dikkat çekici ve profesyonel olsun.
     2. Mail içeriği firma özelinde olsun (sektörüne atıfta bulun).
-    3. Avantajlarımızı liste halinde sun.
-    4. Mail sonuna bir randevu veya demo talebi ekle.
-    5. Dil: Türkçe ve nazik.
+    3. Avantajlarımızı net maddeler halinde sun.
+    4. Mail sonuna kısa bir demo / teklif görüşmesi daveti ve iletişim bilgilerimizi ekle.
+    5. Dil: Akıcı, nazik ve kurumsal Türkçe.
   `;
 
   try {
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    return response.text();
+    return await generateWithFallback(prompt);
   } catch (error) {
     console.error("Gemini teklif üretme hatası:", error);
-    throw new Error("Teklif metni üretilemedi.");
+    throw new Error("Teklif metni üretilemedi: " + (error?.message || "Gemini API hatası"));
   }
 }
 
@@ -55,18 +75,16 @@ async function generateSocialContent(platform, productInfo) {
     3. 15-30 saniyelik bir REELS/VIDEO senaryosu (Sahneleri görsel olarak betimle).
     
     DİL: Türkçe, modern, enerjik ve "Kurumsal Tedarikçi" markasının (tedarikci.org.tr) kimliğine uygun olsun.
-    FORMAT: JSON formatında yanıt ver: { "caption": "...", "hashtags": ["..."], "video_script": { "scenes": ["..."], "voiceover": "..." } }
+    FORMAT: Sadece geçerli JSON formatında yanıt ver: { "caption": "...", "hashtags": ["..."], "video_script": { "scenes": ["..."], "voiceover": "..." } }
   `;
 
   try {
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    // JSON parse denemesi
-    const text = response.text().replace(/```json|```/g, "").trim();
+    const raw = await generateWithFallback(prompt);
+    const text = raw.replace(/```json|```/g, "").trim();
     return JSON.parse(text);
   } catch (error) {
     console.error("Sosyal medya üretim hatası:", error);
-    return { error: "Yapay zeka içeriği oluşturamadı." };
+    return { error: "Yapay zeka içeriği oluşturamadı: " + (error?.message || "") };
   }
 }
 

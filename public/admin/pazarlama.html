@@ -1112,8 +1112,10 @@
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
-                if (data.success) {
-                    content.innerHTML = `<div class="whitespace-pre-wrap">${data.proposal}</div>`;
+                if (data.success && data.proposal) {
+                    content.innerHTML = `<div class="whitespace-pre-wrap">${String(data.proposal).replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>`;
+                } else {
+                    content.innerHTML = '<p class="text-rose-600 font-semibold">Teklif oluşturulamadı: ' + (data.message || 'Bilinmeyen hata') + '</p>';
                 }
             } catch (err) {
                 content.innerHTML = '<p class="text-rose-500">Hata oluştu: ' + err.message + '</p>';
