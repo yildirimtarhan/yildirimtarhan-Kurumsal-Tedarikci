@@ -792,10 +792,11 @@ router.post('/payment-links', async (req, res) => {
     const backrefUrl = `${baseUrl}/api/payinall/callback`;
 
     const payRes = await payinallService.createPayLink({ backrefUrl });
-    if (!payRes || !payRes.success || !payRes.paymentUrl) {
+    const payData = (payRes && payRes.data) ? payRes.data : payRes;
+    if (!payData || !payData.success || !payData.paymentUrl) {
       return res.status(400).json({
         success: false,
-        message: (payRes && (payRes.message || payRes.UserMessage)) || 'Payinall ödeme linki oluşturulamadı.'
+        message: (payData && (payData.message || payData.Message || payData.UserMessage)) || 'Payinall ödeme linki oluşturulamadı.'
       });
     }
 
@@ -809,8 +810,8 @@ router.post('/payment-links', async (req, res) => {
       currency: 'TRY',
       maxInstallment: Number(maxInstallment || 12),
       description: String(description || 'Kurumsal Tedarikçi Ödeme Linki').trim(),
-      paymentUrl: payRes.paymentUrl,
-      linkId: payRes.linkId || '',
+      paymentUrl: payData.paymentUrl,
+      linkId: payData.linkId || '',
       status: 'bekliyor',
       createdAt: new Date()
     };
@@ -825,7 +826,7 @@ router.post('/payment-links', async (req, res) => {
           aktiviteler: {
             tip: 'teklif',
             baslik: `Payinall ödeme linki oluşturuldu (${parsedAmount.toLocaleString('tr-TR')} TL)`,
-            not: payRes.paymentUrl,
+            not: payData.paymentUrl,
             olusturan: 'admin',
             createdAt: new Date()
           }
