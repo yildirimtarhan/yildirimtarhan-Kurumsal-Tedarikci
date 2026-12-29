@@ -2,9 +2,11 @@ const { GoogleGenerativeAI } = require("@google/generative-ai");
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 const MODEL_CANDIDATES = [
-  process.env.GEMINI_MODEL || "gemini-2.5-flash",
-  "gemini-2.0-flash",
-  "gemini-flash-latest"
+  "gemini-2.5-flash-lite",
+  "gemini-flash-lite-latest",
+  "gemini-2.5-flash",
+  "gemini-flash-latest",
+  "gemini-2.5-pro"
 ];
 
 async function generateWithFallback(prompt) {
