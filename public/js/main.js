@@ -107,6 +107,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         ["paketler.html", "Paketler"],
         ["urunler.html", "Ürünler"],
         ["referanslar.html", "Referanslar"],
+        ["kurumsal-tedarikci-katalog.pdf", "E-Katalog (PDF)"],
         ["teklif.html", "Teklif Al"],
         ["bayilik-basvuru.html", "Bayilik Başvurusu"],
         ["bayi-giris.html", "Bayi Girişi"],
@@ -525,7 +526,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!document.querySelector('meta[name="theme-color"]')) {
       const t = document.createElement("meta");
       t.name = "theme-color";
-      t.content = "#4f46e5";
+      t.content = "#0b3d75";
       document.head.appendChild(t);
     }
     if (!document.querySelector('link[rel="apple-touch-icon"]')) {
@@ -597,7 +598,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     a.target = "_blank";
     a.rel = "noopener";
     a.setAttribute("aria-label", "WhatsApp Destek");
-    a.innerHTML = '<i class="fab fa-whatsapp"></i><span>WhatsApp Destek</span>';
+    a.innerHTML = '<i class="fab fa-whatsapp"></i><span>Nasıl Yardımcı Olabiliriz?</span>';
     document.body.appendChild(a);
   }
 

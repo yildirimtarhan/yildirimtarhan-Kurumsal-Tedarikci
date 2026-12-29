@@ -12,36 +12,81 @@
     <link href="css/style.css?v=2" rel="stylesheet"/>
 
     <style>
-        .contact-header { padding: 120px 5% 60px; text-align: center; background: white; }
-        .contact-header h1 { font-family: 'Outfit'; font-size: 3.5rem; color: var(--primary); margin-bottom: 20px; }
-        .contact-header p { font-size: 1.25rem; color: var(--text-muted); max-width: 800px; margin: 0 auto; }
-
-        .whatsapp-banner { 
-            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); 
-            color: white; border-radius: 40px; padding: 4rem 2rem; text-align: center; margin: 2rem 5% 4rem; 
-            box-shadow: 0 20px 40px rgba(37, 211, 102, 0.3); position: relative; overflow: hidden;
+        .contact-banner {
+            background: linear-gradient(135deg, #0b2545 0%, #0b5ea8 100%);
+            color: #ffffff;
+            padding: 112px 5% 44px;
+            border-bottom: 3px solid #084785;
         }
-        .whatsapp-banner h2 { font-size: 2.5rem; margin-bottom: 1rem; font-family: 'Outfit', sans-serif; position: relative; z-index: 2; }
-        .whatsapp-banner p { font-size: 1.25rem; opacity: 0.9; margin-bottom: 2.5rem; position: relative; z-index: 2; }
-        .whatsapp-banner .phone-num { font-size: 3.5rem; font-weight: 800; font-family: 'Outfit', sans-serif; display: block; margin-bottom: 2.5rem; letter-spacing: 1px; position: relative; z-index: 2; }
-        .btn-wa { display: inline-flex; align-items: center; gap: 1rem; background: white; color: #25D366; padding: 1.25rem 3.5rem; border-radius: 50px; text-decoration: none; font-weight: 800; font-size: 1.1rem; transition: var(--transition); box-shadow: var(--shadow-md); position: relative; z-index: 2; }
-        .btn-wa:hover { transform: scale(1.05); box-shadow: var(--shadow-xl); }
+        .contact-banner-inner { max-width: 1200px; margin: 0 auto; }
+        .contact-banner h1 { font-family: 'Outfit', sans-serif; font-size: 2.35rem; font-weight: 800; margin-bottom: 8px; color: #ffffff; }
+        .contact-breadcrumb { font-size: 0.9rem; color: #bfdbfe; font-weight: 500; }
+        .contact-breadcrumb a { color: #ffffff; text-decoration: none; }
+        .contact-breadcrumb a:hover { text-decoration: underline; }
 
-        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; padding: 0 5% 8rem; max-width: 1400px; margin: 0 auto; }
-        .info-card { background: white; padding: 3rem 2rem; border-radius: 32px; border: 1px solid var(--border); text-align: center; transition: var(--transition); }
-        .info-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-xl); border-color: var(--secondary); }
-        .info-card .icon-box { font-size: 2.5rem; margin-bottom: 1.5rem; color: var(--secondary); display: block; }
-        .info-card h4 { font-size: 1.25rem; color: var(--text-muted); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
-        .info-card p { font-size: 1.5rem; color: var(--primary); font-weight: 800; font-family: 'Outfit', sans-serif; }
-        .info-card span { font-size: 1rem; color: #10b981; font-weight: 700; display: block; margin-top: 0.5rem; }
+        .contact-main { background: #ffffff; padding: 56px 5% 40px; }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 28px;
+            max-width: 1200px;
+            margin: 0 auto 48px;
+        }
+        .info-card {
+            background: #ffffff;
+            padding: 32px 24px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            text-align: center;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .info-card:hover { border-color: #0b5ea8; box-shadow: 0 8px 24px rgba(11, 37, 69, 0.08); }
+        .info-card .icon-box { font-size: 2.3rem; margin-bottom: 16px; color: #0b5ea8; display: block; }
+        .info-card h4 { font-family: 'Outfit', sans-serif; font-size: 1.25rem; color: #0b2545; margin-bottom: 10px; font-weight: 800; }
+        .info-card p { font-size: 1rem; color: #334155; font-weight: 600; line-height: 1.6; }
+        .info-card a { color: #0b5ea8; font-weight: 700; text-decoration: none; }
+        .info-card a:hover { text-decoration: underline; }
+        .info-card .sub-note { font-size: 0.86rem; color: #64748b; margin-top: 6px; display: block; }
 
-        .corp-info-card { background: #f8fafc; padding: 3rem; border-radius: 32px; border: 1px dashed var(--border); max-width: 900px; margin: 0 auto 8rem; }
-        .corp-info-card h3 { font-family: 'Outfit'; font-size: 2rem; color: var(--primary); margin-bottom: 2rem; text-align: center; }
-        .corp-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; font-size: 1.15rem; line-height: 1.6; }
-        .corp-grid p { display: flex; gap: 10px; }
-        .corp-grid strong { color: var(--text-muted); min-width: 120px; }
+        .corp-info-card {
+            background: #f8fafc;
+            padding: 32px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            max-width: 1200px;
+            margin: 0 auto 36px;
+        }
+        .corp-info-head {
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+            border-bottom: 1px solid #e2e8f0; padding-bottom: 16px; margin-bottom: 22px;
+        }
+        .corp-info-card h3 { font-family: 'Outfit', sans-serif; font-size: 1.45rem; color: #0b2545; margin: 0; }
+        .corp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 32px; font-size: 0.98rem; line-height: 1.6; }
+        .corp-grid p { display: flex; gap: 10px; border-bottom: 1px solid #eef2f6; padding-bottom: 8px; }
+        .corp-grid strong { color: #0b2545; min-width: 135px; flex-shrink: 0; }
 
+        .corp-actions-bar {
+            display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #e2e8f0;
+        }
+        .corp-action-btn {
+            display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 4px;
+            font-weight: 700; font-size: 0.92rem; text-decoration: none; border: 1px solid #cbd5e1;
+            color: #0b2545; background: #ffffff; transition: all 0.2s ease;
+        }
+        .corp-action-btn:hover { border-color: #0b5ea8; color: #0b5ea8; background: #eff6ff; }
+        .corp-action-btn.primary { background: #0b5ea8; color: #ffffff; border-color: #0b5ea8; }
+        .corp-action-btn.primary:hover { background: #084785; color: #ffffff; }
 
+        @media (max-width: 900px) {
+            .contact-banner { padding: 88px 16px 28px; }
+            .contact-banner h1 { font-size: 1.75rem; }
+            .contact-main { padding: 28px 16px 24px; }
+            .info-grid { grid-template-columns: 1fr; gap: 16px; margin-bottom: 28px; }
+            .corp-grid { grid-template-columns: 1fr; gap: 10px; }
+            .corp-grid p { flex-direction: column; gap: 2px; }
+            .corp-info-card { padding: 20px 16px; }
+            .corp-action-btn { width: 100%; justify-content: center; }
+        }
     </style>
     <link href="css/mobile.css?v=5" rel="stylesheet"/>
 
@@ -58,11 +103,13 @@
 
     <meta name="google-site-verification" content="AvkDnofiYFRI_RWb2p2lHWiGHvPZ10lhO2NW-xWEE2M" />
     <link rel="canonical" href="https://www.tedarikci.org.tr/iletisim.html" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+    <link href="css/corporate-theme.css?v=1" rel="stylesheet"/>
 </head>
 <body>
 
 <nav class="navbar">
-<a class="logo" href="index.html">Kurumsal<span>Tedarikçi</span></a>
+<a class="logo kt-brand-logo" href="index.html" aria-label="Kurumsal Tedarikçi Anasayfa"><svg class="kt-logo-mark" viewBox="0 0 100 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M50 5L91 20V54C91 79.5 73.5 97.5 50 107C26.5 97.5 9 79.5 9 54V20L50 5Z" stroke="#0b5ea8" stroke-width="8.5" stroke-linejoin="round" fill="#ffffff"/><path d="M50 31C41.7 31 35 37.7 35 46C35 51.3 37.7 56 41.8 58.6V75C41.8 77.2 43.6 79 45.8 79H54.2C56.4 79 58.2 77.2 58.2 75V58.6C62.3 56 65 51.3 65 46C65 37.7 58.3 31 50 31Z" stroke="#0b5ea8" stroke-width="7.5" stroke-linejoin="round"/></svg><span class="kt-logo-stack"><span class="kt-logo-main">KURUMSAL <em>TEDARİKÇİ</em></span><span class="kt-logo-sub">Yazılım &amp; Dijital Dönüşüm</span></span></a>
 <button aria-label="Menüyü Aç" class="mobile-menu-btn" onclick="toggleMenu()">
 <i class="fas fa-bars" id="menuIcon"></i>
 </button>
@@ -92,7 +139,8 @@
 </div>
 </li>
 
-<li><a href="teklif.html" style="color: #f59e0b; font-weight: 700;">Teklif Al</a></li>
+<li><a href="kurumsal-tedarikci-katalog.pdf" target="_blank" rel="noopener" class="nav-ekatalog-link">E-Katalog</a></li>
+        <li><a href="teklif.html" style="color: #f59e0b; font-weight: 700;">Teklif Al</a></li>
 </ul>
 <div class="nav-right" id="navUserArea">
   <!-- JS burayı dolduracak -->
@@ -105,84 +153,83 @@
 </div>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="Menüyü Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a href="urunler.html">Ürünler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a href="bayilik-basvuru.html">Bayilik Başvurusu</a></li><li><a href="bayi-giris.html">Bayi Girişi</a></li><li><a class="active" href="iletisim.html">İletişim</a></li></ul></div></div>
+<div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-panel"><button aria-label="Menüyü Kapat" class="mobile-close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button><ul class="mobile-nav-links"><li><a href="index.html">Anasayfa</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="paketler.html">Paketler</a></li><li><a href="urunler.html">Ürünler</a></li><li><a href="referanslar.html">Referanslar</a></li><li><a href="kurumsal-tedarikci-katalog.pdf" target="_blank" rel="noopener">E-Katalog (PDF)</a></li><li><a href="teklif.html">Teklif Al</a></li><li><a href="bayilik-basvuru.html">Bayilik Başvurusu</a></li><li><a href="bayi-giris.html">Bayi Girişi</a></li><li><a class="active" href="iletisim.html">İletişim</a></li></ul></div></div>
 
-<header class="contact-header">
-    <h1>Bize Ulaşın</h1>
-    <p>Dijital dönüşüm yolculuğunuzda teknik destek veya kurumsal talepleriniz için uzman ekibimizle iletişime geçin.</p>
+<header class="contact-banner">
+    <div class="contact-banner-inner">
+        <h1>İletişim</h1>
+        <div class="contact-breadcrumb"><a href="index.html">Kurumsal Tedarikçi</a> &rsaquo; İletişim</div>
+    </div>
 </header>
 
-<div class="whatsapp-banner">
-    <h2>7/24 Teknik Destek</h2>
-    <p>Acil talepleriniz ve hızlı sorularınız için her an yanınızdayız.</p>
-    <span class="phone-num">0505 911 27 49</span>
-    <a href="https://wa.me/905059112749" class="btn-wa" target="_blank">
-        <i class="fab fa-whatsapp"></i>
-        WhatsApp ile Hemen Yazın
-    </a>
-</div>
+<main class="contact-main">
+    <div class="info-grid">
+        <div class="info-card">
+            <i class="fas fa-envelope icon-box"></i>
+            <h4>E-Mail Adresimiz</h4>
+            <p><a href="mailto:destek@tedarikci.org.tr">destek@tedarikci.org.tr</a></p>
+            <p><a href="mailto:iletisim@tedarikci.org.tr">iletisim@tedarikci.org.tr</a></p>
+            <span class="sub-note">Kurumsal talep &amp; teknik destek</span>
+        </div>
+        <div class="info-card">
+            <i class="fas fa-map-marker-alt icon-box"></i>
+            <h4>Adresimiz</h4>
+            <p>Hacı Yusuf Mah. Eser Sokak No:4/10<br>Bandırma / BALIKESİR</p>
+            <span class="sub-note">Türkiye'nin 81 iline uzaktan kurulum</span>
+        </div>
+        <div class="info-card">
+            <i class="fas fa-phone-alt icon-box"></i>
+            <h4>Telefon Numaramız</h4>
+            <p><a href="tel:+905059112749">+90 505 911 27 49</a></p>
+            <p><a href="tel:+902662255254">+90 266 225 52 54</a></p>
+            <span class="sub-note">Pzt–Cmt: 09:00–18:00 · WhatsApp 7/24</span>
+        </div>
+    </div>
 
-<div class="info-grid">
-    <div class="info-card">
-        <i class="fas fa-phone-alt icon-box"></i>
-        <h4>Telefon</h4>
-        <p>0505 911 27 49<br>0266 225 52 54</p>
-    </div>
-    <div class="info-card">
-        <i class="fas fa-envelope-open-text icon-box"></i>
-        <h4>E-Posta</h4>
-        <p style="font-size: 1.25rem;">iletisim@tedarikci.org.tr</p>
-    </div>
-    <div class="info-card">
-        <i class="fas fa-clock icon-box"></i>
-        <h4>Çalışma Saatleri</h4>
-        <p>Pzt-Cmt: 09:00-18:00</p>
-        <span>WhatsApp: 7/24 Aktif</span>
-    </div>
-</div>
+    <div class="corp-info-card">
+        <div class="corp-info-head">
+            <h3>Resmi Kurumsal Bilgiler</h3>
+            <span style="font-size:0.85rem; font-weight:700; color:#0b5ea8;"><i class="fas fa-shield-halved"></i> ETBİS Kayıtlı Kuruluş</span>
+        </div>
+        <div class="corp-grid">
+            <p><strong>Ünvan:</strong> <span data-corp="unvan">KURUMSAL TEDARİKÇİ - YILDIRIM AYLUÇTARHAN</span></p>
+            <p><strong>Vergi Dairesi / VKN:</strong> <span><span data-corp="vergiDairesi">BANDIRMA</span> / <span data-corp="vkn">1230162474</span></span></p>
+            <p><strong>Adres:</strong> <span data-corp="adres">Hacı Yusuf Mah. Eser Sokak No:4/10 Bandırma/Balıkesir</span></p>
+            <p><strong>KEP Adresi:</strong> <span data-corp="kep">yildirim.ayluctarhan@hs03.kep.tr</span></p>
+            <p><strong>Telefon:</strong> <span data-corp="telefon">0505 911 27 49 / 0266 225 52 54</span></p>
+            <p><strong>ETBİS Doğrulama:</strong> <span data-corp="etbisLink"></span></p>
+            <p><strong>E-Posta:</strong> <span data-corp="email">iletisim@tedarikci.org.tr</span></p>
+            <p><strong>Web Sitesi:</strong> <a href="https://www.tedarikci.org.tr" data-corp-href="websiteUrl"><span data-corp="website">www.tedarikci.org.tr</span></a></p>
+        </div>
 
-<div class="corp-info-card" style="margin-bottom: 2.5rem; background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%); border-style: solid;">
-    <h3 style="margin-bottom: 0.65rem;">Sosyal Medyada Bizi Takip Edin</h3>
-    <p style="text-align: center; color: #64748b; margin-bottom: 1.5rem; font-size: 0.98rem;">Kampanyalar, e-dönüşüm duyuruları ve yeni entegrasyonlar için resmi hesaplarımızı takip edin.</p>
-    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
-        <a href="https://www.instagram.com/kurumsal.tedarikci/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 14px; background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); color: #ffffff; font-weight: 700; text-decoration: none; box-shadow: 0 8px 20px rgba(221,42,123,0.28);">
-            <i class="fab fa-instagram" style="font-size: 20px;"></i> @kurumsal.tedarikci
-        </a>
-        <a href="https://www.facebook.com/1460953260433186" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 14px; background: #1877f2; color: #ffffff; font-weight: 700; text-decoration: none; box-shadow: 0 8px 20px rgba(24,119,242,0.28);">
-            <i class="fab fa-facebook-f" style="font-size: 18px;"></i> Kurumsal Tedarikçi
-        </a>
-        <a href="https://wa.me/905059112749" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 14px; background: #25d366; color: #ffffff; font-weight: 700; text-decoration: none; box-shadow: 0 8px 20px rgba(37,211,102,0.28);">
-            <i class="fab fa-whatsapp" style="font-size: 20px;"></i> WhatsApp Hattı
-        </a>
+        <div class="corp-actions-bar">
+            <a href="https://wa.me/905059112749" target="_blank" rel="noopener noreferrer" class="corp-action-btn primary">
+                <i class="fab fa-whatsapp"></i> WhatsApp Destek Hattı
+            </a>
+            <a href="kurumsal-tedarikci-katalog.pdf" target="_blank" rel="noopener" class="corp-action-btn">
+                <i class="fas fa-file-pdf"></i> Kurumsal E-Katalog (PDF)
+            </a>
+            <a href="https://www.instagram.com/kurumsal.tedarikci/" target="_blank" rel="noopener noreferrer" class="corp-action-btn">
+                <i class="fab fa-instagram"></i> @kurumsal.tedarikci
+            </a>
+            <a href="https://www.facebook.com/1460953260433186" target="_blank" rel="noopener noreferrer" class="corp-action-btn">
+                <i class="fab fa-facebook-f"></i> Facebook Sayfamız
+            </a>
+        </div>
     </div>
-</div>
-
-<div class="corp-info-card">
-    <h3>Kurumsal Bilgiler</h3>
-    <div class="corp-grid">
-        <p><strong>Ünvan:</strong> <span data-corp="unvan">KURUMSAL TEDARİKÇİ - YILDIRIM AYLUÇTARHAN</span></p>
-        <p><strong>Adres:</strong> <span data-corp="adres">Hacı Yusuf Mah. Eser Sokak No:4/10 Bandırma/Balıkesir</span></p>
-        <p><strong>Telefon:</strong> <span data-corp="telefon">0505 911 27 49</span></p>
-        <p><strong>E-posta:</strong> <span data-corp="email">iletisim@tedarikci.org.tr</span></p>
-        <p><strong>Vergi Dairesi:</strong> <span data-corp="vergiDairesi">BANDIRMA</span></p>
-        <p><strong>Vergi No (VKN):</strong> <span data-corp="vkn">1230162474</span></p>
-        <p><strong>ETBİS:</strong> <span data-corp="etbisLink"></span></p>
-        <p><strong>KEP Adresi:</strong> <span data-corp="kep">yildirim.ayluctarhan@hs03.kep.tr</span></p>
-        <p><strong>Web:</strong> <a href="https://www.tedarikci.org.tr" data-corp-href="websiteUrl"><span data-corp="website">www.tedarikci.org.tr</span></a></p>
-    </div>
-</div>
+</main>
 
 <footer class="footer">
   <div class="container">
     <div class="footer-top">
       <div class="footer-col footer-about">
-        <a href="index.html" class="logo">Kurumsal<span>Tedarikçi</span></a>
+        <a class="logo kt-brand-logo" href="index.html" aria-label="Kurumsal Tedarikçi Anasayfa"><svg class="kt-logo-mark" viewBox="0 0 100 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M50 5L91 20V54C91 79.5 73.5 97.5 50 107C26.5 97.5 9 79.5 9 54V20L50 5Z" stroke="#60a5fa" stroke-width="8.5" stroke-linejoin="round" fill="none"/><path d="M50 31C41.7 31 35 37.7 35 46C35 51.3 37.7 56 41.8 58.6V75C41.8 77.2 43.6 79 45.8 79H54.2C56.4 79 58.2 77.2 58.2 75V58.6C62.3 56 65 51.3 65 46C65 37.7 58.3 31 50 31Z" stroke="#60a5fa" stroke-width="7.5" stroke-linejoin="round"/></svg><span class="kt-logo-stack"><span class="kt-logo-main">KURUMSAL <em>TEDARİKÇİ</em></span><span class="kt-logo-sub">Yazılım &amp; Dijital Dönüşüm</span></span></a>
         <p>İşletmenizi dijital dünyaya taşıyan güvenilir çözüm ortağınız. E-dönüşüm süreçlerinizde her zaman yanınızdayız.</p>
         <div class="footer-social">
           <a href="mailto:iletisim@tedarikci.org.tr" class="social-link"><i class="fas fa-envelope"></i></a>
           <a href="https://wa.me/905059112749" target="_blank" class="social-link" style="color:#25d366;"><i class="fab fa-whatsapp"></i></a>
-          <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
-          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/1460953260433186" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/kurumsal.tedarikci/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
         </div>
       </div>
       

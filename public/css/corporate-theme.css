@@ -1,0 +1,294 @@
+/* ==========================================================================
+   KURUMSAL TEDARİKÇİ — ENTERPRISE CORPORATE THEME (Desktop + Android & iOS)
+   Uygar-grade clean corporate identity: Navy (#0b3d75 / #0b5ea8) + White + Slate
+   ========================================================================== */
+
+/* 1) CORPORATE SVG BRAND LOGO (Navbar & Footer) */
+.navbar .logo.kt-brand-logo,
+a.logo.kt-brand-logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  text-decoration: none !important;
+  background: none !important;
+  -webkit-text-fill-color: initial !important;
+  padding: 2px 0 !important;
+  flex-shrink: 0;
+}
+
+.kt-logo-mark {
+  width: 36px;
+  height: 40px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.kt-logo-stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+  text-align: left;
+}
+
+.kt-logo-main {
+  font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0b2545;
+  white-space: nowrap;
+}
+
+.kt-logo-main em {
+  font-style: normal;
+  color: #0b5ea8;
+}
+
+.kt-logo-sub {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+/* Footer dark-surface variant of corporate logo */
+.footer .kt-logo-main {
+  color: #ffffff;
+}
+.footer .kt-logo-main em {
+  color: #60a5fa;
+}
+.footer .kt-logo-sub {
+  color: #94a3b8;
+}
+
+/* 2) GLOBAL CORPORATE BUTTONS & LINKS (Override Purple AI Gradients) */
+.navbar {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  box-shadow: 0 2px 10px rgba(11, 37, 69, 0.05) !important;
+}
+
+.nav-links a {
+  color: #0b2545 !important;
+  font-weight: 600;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: #0b5ea8 !important;
+}
+
+.login-btn {
+  border-color: #0b5ea8 !important;
+  color: #0b5ea8 !important;
+  background: #ffffff !important;
+}
+.login-btn:hover {
+  background: #eff6ff !important;
+}
+
+.register-btn,
+.btn-primary {
+  background: #0b5ea8 !important;
+  background-image: none !important;
+  border: 1px solid #0b5ea8 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(11, 94, 168, 0.18) !important;
+}
+.register-btn:hover,
+.btn-primary:hover {
+  background: #084785 !important;
+  border-color: #084785 !important;
+}
+
+.nav-ekatalog-link {
+  color: #0b5ea8 !important;
+  font-weight: 700 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* 3) CLEAN CORPORATE CTA STRIP (Uygar-style solid corporate navy) */
+.final-cta,
+.cta-banner {
+  background: #0b3d75 !important;
+  background-image: none !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+.final-cta {
+  border-radius: 0 !important;
+  padding: 52px 0 !important;
+}
+.final-cta .cta-content h2,
+.cta-banner h2 {
+  color: #ffffff !important;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.final-cta .cta-content p,
+.cta-banner p {
+  color: #dbeafe !important;
+}
+.final-cta .btn-primary,
+.cta-banner .btn-white {
+  background: #ffffff !important;
+  color: #0b3d75 !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 4px !important;
+  font-weight: 700 !important;
+}
+.final-cta .btn-primary:hover,
+.cta-banner .btn-white:hover {
+  background: #eff6ff !important;
+}
+
+/* 4) PAGE HERO BANNERS (Crisp Navy, Zero Neon) */
+.page-hero,
+.hizmetler-hero {
+  background: linear-gradient(135deg, #0b2545 0%, #0b3d75 100%) !important;
+  border-bottom: 3px solid #0b5ea8;
+}
+
+.kt-hero-pro {
+  background: linear-gradient(135deg, #0b2545 0%, #0b3d75 65%, #09254a 100%) !important;
+}
+.kt-hero-card {
+  border-radius: 10px !important;
+  border: 1px solid #dbe4ee;
+  box-shadow: 0 14px 36px rgba(9, 37, 74, 0.28) !important;
+}
+.kt-eco-card,
+.kt-mp-card,
+.process-step,
+.kt-faq-item {
+  border-radius: 8px !important;
+}
+.step-number {
+  background: #0b5ea8 !important;
+  background-image: none !important;
+}
+
+/* 5) SINGLE CLEAN FLOATING SUPPORT WIDGET (Hide Desktop PWA Clutter) */
+#ktPwaInstallFloating,
+.kt-pwa-floating {
+  display: none !important;
+}
+
+#ktWhatsAppSupport.kt-whatsapp-float {
+  position: fixed !important;
+  right: 20px !important;
+  bottom: 22px !important;
+  z-index: 990 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: #ffffff !important;
+  color: #0b2545 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 999px !important;
+  padding: 8px 16px 8px 10px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 24px rgba(11, 37, 69, 0.14) !important;
+  text-decoration: none !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+#ktWhatsAppSupport.kt-whatsapp-float i {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #16a34a;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+}
+#ktWhatsAppSupport.kt-whatsapp-float:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(11, 37, 69, 0.2) !important;
+}
+
+/* 6) ANDROID & iOS MOBILE POLISH (Safe Area, Native Touch, Zero Overflow) */
+@media (max-width: 1024px) {
+  .navbar {
+    padding-top: calc(8px + env(safe-area-inset-top, 0px)) !important;
+    min-height: 60px !important;
+  }
+
+  .kt-logo-mark {
+    width: 28px !important;
+    height: 31px !important;
+  }
+  .kt-logo-main {
+    font-size: 15.5px !important;
+  }
+  .kt-logo-sub {
+    display: none !important;
+  }
+
+  .mobile-nav-links a:active,
+  .mobile-nav-links a.active {
+    background: rgba(11, 94, 168, 0.1) !important;
+    color: #0b5ea8 !important;
+  }
+
+  /* Native Android/iOS Bottom Tab Bar in Corporate Navy */
+  .kt-mobile-bottom-nav,
+  .kt-bottom-nav {
+    background: rgba(255, 255, 255, 0.97) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-top: 1px solid #e2e8f0 !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+  }
+  .kt-mobile-bottom-nav a.active,
+  .kt-bottom-nav a.active {
+    color: #0b5ea8 !important;
+  }
+  .kt-mobile-bottom-nav .kt-bottom-badge,
+  .kt-bottom-nav .kt-bottom-badge {
+    background: #0b5ea8 !important;
+  }
+
+  /* Compact WhatsApp FAB cleanly above Android/iOS Bottom Nav */
+  #ktWhatsAppSupport.kt-whatsapp-float {
+    right: 14px !important;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 6px 12px 6px 6px !important;
+    font-size: 12.5px !important;
+  }
+  #ktWhatsAppSupport.kt-whatsapp-float i {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+  }
+
+  /* Mobile Drawer PWA Install button in Corporate Navy */
+  #ktPwaInstallDrawer.kt-pwa-install-btn {
+    background: #0b3d75 !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .kt-logo-main {
+    font-size: 14px !important;
+  }
+  #ktWhatsAppSupport.kt-whatsapp-float span {
+    display: none !important;
+  }
+  #ktWhatsAppSupport.kt-whatsapp-float {
+    padding: 6px !important;
+    width: 44px !important;
+    height: 44px !important;
+    justify-content: center !important;
+  }
+}

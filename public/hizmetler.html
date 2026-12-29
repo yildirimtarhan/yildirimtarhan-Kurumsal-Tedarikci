@@ -22,12 +22,14 @@
 
     <meta name="google-site-verification" content="AvkDnofiYFRI_RWb2p2lHWiGHvPZ10lhO2NW-xWEE2M" />
     <link rel="canonical" href="https://www.tedarikci.org.tr/hizmetler.html" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+    <link href="css/corporate-theme.css?v=1" rel="stylesheet"/>
 </head>
 <body style="background: var(--bg-main);">
 
 <!-- Navbar -->
 <nav class="navbar glass">
-    <a href="index.html" class="logo">Kurumsal<span>Tedarikçi</span></a>
+    <a class="logo kt-brand-logo" href="index.html" aria-label="Kurumsal Tedarikçi Anasayfa"><svg class="kt-logo-mark" viewBox="0 0 100 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M50 5L91 20V54C91 79.5 73.5 97.5 50 107C26.5 97.5 9 79.5 9 54V20L50 5Z" stroke="#0b5ea8" stroke-width="8.5" stroke-linejoin="round" fill="#ffffff"/><path d="M50 31C41.7 31 35 37.7 35 46C35 51.3 37.7 56 41.8 58.6V75C41.8 77.2 43.6 79 45.8 79H54.2C56.4 79 58.2 77.2 58.2 75V58.6C62.3 56 65 51.3 65 46C65 37.7 58.3 31 50 31Z" stroke="#0b5ea8" stroke-width="7.5" stroke-linejoin="round"/></svg><span class="kt-logo-stack"><span class="kt-logo-main">KURUMSAL <em>TEDARİKÇİ</em></span><span class="kt-logo-sub">Yazılım &amp; Dijital Dönüşüm</span></span></a>
     
     <button aria-label="Menüyü Aç" class="mobile-menu-btn" onclick="toggleMenu()">
         <i class="fas fa-bars" id="menuIcon"></i>
@@ -38,6 +40,7 @@
         <li><a href="hizmetler.html" class="active">Hizmetler</a></li>
         <li><a href="paketler.html">Paketler</a></li>
         <li><a href="urunler.html">Ürünler</a></li>
+        <li><a href="kurumsal-tedarikci-katalog.pdf" target="_blank" rel="noopener" class="nav-ekatalog-link">E-Katalog</a></li>
         <li><a href="teklif.html" style="color: var(--accent); font-weight: 700;">Teklif Al</a></li>
     </ul>
     
@@ -57,50 +60,50 @@
 <section style="padding: 60px 5%; max-width: 1200px; margin: 0 auto;">
 <!-- Sekme Butonları -->
 <div class="service-tabs-wrap" style="display: flex; justify-content: center; gap: 10px; margin-bottom: 36px; flex-wrap: wrap;">
-<button class="service-tab active" id="tab-edonusum" onclick="sekmeDegistir('edonusum')">📋 E-Dönüşüm</button>
-<button class="service-tab" id="tab-pazaryeri" onclick="sekmeDegistir('pazaryeri')">🛒 Pazaryeri</button>
-<button class="service-tab" id="tab-it" onclick="sekmeDegistir('it')">💻 Kurumsal IT</button>
-<button class="service-tab" id="tab-tedarik" onclick="sekmeDegistir('tedarik')">🖥️ Donanım</button>
-<button class="service-tab" id="tab-web" onclick="sekmeDegistir('web')">🌐 Web &amp; Yazılım</button>
-<button class="service-tab" id="tab-eticaret" onclick="sekmeDegistir('eticaret')">🛍️ E-Ticaret</button>
+<button class="service-tab active" id="tab-edonusum" onclick="sekmeDegistir('edonusum')"><i class="fas fa-file-signature"></i> E-Dönüşüm</button>
+<button class="service-tab" id="tab-pazaryeri" onclick="sekmeDegistir('pazaryeri')"><i class="fas fa-store"></i> Pazaryeri</button>
+<button class="service-tab" id="tab-it" onclick="sekmeDegistir('it')"><i class="fas fa-server"></i> Kurumsal IT</button>
+<button class="service-tab" id="tab-tedarik" onclick="sekmeDegistir('tedarik')"><i class="fas fa-desktop"></i> Donanım</button>
+<button class="service-tab" id="tab-web" onclick="sekmeDegistir('web')"><i class="fas fa-code"></i> Web &amp; Yazılım</button>
+<button class="service-tab" id="tab-eticaret" onclick="sekmeDegistir('eticaret')"><i class="fas fa-cart-shopping"></i> E-Ticaret</button>
 </div>
 <!-- İÇERİK 1: E-Dönüşüm -->
-<div class="service-content" id="icerik-edonusum" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px;">
-<div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 30px; text-align: center; transition: transform 0.3s;">
-<div style="width: 70px; height: 70px; background: #ef4444; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;">📄</div>
-<h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">E-Fatura</h3>
-<p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Gelir İdaresi Başkanlığı entegrasyonu ile kağıtsız fatura düzenleme, gönderme ve alma süreçlerinin yönetimi.</p>
-<a href="urunler.html" style="display: inline-block; margin-top: 15px; color: #6366f1; font-weight: 600; text-decoration: none;">Detaylı Bilgi →</a>
+<div class="service-content" id="icerik-edonusum" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px;">
+<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 28px; text-align: center;">
+<div style="width: 58px; height: 58px; background: #eff6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; font-size: 24px; color: #0b5ea8;"><i class="fas fa-file-invoice"></i></div>
+<h3 style="font-size: 19px; margin-bottom: 10px; color: #0b2545; font-weight: 700;">E-Fatura</h3>
+<p style="color: #475569; line-height: 1.6; font-size: 14px;">Gelir İdaresi Başkanlığı entegrasyonu ile kağıtsız fatura düzenleme, gönderme ve alma süreçlerinin yönetimi.</p>
+<a href="urunler.html?kategori=e-fatura" style="display: inline-block; margin-top: 14px; color: #0b5ea8; font-weight: 700; text-decoration: none;">Detaylı Bilgi →</a>
 </div>
-<div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 30px; text-align: center;">
-<div style="width: 70px; height: 70px; background: #ec4899; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;">📦</div>
-<h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">E-İrsaliye</h3>
-<p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Mal hareketlerinin dijital ortamda izlenmesini sağlayan, sevkiyat takibi ve teslimat yönetimi.</p>
-<a href="urunler.html" style="display: inline-block; margin-top: 15px; color: #6366f1; font-weight: 600; text-decoration: none;">Detaylı Bilgi →</a>
+<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 28px; text-align: center;">
+<div style="width: 58px; height: 58px; background: #eff6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; font-size: 24px; color: #0b5ea8;"><i class="fas fa-truck-fast"></i></div>
+<h3 style="font-size: 19px; margin-bottom: 10px; color: #0b2545; font-weight: 700;">E-İrsaliye</h3>
+<p style="color: #475569; line-height: 1.6; font-size: 14px;">Mal hareketlerinin dijital ortamda izlenmesini sağlayan, sevkiyat takibi ve teslimat yönetimi.</p>
+<a href="urunler.html" style="display: inline-block; margin-top: 14px; color: #0b5ea8; font-weight: 700; text-decoration: none;">Detaylı Bilgi →</a>
 </div>
-<div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 30px; text-align: center;">
-<div style="width: 70px; height: 70px; background: #3b82f6; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;">📚</div>
-<h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">E-Defter</h3>
-<p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Yevmiye ve büyük defter kayıtlarının elektronik ortamda tutulması ve GİB standartlarında saklanması.</p>
-<a href="urunler.html" style="display: inline-block; margin-top: 15px; color: #6366f1; font-weight: 600; text-decoration: none;">Detaylı Bilgi →</a>
+<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 28px; text-align: center;">
+<div style="width: 58px; height: 58px; background: #eff6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; font-size: 24px; color: #0b5ea8;"><i class="fas fa-book-open"></i></div>
+<h3 style="font-size: 19px; margin-bottom: 10px; color: #0b2545; font-weight: 700;">E-Defter</h3>
+<p style="color: #475569; line-height: 1.6; font-size: 14px;">Yevmiye ve büyük defter kayıtlarının elektronik ortamda tutulması ve GİB standartlarında 10 yıl saklanması.</p>
+<a href="urunler.html" style="display: inline-block; margin-top: 14px; color: #0b5ea8; font-weight: 700; text-decoration: none;">Detaylı Bilgi →</a>
 </div>
-<div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 30px; text-align: center;">
-<div style="width: 70px; height: 70px; background: #6366f1; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;">✍️</div>
-<h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">Elektronik İmza</h3>
-<p style="color: #6b7280; line-height: 1.6; font-size: 14px;">5070 sayılı kanuna uygun, e-Devlet ve resmi kurumlarda kullanılan yasal dijital imza çözümleri.</p>
-<a href="urunler.html" style="display: inline-block; margin-top: 15px; color: #6366f1; font-weight: 600; text-decoration: none;">Detaylı Bilgi →</a>
+<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 28px; text-align: center;">
+<div style="width: 58px; height: 58px; background: #eff6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; font-size: 24px; color: #0b5ea8;"><i class="fas fa-signature"></i></div>
+<h3 style="font-size: 19px; margin-bottom: 10px; color: #0b2545; font-weight: 700;">Elektronik İmza</h3>
+<p style="color: #475569; line-height: 1.6; font-size: 14px;">5070 sayılı kanuna uygun, e-Devlet, UYAP ve MERSİS üzerinde kullanılan yasal nitelikli dijital imza çözümleri.</p>
+<a href="urunler.html?kategori=e-imza" style="display: inline-block; margin-top: 14px; color: #0b5ea8; font-weight: 700; text-decoration: none;">Detaylı Bilgi →</a>
 </div>
-<div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 30px; text-align: center;">
-<div style="width: 70px; height: 70px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;">🔏</div>
-<h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">Mali Mühür</h3>
-<p style="color: #6b7280; line-height: 1.6; font-size: 14px;">E-fatura ve e-defter gibi mali belgelerin dijital ortamda güvenli imzalanmasını sağlayan sertifika.</p>
-<a href="urunler.html" style="display: inline-block; margin-top: 15px; color: #6366f1; font-weight: 600; text-decoration: none;">Detaylı Bilgi →</a>
+<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 28px; text-align: center;">
+<div style="width: 58px; height: 58px; background: #eff6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; font-size: 24px; color: #0b5ea8;"><i class="fas fa-shield-halved"></i></div>
+<h3 style="font-size: 19px; margin-bottom: 10px; color: #0b2545; font-weight: 700;">Mali Mühür</h3>
+<p style="color: #475569; line-height: 1.6; font-size: 14px;">E-fatura ve e-defter gibi mali belgelerin tüzel kişiler adına dijital ortamda güvenli imzalanması.</p>
+<a href="urunler.html?kategori=mali-muhur" style="display: inline-block; margin-top: 14px; color: #0b5ea8; font-weight: 700; text-decoration: none;">Detaylı Bilgi →</a>
 </div>
-<div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 30px; text-align: center;">
-<div style="width: 70px; height: 70px; background: #8b5cf6; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;">📧</div>
-<h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">KEP Adresi</h3>
-<p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Hukuki delil değeri taşıyan Kayıtlı Elektronik Posta başvuru ve yönetim hizmetleri.</p>
-<a href="urunler.html" style="display: inline-block; margin-top: 15px; color: #6366f1; font-weight: 600; text-decoration: none;">Detaylı Bilgi →</a>
+<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 28px; text-align: center;">
+<div style="width: 58px; height: 58px; background: #eff6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; font-size: 24px; color: #0b5ea8;"><i class="fas fa-envelope-circle-check"></i></div>
+<h3 style="font-size: 19px; margin-bottom: 10px; color: #0b2545; font-weight: 700;">KEP Adresi</h3>
+<p style="color: #475569; line-height: 1.6; font-size: 14px;">Hukuki delil değeri taşıyan Kayıtlı Elektronik Posta başvuru, aktivasyon ve kurumsal yönetim hizmetleri.</p>
+<a href="urunler.html?kategori=kep" style="display: inline-block; margin-top: 14px; color: #0b5ea8; font-weight: 700; text-decoration: none;">Detaylı Bilgi →</a>
 </div>
 </div>
 <!-- İÇERİK 2: Pazaryeri -->
@@ -177,46 +180,46 @@
   </div>
 </div>
 <!-- İÇERİK 3: Kurumsal IT -->
-<div id="icerik-it" style="display: none; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px;">
-<div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
-<div style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); color: white; padding: 25px; text-align: center;">
-<div style="font-size: 40px; margin-bottom: 10px;">🔧</div>
-<h3 style="font-size: 20px; font-weight: 700; margin: 0;">Kurumsal Bakım</h3>
+<div id="icerik-it" style="display: none; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;">
+<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; overflow: hidden;">
+<div style="background: #0b3d75; color: white; padding: 22px; text-align: center;">
+<div style="font-size: 28px; margin-bottom: 8px;"><i class="fas fa-screwdriver-wrench"></i></div>
+<h3 style="font-size: 19px; font-weight: 700; margin: 0;">Kurumsal Bakım</h3>
 </div>
-<div style="padding: 25px;">
-<p style="color: #6b7280; font-size: 14px; line-height: 1.6; margin-bottom: 15px;">BT altyapınızı proaktif yaklaşımla güvence altına alıyoruz.</p>
-<ul style="list-style: none; padding: 0; font-size: 13px; color: #4b5563;">
-<li style="margin-bottom: 8px;">✓ Sunucu ve Ağ Yönetimi</li>
-<li style="margin-bottom: 8px;">✓ Veri Güvenliği ve Yedekleme</li>
-<li style="margin-bottom: 8px;">✓ 7/24 Teknik Destek</li>
+<div style="padding: 22px;">
+<p style="color: #475569; font-size: 14px; line-height: 1.6; margin-bottom: 14px;">BT altyapınızı proaktif yaklaşımla güvence altına alıyoruz.</p>
+<ul style="list-style: none; padding: 0; font-size: 13.5px; color: #334155;">
+<li style="margin-bottom: 8px;"><i class="fas fa-check" style="color:#0b5ea8; margin-right:6px;"></i>Sunucu ve Ağ Yönetimi</li>
+<li style="margin-bottom: 8px;"><i class="fas fa-check" style="color:#0b5ea8; margin-right:6px;"></i>Veri Güvenliği ve Yedekleme</li>
+<li style="margin-bottom: 8px;"><i class="fas fa-check" style="color:#0b5ea8; margin-right:6px;"></i>7/24 Teknik Destek</li>
 </ul>
 </div>
 </div>
-<div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
-<div style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 25px; text-align: center;">
-<div style="font-size: 40px; margin-bottom: 10px;">🌐</div>
-<h3 style="font-size: 20px; font-weight: 700; margin: 0;">Network Çözümleri</h3>
+<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; overflow: hidden;">
+<div style="background: #0b5ea8; color: white; padding: 22px; text-align: center;">
+<div style="font-size: 28px; margin-bottom: 8px;"><i class="fas fa-network-wired"></i></div>
+<h3 style="font-size: 19px; font-weight: 700; margin: 0;">Network Çözümleri</h3>
 </div>
-<div style="padding: 25px;">
-<p style="color: #6b7280; font-size: 14px; line-height: 1.6; margin-bottom: 15px;">Kesintisiz ve güvenli ağ altyapıları tasarlama.</p>
-<ul style="list-style: none; padding: 0; font-size: 13px; color: #4b5563;">
-<li style="margin-bottom: 8px;">✓ Firewall ve Switch Kurulumu</li>
-<li style="margin-bottom: 8px;">✓ Kurumsal Wi-Fi Çözümleri</li>
-<li style="margin-bottom: 8px;">✓ Ağ Güvenliği Yönetimi</li>
+<div style="padding: 22px;">
+<p style="color: #475569; font-size: 14px; line-height: 1.6; margin-bottom: 14px;">Kesintisiz ve güvenli kurumsal ağ altyapıları tasarlıyoruz.</p>
+<ul style="list-style: none; padding: 0; font-size: 13.5px; color: #334155;">
+<li style="margin-bottom: 8px;"><i class="fas fa-check" style="color:#0b5ea8; margin-right:6px;"></i>Firewall ve Switch Kurulumu</li>
+<li style="margin-bottom: 8px;"><i class="fas fa-check" style="color:#0b5ea8; margin-right:6px;"></i>Kurumsal Wi-Fi Çözümleri</li>
+<li style="margin-bottom: 8px;"><i class="fas fa-check" style="color:#0b5ea8; margin-right:6px;"></i>Ağ Güvenliği Yönetimi</li>
 </ul>
 </div>
 </div>
-<div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
-<div style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; padding: 25px; text-align: center;">
-<div style="font-size: 40px; margin-bottom: 10px;">💻</div>
-<h3 style="font-size: 20px; font-weight: 700; margin: 0;">Uzaktan Erişim</h3>
+<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; overflow: hidden;">
+<div style="background: #0b2545; color: white; padding: 22px; text-align: center;">
+<div style="font-size: 28px; margin-bottom: 8px;"><i class="fas fa-shield-halved"></i></div>
+<h3 style="font-size: 19px; font-weight: 700; margin: 0;">Uzaktan Erişim</h3>
 </div>
-<div style="padding: 25px;">
-<p style="color: #6b7280; font-size: 14px; line-height: 1.6; margin-bottom: 15px;">Her yerden güvenli sistem erişimi çözümleri.</p>
-<ul style="list-style: none; padding: 0; font-size: 13px; color: #4b5563;">
-<li style="margin-bottom: 8px;">✓ VPN Kurulum ve Yönetimi</li>
-<li style="margin-bottom: 8px;">✓ Çok Faktörlü Kimlik Doğrulama</li>
-<li style="margin-bottom: 8px;">✓ Bulut Entegrasyonu</li>
+<div style="padding: 22px;">
+<p style="color: #475569; font-size: 14px; line-height: 1.6; margin-bottom: 14px;">Her yerden güvenli kurumsal sistem erişimi çözümleri.</p>
+<ul style="list-style: none; padding: 0; font-size: 13.5px; color: #334155;">
+<li style="margin-bottom: 8px;"><i class="fas fa-check" style="color:#0b5ea8; margin-right:6px;"></i>VPN Kurulum ve Yönetimi</li>
+<li style="margin-bottom: 8px;"><i class="fas fa-check" style="color:#0b5ea8; margin-right:6px;"></i>Çok Faktörlü Kimlik Doğrulama</li>
+<li style="margin-bottom: 8px;"><i class="fas fa-check" style="color:#0b5ea8; margin-right:6px;"></i>Bulut Entegrasyonu</li>
 </ul>
 </div>
 </div>
@@ -225,18 +228,18 @@
 <div id="icerik-tedarik" style="display: none; text-align: center; padding: 40px;">
 <h3 style="color: #1f2937; margin-bottom: 20px;">Kurumsal Donanım Çözümleri</h3>
 <p style="color: #6b7280; max-width: 600px; margin: 0 auto;">Dell, HP, Lenovo iş istasyonları, sunucular ve network donanımları için tedarik ve kurulum hizmetleri.</p>
-<a href="iletisim.html" style="display: inline-block; margin-top: 20px; padding: 12px 30px; background: #6366f1; color: white; border-radius: 25px; text-decoration: none;">Detaylı Bilgi Al</a>
+<a href="iletisim.html" style="display: inline-block; margin-top: 20px; padding: 12px 30px; background: #0b5ea8; color: white; border-radius: 25px; text-decoration: none;">Detaylı Bilgi Al</a>
 </div>
 
 <div id="icerik-web" style="display: none; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px;">
     <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 30px; text-align: center;">
-        <div style="width: 70px; height: 70px; background: #6366f1; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;"><i class="fas fa-robot"></i></div>
-        <h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">Yapay Zeka Sekreteri</h3>
+        <div style="width: 70px; height: 70px; background: #0b5ea8; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;"><i class="fas fa-headset"></i></div>
+        <h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">Kurumsal Çağrı &amp; İletişim Otomasyonu</h3>
         <p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Gelen aramaları karşılayan, randevu oluşturan ve müşterilerinize otomatik yanıt veren 7/24 sanal asistan.</p>
     </div>
     <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 30px; text-align: center;">
         <div style="width: 70px; height: 70px; background: #22c55e; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;"><i class="fab fa-whatsapp"></i></div>
-        <h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">WhatsApp Otomasyonu & İçerik Üretimi</h3>
+        <h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">Meta &amp; WhatsApp Business Entegrasyonu</h3>
         <p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Müşterilerinizle WhatsApp üzerinden otomatik etkileşim kuran ve marka kimliğinize uygun, satış artırıcı akıllı mesaj içerikleri hazırlayan sistem.</p>
     </div>
     <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 30px; text-align: center;">
@@ -250,7 +253,7 @@
         <p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Yaptığınız satışların otomatik olarak E-Fatura veya E-Arşiv olarak resmileştirilip müşteriye iletilmesi.</p>
     </div>
     <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 30px; text-align: center;">
-        <div style="width: 70px; height: 70px; background: #8b5cf6; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;"><i class="fas fa-globe"></i></div>
+        <div style="width: 70px; height: 70px; background: #0b3d75; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;"><i class="fas fa-globe"></i></div>
         <h3 style="font-size: 20px; margin-bottom: 12px; color: #1f2937; font-weight: 700;">Kurumsal Web Sitesi</h3>
         <p style="color: #6b7280; line-height: 1.6; font-size: 14px;">Markanıza özel, SEO uyumlu, hızlı ve tüm cihazlarda kusursuz çalışan profesyonel web tasarımı.</p>
     </div>
@@ -270,7 +273,7 @@
 <div id="icerik-eticaret" style="display: none; text-align: center; padding: 40px;">
 <h3 style="color: #1f2937; margin-bottom: 20px;">E-Ticaret Danışmanlığı</h3>
 <p style="color: #6b7280; max-width: 600px; margin: 0 auto;">E-ticaret altyapısı, pazaryeri stratejileri, operasyon yönetimi ve dijital pazarlama.</p>
-<a href="iletisim.html" style="display: inline-block; margin-top: 20px; padding: 12px 30px; background: #6366f1; color: white; border-radius: 25px; text-decoration: none;">Detaylı Bilgi Al</a>
+<a href="iletisim.html" style="display: inline-block; margin-top: 20px; padding: 12px 30px; background: #0b5ea8; color: white; border-radius: 25px; text-decoration: none;">Detaylı Bilgi Al</a>
 </div>
 
 
@@ -279,13 +282,13 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-col footer-about">
-        <a href="index.html" class="logo">Kurumsal<span>Tedarikçi</span></a>
+        <a class="logo kt-brand-logo" href="index.html" aria-label="Kurumsal Tedarikçi Anasayfa"><svg class="kt-logo-mark" viewBox="0 0 100 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M50 5L91 20V54C91 79.5 73.5 97.5 50 107C26.5 97.5 9 79.5 9 54V20L50 5Z" stroke="#60a5fa" stroke-width="8.5" stroke-linejoin="round" fill="none"/><path d="M50 31C41.7 31 35 37.7 35 46C35 51.3 37.7 56 41.8 58.6V75C41.8 77.2 43.6 79 45.8 79H54.2C56.4 79 58.2 77.2 58.2 75V58.6C62.3 56 65 51.3 65 46C65 37.7 58.3 31 50 31Z" stroke="#60a5fa" stroke-width="7.5" stroke-linejoin="round"/></svg><span class="kt-logo-stack"><span class="kt-logo-main">KURUMSAL <em>TEDARİKÇİ</em></span><span class="kt-logo-sub">Yazılım &amp; Dijital Dönüşüm</span></span></a>
         <p>İşletmenizi dijital dünyaya taşıyan güvenilir çözüm ortağınız. E-dönüşüm süreçlerinizde her zaman yanınızdayız.</p>
         <div class="footer-social">
           <a href="mailto:iletisim@tedarikci.org.tr" class="social-link"><i class="fas fa-envelope"></i></a>
           <a href="https://wa.me/905059112749" target="_blank" class="social-link" style="color:#25d366;"><i class="fab fa-whatsapp"></i></a>
-          <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
-          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/1460953260433186" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/kurumsal.tedarikci/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
         </div>
       </div>
       
@@ -360,10 +363,10 @@
             });
             
             document.getElementById('tab-' + sekme).classList.add('active');
-            document.getElementById('tab-' + sekme).style.background = '#6366f1';
+            document.getElementById('tab-' + sekme).style.background = '#0b5ea8';
             document.getElementById('tab-' + sekme).style.color = 'white';
             document.getElementById('tab-' + sekme).style.border = 'none';
-            document.getElementById('tab-' + sekme).style.boxShadow = '0 4px 15px rgba(99,102,241,0.3)';
+            document.getElementById('tab-' + sekme).style.boxShadow = '0 4px 15px rgba(11, 94, 168,0.3)';
             
             document.getElementById('icerik-' + sekme).style.display = 'grid';
         }

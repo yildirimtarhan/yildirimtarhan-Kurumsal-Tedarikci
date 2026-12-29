@@ -1,16 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
 
 :root {
-    /* Color Palette - Premium Corporate */
-    --primary: #0f172a;        /* Deep Navy */
-    --primary-light: #1e293b;
-    --secondary: #2563eb;      /* Corporate Blue */
-    --accent: #6366f1;         /* Indigo Accent */
-    --accent-hover: #4f46e5;
+    /* Color Palette - Enterprise Corporate Navy (Zero AI Purple) */
+    --primary: #0b2545;        /* Deep Corporate Navy */
+    --primary-light: #133c6e;
+    --secondary: #0b5ea8;      /* Official Logo Blue */
+    --accent: #0b5ea8;         /* Corporate Accent */
+    --accent-hover: #084785;
     
-    --success: #10b981;
-    --warning: #f59e0b;
-    --error: #ef4444;
+    --success: #059669;
+    --warning: #d97706;
+    --error: #dc2626;
     
     /* Backgrounds */
     --bg-main: #f8fafc;
@@ -18,14 +18,14 @@
     --bg-muted: #f1f5f9;
     
     /* Text */
-    --text-main: #1e293b;
-    --text-muted: #64748b;
+    --text-main: #0f172a;
+    --text-muted: #475569;
     --text-white: #ffffff;
     
-    /* Gradients */
-    --grad-primary: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-    --grad-accent: linear-gradient(135deg, #6366f1 0%, #2563eb 100%);
-    --grad-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.4) 100%);
+    /* Gradients (Subtle Corporate Navy) */
+    --grad-primary: linear-gradient(135deg, #0b2545 0%, #0b3d75 100%);
+    --grad-accent: linear-gradient(135deg, #0b3d75 0%, #0b5ea8 100%);
+    --grad-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.78) 100%);
     
     /* Elevation */
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
