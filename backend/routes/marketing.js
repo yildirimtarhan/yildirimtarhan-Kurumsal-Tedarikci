@@ -742,11 +742,11 @@ router.post('/leads/:id/convert-cari', async (req, res) => {
 
     const cari = await CariHesap.create({
       firmaUnvan: lead.firmaAdi,
-      yetkiliAdSoyad: lead.yetkiliAdSoyad || lead.firmaAdi,
+      vknTckn: String(req.body?.vknTckn || '1111111111'),
       email: lead.email,
       telefon: lead.telefon || '',
       durum: 'AKTİF',
-      notlar: `AI İletişim Merkezi'nden aktarıldı. Sektör: ${lead.sektor || '-'}`
+      notlar: `AI İletişim Merkezi'nden aktarıldı. Yetkili: ${lead.yetkiliAdSoyad || '-'} | Sektör: ${lead.sektor || '-'}`
     });
 
     lead.durum = 'olumlu';
@@ -847,6 +847,240 @@ router.patch('/payment-links/:id/cancel', async (req, res) => {
     const _id = new mongoose.Types.ObjectId(req.params.id);
     await col.updateOne({ _id }, { $set: { status: 'iptal', cancelledAt: new Date() } });
     res.json({ success: true, message: 'Ödeme linki iptal olarak işaretlendi.' });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+// 6) Müşteri Borç Hatırlatma + Otomatik Payinall Ödeme Linki (Email & WhatsApp)
+router.get('/debt-reminders', async (req, res) => {
+  try {
+    const mongoose = require('mongoose');
+    const col = mongoose.connection.db.collection('debtreminders');
+    const query = {};
+    if (req.query.cariId) query.cariId = String(req.query.cariId);
+    const reminders = await col.find(query).sort({ sentAt: -1 }).limit(50).toArray();
+    res.json({ success: true, reminders });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+router.post('/debt-reminder', async (req, res) => {
+  try {
+    const mongoose = require('mongoose');
+    const CariHesap = require('../models/CariHesap');
+    const payinallService = require('../services/payinallService');
+    const { cariId, amount, includePayLink = true, maxInstallment = 12, note = '', sendEmail = true } = req.body || {};
+
+    if (!cariId) return res.status(400).json({ success: false, message: 'Cari ID gerekli.' });
+    const cari = await CariHesap.findById(cariId);
+    if (!cari) return res.status(404).json({ success: false, message: 'Cari hesap bulunamadı.' });
+
+    const computedDebt = Number(amount) > 0
+      ? Number(amount)
+      : (cari.bakiye < 0 ? Math.abs(cari.bakiye) : Number(cari.gecikmisBorc || cari.toplamBorc || 0));
+
+    if (!computedDebt || computedDebt <= 0) {
+      return res.status(400).json({ success: false, message: 'Hatırlatma için geçerli bir borç tutarı (TL) giriniz.' });
+    }
+
+    let paymentUrl = '';
+    let linkId = '';
+    if (includePayLink) {
+      const baseUrl = process.env.PUBLIC_URL || 'https://www.tedarikci.org.tr';
+      const payRes = await payinallService.createPayLink({ backrefUrl: `${baseUrl}/api/payinall/callback` });
+      const payData = (payRes && payRes.data) ? payRes.data : payRes;
+      if (!payData || !payData.success || !payData.paymentUrl) {
+        return res.status(400).json({
+          success: false,
+          message: (payData && (payData.message || payData.Message)) || 'Payinall ödeme linki oluşturulamadı.'
+        });
+      }
+      paymentUrl = payData.paymentUrl;
+      linkId = payData.linkId || '';
+
+      await mongoose.connection.db.collection('paymentlinks').insertOne({
+        targetId: String(cari._id),
+        targetType: 'cari',
+        firmaAdi: cari.firmaUnvan,
+        email: cari.email || '',
+        telefon: cari.telefon || '',
+        amount: computedDebt,
+        currency: 'TRY',
+        maxInstallment: Number(maxInstallment || 12),
+        description: `Borç Hatırlatma Tahsilatı${note ? ' - ' + String(note).trim() : ''}`,
+        paymentUrl,
+        linkId,
+        status: 'bekliyor',
+        createdAt: new Date()
+      });
+    }
+
+    const formattedDebt = computedDebt.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    let emailSent = false;
+
+    if (sendEmail) {
+      if (!cari.email) {
+        return res.status(400).json({ success: false, message: 'Bu carinin kayıtlı e-posta adresi yok.' });
+      }
+      const safeNote = String(note || '').trim().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
+      const htmlContent = `
+        <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:620px;margin:0 auto;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;color:#0f172a;">
+          <div style="background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#ffffff;padding:22px 28px;">
+            <div style="font-size:18px;font-weight:800;">Kurumsal Tedarikçi — Ödeme Hatırlatması</div>
+            <div style="font-size:12px;opacity:0.85;">Cari Hesap Tahsilat Bildirimi</div>
+          </div>
+          <div style="padding:26px 28px;font-size:14.5px;line-height:1.65;color:#334155;">
+            <p>Sayın <strong>${cari.firmaUnvan}</strong>,</p>
+            <p>Kayıtlarımıza göre hesabınıza ait güncel ödeme tutarınız aşağıda yer almaktadır:</p>
+            <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:16px 20px;margin:18px 0;">
+              <div style="font-size:12px;color:#991b1b;font-weight:700;text-transform:uppercase;">Ödenmesi Gereken Tutar</div>
+              <div style="font-size:26px;font-weight:900;color:#b91c1c;margin-top:4px;">${formattedDebt} TRY</div>
+              ${Number(maxInstallment) > 1 ? `<div style="font-size:12px;color:#7f1d1d;margin-top:4px;">Kredi kartı ile ${maxInstallment} taksite kadar güvenli ödeme imkanı</div>` : ''}
+            </div>
+            ${safeNote ? `<p style="background:#f8fafc;border-left:3px solid #4f46e5;padding:10px 14px;border-radius:6px;font-size:13.5px;">${safeNote}</p>` : ''}
+            ${paymentUrl ? `
+              <div style="margin:24px 0;text-align:center;">
+                <a href="${paymentUrl}" style="display:inline-block;padding:14px 28px;background:#059669;color:#ffffff;text-decoration:none;border-radius:12px;font-weight:800;font-size:15px;">
+                  💳 Güvenli Online Ödeme Yap
+                </a>
+                <div style="font-size:11.5px;color:#64748b;margin-top:8px;word-break:break-all;">Ödeme Linki: ${paymentUrl}</div>
+              </div>
+            ` : ''}
+            <p style="font-size:12.5px;color:#64748b;"><em>Not: Ödemenizi yakın zamanda gerçekleştirdiyseniz lütfen bu hatırlatmayı dikkate almayınız.</em></p>
+          </div>
+          <div style="background:#f8fafc;padding:14px 28px;font-size:12px;color:#64748b;border-top:1px solid #e2e8f0;">
+            Kurumsal Tedarikçi · www.tedarikci.org.tr · 0505 911 27 49 · ETBİS Kayıtlı
+          </div>
+        </div>
+      `;
+
+      await emailService.send({
+        to: cari.email,
+        subject: `Ödeme Hatırlatması (${formattedDebt} TRY) — Kurumsal Tedarikçi`,
+        htmlContent
+      });
+      emailSent = true;
+    }
+
+    const reminderDoc = {
+      cariId: String(cari._id),
+      firmaUnvan: cari.firmaUnvan,
+      email: cari.email || '',
+      telefon: cari.telefon || '',
+      amount: computedDebt,
+      paymentUrl,
+      linkId,
+      note: String(note || '').trim(),
+      channel: emailSent ? 'email' : 'whatsapp',
+      sentAt: new Date()
+    };
+    await mongoose.connection.db.collection('debtreminders').insertOne(reminderDoc);
+
+    const digits = String(cari.telefon || '').replace(/\D/g, '');
+    const intlPhone = digits ? (digits.startsWith('90') ? digits : (digits.startsWith('0') ? '90' + digits.slice(1) : '90' + digits)) : '';
+    const waText = `Sayın ${cari.firmaUnvan}, Kurumsal Tedarikçi hesabınıza ait ${formattedDebt} TL tutarındaki ödemenizi hatırlatmak isteriz.${paymentUrl ? ` Kredi kartı ile güvenli ödeme linkiniz: ${paymentUrl}` : ''}${note ? ` (${String(note).trim()})` : ''}`;
+    const whatsappUrl = intlPhone ? `https://wa.me/${intlPhone}?text=${encodeURIComponent(waText)}` : '';
+
+    res.json({
+      success: true,
+      emailSent,
+      paymentUrl,
+      whatsappUrl,
+      reminder: reminderDoc,
+      message: emailSent
+        ? `Borç hatırlatma e-postası${paymentUrl ? ' ve Payinall ödeme linki' : ''} gönderildi!`
+        : 'Payinall ödeme linki ve WhatsApp borç hatırlatma mesajı hazırlandı!'
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+// 7) Birleşik AI Sesli Arama (Lead + Mevcut Cari / Borç Hatırlatma — Selin Asterisk öncelikli)
+router.post('/ai-call', async (req, res) => {
+  try {
+    const { targetId, targetType = 'lead', customerPhone, customerName, scenario = 'kurumsal_edonusum', customNote = '' } = req.body || {};
+    const phone = String(customerPhone || '').trim();
+    if (!phone) return res.status(400).json({ success: false, message: 'Müşteri telefon numarası zorunludur.' });
+
+    const selinUrl = (process.env.SELIN_OUTBOUND_URL || '').trim();
+    const selinSecret = (process.env.SELIN_OUTBOUND_SECRET || '').trim();
+
+    if (selinUrl && selinSecret) {
+      const selinRes = await fetch(selinUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${selinSecret}`
+        },
+        body: JSON.stringify({
+          customerPhone: phone,
+          customerName: customerName || '',
+          scenario,
+          customNote,
+          brand: 'kurumsal-tedarikci'
+        })
+      });
+      const selinData = await selinRes.json().catch(() => ({}));
+      if (!selinRes.ok || !selinData?.success) {
+        return res.status(selinRes.status || 500).json({
+          success: false,
+          engine: 'selin-asterisk',
+          message: selinData?.message || 'Selin dış arama başlatılamadı.'
+        });
+      }
+
+      if (targetId && targetType === 'lead') {
+        await MarketingLead.findByIdAndUpdate(targetId, {
+          $inc: { aramaSayisi: 1 },
+          $set: { sonAramaTarihi: new Date(), iletisimDurum: 'arandı' },
+          $push: {
+            aktiviteler: {
+              tip: 'arama',
+              baslik: `Selin AI dış arama (${scenario})`,
+              not: customNote || `CallID: ${selinData.callId || '-'}`,
+              sonuc: 'geri_donulecek',
+              olusturan: 'sistem',
+              createdAt: new Date()
+            }
+          }
+        }).catch(() => {});
+      }
+
+      return res.json({
+        success: true,
+        engine: 'selin-asterisk',
+        callId: selinData.callId,
+        message: `Selin (${selinData.dialNumber || phone}) aramasını başlattı!`
+      });
+    }
+
+    // Fallback: Mevcut voiceOutboundService (lead için)
+    if (targetId && targetType === 'lead') {
+      const lead = await MarketingLead.findById(targetId);
+      if (lead) {
+        const result = await voiceOutboundService.initiateOutboundCall({ lead, tur: scenario, ozelMetin: customNote });
+        lead.aramaSayisi = (lead.aramaSayisi || 0) + 1;
+        lead.sonAramaTarihi = new Date();
+        lead.iletisimDurum = 'arandı';
+        lead.aktiviteler.push({
+          tip: 'arama',
+          baslik: `Otomatik sesli arama (${scenario})`,
+          not: `${result.provider || ''} job ${result.jobId || ''}`,
+          sonuc: 'geri_donulecek',
+          olusturan: 'sistem'
+        });
+        await lead.save();
+        return res.json({ success: true, message: 'Sesli arama kuyruğa alındı.', ...result });
+      }
+    }
+
+    return res.status(400).json({
+      success: false,
+      message: 'Canlı AI sesli arama için sunucu .env dosyasına SELIN_OUTBOUND_URL ve SELIN_OUTBOUND_SECRET (veya Twilio/NetGSM) tanımlanmalıdır.'
+    });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }

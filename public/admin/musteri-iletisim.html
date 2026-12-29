@@ -50,7 +50,7 @@
         </a>
         <div class="text-sm font-bold text-slate-700">Panel / admin / ai-ajans / <span class="text-indigo-600">musteri-iletisim</span></div>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <button id="tabYeni" onclick="switchTab('yeni')"
           class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition">
           Prospekt / Lead (<span id="countLeads">0</span>)
@@ -58,6 +58,10 @@
         <button id="tabMevcut" onclick="switchTab('mevcut')"
           class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">
           Mevcut Cariler (<span id="countCari">0</span>)
+        </button>
+        <button id="tabBorclu" onclick="switchTab('borclu')"
+          class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-red-200 text-red-600 hover:bg-red-50 transition">
+          🔔 Borçlu Müşteriler (<span id="countBorclu">0</span>)
         </button>
         <button onclick="refreshAll()" class="w-8 h-8 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 flex items-center justify-center" title="Yenile">
           <i class="fas fa-sync-alt text-xs"></i>
@@ -197,6 +201,7 @@
     let leadList = [];
     let selectedItem = null;
     let paymentLinks = [];
+    let debtReminders = [];
     let selectedScenario = "kurumsal_edonusum";
     let customCallNote = "";
 
@@ -230,13 +235,33 @@
       box.classList.remove("hidden");
     }
 
+    function getCariDebt(c) {
+      if (!c) return 0;
+      if (Number(c.bakiye) < 0) return Math.abs(Number(c.bakiye));
+      if (Number(c.gecikmisBorc) > 0) return Number(c.gecikmisBorc);
+      return 0;
+    }
+
     async function fetchCari() {
       try {
         const res = await fetch(`${API_URL}/cari/list?limit=200`, { headers: authHeaders });
         const data = await res.json();
         cariList = Array.isArray(data.data) ? data.data : (Array.isArray(data) ? data : []);
         document.getElementById("countCari").textContent = cariList.length;
+        const borcluCount = cariList.filter((c) => getCariDebt(c) > 0).length;
+        const elB = document.getElementById("countBorclu");
+        if (elB) elB.textContent = borcluCount;
       } catch (_) {}
+    }
+
+    async function fetchDebtReminders(cariId) {
+      try {
+        const res = await fetch(`${API_URL}/marketing/debt-reminders?cariId=${encodeURIComponent(cariId)}`, { headers: authHeaders });
+        const data = await res.json();
+        debtReminders = Array.isArray(data.reminders) ? data.reminders : [];
+      } catch (_) {
+        debtReminders = [];
+      }
     }
 
     async function fetchLeads() {
@@ -262,11 +287,14 @@
       await Promise.all([fetchCari(), fetchLeads()]);
       renderList();
       if (selectedItem) {
-        const pool = activeTab === "mevcut" ? cariList : leadList;
+        const pool = activeTab === "yeni" ? leadList : cariList;
         const fresh = pool.find((x) => x._id === selectedItem._id);
         if (fresh) {
           selectedItem = fresh;
-          await fetchPaymentLinks(fresh._id);
+          await Promise.all([
+            fetchPaymentLinks(fresh._id),
+            activeTab !== "yeni" ? fetchDebtReminders(fresh._id) : Promise.resolve()
+          ]);
           renderDetail();
         }
       }
@@ -276,18 +304,17 @@
       activeTab = tab;
       selectedItem = null;
       paymentLinks = [];
+      debtReminders = [];
       const btnY = document.getElementById("tabYeni");
       const btnM = document.getElementById("tabMevcut");
+      const btnB = document.getElementById("tabBorclu");
       const fRow = document.getElementById("leadFilterRow");
-      if (tab === "yeni") {
-        btnY.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition";
-        btnM.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition";
-        fRow.classList.remove("hidden");
-      } else {
-        btnM.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition";
-        btnY.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition";
-        fRow.classList.add("hidden");
-      }
+      btnY.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold " + (tab === "yeni" ? "bg-emerald-600 text-white shadow-sm" : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-50") + " transition";
+      btnM.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold " + (tab === "mevcut" ? "bg-indigo-600 text-white shadow-sm" : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-50") + " transition";
+      if (btnB) btnB.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold " + (tab === "borclu" ? "bg-red-600 text-white shadow-sm" : "bg-white border border-red-200 text-red-600 hover:bg-red-50") + " transition";
+      if (tab === "yeni") fRow.classList.remove("hidden");
+      else fRow.classList.add("hidden");
+      if (tab === "borclu") selectedScenario = "borc_hatirlatma";
       renderList();
     }
 
@@ -295,7 +322,11 @@
       const container = document.getElementById("listContainer");
       const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
       const st = document.getElementById("statusFilter").value;
-      const source = activeTab === "mevcut" ? cariList : leadList;
+      const source = activeTab === "yeni"
+        ? leadList
+        : (activeTab === "borclu"
+            ? cariList.filter((c) => getCariDebt(c) > 0).sort((a, b) => getCariDebt(b) - getCariDebt(a))
+            : cariList);
 
       const filtered = source.filter((item) => {
         if (activeTab === "yeni" && st !== "all" && getLeadStatus(item) !== st) return false;
@@ -308,15 +339,21 @@
       });
 
       if (!filtered.length) {
-        container.innerHTML = `<div class="py-12 text-center text-slate-400 text-xs">Kayıt bulunamadı.</div>`;
+        container.innerHTML = `<div class="py-12 text-center text-slate-400 text-xs">${activeTab === "borclu" ? "Borçlu cari müşteri bulunmuyor." : "Kayıt bulunamadı."}</div>`;
         return;
       }
 
       container.innerHTML = filtered.map((item) => {
-        const title = activeTab === "mevcut" ? (item.firmaUnvan || item.yetkiliAdSoyad || "Cari") : (item.firmaAdi || "Aday");
+        const isLead = activeTab === "yeni";
+        const title = isLead ? (item.firmaAdi || "Aday") : (item.firmaUnvan || item.yetkiliAdSoyad || "Cari");
         const sub = [item.yetkiliAdSoyad, item.sektor].filter(Boolean).join(" · ");
         const isSel = selectedItem && selectedItem._id === item._id;
-        const stMeta = activeTab === "yeni" ? getStatusMeta(getLeadStatus(item)) : { label: "Cari", cls: "bg-indigo-100 text-indigo-700" };
+        const debt = isLead ? 0 : getCariDebt(item);
+        const stMeta = isLead
+          ? getStatusMeta(getLeadStatus(item))
+          : (debt > 0
+              ? { label: `Borç: ₺${debt.toLocaleString("tr-TR")}`, cls: "bg-red-100 text-red-700" }
+              : { label: "Güncel", cls: "bg-emerald-100 text-emerald-700" });
 
         return `
           <div onclick="selectItem('${item._id}')"
@@ -339,11 +376,14 @@
     }
 
     async function selectItem(id) {
-      const pool = activeTab === "mevcut" ? cariList : leadList;
+      const pool = activeTab === "yeni" ? leadList : cariList;
       selectedItem = pool.find((x) => x._id === id) || null;
       renderList();
       if (selectedItem) {
-        await fetchPaymentLinks(selectedItem._id);
+        await Promise.all([
+          fetchPaymentLinks(selectedItem._id),
+          activeTab !== "yeni" ? fetchDebtReminders(selectedItem._id) : Promise.resolve()
+        ]);
         renderDetail();
       }
     }
@@ -474,6 +514,7 @@
             <select id="callScenarioSelect" onchange="selectedScenario = this.value"
               class="w-full rounded-xl border border-emerald-300 bg-white px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none">
               <option value="kurumsal_edonusum" ${selectedScenario === 'kurumsal_edonusum' ? 'selected' : ''}>Kurumsal Tedarikçi — e-İmza, Mali Mühür &amp; KEP Tanıtım</option>
+              <option value="borc_hatirlatma" ${selectedScenario === 'borc_hatirlatma' ? 'selected' : ''}>Müşteri Borç Hatırlatma &amp; Ödeme Linki Tahsilatı</option>
               <option value="efatura_pazaryeri" ${selectedScenario === 'efatura_pazaryeri' ? 'selected' : ''}>Kurumsal Tedarikçi — e-Fatura &amp; Pazaryeri Entegrasyonu</option>
               <option value="sanal_pos_ai" ${selectedScenario === 'sanal_pos_ai' ? 'selected' : ''}>Kurumsal Tedarikçi — Sanal POS &amp; Yapay Zeka Asistanı</option>
               <option value="teklif_takip" ${selectedScenario === 'teklif_takip' ? 'selected' : ''}>Teklif Takip &amp; Randevu Hatırlatma</option>
@@ -483,6 +524,60 @@
               placeholder="Opsiyonel özel not (Örn: Dün gönderdiğimiz teklifi takip et...)"
               class="w-full rounded-xl border border-emerald-200 bg-white px-3 py-2 text-xs text-slate-700 focus:outline-none" />
           </div>
+
+          ${!isLead ? `
+            <!-- 2.5 MÜŞTERİ BORÇ HATIRLATMA & OTOMATİK PAYİNALL ÖDEME LİNKİ -->
+            <div class="bg-red-50/70 border border-red-200 rounded-2xl p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-extrabold text-red-900 text-xs flex items-center gap-2">
+                  <span>🔔</span> Müşteri Borç Hatırlatma &amp; Tahsilat Linki
+                </h4>
+                <div class="flex items-center gap-2 text-xs font-extrabold">
+                  <span class="px-2.5 py-0.5 rounded-full ${getCariDebt(selectedItem) > 0 ? 'bg-red-600 text-white' : 'bg-emerald-600 text-white'}">
+                    Bakiye: ${Number(selectedItem.bakiye || 0).toLocaleString("tr-TR")} TRY
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full bg-white border border-red-200 text-red-700 text-[10px]">
+                    Risk: ${esc(selectedItem.riskDurumu || "GÜVENLİ")}
+                  </span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <input type="number" step="0.01" min="1" id="debtAmountInput" value="${getCariDebt(selectedItem) > 0 ? getCariDebt(selectedItem) : ''}" placeholder="Tahsilat Tutarı (TRY)"
+                  class="sm:col-span-4 px-3 py-2 rounded-xl border border-red-200 bg-white text-xs font-bold" />
+                <select id="debtInstSelect" class="sm:col-span-3 px-2.5 py-2 rounded-xl border border-red-200 bg-white text-xs font-bold text-slate-700">
+                  <option value="12">Maks. 12 Taksit</option>
+                  <option value="9">Maks. 9 Taksit</option>
+                  <option value="6">Maks. 6 Taksit</option>
+                  <option value="3">Maks. 3 Taksit</option>
+                  <option value="1">Tek Çekim</option>
+                </select>
+                <input type="text" id="debtNoteInput" placeholder="Hatırlatma notu (Örn: Aralık ayı faturası)"
+                  class="sm:col-span-5 px-3 py-2 rounded-xl border border-red-200 bg-white text-xs" />
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="sendDebtReminder(true)" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition">
+                  <i class="fas fa-envelope"></i> Borç Hatırlat + Payinall Link Mail At
+                </button>
+                <button onclick="sendDebtReminder(false)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition">
+                  <i class="fab fa-whatsapp text-sm"></i> WhatsApp Borç Hatırlat + Link
+                </button>
+              </div>
+
+              ${debtReminders.length ? `
+                <div class="pt-2 border-t border-red-200/70 space-y-1.5 max-h-32 overflow-y-auto">
+                  <div class="text-[10px] font-extrabold uppercase text-red-800/70">Son Borç Hatırlatmaları (${debtReminders.length})</div>
+                  ${debtReminders.map((r) => `
+                    <div class="bg-white/90 rounded-lg px-3 py-1.5 flex items-center justify-between text-[11px] border border-red-100">
+                      <span><strong>${Number(r.amount || 0).toLocaleString("tr-TR")} TRY</strong> · ${r.channel === 'email' ? '✉️ Mail' : '💬 WhatsApp'}${r.note ? ' · ' + esc(r.note) : ''}</span>
+                      <span class="text-slate-400">${r.sentAt ? new Date(r.sentAt).toLocaleString("tr-TR") : ""}</span>
+                    </div>
+                  `).join("")}
+                </div>
+              ` : ""}
+            </div>
+          ` : ""}
 
           <!-- 3. GÖNDERİLEN ÖDEME LİNKLERİ (Payinall Canlı Link ile Ödeme) -->
           <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-4 space-y-3">
@@ -622,20 +717,61 @@
       }
     }
 
-    async function triggerVoiceCall() {
+    async function sendDebtReminder(sendEmail) {
       if (!selectedItem) return;
-      if (activeTab !== "yeni") return showToast("Sesli AI araması için kaydı önce Lead olarak ekleyin veya Prospekt sekmesinden arayın.", "info");
-      if (!selectedItem.telefon) return showToast("Telefon numarası kayıtlı değil.", "error");
-      showToast("Yapay zeka araması başlatılıyor...", "info");
+      const amount = Number(document.getElementById("debtAmountInput")?.value || 0);
+      const maxInstallment = Number(document.getElementById("debtInstSelect")?.value || 12);
+      const note = (document.getElementById("debtNoteInput")?.value || "").trim();
+      if (!amount || amount <= 0) return showToast("Lütfen tahsilat tutarını (TRY) girin.", "error");
+
+      showToast(sendEmail ? "Payinall linki oluşturulup borç hatırlatma maili gönderiliyor..." : "Payinall linki ve WhatsApp mesajı hazırlanıyor...", "info");
       try {
-        const res = await fetch(`${API_URL}/marketing/leads/${selectedItem._id}/voice-call`, {
+        const res = await fetch(`${API_URL}/marketing/debt-reminder`, {
           method: "POST",
           headers: authHeaders,
-          body: JSON.stringify({ tur: selectedScenario, ozelMetin: customCallNote })
+          body: JSON.stringify({
+            cariId: selectedItem._id,
+            amount,
+            includePayLink: true,
+            maxInstallment,
+            note,
+            sendEmail
+          })
+        });
+        const data = await res.json();
+        if (!data.success) return showToast(data.message || "İşlem başarısız.", "error");
+        showToast(data.message, "success");
+        await Promise.all([fetchPaymentLinks(selectedItem._id), fetchDebtReminders(selectedItem._id)]);
+        renderDetail();
+        if (!sendEmail && data.whatsappUrl) {
+          window.open(data.whatsappUrl, "_blank", "noopener");
+        }
+      } catch (e) {
+        showToast("Bağlantı hatası: " + e.message, "error");
+      }
+    }
+
+    async function triggerVoiceCall() {
+      if (!selectedItem) return;
+      const phone = selectedItem.telefon || "";
+      if (!phone) return showToast("Telefon numarası kayıtlı değil.", "error");
+      showToast("Yapay zeka araması başlatılıyor...", "info");
+      try {
+        const res = await fetch(`${API_URL}/marketing/ai-call`, {
+          method: "POST",
+          headers: authHeaders,
+          body: JSON.stringify({
+            targetId: selectedItem._id,
+            targetType: activeTab === "yeni" ? "lead" : "cari",
+            customerPhone: phone,
+            customerName: selectedItem.yetkiliAdSoyad || selectedItem.firmaAdi || selectedItem.firmaUnvan || "",
+            scenario: selectedScenario,
+            customNote: customCallNote
+          })
         });
         const data = await res.json();
         if (!data.success) return showToast(data.message || "Arama başlatılamadı.", "error");
-        showToast("Sesli AI araması kuyruğa alındı!", "success");
+        showToast(data.message || "Sesli AI araması başlatıldı!", "success");
         await refreshAll();
       } catch (e) {
         showToast("Arama hatası: " + e.message, "error");
