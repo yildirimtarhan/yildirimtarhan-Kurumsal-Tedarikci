@@ -23,7 +23,7 @@
     <meta name="google-site-verification" content="AvkDnofiYFRI_RWb2p2lHWiGHvPZ10lhO2NW-xWEE2M" />
     <link rel="canonical" href="https://www.tedarikci.org.tr/hizmetler.html" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
-    <link href="css/corporate-theme.css?v=1" rel="stylesheet"/>
+    <link href="css/corporate-theme.css?v=2" rel="stylesheet"/>
 </head>
 <body style="background: var(--bg-main);">
 
@@ -40,13 +40,26 @@
         <li><a href="hizmetler.html" class="active">Hizmetler</a></li>
         <li><a href="paketler.html">Paketler</a></li>
         <li><a href="urunler.html">Ürünler</a></li>
+        <li class="nav-item-dropdown">
+            <a href="#" class="nav-link-dropdown">Kurumsal <i class="fas fa-chevron-down"></i></a>
+            <div class="nav-dropdown-menu">
+                <a href="referanslar.html"><i class="fas fa-handshake"></i> Referanslar</a>
+                <a href="bayilik-basvuru.html"><i class="fas fa-file-signature"></i> Bayilik Başvurusu</a>
+                <a href="bayi-giris.html"><i class="fas fa-user-tie"></i> Bayi Girişi</a>
+                <a href="iletisim.html"><i class="fas fa-map-marker-alt"></i> İletişim</a>
+            </div>
+        </li>
         <li><a href="kurumsal-tedarikci-katalog.pdf" target="_blank" rel="noopener" class="nav-ekatalog-link">E-Katalog</a></li>
-        <li><a href="teklif.html" style="color: var(--accent); font-weight: 700;">Teklif Al</a></li>
+        <li><a href="teklif.html" style="color: #d97706 !important; font-weight: 700;">Teklif Al</a></li>
     </ul>
     
     <div class="nav-right" id="navUserArea">
         <a class="login-btn" href="giris.html">Giriş Yap</a>
         <a class="register-btn" href="kayit.html">Kayıt Ol</a>
+        <a class="cart-btn" href="odeme.html">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cart-count">0</span>
+        </a>
     </div>
 </nav>
 
@@ -414,7 +427,7 @@
     <script src="js/api-config.js"></script>
 <script src="js/corp-info.js?v=20261227e"></script>
 <script src="js/cookie-consent.js"></script>
-<script src="js/main.js"></script>
+<script src="js/main.js?v=20261229b"></script>
 </body>
 </html>
 

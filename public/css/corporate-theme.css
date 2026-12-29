@@ -32,16 +32,18 @@ a.logo.kt-brand-logo {
 
 .kt-logo-main {
   font-family: 'Outfit', 'Inter', system-ui, sans-serif;
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #0b2545;
+  color: #0b2545 !important;
+  -webkit-text-fill-color: #0b2545 !important;
   white-space: nowrap;
 }
 
 .kt-logo-main em {
   font-style: normal;
-  color: #0b5ea8;
+  color: #0b5ea8 !important;
+  -webkit-text-fill-color: #0b5ea8 !important;
 }
 
 .kt-logo-sub {
@@ -50,20 +52,101 @@ a.logo.kt-brand-logo {
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: #64748b;
+  color: #64748b !important;
+  -webkit-text-fill-color: #64748b !important;
   margin-top: 2px;
   white-space: nowrap;
 }
 
 /* Footer dark-surface variant of corporate logo */
 .footer .kt-logo-main {
-  color: #ffffff;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
 }
 .footer .kt-logo-main em {
-  color: #60a5fa;
+  color: #60a5fa !important;
+  -webkit-text-fill-color: #60a5fa !important;
 }
 .footer .kt-logo-sub {
-  color: #94a3b8;
+  color: #94a3b8 !important;
+  -webkit-text-fill-color: #94a3b8 !important;
+}
+
+/* Desktop navbar polish: hide mobile back btn, prevent link wrapping */
+@media (min-width: 1025px) {
+  .kt-nav-back-btn {
+    display: none !important;
+  }
+  .navbar {
+    padding: 0 28px !important;
+    gap: 18px !important;
+  }
+  .navbar .nav-links {
+    gap: 18px !important;
+    flex-wrap: nowrap !important;
+  }
+  .navbar .nav-links li,
+  .navbar .nav-links a {
+    white-space: nowrap !important;
+    font-size: 14.5px !important;
+  }
+  .navbar .nav-right {
+    gap: 8px !important;
+    flex-shrink: 0;
+  }
+  .navbar .login-btn,
+  .navbar .register-btn {
+    padding: 8px 16px !important;
+    font-size: 13.5px !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* Paketler 3-column desktop grid fix */
+#paketlerGrid.grid-3 {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 24px !important;
+  align-items: stretch !important;
+}
+#paketlerGrid .paket-kart {
+  transform: none !important;
+  border-radius: 10px !important;
+  padding: 28px 22px !important;
+  box-shadow: 0 6px 20px rgba(11, 37, 69, 0.08) !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+@media (max-width: 1024px) {
+  #paketlerGrid.grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 680px) {
+  #paketlerGrid.grid-3 {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Hizmetler 6 tabs single-row on desktop */
+.service-tabs-wrap {
+  gap: 8px !important;
+}
+.service-tab {
+  padding: 10px 18px !important;
+  font-size: 14px !important;
+  white-space: nowrap !important;
+}
+.service-tab.active {
+  background: #0b3d75 !important;
+  color: #ffffff !important;
+  border-color: #0b3d75 !important;
+}
+
+/* Teklif page heading navy fix */
+.teklif-container h2 {
+  color: #0b3d75 !important;
 }
 
 /* 2) GLOBAL CORPORATE BUTTONS & LINKS (Override Purple AI Gradients) */
