@@ -464,8 +464,9 @@ body.menu-open {
 @media (max-width: 1024px) {
     html,
     body.home {
-        overflow-x: hidden !important;
-        max-width: 100vw !important;
+        overflow-x: clip !important;
+        overflow-y: visible !important;
+        max-width: 100% !important;
         width: 100% !important;
     }
 
@@ -907,10 +908,12 @@ body.menu-open {
 
     /* ========== ANDROID & iOS NATIVE DENEYİM DÜZELTMELERİ ========== */
     html, body {
-        overflow-x: hidden !important;
-        max-width: 100vw !important;
-        overscroll-behavior-y: contain;
+        overflow-x: clip !important;
+        overflow-y: visible !important;
+        max-width: 100% !important;
+        height: auto !important;
         -webkit-text-size-adjust: 100%;
+        -webkit-overflow-scrolling: touch;
     }
 
     /* iOS Safari input focus auto-zoom engelleme (minimum 16px) */
@@ -944,7 +947,7 @@ body.menu-open {
         right: 25%;
         height: 3px;
         border-radius: 0 0 4px 4px;
-        background: #4f46e5;
+        background: #0b5ea8;
     }
 
     /* Tablolar mobilde yatay kaydırılabilir */
