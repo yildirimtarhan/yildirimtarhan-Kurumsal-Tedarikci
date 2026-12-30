@@ -7,15 +7,15 @@ const Product = require('./models/Product');
 const Package = require('./models/Package');
 
 const updates = [
-  // E-Fatura / E-Arşiv / E-SMM / E-MM (Kontör)
-  { regex: /100 Kontör/i, price: 299, margin: 75 },
-  { regex: /250 Kontör/i, price: 499, margin: 125 },
-  { regex: /500 Kontör/i, price: 999, margin: 250 },
-  { regex: /1\.?000 Kontör/i, price: 1690, margin: 423 },
-  { regex: /2\.?000 Kontör/i, price: 2880, margin: 720 },
-  { regex: /3\.?000 Kontör/i, price: 3980, margin: 995 },
-  { regex: /5\.?000 Kontör/i, price: 4990, margin: 1248 },
-  { regex: /10\.?000 Kontör/i, price: 8990, margin: 2248 },
+  // E-Fatura / E-Arşiv / E-İrsaliye / E-Defter / E-SMM / E-MM (Kontör)
+  { regex: /\b100 Kontör/i, price: 399, margin: 175 },
+  { regex: /\b250 Kontör/i, price: 699, margin: 325 },
+  { regex: /\b500 Kontör/i, price: 1190, margin: 441 },
+  { regex: /\b1\.?000 Kontör/i, price: 1990, margin: 723 },
+  { regex: /\b2\.?000 Kontör/i, price: 3490, margin: 1330 },
+  { regex: /\b3\.?000 Kontör/i, price: 4790, margin: 1805 },
+  { regex: /\b5\.?000 Kontör/i, price: 6490, margin: 2748 },
+  { regex: /\b10\.?000 Kontör/i, price: 10990, margin: 4248 },
 
   // E-İmza
   { regex: /e-İmza.*1 Yıllık/i, price: 1791, margin: 448 },
