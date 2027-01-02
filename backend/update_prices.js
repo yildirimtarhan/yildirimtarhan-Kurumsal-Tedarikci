@@ -28,8 +28,8 @@ const updates = [
   { regex: /KEP.*3 Yıllık/i, price: 2210, margin: 442 },
   { regex: /KEP Paketi \(Kurumsal\)/i, price: 1520, margin: 304 }, // As a fallback for 1 year
 
-  // Mali Mühür
-  { regex: /Mali Mühür \(Yeni/i, price: 5990, margin: 1198 },
+  // Mali Mühür (Bayi %12 İndirimli)
+  { regex: /Mali Mühür \(Yeni/i, price: 5990, margin: 719 },
   
   // Arkİmza e-Mühür
   { regex: /Arkİmza.*e-Mühür 1 Yıllık/i, price: 1450, margin: 290 },
